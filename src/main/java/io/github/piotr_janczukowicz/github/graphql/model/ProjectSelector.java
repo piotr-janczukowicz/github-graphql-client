@@ -6,131 +6,79 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code Project}. */
 public interface ProjectSelector {
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     @Nullable String body();
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     String bodyHTML();
 
     boolean closed();
 
     @Nullable Instant closedAt();
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> Page<R> columns(Paging paging, Function<ProjectColumnSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     Instant createdAt();
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> @Nullable R creator(Function<ActorSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     @Nullable Integer databaseId();
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     String id();
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     String name();
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     int number();
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> R owner(Function<ProjectOwnerSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> Page<R> pendingCards(
             Paging paging, ProjectPendingCardsFilter arguments, Function<ProjectCardSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> Page<R> pendingCards(Paging paging, Function<ProjectCardSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> R progress(Function<ProjectProgressSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     String resourcePath();
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     ProjectState state();
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     Instant updatedAt();
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     String url();
 
     boolean viewerCanClose();

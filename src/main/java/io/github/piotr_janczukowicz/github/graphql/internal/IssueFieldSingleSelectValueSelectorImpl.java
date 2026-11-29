@@ -6,7 +6,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.IssueFieldsSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code IssueFieldSingleSelectValue}; used by the generated selection code only. */
 final class IssueFieldSingleSelectValueSelectorImpl implements IssueFieldSingleSelectValueSelector {
 
     private final Cursor cursor;
@@ -19,8 +18,7 @@ final class IssueFieldSingleSelectValueSelectorImpl implements IssueFieldSingleS
     public IssueFieldSingleSelectOptionColor color() {
         return cursor.getRequired(
                 "color",
-                ScalarType.enumeration(
-                        IssueFieldSingleSelectOptionColor::fromWire, IssueFieldSingleSelectOptionColor.BLUE));
+                ScalarType.enumeration(IssueFieldSingleSelectOptionColor::of, IssueFieldSingleSelectOptionColor.BLUE));
     }
 
     @Override

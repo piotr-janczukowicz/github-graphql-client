@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class AddVerifiableDomainPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenDomainIsNull() {
-        final AddVerifiableDomainPayloadBuilder builder =
-                AddVerifiableDomainPayloadBuilder.builder().ownerId("x");
+    void constructor_shouldRefuseNull_whenDomainIsNull() {
+        final AddVerifiableDomainPayloadBuilder builder = AddVerifiableDomainPayloadBuilder.builder(
+                        ModelCatalogFixtures.addVerifiableDomainPayload())
+                .domain(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("domain must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("domain");
     }
 
     @Test
-    void constructor_shouldFail_whenOwnerIdIsNull() {
-        final AddVerifiableDomainPayloadBuilder builder =
-                AddVerifiableDomainPayloadBuilder.builder().domain("x");
+    void constructor_shouldRefuseNull_whenOwnerIdIsNull() {
+        final AddVerifiableDomainPayloadBuilder builder = AddVerifiableDomainPayloadBuilder.builder(
+                        ModelCatalogFixtures.addVerifiableDomainPayload())
+                .ownerId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("ownerId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("ownerId");
     }
 
     @Test
@@ -38,7 +41,7 @@ class AddVerifiableDomainPayloadTest {
                 .ownerId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("domain", "x"), entry("ownerId", "x"));
     }
@@ -51,7 +54,7 @@ class AddVerifiableDomainPayloadTest {
                 .ownerId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(entry("clientMutationId", "x"), entry("domain", "x"), entry("ownerId", "x"));

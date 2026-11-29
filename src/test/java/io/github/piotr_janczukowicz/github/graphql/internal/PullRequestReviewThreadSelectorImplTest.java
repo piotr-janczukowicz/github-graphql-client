@@ -17,12 +17,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class PullRequestReviewThreadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{"
             + "\"comments\":{\"nodes\": [{\"authorAssociation\": \"COLLABORATOR\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -69,10 +66,10 @@ class PullRequestReviewThreadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new PullRequestReviewThreadSelectorImpl(new RecordingCursor(root)));
-        final PullRequestReviewThreadSelectorImpl selector =
-                new PullRequestReviewThreadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final PullRequestReviewThreadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                PullRequestReviewThreadSelectorImpl::new,
+                PullRequestReviewThreadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -101,10 +98,10 @@ class PullRequestReviewThreadSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new PullRequestReviewThreadSelectorImpl(new RecordingCursor(root)));
-        final PullRequestReviewThreadSelectorImpl selector =
-                new PullRequestReviewThreadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final PullRequestReviewThreadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                PullRequestReviewThreadSelectorImpl::new,
+                PullRequestReviewThreadSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

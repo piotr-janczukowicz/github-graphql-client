@@ -9,12 +9,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class ClosableSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"closed\":true" + "," + "\"closedAt\":\"2024-05-01T10:15:30Z\"" + ","
             + "\"viewerCanClose\":true" + "," + "\"viewerCanReopen\":true" + "," + "\"activeLockReason\":\"OFF_TOPIC\""
@@ -32,10 +29,8 @@ class ClosableSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ClosableSelectorImpl(new RecordingCursor(root)));
         final ClosableSelectorImpl selector =
-                new ClosableSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+                SelectorReads.mapped(RESPONSE, ClosableSelectorImpl::new, ClosableSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

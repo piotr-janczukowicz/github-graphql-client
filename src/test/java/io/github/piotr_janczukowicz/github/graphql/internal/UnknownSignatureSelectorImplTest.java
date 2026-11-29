@@ -9,12 +9,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class UnknownSignatureSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"email\":\"x\"" + "," + "\"isValid\":true" + "," + "\"payload\":\"x\"" + "," + "\"signature\":\"x\""
@@ -36,10 +33,8 @@ class UnknownSignatureSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new UnknownSignatureSelectorImpl(new RecordingCursor(root)));
-        final UnknownSignatureSelectorImpl selector =
-                new UnknownSignatureSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final UnknownSignatureSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, UnknownSignatureSelectorImpl::new, UnknownSignatureSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

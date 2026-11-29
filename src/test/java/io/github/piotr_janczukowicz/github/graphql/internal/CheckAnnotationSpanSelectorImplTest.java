@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class CheckAnnotationSpanSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"end\":{\"column\": 1}" + "," + "\"start\":{\"column\": 1}" + "}";
 
@@ -25,10 +22,8 @@ class CheckAnnotationSpanSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new CheckAnnotationSpanSelectorImpl(new RecordingCursor(root)));
-        final CheckAnnotationSpanSelectorImpl selector =
-                new CheckAnnotationSpanSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final CheckAnnotationSpanSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, CheckAnnotationSpanSelectorImpl::new, CheckAnnotationSpanSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

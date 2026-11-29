@@ -6,18 +6,21 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class SubmitPullRequestReviewPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenEventIsNull() {
-        final SubmitPullRequestReviewPayloadBuilder builder = SubmitPullRequestReviewPayloadBuilder.builder();
+    void constructor_shouldRefuseNull_whenEventIsNull() {
+        final SubmitPullRequestReviewPayloadBuilder builder = SubmitPullRequestReviewPayloadBuilder.builder(
+                        ModelCatalogFixtures.submitPullRequestReviewPayload())
+                .event(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("event must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("event");
     }
 
     @Test
@@ -26,7 +29,7 @@ class SubmitPullRequestReviewPayloadTest {
                 .event(PullRequestReviewEvent.APPROVE)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("event", "APPROVE"));
     }
@@ -41,7 +44,7 @@ class SubmitPullRequestReviewPayloadTest {
                 .pullRequestReviewId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

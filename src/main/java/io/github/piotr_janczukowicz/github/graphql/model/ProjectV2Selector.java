@@ -7,7 +7,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code ProjectV2}. */
 public interface ProjectV2Selector {
 
     boolean closed();
@@ -18,11 +17,8 @@ public interface ProjectV2Selector {
 
     <R> @Nullable R creator(Function<ActorSelector, R> selection);
 
-    /**
-     * @deprecated `databaseId` will be removed because it does not support 64-bit signed integer identifiers. Use
-     *     `fullDatabaseId` instead. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     @Nullable Integer databaseId();
 
     <R> @Nullable R field(String name, Function<ProjectV2FieldConfigurationSelector, R> selection);

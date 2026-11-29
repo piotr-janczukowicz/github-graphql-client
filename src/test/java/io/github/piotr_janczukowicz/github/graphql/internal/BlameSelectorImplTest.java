@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class BlameSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"ranges\":[{\"age\": 1}]" + "}";
 
@@ -24,9 +21,8 @@ class BlameSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new BlameSelectorImpl(new RecordingCursor(root)));
-        final BlameSelectorImpl selector = new BlameSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final BlameSelectorImpl selector =
+                SelectorReads.mapped(RESPONSE, BlameSelectorImpl::new, BlameSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

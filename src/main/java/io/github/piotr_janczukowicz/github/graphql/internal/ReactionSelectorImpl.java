@@ -8,7 +8,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Reaction}; used by the generated selection code only. */
 final class ReactionSelectorImpl implements ReactionSelector {
 
     private final Cursor cursor;
@@ -19,8 +18,7 @@ final class ReactionSelectorImpl implements ReactionSelector {
 
     @Override
     public ReactionContent content() {
-        return cursor.getRequired(
-                "content", ScalarType.enumeration(ReactionContent::fromWire, ReactionContent.CONFUSED));
+        return cursor.getRequired("content", ScalarType.enumeration(ReactionContent::of, ReactionContent.CONFUSED));
     }
 
     @Override

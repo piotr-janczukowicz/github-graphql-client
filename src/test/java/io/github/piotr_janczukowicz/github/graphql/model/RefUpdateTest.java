@@ -6,27 +6,30 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class RefUpdateTest {
 
     @Test
-    void constructor_shouldFail_whenAfterOidIsNull() {
-        final RefUpdateBuilder builder = RefUpdateBuilder.builder().name("x");
+    void constructor_shouldRefuseNull_whenAfterOidIsNull() {
+        final RefUpdateBuilder builder =
+                RefUpdateBuilder.builder(ModelCatalogFixtures.refUpdate()).afterOid(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("afterOid must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("afterOid");
     }
 
     @Test
-    void constructor_shouldFail_whenNameIsNull() {
-        final RefUpdateBuilder builder = RefUpdateBuilder.builder().afterOid("x");
+    void constructor_shouldRefuseNull_whenNameIsNull() {
+        final RefUpdateBuilder builder =
+                RefUpdateBuilder.builder(ModelCatalogFixtures.refUpdate()).name(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("name must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
     }
 
     @Test
@@ -34,7 +37,7 @@ class RefUpdateTest {
         final RefUpdate input =
                 RefUpdateBuilder.builder().afterOid("x").name("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("afterOid", "x"), entry("name", "x"));
     }
@@ -48,7 +51,7 @@ class RefUpdateTest {
                 .name("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

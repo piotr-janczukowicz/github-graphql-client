@@ -7,7 +7,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code PinnedEvent}; used by the generated selection code only. */
 final class PinnedEventSelectorImpl implements PinnedEventSelector {
 
     private final Cursor cursor;

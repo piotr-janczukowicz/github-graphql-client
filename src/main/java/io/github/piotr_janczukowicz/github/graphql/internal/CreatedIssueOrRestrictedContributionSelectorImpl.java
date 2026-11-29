@@ -4,10 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.CreatedIssueOrRestricte
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code CreatedIssueOrRestrictedContribution}; used by the generated selection code
- * only.
- */
 final class CreatedIssueOrRestrictedContributionSelectorImpl implements CreatedIssueOrRestrictedContributionSelector {
 
     private final Cursor cursor;

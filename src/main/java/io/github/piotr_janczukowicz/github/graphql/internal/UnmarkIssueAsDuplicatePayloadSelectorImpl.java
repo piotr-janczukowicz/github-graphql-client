@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UnmarkIssueAsDuplicateP
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code UnmarkIssueAsDuplicatePayload}; used by the generated selection code only. */
 final class UnmarkIssueAsDuplicatePayloadSelectorImpl implements UnmarkIssueAsDuplicatePayloadSelector {
 
     private final Cursor cursor;

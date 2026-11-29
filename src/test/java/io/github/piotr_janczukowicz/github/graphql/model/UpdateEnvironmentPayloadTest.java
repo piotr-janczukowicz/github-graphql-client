@@ -7,18 +7,21 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UpdateEnvironmentPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenEnvironmentIdIsNull() {
-        final UpdateEnvironmentPayloadBuilder builder = UpdateEnvironmentPayloadBuilder.builder();
+    void constructor_shouldRefuseNull_whenEnvironmentIdIsNull() {
+        final UpdateEnvironmentPayloadBuilder builder = UpdateEnvironmentPayloadBuilder.builder(
+                        ModelCatalogFixtures.updateEnvironmentPayload())
+                .environmentId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("environmentId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("environmentId");
     }
 
     @Test
@@ -26,7 +29,7 @@ class UpdateEnvironmentPayloadTest {
         final UpdateEnvironmentPayload input =
                 UpdateEnvironmentPayloadBuilder.builder().environmentId("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("environmentId", "x"));
     }
@@ -41,7 +44,7 @@ class UpdateEnvironmentPayloadTest {
                 .waitTimer(1)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

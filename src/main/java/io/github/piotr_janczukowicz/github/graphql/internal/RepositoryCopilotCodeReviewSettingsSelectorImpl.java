@@ -7,10 +7,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RepositoryCopilotCodeRe
 import java.util.List;
 import java.util.function.Function;
 
-/**
- * Reads and records the fields of {@code RepositoryCopilotCodeReviewSettings}; used by the generated selection code
- * only.
- */
 final class RepositoryCopilotCodeReviewSettingsSelectorImpl implements RepositoryCopilotCodeReviewSettingsSelector {
 
     private final Cursor cursor;
@@ -23,7 +19,7 @@ final class RepositoryCopilotCodeReviewSettingsSelectorImpl implements Repositor
     public List<CopilotCodeReviewEffortLevel> availableReviewEfforts() {
         return cursor.scalarListRequired(
                 "availableReviewEfforts",
-                ScalarType.enumeration(CopilotCodeReviewEffortLevel::fromWire, CopilotCodeReviewEffortLevel.AUTO));
+                ScalarType.enumeration(CopilotCodeReviewEffortLevel::of, CopilotCodeReviewEffortLevel.AUTO));
     }
 
     @Override
@@ -46,6 +42,6 @@ final class RepositoryCopilotCodeReviewSettingsSelectorImpl implements Repositor
     public CopilotCodeReviewSeverityFilter severityFilter() {
         return cursor.getRequired(
                 "severityFilter",
-                ScalarType.enumeration(CopilotCodeReviewSeverityFilter::fromWire, CopilotCodeReviewSeverityFilter.LOW));
+                ScalarType.enumeration(CopilotCodeReviewSeverityFilter::of, CopilotCodeReviewSeverityFilter.LOW));
     }
 }

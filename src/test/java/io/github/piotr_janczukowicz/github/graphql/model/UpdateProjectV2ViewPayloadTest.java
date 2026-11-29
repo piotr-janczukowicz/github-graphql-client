@@ -6,18 +6,21 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UpdateProjectV2ViewPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenViewIdIsNull() {
-        final UpdateProjectV2ViewPayloadBuilder builder = UpdateProjectV2ViewPayloadBuilder.builder();
+    void constructor_shouldRefuseNull_whenViewIdIsNull() {
+        final UpdateProjectV2ViewPayloadBuilder builder = UpdateProjectV2ViewPayloadBuilder.builder(
+                        ModelCatalogFixtures.updateProjectV2ViewPayload())
+                .viewId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("viewId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("viewId");
     }
 
     @Test
@@ -25,7 +28,7 @@ class UpdateProjectV2ViewPayloadTest {
         final UpdateProjectV2ViewPayload input =
                 UpdateProjectV2ViewPayloadBuilder.builder().viewId("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("viewId", "x"));
     }
@@ -41,7 +44,7 @@ class UpdateProjectV2ViewPayloadTest {
                 .viewId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

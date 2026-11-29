@@ -8,12 +8,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class IssueOrPullRequestSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"activeLockReason\":\"OFF_TOPIC\"" + "," + "\"__typename\":\"Issue\"" + "}";
@@ -26,10 +23,8 @@ class IssueOrPullRequestSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new IssueOrPullRequestSelectorImpl(new RecordingCursor(root)));
-        final IssueOrPullRequestSelectorImpl selector =
-                new IssueOrPullRequestSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final IssueOrPullRequestSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, IssueOrPullRequestSelectorImpl::new, IssueOrPullRequestSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

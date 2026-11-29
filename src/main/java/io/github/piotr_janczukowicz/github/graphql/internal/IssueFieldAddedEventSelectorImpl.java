@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code IssueFieldAddedEvent}; used by the generated selection code only. */
 final class IssueFieldAddedEventSelectorImpl implements IssueFieldAddedEventSelector {
 
     private final Cursor cursor;

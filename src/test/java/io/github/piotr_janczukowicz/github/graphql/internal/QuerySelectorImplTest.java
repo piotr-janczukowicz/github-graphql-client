@@ -53,14 +53,11 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class QuerySelectorImplTest {
 
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"codeOfConduct\":{\"body\": \"x\"}" + ","
             + "\"codesOfConduct\":[{\"body\": \"x\"}]" + "," + "\"enterprise\":{\"avatarUrl\": \"x\"}" + ","
@@ -226,9 +223,8 @@ class QuerySelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new QuerySelectorImpl(new RecordingCursor(root)));
-        final QuerySelectorImpl selector = new QuerySelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final QuerySelectorImpl selector =
+                SelectorReads.mapped(RESPONSE, QuerySelectorImpl::new, QuerySelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -269,9 +265,8 @@ class QuerySelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new QuerySelectorImpl(new RecordingCursor(root)));
-        final QuerySelectorImpl selector = new QuerySelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final QuerySelectorImpl selector =
+                SelectorReads.mapped(RESPONSE, QuerySelectorImpl::new, QuerySelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

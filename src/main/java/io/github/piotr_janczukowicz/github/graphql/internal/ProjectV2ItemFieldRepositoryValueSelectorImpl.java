@@ -6,9 +6,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RepositorySelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code ProjectV2ItemFieldRepositoryValue}; used by the generated selection code only.
- */
 final class ProjectV2ItemFieldRepositoryValueSelectorImpl implements ProjectV2ItemFieldRepositoryValueSelector {
 
     private final Cursor cursor;

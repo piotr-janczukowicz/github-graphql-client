@@ -11,7 +11,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UserSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Starrable}; used by the generated selection code only. */
 final class StarrableSelectorImpl implements StarrableSelector {
 
     private final Cursor cursor;

@@ -1,7 +1,33 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-/** The GraphQL enum {@code SponsorsTierOrderField}; it is only sent to GitHub, never read. */
+import io.github.piotr_janczukowicz.util.EnumUtils;
+
 public enum SponsorsTierOrderField {
-    CREATED_AT,
-    MONTHLY_PRICE_IN_CENTS
+    CREATED_AT("CREATED_AT"),
+    MONTHLY_PRICE_IN_CENTS("MONTHLY_PRICE_IN_CENTS");
+
+    private static final EnumUtils.ValueIndex<SponsorsTierOrderField> VALUE_INDEX =
+            EnumUtils.index(SponsorsTierOrderField.class, SponsorsTierOrderField::value);
+
+    private final String value;
+
+    SponsorsTierOrderField(final String value) {
+        this.value = value;
+    }
+
+    public String value() {
+        return value;
+    }
+
+    /**
+     * Resolves the constant that has {@code value}.
+     *
+     * @param value the value of a constant
+     * @return the matching constant
+     * @throws NullPointerException if {@code value} is {@code null}
+     * @throws IllegalArgumentException if no constant has {@code value}
+     */
+    public static SponsorsTierOrderField of(final String value) {
+        return VALUE_INDEX.require(value, "sponsors tier order field");
+    }
 }

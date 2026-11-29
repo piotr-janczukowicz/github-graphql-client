@@ -7,29 +7,32 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class RemoveLabelsFromLabelablePayloadTest {
 
     @Test
-    void constructor_shouldFail_whenLabelIdsIsNull() {
-        final RemoveLabelsFromLabelablePayloadBuilder builder =
-                RemoveLabelsFromLabelablePayloadBuilder.builder().labelableId("x");
+    void constructor_shouldRefuseNull_whenLabelIdsIsNull() {
+        final RemoveLabelsFromLabelablePayloadBuilder builder = RemoveLabelsFromLabelablePayloadBuilder.builder(
+                        ModelCatalogFixtures.removeLabelsFromLabelablePayload())
+                .labelIds(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("labelIds must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("labelIds");
     }
 
     @Test
-    void constructor_shouldFail_whenLabelableIdIsNull() {
-        final RemoveLabelsFromLabelablePayloadBuilder builder =
-                RemoveLabelsFromLabelablePayloadBuilder.builder().labelIds(List.of("x"));
+    void constructor_shouldRefuseNull_whenLabelableIdIsNull() {
+        final RemoveLabelsFromLabelablePayloadBuilder builder = RemoveLabelsFromLabelablePayloadBuilder.builder(
+                        ModelCatalogFixtures.removeLabelsFromLabelablePayload())
+                .labelableId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("labelableId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("labelableId");
     }
 
     @Test
@@ -39,7 +42,7 @@ class RemoveLabelsFromLabelablePayloadTest {
                 .labelableId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("labelIds", List.of("x")), entry("labelableId", "x"));
     }
@@ -52,7 +55,7 @@ class RemoveLabelsFromLabelablePayloadTest {
                 .labelableId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

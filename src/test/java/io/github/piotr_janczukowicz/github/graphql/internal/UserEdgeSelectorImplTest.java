@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class UserEdgeSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"cursor\":\"x\"" + "," + "\"node\":{\"anyPinnableItems\": true}" + "}";
@@ -26,10 +23,8 @@ class UserEdgeSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new UserEdgeSelectorImpl(new RecordingCursor(root)));
         final UserEdgeSelectorImpl selector =
-                new UserEdgeSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+                SelectorReads.mapped(RESPONSE, UserEdgeSelectorImpl::new, UserEdgeSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

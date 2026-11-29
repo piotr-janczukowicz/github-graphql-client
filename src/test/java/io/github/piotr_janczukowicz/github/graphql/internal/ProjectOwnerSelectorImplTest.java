@@ -15,13 +15,10 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings("deprecation")
 @UnitTest
-@SuppressWarnings({"deprecation", "removal"})
 class ProjectOwnerSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"id\":\"x\"" + "," + "\"project\":{\"closed\": true}" + ","
             + "\"projects\":{\"nodes\": [{\"closed\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -59,10 +56,8 @@ class ProjectOwnerSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ProjectOwnerSelectorImpl(new RecordingCursor(root)));
-        final ProjectOwnerSelectorImpl selector =
-                new ProjectOwnerSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ProjectOwnerSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, ProjectOwnerSelectorImpl::new, ProjectOwnerSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -71,10 +66,8 @@ class ProjectOwnerSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new ProjectOwnerSelectorImpl(new RecordingCursor(root)));
-        final ProjectOwnerSelectorImpl selector =
-                new ProjectOwnerSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ProjectOwnerSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, ProjectOwnerSelectorImpl::new, ProjectOwnerSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

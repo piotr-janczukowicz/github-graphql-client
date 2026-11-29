@@ -15,12 +15,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class LabelableSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{"
             + "\"labels\":{\"nodes\": [{\"color\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -51,10 +48,8 @@ class LabelableSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new LabelableSelectorImpl(new RecordingCursor(root)));
-        final LabelableSelectorImpl selector =
-                new LabelableSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final LabelableSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, LabelableSelectorImpl::new, LabelableSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -63,10 +58,8 @@ class LabelableSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new LabelableSelectorImpl(new RecordingCursor(root)));
-        final LabelableSelectorImpl selector =
-                new LabelableSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final LabelableSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, LabelableSelectorImpl::new, LabelableSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

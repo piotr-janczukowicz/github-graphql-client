@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UserStatusSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ChangeUserStatusPayload}; used by the generated selection code only. */
 final class ChangeUserStatusPayloadSelectorImpl implements ChangeUserStatusPayloadSelector {
 
     private final Cursor cursor;

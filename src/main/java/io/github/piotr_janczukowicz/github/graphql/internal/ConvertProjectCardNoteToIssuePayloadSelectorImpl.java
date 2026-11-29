@@ -5,10 +5,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.ProjectCardSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code ConvertProjectCardNoteToIssuePayload}; used by the generated selection code
- * only.
- */
+@Deprecated
 final class ConvertProjectCardNoteToIssuePayloadSelectorImpl implements ConvertProjectCardNoteToIssuePayloadSelector {
 
     private final Cursor cursor;

@@ -84,27 +84,16 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code PullRequest}; used by the generated selection code only. */
 final class PullRequestSelectorImpl implements PullRequestSelector {
 
-    private static final String PAGING = "paging";
-
+    private static final String TYPE_INT_NON_NULL = "Int!";
+    private static final String TYPE_STRING = "String";
+    private static final String TYPE_BOOLEAN = "Boolean";
+    private static final String PARAM_PAGING = "paging";
     private static final String FIRST = "first";
-
-    private static final String INT = "Int!";
-
     private static final String AFTER = "after";
-
-    private static final String STRING = "String";
-
-    private static final String ARGUMENTS = "arguments";
-
-    private static final String BOOLEAN = "Boolean";
-
+    private static final String PARAM_ARGUMENTS = "arguments";
     private static final String ORDER_BY = "orderBy";
-
-    private static final String REMOVAL = "removal";
-
     private static final String QUERY = "query";
 
     private final Cursor cursor;
@@ -115,7 +104,7 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
 
     @Override
     public @Nullable LockReason activeLockReason() {
-        return cursor.get("activeLockReason", ScalarType.enumeration(LockReason::fromWire, LockReason.OFF_TOPIC));
+        return cursor.get("activeLockReason", ScalarType.enumeration(LockReason::of, LockReason.OFF_TOPIC));
     }
 
     @Override
@@ -125,22 +114,22 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
 
     @Override
     public <R> Page<R> assignedActors(final Paging paging, final Function<AssigneeSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "assignedActors",
                 child -> selection.apply(new AssigneeSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
     public <R> Page<R> assignees(final Paging paging, final Function<UserSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "assignees",
                 child -> selection.apply(new UserSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -152,7 +141,7 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
     public CommentAuthorAssociation authorAssociation() {
         return cursor.getRequired(
                 "authorAssociation",
-                ScalarType.enumeration(CommentAuthorAssociation::fromWire, CommentAuthorAssociation.COLLABORATOR));
+                ScalarType.enumeration(CommentAuthorAssociation::of, CommentAuthorAssociation.COLLABORATOR));
     }
 
     @Override
@@ -230,19 +219,19 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
             final Paging paging,
             final PullRequestClosingIssuesReferencesFilter arguments,
             final Function<IssueSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "closingIssuesReferences",
                 child -> selection.apply(new IssueSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("excludeUserLinked", BOOLEAN, arguments.excludeUserLinked()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("excludeUserLinked", TYPE_BOOLEAN, arguments.excludeUserLinked()),
                 Argument.of(
                         ORDER_BY,
                         "IssueOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of("userLinkedOnly", BOOLEAN, arguments.userLinkedOnly()));
+                Argument.of("userLinkedOnly", TYPE_BOOLEAN, arguments.userLinkedOnly()));
     }
 
     @Override
@@ -258,13 +247,13 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
             final Paging paging,
             final PullRequestCommentsFilter arguments,
             final Function<IssueCommentSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "comments",
                 child -> selection.apply(new IssueCommentSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "IssueCommentOrder",
@@ -278,12 +267,12 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
 
     @Override
     public <R> Page<R> commits(final Paging paging, final Function<PullRequestCommitSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "commits",
                 child -> selection.apply(new PullRequestCommitSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -296,13 +285,8 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
         return cursor.getRequired("createdViaEmail", ScalarType.BOOLEAN);
     }
 
-    /**
-     * @deprecated `databaseId` will be removed because it does not support 64-bit signed integer identifiers. Use
-     *     `fullDatabaseId` instead. Removal on 2024-07-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public @Nullable Integer databaseId() {
         return cursor.get("databaseId", ScalarType.INT);
     }
@@ -319,12 +303,12 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
 
     @Override
     public <R> Page<R> files(final Paging paging, final Function<PullRequestChangedFileSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.page(
                 "files",
                 child -> selection.apply(new PullRequestChangedFileSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -359,11 +343,11 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
 
     @Override
     public <R> R hovercard(final PullRequestHovercardFilter arguments, final Function<HovercardSelector, R> selection) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.objectRequired(
                 "hovercard",
                 child -> selection.apply(new HovercardSelectorImpl(child)),
-                Argument.of("includeNotificationContexts", BOOLEAN, arguments.includeNotificationContexts()));
+                Argument.of("includeNotificationContexts", TYPE_BOOLEAN, arguments.includeNotificationContexts()));
     }
 
     @Override
@@ -409,13 +393,13 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
     @Override
     public <R> Page<R> labels(
             final Paging paging, final PullRequestLabelsFilter arguments, final Function<LabelSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "labels",
                 child -> selection.apply(new LabelSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "LabelOrder",
@@ -437,14 +421,14 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
             final Paging paging,
             final PullRequestLatestOpinionatedReviewsFilter arguments,
             final Function<PullRequestReviewSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "latestOpinionatedReviews",
                 child -> selection.apply(new PullRequestReviewSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("writersOnly", BOOLEAN, arguments.writersOnly()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("writersOnly", TYPE_BOOLEAN, arguments.writersOnly()));
     }
 
     @Override
@@ -458,12 +442,12 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
 
     @Override
     public <R> Page<R> latestReviews(final Paging paging, final Function<PullRequestReviewSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.page(
                 "latestReviews",
                 child -> selection.apply(new PullRequestReviewSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -494,13 +478,12 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
     @Override
     public MergeStateStatus mergeStateStatus() {
         return cursor.getRequired(
-                "mergeStateStatus", ScalarType.enumeration(MergeStateStatus::fromWire, MergeStateStatus.BEHIND));
+                "mergeStateStatus", ScalarType.enumeration(MergeStateStatus::of, MergeStateStatus.BEHIND));
     }
 
     @Override
     public MergeableState mergeable() {
-        return cursor.getRequired(
-                "mergeable", ScalarType.enumeration(MergeableState::fromWire, MergeableState.CONFLICTING));
+        return cursor.getRequired("mergeable", ScalarType.enumeration(MergeableState::of, MergeableState.CONFLICTING));
     }
 
     @Override
@@ -530,12 +513,12 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
 
     @Override
     public <R> Page<R> participants(final Paging paging, final Function<UserSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "participants",
                 child -> selection.apply(new UserSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -548,34 +531,24 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
         return cursor.object("potentialMergeCommit", child -> selection.apply(new CommitSelectorImpl(child)));
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> Page<R> projectCards(
             final Paging paging,
             final PullRequestProjectCardsFilter arguments,
             final Function<ProjectCardSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "projectCards",
                 child -> selection.apply(new ProjectCardSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("archivedStates", "[ProjectCardArchivedState]", arguments.archivedStates()));
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> Page<R> projectCards(final Paging paging, final Function<ProjectCardSelector, R> selection) {
         return projectCards(
                 paging, PullRequestProjectCardsFilterBuilder.builder().build(), selection);
@@ -586,14 +559,14 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
             final Paging paging,
             final PullRequestProjectItemsFilter arguments,
             final Function<ProjectV2ItemSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "projectItems",
                 child -> selection.apply(new ProjectV2ItemSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("includeArchived", BOOLEAN, arguments.includeArchived()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("includeArchived", TYPE_BOOLEAN, arguments.includeArchived()));
     }
 
     @Override
@@ -607,7 +580,7 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
         return cursor.object(
                 "projectV2",
                 child -> selection.apply(new ProjectV2SelectorImpl(child)),
-                Argument.of("number", INT, number));
+                Argument.of("number", TYPE_INT_NON_NULL, number));
     }
 
     @Override
@@ -615,19 +588,19 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
             final Paging paging,
             final PullRequestProjectsV2Filter arguments,
             final Function<ProjectV2Selector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "projectsV2",
                 child -> selection.apply(new ProjectV2SelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("minPermissionLevel", "ProjectV2PermissionLevel", arguments.minPermissionLevel()),
                 Argument.of(
                         ORDER_BY,
                         "ProjectV2Order",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(QUERY, STRING, arguments.query()));
+                Argument.of(QUERY, TYPE_STRING, arguments.query()));
     }
 
     @Override
@@ -650,13 +623,13 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
             final Paging paging,
             final PullRequestReactionsFilter arguments,
             final Function<ReactionSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "reactions",
                 child -> selection.apply(new ReactionSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("content", "ReactionContent", arguments.content()),
                 Argument.of(
                         ORDER_BY,
@@ -693,28 +666,28 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
     public @Nullable PullRequestReviewDecision reviewDecision() {
         return cursor.get(
                 "reviewDecision",
-                ScalarType.enumeration(PullRequestReviewDecision::fromWire, PullRequestReviewDecision.APPROVED));
+                ScalarType.enumeration(PullRequestReviewDecision::of, PullRequestReviewDecision.APPROVED));
     }
 
     @Override
     public <R> Page<R> reviewRequests(final Paging paging, final Function<ReviewRequestSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.page(
                 "reviewRequests",
                 child -> selection.apply(new ReviewRequestSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
     public <R> Page<R> reviewThreads(
             final Paging paging, final Function<PullRequestReviewThreadSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "reviewThreads",
                 child -> selection.apply(new PullRequestReviewThreadSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -722,14 +695,14 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
             final Paging paging,
             final PullRequestReviewsFilter arguments,
             final Function<PullRequestReviewSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "reviews",
                 child -> selection.apply(new PullRequestReviewSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("author", STRING, arguments.author()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("author", TYPE_STRING, arguments.author()),
                 Argument.of("states", "[PullRequestReviewState!]", arguments.states()));
     }
 
@@ -750,7 +723,7 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
 
     @Override
     public PullRequestState state() {
-        return cursor.getRequired("state", ScalarType.enumeration(PullRequestState::fromWire, PullRequestState.CLOSED));
+        return cursor.getRequired("state", ScalarType.enumeration(PullRequestState::of, PullRequestState.CLOSED));
     }
 
     @Override
@@ -763,14 +736,14 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
             final Paging paging,
             final PullRequestSuggestedActorsFilter arguments,
             final Function<AssigneeSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "suggestedActors",
                 child -> selection.apply(new AssigneeSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of(QUERY, STRING, arguments.query()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of(QUERY, TYPE_STRING, arguments.query()));
     }
 
     @Override
@@ -784,14 +757,14 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
             final Paging paging,
             final PullRequestSuggestedReviewerActorsFilter arguments,
             final Function<SuggestedReviewerActorSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "suggestedReviewerActors",
                 child -> selection.apply(new SuggestedReviewerActorSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of(QUERY, STRING, arguments.query()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of(QUERY, TYPE_STRING, arguments.query()));
     }
 
     @Override
@@ -809,28 +782,24 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
                 "suggestedReviewers", child -> selection.apply(new SuggestedReviewerSelectorImpl(child)));
     }
 
-    /** @deprecated `timeline` will be removed Use PullRequest.timelineItems instead. Removal on 2020-10-01 UTC. */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> Page<R> timeline(
             final Paging paging,
             final PullRequestTimelineFilter arguments,
             final Function<PullRequestTimelineItemSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "timeline",
                 child -> selection.apply(new PullRequestTimelineItemSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("since", "DateTime", arguments.since()));
     }
 
-    /** @deprecated `timeline` will be removed Use PullRequest.timelineItems instead. Removal on 2020-10-01 UTC. */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> Page<R> timeline(final Paging paging, final Function<PullRequestTimelineItemSelector, R> selection) {
         return timeline(paging, PullRequestTimelineFilterBuilder.builder().build(), selection);
     }
@@ -840,13 +809,13 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
             final Paging paging,
             final PullRequestTimelineItemsFilter arguments,
             final Function<PullRequestTimelineItemsSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "timelineItems",
                 child -> selection.apply(new PullRequestTimelineItemsSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("itemTypes", "[PullRequestTimelineItemsItemType!]", arguments.itemTypes()),
                 Argument.of("since", "DateTime", arguments.since()),
                 Argument.of("skip", "Int", arguments.skip()));
@@ -886,12 +855,12 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
 
     @Override
     public <R> Page<R> userContentEdits(final Paging paging, final Function<UserContentEditSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.page(
                 "userContentEdits",
                 child -> selection.apply(new UserContentEditSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -968,7 +937,7 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
     public List<CommentCannotUpdateReason> viewerCannotUpdateReasons() {
         return cursor.scalarListRequired(
                 "viewerCannotUpdateReasons",
-                ScalarType.enumeration(CommentCannotUpdateReason::fromWire, CommentCannotUpdateReason.ARCHIVED));
+                ScalarType.enumeration(CommentCannotUpdateReason::of, CommentCannotUpdateReason.ARCHIVED));
     }
 
     @Override
@@ -989,7 +958,7 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
 
     @Override
     public String viewerMergeBodyText(final PullRequestViewerMergeBodyTextFilter arguments) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.getRequired(
                 "viewerMergeBodyText",
                 ScalarType.STRING,
@@ -1004,7 +973,7 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
 
     @Override
     public String viewerMergeHeadlineText(final PullRequestViewerMergeHeadlineTextFilter arguments) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.getRequired(
                 "viewerMergeHeadlineText",
                 ScalarType.STRING,
@@ -1020,6 +989,6 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
     @Override
     public @Nullable SubscriptionState viewerSubscription() {
         return cursor.get(
-                "viewerSubscription", ScalarType.enumeration(SubscriptionState::fromWire, SubscriptionState.IGNORED));
+                "viewerSubscription", ScalarType.enumeration(SubscriptionState::of, SubscriptionState.IGNORED));
     }
 }

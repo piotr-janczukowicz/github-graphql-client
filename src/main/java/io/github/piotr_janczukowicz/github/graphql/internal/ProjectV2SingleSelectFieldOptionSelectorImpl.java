@@ -3,9 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2SingleSelectFieldOptionColor;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2SingleSelectFieldOptionSelector;
 
-/**
- * Reads and records the fields of {@code ProjectV2SingleSelectFieldOption}; used by the generated selection code only.
- */
 final class ProjectV2SingleSelectFieldOptionSelectorImpl implements ProjectV2SingleSelectFieldOptionSelector {
 
     private final Cursor cursor;
@@ -19,7 +16,7 @@ final class ProjectV2SingleSelectFieldOptionSelectorImpl implements ProjectV2Sin
         return cursor.getRequired(
                 "color",
                 ScalarType.enumeration(
-                        ProjectV2SingleSelectFieldOptionColor::fromWire, ProjectV2SingleSelectFieldOptionColor.BLUE));
+                        ProjectV2SingleSelectFieldOptionColor::of, ProjectV2SingleSelectFieldOptionColor.BLUE));
     }
 
     @Override

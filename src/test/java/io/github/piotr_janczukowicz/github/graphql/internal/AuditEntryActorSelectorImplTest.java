@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class AuditEntryActorSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"avatarUrl\":\"x\"" + "," + "\"__typename\":\"Bot\"" + "}";
 
@@ -24,10 +21,8 @@ class AuditEntryActorSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new AuditEntryActorSelectorImpl(new RecordingCursor(root)));
-        final AuditEntryActorSelectorImpl selector =
-                new AuditEntryActorSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final AuditEntryActorSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, AuditEntryActorSelectorImpl::new, AuditEntryActorSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

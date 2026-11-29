@@ -3,42 +3,70 @@ package io.github.piotr_janczukowicz.github.graphql.model;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.Assertions.entry;
+import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class CreateMigrationSourcePayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenNameIsNull() {
-        final CreateMigrationSourcePayloadBuilder builder =
-                CreateMigrationSourcePayloadBuilder.builder().ownerId("x").type(MigrationSourceType.AZURE_DEVOPS);
+    private static CreateMigrationSourcePayloadBuilder valid() {
+        return CreateMigrationSourcePayloadBuilder.builder(ModelCatalogFixtures.createMigrationSourcePayload());
+    }
 
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("ownerId", valid().ownerId(null)),
+                Arguments.of("type", valid().type(null)));
+    }
+
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final CreateMigrationSourcePayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("name must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
-    void constructor_shouldFail_whenOwnerIdIsNull() {
-        final CreateMigrationSourcePayloadBuilder builder =
-                CreateMigrationSourcePayloadBuilder.builder().name("x").type(MigrationSourceType.AZURE_DEVOPS);
+    void toString_shouldMaskTheValue_whenAccessTokenIsACredential() {
+        final CreateMigrationSourcePayload value = CreateMigrationSourcePayloadBuilder.builder(
+                        ModelCatalogFixtures.createMigrationSourcePayload())
+                .accessToken("s3cr3t-pr0be")
+                .build();
 
-        final Throwable thrown = catchThrowable(builder::build);
+        final String text = value.toString();
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("ownerId must not be null");
+        assertSoftly(softly -> {
+            softly.assertThat(text).contains("accessToken=<redacted>");
+            softly.assertThat(text).doesNotContain("s3cr3t-pr0be");
+            softly.assertThat(value.accessToken()).isEqualTo("s3cr3t-pr0be");
+        });
     }
 
     @Test
-    void constructor_shouldFail_whenTypeIsNull() {
-        final CreateMigrationSourcePayloadBuilder builder =
-                CreateMigrationSourcePayloadBuilder.builder().name("x").ownerId("x");
+    void toString_shouldMaskTheValue_whenGithubPatIsACredential() {
+        final CreateMigrationSourcePayload value = CreateMigrationSourcePayloadBuilder.builder(
+                        ModelCatalogFixtures.createMigrationSourcePayload())
+                .githubPat("s3cr3t-pr0be")
+                .build();
 
-        final Throwable thrown = catchThrowable(builder::build);
+        final String text = value.toString();
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("type must not be null");
+        assertSoftly(softly -> {
+            softly.assertThat(text).contains("githubPat=<redacted>");
+            softly.assertThat(text).doesNotContain("s3cr3t-pr0be");
+            softly.assertThat(value.githubPat()).isEqualTo("s3cr3t-pr0be");
+        });
     }
 
     @Test
@@ -49,7 +77,7 @@ class CreateMigrationSourcePayloadTest {
                 .type(MigrationSourceType.AZURE_DEVOPS)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("name", "x"), entry("ownerId", "x"), entry("type", "AZURE_DEVOPS"));
     }
@@ -66,7 +94,7 @@ class CreateMigrationSourcePayloadTest {
                 .url("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

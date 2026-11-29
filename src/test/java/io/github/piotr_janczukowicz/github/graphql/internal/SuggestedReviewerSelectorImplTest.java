@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class SuggestedReviewerSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"isAuthor\":true" + "," + "\"isCommenter\":true" + ","
             + "\"reviewer\":{\"anyPinnableItems\": true}" + "}";
@@ -27,10 +24,8 @@ class SuggestedReviewerSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new SuggestedReviewerSelectorImpl(new RecordingCursor(root)));
-        final SuggestedReviewerSelectorImpl selector =
-                new SuggestedReviewerSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final SuggestedReviewerSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, SuggestedReviewerSelectorImpl::new, SuggestedReviewerSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

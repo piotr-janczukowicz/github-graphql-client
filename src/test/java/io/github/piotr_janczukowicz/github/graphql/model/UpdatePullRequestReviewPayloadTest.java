@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UpdatePullRequestReviewPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenBodyIsNull() {
-        final UpdatePullRequestReviewPayloadBuilder builder =
-                UpdatePullRequestReviewPayloadBuilder.builder().pullRequestReviewId("x");
+    void constructor_shouldRefuseNull_whenBodyIsNull() {
+        final UpdatePullRequestReviewPayloadBuilder builder = UpdatePullRequestReviewPayloadBuilder.builder(
+                        ModelCatalogFixtures.updatePullRequestReviewPayload())
+                .body(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("body must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("body");
     }
 
     @Test
-    void constructor_shouldFail_whenPullRequestReviewIdIsNull() {
-        final UpdatePullRequestReviewPayloadBuilder builder =
-                UpdatePullRequestReviewPayloadBuilder.builder().body("x");
+    void constructor_shouldRefuseNull_whenPullRequestReviewIdIsNull() {
+        final UpdatePullRequestReviewPayloadBuilder builder = UpdatePullRequestReviewPayloadBuilder.builder(
+                        ModelCatalogFixtures.updatePullRequestReviewPayload())
+                .pullRequestReviewId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("pullRequestReviewId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("pullRequestReviewId");
     }
 
     @Test
@@ -38,7 +41,7 @@ class UpdatePullRequestReviewPayloadTest {
                 .pullRequestReviewId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("body", "x"), entry("pullRequestReviewId", "x"));
     }
@@ -51,7 +54,7 @@ class UpdatePullRequestReviewPayloadTest {
                 .pullRequestReviewId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(entry("body", "x"), entry("clientMutationId", "x"), entry("pullRequestReviewId", "x"));

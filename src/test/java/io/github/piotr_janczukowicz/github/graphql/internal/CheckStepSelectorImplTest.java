@@ -9,12 +9,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class CheckStepSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"completedAt\":\"2024-05-01T10:15:30Z\"" + ","
             + "\"conclusion\":\"ACTION_REQUIRED\"" + "," + "\"externalId\":\"x\"" + "," + "\"name\":\"x\"" + ","
@@ -36,10 +33,8 @@ class CheckStepSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new CheckStepSelectorImpl(new RecordingCursor(root)));
-        final CheckStepSelectorImpl selector =
-                new CheckStepSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final CheckStepSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, CheckStepSelectorImpl::new, CheckStepSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

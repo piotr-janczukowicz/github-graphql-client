@@ -2,8 +2,8 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 
 import io.github.piotr_janczukowicz.github.graphql.Page;
 import io.github.piotr_janczukowicz.github.graphql.Paging;
-import io.github.piotr_janczukowicz.github.pagination.GitHubPaginationLimitExceededException;
-import io.github.piotr_janczukowicz.github.pagination.GitHubPaginationLoopException;
+import io.github.piotr_janczukowicz.pagination.PaginationLimitExceededException;
+import io.github.piotr_janczukowicz.pagination.PaginationLoopException;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.Collections;
@@ -95,7 +95,7 @@ public final class PageWalk {
 
         private void loadPage() {
             if (maxPages != null && pageCount >= maxPages) {
-                throw new GitHubPaginationLimitExceededException(maxPages, pageCount);
+                throw new PaginationLimitExceededException(maxPages, pageCount);
             }
             final Paging paging = lastPage == null ? lastPaging : following(lastPaging, lastPage);
             final Page<R> page;
@@ -116,8 +116,7 @@ public final class PageWalk {
                 throw new IllegalStateException("page " + pageCount + " has a next page but no end cursor");
             }
             if (!seenCursors.add(cursor)) {
-                throw new GitHubPaginationLoopException(
-                        "end cursor repeated after " + pageCount + " page(s): " + cursor);
+                throw new PaginationLoopException("end cursor repeated after " + pageCount + " page(s): " + cursor);
             }
             return paging.after(cursor);
         }

@@ -9,12 +9,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class SponsorsListingFeaturedItemSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + ","
             + "\"description\":\"x\"" + ","
@@ -37,10 +34,10 @@ class SponsorsListingFeaturedItemSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new SponsorsListingFeaturedItemSelectorImpl(new RecordingCursor(root)));
-        final SponsorsListingFeaturedItemSelectorImpl selector =
-                new SponsorsListingFeaturedItemSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final SponsorsListingFeaturedItemSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                SponsorsListingFeaturedItemSelectorImpl::new,
+                SponsorsListingFeaturedItemSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

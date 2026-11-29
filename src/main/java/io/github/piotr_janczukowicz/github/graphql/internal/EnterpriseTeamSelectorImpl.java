@@ -20,10 +20,9 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code EnterpriseTeam}; used by the generated selection code only. */
 final class EnterpriseTeamSelectorImpl implements EnterpriseTeamSelector {
 
-    private static final String STRING = "String";
+    private static final String TYPE_STRING = "String";
 
     private final Cursor cursor;
 
@@ -42,7 +41,7 @@ final class EnterpriseTeamSelectorImpl implements EnterpriseTeamSelector {
                 "assignedOrganizations",
                 child -> selection.apply(new OrganizationSelectorImpl(child)),
                 Argument.of("first", "Int!", paging.first()),
-                Argument.of("after", STRING, paging.after()),
+                Argument.of("after", TYPE_STRING, paging.after()),
                 Argument.of(
                         "orderBy",
                         "EnterpriseTeamOrganizationOrder",
@@ -88,12 +87,12 @@ final class EnterpriseTeamSelectorImpl implements EnterpriseTeamSelector {
                 "enterpriseTeamMembers",
                 child -> selection.apply(new UserSelectorImpl(child)),
                 Argument.of("first", "Int!", paging.first()),
-                Argument.of("after", STRING, paging.after()),
+                Argument.of("after", TYPE_STRING, paging.after()),
                 Argument.of(
                         "orderBy",
                         "EnterpriseTeamMemberOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of("query", STRING, arguments.query()));
+                Argument.of("query", TYPE_STRING, arguments.query()));
     }
 
     @Override
@@ -128,8 +127,7 @@ final class EnterpriseTeamSelectorImpl implements EnterpriseTeamSelector {
     public TeamNotificationSetting notificationSetting() {
         return cursor.getRequired(
                 "notificationSetting",
-                ScalarType.enumeration(
-                        TeamNotificationSetting::fromWire, TeamNotificationSetting.NOTIFICATIONS_DISABLED));
+                ScalarType.enumeration(TeamNotificationSetting::of, TeamNotificationSetting.NOTIFICATIONS_DISABLED));
     }
 
     @Override
@@ -137,13 +135,12 @@ final class EnterpriseTeamSelectorImpl implements EnterpriseTeamSelector {
         return cursor.getRequired(
                 "organizationSelectionType",
                 ScalarType.enumeration(
-                        EnterpriseTeamOrganizationSelectionType::fromWire,
-                        EnterpriseTeamOrganizationSelectionType.ALL));
+                        EnterpriseTeamOrganizationSelectionType::of, EnterpriseTeamOrganizationSelectionType.ALL));
     }
 
     @Override
     public TeamPrivacy privacy() {
-        return cursor.getRequired("privacy", ScalarType.enumeration(TeamPrivacy::fromWire, TeamPrivacy.SECRET));
+        return cursor.getRequired("privacy", ScalarType.enumeration(TeamPrivacy::of, TeamPrivacy.SECRET));
     }
 
     @Override

@@ -14,7 +14,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code IssueType}; used by the generated selection code only. */
 final class IssueTypeSelectorImpl implements IssueTypeSelector {
 
     private final Cursor cursor;
@@ -25,7 +24,7 @@ final class IssueTypeSelectorImpl implements IssueTypeSelector {
 
     @Override
     public IssueTypeColor color() {
-        return cursor.getRequired("color", ScalarType.enumeration(IssueTypeColor::fromWire, IssueTypeColor.BLUE));
+        return cursor.getRequired("color", ScalarType.enumeration(IssueTypeColor::of, IssueTypeColor.BLUE));
     }
 
     @Override
@@ -43,10 +42,8 @@ final class IssueTypeSelectorImpl implements IssueTypeSelector {
         return cursor.getRequired("isEnabled", ScalarType.BOOLEAN);
     }
 
-    /** @deprecated Private issue types are being deprecated and can no longer be created. Removal on 2025-04-01 UTC. */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings("removal")
     public boolean isPrivate() {
         return cursor.getRequired("isPrivate", ScalarType.BOOLEAN);
     }

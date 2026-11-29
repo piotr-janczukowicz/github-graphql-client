@@ -2,7 +2,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 
 import io.github.piotr_janczukowicz.github.graphql.model.IssueDependenciesSummarySelector;
 
-/** Reads and records the fields of {@code IssueDependenciesSummary}; used by the generated selection code only. */
 final class IssueDependenciesSummarySelectorImpl implements IssueDependenciesSummarySelector {
 
     private final Cursor cursor;

@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.MilestoneItemSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code MilestoneItem}; used by the generated selection code only. */
 final class MilestoneItemSelectorImpl implements MilestoneItemSelector {
 
     private final Cursor cursor;

@@ -10,12 +10,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class BlockingRemovedEventSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"actor\":{\"avatarUrl\": \"x\"}" + "," + "\"blockedIssue\":{\"activeLockReason\": \"OFF_TOPIC\"}"
@@ -32,10 +29,10 @@ class BlockingRemovedEventSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new BlockingRemovedEventSelectorImpl(new RecordingCursor(root)));
-        final BlockingRemovedEventSelectorImpl selector =
-                new BlockingRemovedEventSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final BlockingRemovedEventSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                BlockingRemovedEventSelectorImpl::new,
+                BlockingRemovedEventSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

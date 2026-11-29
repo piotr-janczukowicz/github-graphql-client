@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code CreateSponsorshipsPayload}; used by the generated selection code only. */
 final class CreateSponsorshipsPayloadSelectorImpl implements CreateSponsorshipsPayloadSelector {
 
     private final Cursor cursor;

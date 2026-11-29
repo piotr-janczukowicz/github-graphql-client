@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.StarrableSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code RemoveStarPayload}; used by the generated selection code only. */
 final class RemoveStarPayloadSelectorImpl implements RemoveStarPayloadSelector {
 
     private final Cursor cursor;

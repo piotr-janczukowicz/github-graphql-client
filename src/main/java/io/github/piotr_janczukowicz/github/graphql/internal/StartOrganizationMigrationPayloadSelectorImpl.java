@@ -5,9 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.StartOrganizationMigrat
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code StartOrganizationMigrationPayload}; used by the generated selection code only.
- */
 final class StartOrganizationMigrationPayloadSelectorImpl implements StartOrganizationMigrationPayloadSelector {
 
     private final Cursor cursor;

@@ -22,14 +22,11 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class SponsorsListingSelectorImplTest {
 
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"activeGoal\":{\"description\": \"x\"}" + ","
             + "\"activeStripeConnectAccount\":{\"accountId\": \"x\"}" + "," + "\"billingCountryOrRegion\":\"x\"" + ","
@@ -93,10 +90,8 @@ class SponsorsListingSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new SponsorsListingSelectorImpl(new RecordingCursor(root)));
-        final SponsorsListingSelectorImpl selector =
-                new SponsorsListingSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final SponsorsListingSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, SponsorsListingSelectorImpl::new, SponsorsListingSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -128,10 +123,8 @@ class SponsorsListingSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new SponsorsListingSelectorImpl(new RecordingCursor(root)));
-        final SponsorsListingSelectorImpl selector =
-                new SponsorsListingSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final SponsorsListingSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, SponsorsListingSelectorImpl::new, SponsorsListingSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

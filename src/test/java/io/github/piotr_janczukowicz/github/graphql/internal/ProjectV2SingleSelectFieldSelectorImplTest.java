@@ -13,14 +13,11 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class ProjectV2SingleSelectFieldSelectorImplTest {
 
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"dataType\":\"ASSIGNEES\"" + ","
@@ -57,10 +54,10 @@ class ProjectV2SingleSelectFieldSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ProjectV2SingleSelectFieldSelectorImpl(new RecordingCursor(root)));
-        final ProjectV2SingleSelectFieldSelectorImpl selector =
-                new ProjectV2SingleSelectFieldSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ProjectV2SingleSelectFieldSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                ProjectV2SingleSelectFieldSelectorImpl::new,
+                ProjectV2SingleSelectFieldSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -80,10 +77,10 @@ class ProjectV2SingleSelectFieldSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new ProjectV2SingleSelectFieldSelectorImpl(new RecordingCursor(root)));
-        final ProjectV2SingleSelectFieldSelectorImpl selector =
-                new ProjectV2SingleSelectFieldSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ProjectV2SingleSelectFieldSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                ProjectV2SingleSelectFieldSelectorImpl::new,
+                ProjectV2SingleSelectFieldSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

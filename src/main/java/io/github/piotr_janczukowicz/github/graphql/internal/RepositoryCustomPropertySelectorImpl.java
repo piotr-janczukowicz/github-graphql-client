@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code RepositoryCustomProperty}; used by the generated selection code only. */
 final class RepositoryCustomPropertySelectorImpl implements RepositoryCustomPropertySelector {
 
     private final Cursor cursor;
@@ -66,8 +65,7 @@ final class RepositoryCustomPropertySelectorImpl implements RepositoryCustomProp
     @Override
     public CustomPropertyValueType valueType() {
         return cursor.getRequired(
-                "valueType",
-                ScalarType.enumeration(CustomPropertyValueType::fromWire, CustomPropertyValueType.MULTI_SELECT));
+                "valueType", ScalarType.enumeration(CustomPropertyValueType::of, CustomPropertyValueType.MULTI_SELECT));
     }
 
     @Override
@@ -75,7 +73,7 @@ final class RepositoryCustomPropertySelectorImpl implements RepositoryCustomProp
         return cursor.getRequired(
                 "valuesEditableBy",
                 ScalarType.enumeration(
-                        RepositoryCustomPropertyValuesEditableBy::fromWire,
+                        RepositoryCustomPropertyValuesEditableBy::of,
                         RepositoryCustomPropertyValuesEditableBy.ORG_ACTORS));
     }
 }

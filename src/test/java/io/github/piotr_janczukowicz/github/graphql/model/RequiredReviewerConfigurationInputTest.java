@@ -7,42 +7,35 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class RequiredReviewerConfigurationInputTest {
 
-    @Test
-    void constructor_shouldFail_whenFilePatternsIsNull() {
-        final RequiredReviewerConfigurationInputBuilder builder = RequiredReviewerConfigurationInputBuilder.builder()
-                .minimumApprovals(1)
-                .reviewerId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("filePatterns must not be null");
+    private static RequiredReviewerConfigurationInputBuilder valid() {
+        return RequiredReviewerConfigurationInputBuilder.builder(
+                ModelCatalogFixtures.requiredReviewerConfigurationInput());
     }
 
-    @Test
-    void constructor_shouldFail_whenMinimumApprovalsIsNull() {
-        final RequiredReviewerConfigurationInputBuilder builder = RequiredReviewerConfigurationInputBuilder.builder()
-                .filePatterns(List.of("x"))
-                .reviewerId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("minimumApprovals must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("filePatterns", valid().filePatterns(null)),
+                Arguments.of("minimumApprovals", valid().minimumApprovals(null)),
+                Arguments.of("reviewerId", valid().reviewerId(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenReviewerIdIsNull() {
-        final RequiredReviewerConfigurationInputBuilder builder = RequiredReviewerConfigurationInputBuilder.builder()
-                .filePatterns(List.of("x"))
-                .minimumApprovals(1);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final RequiredReviewerConfigurationInputBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("reviewerId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -53,7 +46,7 @@ class RequiredReviewerConfigurationInputTest {
                 .reviewerId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

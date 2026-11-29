@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code PullRequest}. */
 public interface PullRequestSelector {
 
     @Nullable LockReason activeLockReason();
@@ -67,11 +66,8 @@ public interface PullRequestSelector {
 
     boolean createdViaEmail();
 
-    /**
-     * @deprecated `databaseId` will be removed because it does not support 64-bit signed integer identifiers. Use
-     *     `fullDatabaseId` instead. Removal on 2024-07-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     @Nullable Integer databaseId();
 
     int deletions();
@@ -155,19 +151,13 @@ public interface PullRequestSelector {
 
     <R> @Nullable R potentialMergeCommit(Function<CommitSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> Page<R> projectCards(
             Paging paging, PullRequestProjectCardsFilter arguments, Function<ProjectCardSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> Page<R> projectCards(Paging paging, Function<ProjectCardSelector, R> selection);
 
     <R> Page<R> projectItems(
@@ -231,13 +221,13 @@ public interface PullRequestSelector {
 
     <R> List<R> suggestedReviewers(Function<SuggestedReviewerSelector, R> selection);
 
-    /** @deprecated `timeline` will be removed Use PullRequest.timelineItems instead. Removal on 2020-10-01 UTC. */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> Page<R> timeline(
             Paging paging, PullRequestTimelineFilter arguments, Function<PullRequestTimelineItemSelector, R> selection);
 
-    /** @deprecated `timeline` will be removed Use PullRequest.timelineItems instead. Removal on 2020-10-01 UTC. */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> Page<R> timeline(Paging paging, Function<PullRequestTimelineItemSelector, R> selection);
 
     <R> Page<R> timelineItems(

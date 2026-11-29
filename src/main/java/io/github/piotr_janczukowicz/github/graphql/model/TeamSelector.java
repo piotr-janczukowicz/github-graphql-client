@@ -6,7 +6,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code Team}. */
 public interface TeamSelector {
 
     <R> Page<R> ancestors(Paging paging, Function<TeamSelector, R> selection);
@@ -99,17 +98,11 @@ public interface TeamSelector {
 
     boolean viewerCanAdminister();
 
-    /**
-     * @deprecated `Team.viewerCanSubscribe` will be removed. Team notifications subscriptions are being deprecated.
-     *     Removal on 2026-07-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     boolean viewerCanSubscribe();
 
-    /**
-     * @deprecated `Team.viewerSubscription` will be removed. Team notifications subscriptions are being deprecated.
-     *     Removal on 2026-07-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     @Nullable SubscriptionState viewerSubscription();
 }

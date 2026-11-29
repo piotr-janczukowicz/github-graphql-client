@@ -7,29 +7,32 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UpdateTopicsPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenRepositoryIdIsNull() {
-        final UpdateTopicsPayloadBuilder builder =
-                UpdateTopicsPayloadBuilder.builder().topicNames(List.of("x"));
+    void constructor_shouldRefuseNull_whenRepositoryIdIsNull() {
+        final UpdateTopicsPayloadBuilder builder = UpdateTopicsPayloadBuilder.builder(
+                        ModelCatalogFixtures.updateTopicsPayload())
+                .repositoryId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("repositoryId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repositoryId");
     }
 
     @Test
-    void constructor_shouldFail_whenTopicNamesIsNull() {
-        final UpdateTopicsPayloadBuilder builder =
-                UpdateTopicsPayloadBuilder.builder().repositoryId("x");
+    void constructor_shouldRefuseNull_whenTopicNamesIsNull() {
+        final UpdateTopicsPayloadBuilder builder = UpdateTopicsPayloadBuilder.builder(
+                        ModelCatalogFixtures.updateTopicsPayload())
+                .topicNames(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("topicNames must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("topicNames");
     }
 
     @Test
@@ -39,7 +42,7 @@ class UpdateTopicsPayloadTest {
                 .topicNames(List.of("x"))
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("repositoryId", "x"), entry("topicNames", List.of("x")));
     }
@@ -52,7 +55,7 @@ class UpdateTopicsPayloadTest {
                 .topicNames(List.of("x"))
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

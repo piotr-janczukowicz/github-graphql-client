@@ -14,12 +14,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class CommitContributionsByRepositorySelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{"
             + "\"contributions\":{\"nodes\": [{\"commitCount\": 1}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -51,10 +48,10 @@ class CommitContributionsByRepositorySelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new CommitContributionsByRepositorySelectorImpl(new RecordingCursor(root)));
-        final CommitContributionsByRepositorySelectorImpl selector =
-                new CommitContributionsByRepositorySelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final CommitContributionsByRepositorySelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                CommitContributionsByRepositorySelectorImpl::new,
+                CommitContributionsByRepositorySelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -63,10 +60,10 @@ class CommitContributionsByRepositorySelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new CommitContributionsByRepositorySelectorImpl(new RecordingCursor(root)));
-        final CommitContributionsByRepositorySelectorImpl selector =
-                new CommitContributionsByRepositorySelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final CommitContributionsByRepositorySelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                CommitContributionsByRepositorySelectorImpl::new,
+                CommitContributionsByRepositorySelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

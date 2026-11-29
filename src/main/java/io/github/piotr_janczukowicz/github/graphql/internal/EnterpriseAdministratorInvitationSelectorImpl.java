@@ -8,9 +8,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code EnterpriseAdministratorInvitation}; used by the generated selection code only.
- */
 final class EnterpriseAdministratorInvitationSelectorImpl implements EnterpriseAdministratorInvitationSelector {
 
     private final Cursor cursor;
@@ -53,7 +50,6 @@ final class EnterpriseAdministratorInvitationSelectorImpl implements EnterpriseA
     public EnterpriseAdministratorRole role() {
         return cursor.getRequired(
                 "role",
-                ScalarType.enumeration(
-                        EnterpriseAdministratorRole::fromWire, EnterpriseAdministratorRole.BILLING_MANAGER));
+                ScalarType.enumeration(EnterpriseAdministratorRole::of, EnterpriseAdministratorRole.BILLING_MANAGER));
     }
 }

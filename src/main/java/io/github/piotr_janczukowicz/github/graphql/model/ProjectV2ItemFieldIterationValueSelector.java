@@ -5,7 +5,6 @@ import java.time.LocalDate;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code ProjectV2ItemFieldIterationValue}. */
 public interface ProjectV2ItemFieldIterationValueSelector {
 
     Instant createdAt();

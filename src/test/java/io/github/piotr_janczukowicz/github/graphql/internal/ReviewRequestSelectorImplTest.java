@@ -9,12 +9,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class ReviewRequestSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"asCodeOwner\":true" + "," + "\"databaseId\":1" + ","
             + "\"id\":\"x\"" + "," + "\"pullRequest\":{\"activeLockReason\": \"OFF_TOPIC\"}" + ","
@@ -32,10 +29,8 @@ class ReviewRequestSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ReviewRequestSelectorImpl(new RecordingCursor(root)));
-        final ReviewRequestSelectorImpl selector =
-                new ReviewRequestSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ReviewRequestSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, ReviewRequestSelectorImpl::new, ReviewRequestSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

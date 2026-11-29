@@ -11,7 +11,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RepositorySelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code CommitCommentThread}; used by the generated selection code only. */
 final class CommitCommentThreadSelectorImpl implements CommitCommentThreadSelector {
 
     private final Cursor cursor;

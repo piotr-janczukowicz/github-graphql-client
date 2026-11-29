@@ -8,7 +8,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.BotSelector;
 import java.time.Instant;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Bot}; used by the generated selection code only. */
 final class BotSelectorImpl implements BotSelector {
 
     private final Cursor cursor;

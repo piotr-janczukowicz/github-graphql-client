@@ -7,18 +7,21 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UpdateRepositoryRulesetPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenRepositoryRulesetIdIsNull() {
-        final UpdateRepositoryRulesetPayloadBuilder builder = UpdateRepositoryRulesetPayloadBuilder.builder();
+    void constructor_shouldRefuseNull_whenRepositoryRulesetIdIsNull() {
+        final UpdateRepositoryRulesetPayloadBuilder builder = UpdateRepositoryRulesetPayloadBuilder.builder(
+                        ModelCatalogFixtures.updateRepositoryRulesetPayload())
+                .repositoryRulesetId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("repositoryRulesetId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repositoryRulesetId");
     }
 
     @Test
@@ -27,7 +30,7 @@ class UpdateRepositoryRulesetPayloadTest {
                 .repositoryRulesetId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("repositoryRulesetId", "x"));
     }
@@ -49,7 +52,7 @@ class UpdateRepositoryRulesetPayloadTest {
                 .target(RepositoryRulesetTarget.BRANCH)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

@@ -11,12 +11,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class ReviewRequestedEventSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"actor\":{\"avatarUrl\": \"x\"}" + "," + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + ","
@@ -35,10 +32,10 @@ class ReviewRequestedEventSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ReviewRequestedEventSelectorImpl(new RecordingCursor(root)));
-        final ReviewRequestedEventSelectorImpl selector =
-                new ReviewRequestedEventSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ReviewRequestedEventSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                ReviewRequestedEventSelectorImpl::new,
+                ReviewRequestedEventSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

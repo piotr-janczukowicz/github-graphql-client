@@ -9,12 +9,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class MannequinSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"avatarUrl\":\"x\"" + ","
             + "\"claimant\":{\"anyPinnableItems\": true}" + "," + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + ","
@@ -47,10 +44,8 @@ class MannequinSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new MannequinSelectorImpl(new RecordingCursor(root)));
-        final MannequinSelectorImpl selector =
-                new MannequinSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final MannequinSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, MannequinSelectorImpl::new, MannequinSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -71,10 +66,8 @@ class MannequinSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new MannequinSelectorImpl(new RecordingCursor(root)));
-        final MannequinSelectorImpl selector =
-                new MannequinSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final MannequinSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, MannequinSelectorImpl::new, MannequinSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

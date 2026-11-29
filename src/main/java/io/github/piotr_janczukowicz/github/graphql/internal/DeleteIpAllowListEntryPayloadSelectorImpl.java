@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.IpAllowListEntrySelecto
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code DeleteIpAllowListEntryPayload}; used by the generated selection code only. */
 final class DeleteIpAllowListEntryPayloadSelectorImpl implements DeleteIpAllowListEntryPayloadSelector {
 
     private final Cursor cursor;

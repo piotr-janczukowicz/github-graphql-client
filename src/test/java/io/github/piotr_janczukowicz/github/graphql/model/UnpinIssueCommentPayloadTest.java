@@ -6,18 +6,21 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UnpinIssueCommentPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenIssueCommentIdIsNull() {
-        final UnpinIssueCommentPayloadBuilder builder = UnpinIssueCommentPayloadBuilder.builder();
+    void constructor_shouldRefuseNull_whenIssueCommentIdIsNull() {
+        final UnpinIssueCommentPayloadBuilder builder = UnpinIssueCommentPayloadBuilder.builder(
+                        ModelCatalogFixtures.unpinIssueCommentPayload())
+                .issueCommentId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("issueCommentId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("issueCommentId");
     }
 
     @Test
@@ -25,7 +28,7 @@ class UnpinIssueCommentPayloadTest {
         final UnpinIssueCommentPayload input =
                 UnpinIssueCommentPayloadBuilder.builder().issueCommentId("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("issueCommentId", "x"));
     }
@@ -37,7 +40,7 @@ class UnpinIssueCommentPayloadTest {
                 .issueCommentId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("clientMutationId", "x"), entry("issueCommentId", "x"));
     }

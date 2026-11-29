@@ -1,6 +1,32 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-/** The GraphQL enum {@code DeploymentOrderField}; it is only sent to GitHub, never read. */
+import io.github.piotr_janczukowicz.util.EnumUtils;
+
 public enum DeploymentOrderField {
-    CREATED_AT
+    CREATED_AT("CREATED_AT");
+
+    private static final EnumUtils.ValueIndex<DeploymentOrderField> VALUE_INDEX =
+            EnumUtils.index(DeploymentOrderField.class, DeploymentOrderField::value);
+
+    private final String value;
+
+    DeploymentOrderField(final String value) {
+        this.value = value;
+    }
+
+    public String value() {
+        return value;
+    }
+
+    /**
+     * Resolves the constant that has {@code value}.
+     *
+     * @param value the value of a constant
+     * @return the matching constant
+     * @throws NullPointerException if {@code value} is {@code null}
+     * @throws IllegalArgumentException if no constant has {@code value}
+     */
+    public static DeploymentOrderField of(final String value) {
+        return VALUE_INDEX.require(value, "deployment order field");
+    }
 }

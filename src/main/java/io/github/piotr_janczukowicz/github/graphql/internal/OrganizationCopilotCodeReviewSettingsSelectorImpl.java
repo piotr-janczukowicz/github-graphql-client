@@ -6,10 +6,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.OrganizationCopilotCode
 import java.util.List;
 import java.util.function.Function;
 
-/**
- * Reads and records the fields of {@code OrganizationCopilotCodeReviewSettings}; used by the generated selection code
- * only.
- */
 final class OrganizationCopilotCodeReviewSettingsSelectorImpl implements OrganizationCopilotCodeReviewSettingsSelector {
 
     private final Cursor cursor;
@@ -22,7 +18,7 @@ final class OrganizationCopilotCodeReviewSettingsSelectorImpl implements Organiz
     public List<CopilotCodeReviewEffortLevel> availableReviewEfforts() {
         return cursor.scalarListRequired(
                 "availableReviewEfforts",
-                ScalarType.enumeration(CopilotCodeReviewEffortLevel::fromWire, CopilotCodeReviewEffortLevel.AUTO));
+                ScalarType.enumeration(CopilotCodeReviewEffortLevel::of, CopilotCodeReviewEffortLevel.AUTO));
     }
 
     @Override

@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class CustomPropertySourceSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"avatarUrl\":\"x\"" + "," + "\"__typename\":\"Enterprise\"" + "}";
 
@@ -24,10 +21,10 @@ class CustomPropertySourceSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new CustomPropertySourceSelectorImpl(new RecordingCursor(root)));
-        final CustomPropertySourceSelectorImpl selector =
-                new CustomPropertySourceSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final CustomPropertySourceSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                CustomPropertySourceSelectorImpl::new,
+                CustomPropertySourceSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

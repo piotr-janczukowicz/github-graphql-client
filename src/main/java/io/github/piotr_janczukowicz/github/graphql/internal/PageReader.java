@@ -1,6 +1,7 @@
 package io.github.piotr_janczukowicz.github.graphql.internal;
 
 import io.github.piotr_janczukowicz.github.graphql.Page;
+import io.github.piotr_janczukowicz.json.jackson.JsonNodes;
 import java.util.List;
 import java.util.function.Function;
 import tools.jackson.databind.JsonNode;
@@ -14,8 +15,7 @@ final class PageReader {
         final List<R> items = new MappingCursor(connection, recorded).list("nodes", itemReader);
         final JsonNode pageInfo = requirePresent(connection, "pageInfo", recorded.path());
         final JsonNode nextPage = requirePresent(pageInfo, "hasNextPage", recorded.path() + ".pageInfo");
-        final JsonNode endCursor = pageInfo.path("endCursor");
-        final String cursor = endCursor.isMissingNode() || endCursor.isNull() ? null : endCursor.asString();
+        final String cursor = JsonNodes.text(pageInfo, "endCursor");
         return new Page<>(items, nextPage.asBoolean(), cursor);
     }
 

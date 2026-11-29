@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class IssueFieldValueSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"id\":\"x\"" + "," + "\"__typename\":\"IssueFieldDateValue\"" + "}";
 
@@ -24,10 +21,8 @@ class IssueFieldValueSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new IssueFieldValueSelectorImpl(new RecordingCursor(root)));
-        final IssueFieldValueSelectorImpl selector =
-                new IssueFieldValueSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final IssueFieldValueSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, IssueFieldValueSelectorImpl::new, IssueFieldValueSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

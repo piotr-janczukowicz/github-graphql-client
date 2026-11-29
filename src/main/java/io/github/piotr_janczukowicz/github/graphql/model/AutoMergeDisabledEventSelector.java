@@ -4,7 +4,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code AutoMergeDisabledEvent}. */
 public interface AutoMergeDisabledEventSelector {
 
     <R> @Nullable R actor(Function<ActorSelector, R> selection);

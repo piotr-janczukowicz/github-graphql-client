@@ -7,7 +7,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UserEdgeSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code RequestReviewsPayload}; used by the generated selection code only. */
 final class RequestReviewsPayloadSelectorImpl implements RequestReviewsPayloadSelector {
 
     private final Cursor cursor;

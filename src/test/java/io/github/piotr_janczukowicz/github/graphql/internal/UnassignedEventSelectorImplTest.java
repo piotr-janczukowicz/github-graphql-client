@@ -11,13 +11,10 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings("deprecation")
 @UnitTest
-@SuppressWarnings({"deprecation", "removal"})
 class UnassignedEventSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"actor\":{\"avatarUrl\": \"x\"}" + "," + "\"assignable\":{\"viewerCanAssign\": true}" + ","
@@ -38,10 +35,8 @@ class UnassignedEventSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new UnassignedEventSelectorImpl(new RecordingCursor(root)));
-        final UnassignedEventSelectorImpl selector =
-                new UnassignedEventSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final UnassignedEventSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, UnassignedEventSelectorImpl::new, UnassignedEventSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

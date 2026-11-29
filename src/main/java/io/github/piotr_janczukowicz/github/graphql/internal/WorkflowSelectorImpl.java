@@ -13,7 +13,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Workflow}; used by the generated selection code only. */
 final class WorkflowSelectorImpl implements WorkflowSelector {
 
     private final Cursor cursor;
@@ -70,7 +69,7 @@ final class WorkflowSelectorImpl implements WorkflowSelector {
 
     @Override
     public WorkflowState state() {
-        return cursor.getRequired("state", ScalarType.enumeration(WorkflowState::fromWire, WorkflowState.ACTIVE));
+        return cursor.getRequired("state", ScalarType.enumeration(WorkflowState::of, WorkflowState.ACTIVE));
     }
 
     @Override

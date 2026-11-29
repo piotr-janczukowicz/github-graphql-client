@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ContributionCalendarDay
 import io.github.piotr_janczukowicz.github.graphql.model.ContributionLevel;
 import java.time.LocalDate;
 
-/** Reads and records the fields of {@code ContributionCalendarDay}; used by the generated selection code only. */
 final class ContributionCalendarDaySelectorImpl implements ContributionCalendarDaySelector {
 
     private final Cursor cursor;
@@ -26,8 +25,7 @@ final class ContributionCalendarDaySelectorImpl implements ContributionCalendarD
     @Override
     public ContributionLevel contributionLevel() {
         return cursor.getRequired(
-                "contributionLevel",
-                ScalarType.enumeration(ContributionLevel::fromWire, ContributionLevel.FIRST_QUARTILE));
+                "contributionLevel", ScalarType.enumeration(ContributionLevel::of, ContributionLevel.FIRST_QUARTILE));
     }
 
     @Override

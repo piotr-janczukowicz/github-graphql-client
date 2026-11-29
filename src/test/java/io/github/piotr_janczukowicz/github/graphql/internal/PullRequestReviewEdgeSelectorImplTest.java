@@ -8,12 +8,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class PullRequestReviewEdgeSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"cursor\":\"x\"" + "," + "\"node\":{\"authorAssociation\": \"COLLABORATOR\"}" + "}";
@@ -27,10 +24,10 @@ class PullRequestReviewEdgeSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new PullRequestReviewEdgeSelectorImpl(new RecordingCursor(root)));
-        final PullRequestReviewEdgeSelectorImpl selector =
-                new PullRequestReviewEdgeSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final PullRequestReviewEdgeSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                PullRequestReviewEdgeSelectorImpl::new,
+                PullRequestReviewEdgeSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

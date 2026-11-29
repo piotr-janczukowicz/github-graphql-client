@@ -14,23 +14,25 @@ import org.junit.jupiter.api.Test;
 class UpdateProjectV2ItemPositionPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenItemIdIsNull() {
-        final UpdateProjectV2ItemPositionPayloadBuilder builder =
-                UpdateProjectV2ItemPositionPayloadBuilder.builder().projectId("x");
+    void constructor_shouldRefuseNull_whenItemIdIsNull() {
+        final UpdateProjectV2ItemPositionPayloadBuilder builder = UpdateProjectV2ItemPositionPayloadBuilder.builder(
+                        ModelCatalogFixtures.updateProjectV2ItemPositionPayload())
+                .itemId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("itemId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("itemId");
     }
 
     @Test
-    void constructor_shouldFail_whenProjectIdIsNull() {
-        final UpdateProjectV2ItemPositionPayloadBuilder builder =
-                UpdateProjectV2ItemPositionPayloadBuilder.builder().itemId("x");
+    void constructor_shouldRefuseNull_whenProjectIdIsNull() {
+        final UpdateProjectV2ItemPositionPayloadBuilder builder = UpdateProjectV2ItemPositionPayloadBuilder.builder(
+                        ModelCatalogFixtures.updateProjectV2ItemPositionPayload())
+                .projectId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("projectId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("projectId");
     }
 
     @Test

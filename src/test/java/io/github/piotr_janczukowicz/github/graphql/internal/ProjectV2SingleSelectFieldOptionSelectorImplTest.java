@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class ProjectV2SingleSelectFieldOptionSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"color\":\"BLUE\"" + "," + "\"description\":\"x\"" + "," + "\"descriptionHTML\":\"x\"" + ","
@@ -31,10 +28,10 @@ class ProjectV2SingleSelectFieldOptionSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ProjectV2SingleSelectFieldOptionSelectorImpl(new RecordingCursor(root)));
-        final ProjectV2SingleSelectFieldOptionSelectorImpl selector =
-                new ProjectV2SingleSelectFieldOptionSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ProjectV2SingleSelectFieldOptionSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                ProjectV2SingleSelectFieldOptionSelectorImpl::new,
+                ProjectV2SingleSelectFieldOptionSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

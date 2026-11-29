@@ -1,30 +1,34 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/**
- * The GraphQL enum {@code CopilotCodeReviewSourceKind}. {@link #UNRECOGNIZED} stands for a value GitHub added after
- * this version.
- */
 public enum CopilotCodeReviewSourceKind {
-    CUSTOM_INSTRUCTIONS,
-    MCP,
-    SKILL,
-    UNRECOGNIZED;
+    CUSTOM_INSTRUCTIONS("CUSTOM_INSTRUCTIONS"),
+    MCP("MCP"),
+    SKILL("SKILL"),
+    UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<CopilotCodeReviewSourceKind> WIRE_INDEX =
-            EnumUtils.index(CopilotCodeReviewSourceKind.class, CopilotCodeReviewSourceKind::name);
+    private static final EnumUtils.ValueIndex<CopilotCodeReviewSourceKind> VALUE_INDEX =
+            EnumUtils.index(CopilotCodeReviewSourceKind.class, CopilotCodeReviewSourceKind::value);
+
+    private final String value;
+
+    CopilotCodeReviewSourceKind(final String value) {
+        this.value = value;
+    }
+
+    public String value() {
+        return value;
+    }
 
     /**
-     * Returns the constant for a value GitHub sent.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value the GraphQL value name
-     * @return the constant, or {@link #UNRECOGNIZED} when this version does not know the value
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
+     * @throws NullPointerException if {@code value} is {@code null}
      */
-    public static CopilotCodeReviewSourceKind fromWire(final String value) {
-        requireNonNull(value, "value");
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static CopilotCodeReviewSourceKind of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

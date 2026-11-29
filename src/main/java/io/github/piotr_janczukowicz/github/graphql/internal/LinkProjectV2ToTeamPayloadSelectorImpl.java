@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.TeamSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code LinkProjectV2ToTeamPayload}; used by the generated selection code only. */
 final class LinkProjectV2ToTeamPayloadSelectorImpl implements LinkProjectV2ToTeamPayloadSelector {
 
     private final Cursor cursor;

@@ -5,10 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2IterationField
 import java.util.List;
 import java.util.function.Function;
 
-/**
- * Reads and records the fields of {@code ProjectV2IterationFieldConfiguration}; used by the generated selection code
- * only.
- */
 final class ProjectV2IterationFieldConfigurationSelectorImpl implements ProjectV2IterationFieldConfigurationSelector {
 
     private final Cursor cursor;

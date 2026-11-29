@@ -7,7 +7,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code SshSignature}; used by the generated selection code only. */
 final class SshSignatureSelectorImpl implements SshSignatureSelector {
 
     private final Cursor cursor;
@@ -48,8 +47,7 @@ final class SshSignatureSelectorImpl implements SshSignatureSelector {
 
     @Override
     public GitSignatureState state() {
-        return cursor.getRequired(
-                "state", ScalarType.enumeration(GitSignatureState::fromWire, GitSignatureState.BAD_CERT));
+        return cursor.getRequired("state", ScalarType.enumeration(GitSignatureState::of, GitSignatureState.BAD_CERT));
     }
 
     @Override

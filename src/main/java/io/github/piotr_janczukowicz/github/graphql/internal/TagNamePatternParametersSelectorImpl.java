@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.TagNamePatternParametersSelector;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code TagNamePatternParameters}; used by the generated selection code only. */
 final class TagNamePatternParametersSelectorImpl implements TagNamePatternParametersSelector {
 
     private final Cursor cursor;

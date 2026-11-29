@@ -9,6 +9,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
 import io.github.piotr_janczukowicz.github.client.GitHubCaller;
 import io.github.piotr_janczukowicz.github.client.GitHubClient;
+import io.github.piotr_janczukowicz.github.client.GitHubClientConfiguration;
 import io.github.piotr_janczukowicz.github.client.GitHubClients;
 import io.github.piotr_janczukowicz.github.graphql.model.IssueFiltersBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.IssueOrderBuilder;
@@ -19,7 +20,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.OrderDirection;
 import io.github.piotr_janczukowicz.github.graphql.model.RepositoryIssuesFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.RepositoryOwnerSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.RepositorySelector;
-import io.github.piotr_janczukowicz.http.client.HttpClientConfiguration;
 import io.github.piotr_janczukowicz.http.client.authentication.AuthenticationProviders;
 import io.github.piotr_janczukowicz.test.http.StubHttpServer;
 import io.github.piotr_janczukowicz.testsupport.IntegrationTest;
@@ -42,7 +42,8 @@ class GitHubGraphQLIntegrationTest {
     record Info(String name, int stars, String owner) {}
 
     private static GitHubClient client() {
-        final HttpClientConfiguration configuration = HttpClientConfiguration.builder(URI.create(HTTP.baseUri() + "/"))
+        final GitHubClientConfiguration configuration = GitHubClientConfiguration.builder()
+                .baseUri(URI.create(HTTP.baseUri() + "/"))
                 .build();
         return GitHubClients.create(AuthenticationProviders.bearer("gh-token"), "test-agent/1.0", configuration);
     }

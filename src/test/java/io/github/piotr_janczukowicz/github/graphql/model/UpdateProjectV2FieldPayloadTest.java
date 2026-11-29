@@ -8,20 +8,21 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UpdateProjectV2FieldPayloadTest {
 
-    private static final String NAME = "name";
-
     @Test
-    void constructor_shouldFail_whenFieldIdIsNull() {
-        final UpdateProjectV2FieldPayloadBuilder builder = UpdateProjectV2FieldPayloadBuilder.builder();
+    void constructor_shouldRefuseNull_whenFieldIdIsNull() {
+        final UpdateProjectV2FieldPayloadBuilder builder = UpdateProjectV2FieldPayloadBuilder.builder(
+                        ModelCatalogFixtures.updateProjectV2FieldPayload())
+                .fieldId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("fieldId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("fieldId");
     }
 
     @Test
@@ -29,7 +30,7 @@ class UpdateProjectV2FieldPayloadTest {
         final UpdateProjectV2FieldPayload input =
                 UpdateProjectV2FieldPayloadBuilder.builder().fieldId("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("fieldId", "x"));
     }
@@ -61,7 +62,7 @@ class UpdateProjectV2FieldPayloadTest {
                         .build()))
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -81,11 +82,11 @@ class UpdateProjectV2FieldPayloadTest {
                         entry(
                                 "multiSelectOptions",
                                 List.of(Map.ofEntries(
-                                        entry("color", "BLUE"), entry("description", "x"), entry(NAME, "x")))),
-                        entry(NAME, "x"),
+                                        entry("color", "BLUE"), entry("description", "x"), entry("name", "x")))),
+                        entry("name", "x"),
                         entry(
                                 "singleSelectOptions",
                                 List.of(Map.ofEntries(
-                                        entry("color", "BLUE"), entry("description", "x"), entry(NAME, "x")))));
+                                        entry("color", "BLUE"), entry("description", "x"), entry("name", "x")))));
     }
 }

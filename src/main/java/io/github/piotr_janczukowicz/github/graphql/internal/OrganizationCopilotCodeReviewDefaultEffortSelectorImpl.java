@@ -5,10 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.OrganizationCopilotCode
 import io.github.piotr_janczukowicz.github.graphql.model.OrganizationCopilotCodeReviewPolicyManager;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code OrganizationCopilotCodeReviewDefaultEffort}; used by the generated selection
- * code only.
- */
 final class OrganizationCopilotCodeReviewDefaultEffortSelectorImpl
         implements OrganizationCopilotCodeReviewDefaultEffortSelector {
 
@@ -22,7 +18,7 @@ final class OrganizationCopilotCodeReviewDefaultEffortSelectorImpl
     public @Nullable CopilotCodeReviewEffortLevel configured() {
         return cursor.get(
                 "configured",
-                ScalarType.enumeration(CopilotCodeReviewEffortLevel::fromWire, CopilotCodeReviewEffortLevel.AUTO));
+                ScalarType.enumeration(CopilotCodeReviewEffortLevel::of, CopilotCodeReviewEffortLevel.AUTO));
     }
 
     @Override
@@ -34,14 +30,14 @@ final class OrganizationCopilotCodeReviewDefaultEffortSelectorImpl
     public CopilotCodeReviewEffortLevel effective() {
         return cursor.getRequired(
                 "effective",
-                ScalarType.enumeration(CopilotCodeReviewEffortLevel::fromWire, CopilotCodeReviewEffortLevel.AUTO));
+                ScalarType.enumeration(CopilotCodeReviewEffortLevel::of, CopilotCodeReviewEffortLevel.AUTO));
     }
 
     @Override
     public CopilotCodeReviewEffortLevel githubDefault() {
         return cursor.getRequired(
                 "githubDefault",
-                ScalarType.enumeration(CopilotCodeReviewEffortLevel::fromWire, CopilotCodeReviewEffortLevel.AUTO));
+                ScalarType.enumeration(CopilotCodeReviewEffortLevel::of, CopilotCodeReviewEffortLevel.AUTO));
     }
 
     @Override
@@ -49,7 +45,7 @@ final class OrganizationCopilotCodeReviewDefaultEffortSelectorImpl
         return cursor.getRequired(
                 "managedBy",
                 ScalarType.enumeration(
-                        OrganizationCopilotCodeReviewPolicyManager::fromWire,
+                        OrganizationCopilotCodeReviewPolicyManager::of,
                         OrganizationCopilotCodeReviewPolicyManager.ENTERPRISE));
     }
 }

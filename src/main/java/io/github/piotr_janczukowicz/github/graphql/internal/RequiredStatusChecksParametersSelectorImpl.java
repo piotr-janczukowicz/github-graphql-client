@@ -5,9 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.StatusCheckConfiguratio
 import java.util.List;
 import java.util.function.Function;
 
-/**
- * Reads and records the fields of {@code RequiredStatusChecksParameters}; used by the generated selection code only.
- */
 final class RequiredStatusChecksParametersSelectorImpl implements RequiredStatusChecksParametersSelector {
 
     private final Cursor cursor;

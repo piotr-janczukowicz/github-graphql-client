@@ -6,10 +6,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.PullRequestReviewSelect
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code DeletePullRequestReviewCommentPayload}; used by the generated selection code
- * only.
- */
 final class DeletePullRequestReviewCommentPayloadSelectorImpl implements DeletePullRequestReviewCommentPayloadSelector {
 
     private final Cursor cursor;

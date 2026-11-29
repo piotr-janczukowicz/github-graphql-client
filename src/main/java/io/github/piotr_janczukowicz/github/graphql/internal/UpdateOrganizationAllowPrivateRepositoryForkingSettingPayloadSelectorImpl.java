@@ -5,10 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UpdateOrganizationAllow
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code UpdateOrganizationAllowPrivateRepositoryForkingSettingPayload}; used by the
- * generated selection code only.
- */
 final class UpdateOrganizationAllowPrivateRepositoryForkingSettingPayloadSelectorImpl
         implements UpdateOrganizationAllowPrivateRepositoryForkingSettingPayloadSelector {
 

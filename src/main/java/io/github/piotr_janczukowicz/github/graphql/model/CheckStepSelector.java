@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.model;
 import java.time.Instant;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code CheckStep}. */
 public interface CheckStepSelector {
 
     @Nullable Instant completedAt();

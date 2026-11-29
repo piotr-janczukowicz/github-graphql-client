@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UserSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ViewerHovercardContextSelector;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code ViewerHovercardContext}; used by the generated selection code only. */
 final class ViewerHovercardContextSelectorImpl implements ViewerHovercardContextSelector {
 
     private final Cursor cursor;

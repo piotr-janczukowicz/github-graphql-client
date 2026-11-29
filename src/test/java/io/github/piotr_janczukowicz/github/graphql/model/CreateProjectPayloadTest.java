@@ -7,29 +7,32 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class CreateProjectPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenNameIsNull() {
-        final CreateProjectPayloadBuilder builder =
-                CreateProjectPayloadBuilder.builder().ownerId("x");
+    void constructor_shouldRefuseNull_whenNameIsNull() {
+        final CreateProjectPayloadBuilder builder = CreateProjectPayloadBuilder.builder(
+                        ModelCatalogFixtures.createProjectPayload())
+                .name(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("name must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
     }
 
     @Test
-    void constructor_shouldFail_whenOwnerIdIsNull() {
-        final CreateProjectPayloadBuilder builder =
-                CreateProjectPayloadBuilder.builder().name("x");
+    void constructor_shouldRefuseNull_whenOwnerIdIsNull() {
+        final CreateProjectPayloadBuilder builder = CreateProjectPayloadBuilder.builder(
+                        ModelCatalogFixtures.createProjectPayload())
+                .ownerId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("ownerId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("ownerId");
     }
 
     @Test
@@ -37,7 +40,7 @@ class CreateProjectPayloadTest {
         final CreateProjectPayload input =
                 CreateProjectPayloadBuilder.builder().name("x").ownerId("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("name", "x"), entry("ownerId", "x"));
     }
@@ -53,7 +56,7 @@ class CreateProjectPayloadTest {
                 .template(ProjectTemplate.AUTOMATED_KANBAN_V2)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

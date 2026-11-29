@@ -6,9 +6,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.PullRequestSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code EnablePullRequestAutoMergePayload}; used by the generated selection code only.
- */
 final class EnablePullRequestAutoMergePayloadSelectorImpl implements EnablePullRequestAutoMergePayloadSelector {
 
     private final Cursor cursor;

@@ -15,12 +15,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class AppSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"clientId\":\"x\"" + "," + "\"createdAt\":\"2024-05-01T10:15:30Z\""
             + "," + "\"databaseId\":1" + "," + "\"description\":\"x\"" + "," + "\"id\":\"x\"" + ","
@@ -62,9 +59,8 @@ class AppSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new AppSelectorImpl(new RecordingCursor(root)));
-        final AppSelectorImpl selector = new AppSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final AppSelectorImpl selector =
+                SelectorReads.mapped(RESPONSE, AppSelectorImpl::new, AppSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -86,9 +82,8 @@ class AppSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new AppSelectorImpl(new RecordingCursor(root)));
-        final AppSelectorImpl selector = new AppSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final AppSelectorImpl selector =
+                SelectorReads.mapped(RESPONSE, AppSelectorImpl::new, AppSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

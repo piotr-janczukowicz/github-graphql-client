@@ -15,10 +15,9 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code EnterpriseIdentityProvider}; used by the generated selection code only. */
 final class EnterpriseIdentityProviderSelectorImpl implements EnterpriseIdentityProviderSelector {
 
-    private static final String STRING = "String";
+    private static final String TYPE_STRING = "String";
 
     private final Cursor cursor;
 
@@ -28,8 +27,7 @@ final class EnterpriseIdentityProviderSelectorImpl implements EnterpriseIdentity
 
     @Override
     public @Nullable SamlDigestAlgorithm digestMethod() {
-        return cursor.get(
-                "digestMethod", ScalarType.enumeration(SamlDigestAlgorithm::fromWire, SamlDigestAlgorithm.SHA1));
+        return cursor.get("digestMethod", ScalarType.enumeration(SamlDigestAlgorithm::of, SamlDigestAlgorithm.SHA1));
     }
 
     @Override
@@ -48,10 +46,10 @@ final class EnterpriseIdentityProviderSelectorImpl implements EnterpriseIdentity
                 "externalIdentities",
                 child -> selection.apply(new ExternalIdentitySelectorImpl(child)),
                 Argument.of("first", "Int!", paging.first()),
-                Argument.of("after", STRING, paging.after()),
-                Argument.of("login", STRING, arguments.login()),
+                Argument.of("after", TYPE_STRING, paging.after()),
+                Argument.of("login", TYPE_STRING, arguments.login()),
                 Argument.of("membersOnly", "Boolean", arguments.membersOnly()),
-                Argument.of("userName", STRING, arguments.userName()));
+                Argument.of("userName", TYPE_STRING, arguments.userName()));
     }
 
     @Override
@@ -86,8 +84,7 @@ final class EnterpriseIdentityProviderSelectorImpl implements EnterpriseIdentity
     @Override
     public @Nullable SamlSignatureAlgorithm signatureMethod() {
         return cursor.get(
-                "signatureMethod",
-                ScalarType.enumeration(SamlSignatureAlgorithm::fromWire, SamlSignatureAlgorithm.RSA_SHA1));
+                "signatureMethod", ScalarType.enumeration(SamlSignatureAlgorithm::of, SamlSignatureAlgorithm.RSA_SHA1));
     }
 
     @Override

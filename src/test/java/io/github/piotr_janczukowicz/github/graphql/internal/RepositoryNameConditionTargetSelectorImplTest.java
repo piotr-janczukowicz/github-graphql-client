@@ -6,12 +6,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class RepositoryNameConditionTargetSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"exclude\":[\"x\"]" + "," + "\"include\":[\"x\"]" + "," + "\"protected\":true" + "}";
@@ -26,10 +23,10 @@ class RepositoryNameConditionTargetSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new RepositoryNameConditionTargetSelectorImpl(new RecordingCursor(root)));
-        final RepositoryNameConditionTargetSelectorImpl selector =
-                new RepositoryNameConditionTargetSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final RepositoryNameConditionTargetSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                RepositoryNameConditionTargetSelectorImpl::new,
+                RepositoryNameConditionTargetSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

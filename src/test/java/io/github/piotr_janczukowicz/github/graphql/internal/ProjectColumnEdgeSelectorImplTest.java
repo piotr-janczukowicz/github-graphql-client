@@ -8,13 +8,10 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings("deprecation")
 @UnitTest
-@SuppressWarnings({"deprecation", "removal"})
 class ProjectColumnEdgeSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"cursor\":\"x\"" + "," + "\"node\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + "}";
@@ -28,10 +25,8 @@ class ProjectColumnEdgeSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ProjectColumnEdgeSelectorImpl(new RecordingCursor(root)));
-        final ProjectColumnEdgeSelectorImpl selector =
-                new ProjectColumnEdgeSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ProjectColumnEdgeSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, ProjectColumnEdgeSelectorImpl::new, ProjectColumnEdgeSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

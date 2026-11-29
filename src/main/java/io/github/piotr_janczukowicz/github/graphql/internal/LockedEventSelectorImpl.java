@@ -8,7 +8,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code LockedEvent}; used by the generated selection code only. */
 final class LockedEventSelectorImpl implements LockedEventSelector {
 
     private final Cursor cursor;
@@ -34,7 +33,7 @@ final class LockedEventSelectorImpl implements LockedEventSelector {
 
     @Override
     public @Nullable LockReason lockReason() {
-        return cursor.get("lockReason", ScalarType.enumeration(LockReason::fromWire, LockReason.OFF_TOPIC));
+        return cursor.get("lockReason", ScalarType.enumeration(LockReason::of, LockReason.OFF_TOPIC));
     }
 
     @Override

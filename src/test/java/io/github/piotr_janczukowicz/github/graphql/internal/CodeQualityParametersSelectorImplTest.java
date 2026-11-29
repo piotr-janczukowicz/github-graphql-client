@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class CodeQualityParametersSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"severity\":\"ALL\"" + "}";
 
@@ -24,10 +21,10 @@ class CodeQualityParametersSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new CodeQualityParametersSelectorImpl(new RecordingCursor(root)));
-        final CodeQualityParametersSelectorImpl selector =
-                new CodeQualityParametersSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final CodeQualityParametersSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                CodeQualityParametersSelectorImpl::new,
+                CodeQualityParametersSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

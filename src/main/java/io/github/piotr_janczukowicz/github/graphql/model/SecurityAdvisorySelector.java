@@ -7,18 +7,14 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code SecurityAdvisory}. */
 public interface SecurityAdvisorySelector {
 
     SecurityAdvisoryClassification classification();
 
     @Nullable String cveId();
 
-    /**
-     * @deprecated `cvss` will be removed. New `cvss_severities` field will now contain both `cvss_v3` and `cvss_v4`
-     *     properties. Removal on 2025-10-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> R cvss(Function<CVSSSelector, R> selection);
 
     <R> R cvssSeverities(Function<CvssSeveritiesSelector, R> selection);

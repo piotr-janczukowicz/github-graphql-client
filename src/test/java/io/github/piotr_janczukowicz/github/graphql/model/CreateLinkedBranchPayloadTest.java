@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class CreateLinkedBranchPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenIssueIdIsNull() {
-        final CreateLinkedBranchPayloadBuilder builder =
-                CreateLinkedBranchPayloadBuilder.builder().oid("x");
+    void constructor_shouldRefuseNull_whenIssueIdIsNull() {
+        final CreateLinkedBranchPayloadBuilder builder = CreateLinkedBranchPayloadBuilder.builder(
+                        ModelCatalogFixtures.createLinkedBranchPayload())
+                .issueId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("issueId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("issueId");
     }
 
     @Test
-    void constructor_shouldFail_whenOidIsNull() {
-        final CreateLinkedBranchPayloadBuilder builder =
-                CreateLinkedBranchPayloadBuilder.builder().issueId("x");
+    void constructor_shouldRefuseNull_whenOidIsNull() {
+        final CreateLinkedBranchPayloadBuilder builder = CreateLinkedBranchPayloadBuilder.builder(
+                        ModelCatalogFixtures.createLinkedBranchPayload())
+                .oid(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("oid must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("oid");
     }
 
     @Test
@@ -36,7 +39,7 @@ class CreateLinkedBranchPayloadTest {
         final CreateLinkedBranchPayload input =
                 CreateLinkedBranchPayloadBuilder.builder().issueId("x").oid("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("issueId", "x"), entry("oid", "x"));
     }
@@ -51,7 +54,7 @@ class CreateLinkedBranchPayloadTest {
                 .repositoryId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

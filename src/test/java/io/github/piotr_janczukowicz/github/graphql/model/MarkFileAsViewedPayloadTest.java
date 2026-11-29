@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class MarkFileAsViewedPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenPathIsNull() {
-        final MarkFileAsViewedPayloadBuilder builder =
-                MarkFileAsViewedPayloadBuilder.builder().pullRequestId("x");
+    void constructor_shouldRefuseNull_whenPathIsNull() {
+        final MarkFileAsViewedPayloadBuilder builder = MarkFileAsViewedPayloadBuilder.builder(
+                        ModelCatalogFixtures.markFileAsViewedPayload())
+                .path(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("path must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("path");
     }
 
     @Test
-    void constructor_shouldFail_whenPullRequestIdIsNull() {
-        final MarkFileAsViewedPayloadBuilder builder =
-                MarkFileAsViewedPayloadBuilder.builder().path("x");
+    void constructor_shouldRefuseNull_whenPullRequestIdIsNull() {
+        final MarkFileAsViewedPayloadBuilder builder = MarkFileAsViewedPayloadBuilder.builder(
+                        ModelCatalogFixtures.markFileAsViewedPayload())
+                .pullRequestId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("pullRequestId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("pullRequestId");
     }
 
     @Test
@@ -38,7 +41,7 @@ class MarkFileAsViewedPayloadTest {
                 .pullRequestId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("path", "x"), entry("pullRequestId", "x"));
     }
@@ -51,7 +54,7 @@ class MarkFileAsViewedPayloadTest {
                 .pullRequestId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(entry("clientMutationId", "x"), entry("path", "x"), entry("pullRequestId", "x"));

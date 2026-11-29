@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code Repository}. */
 public interface RepositorySelector {
 
     boolean allowUpdateBranch();
@@ -246,27 +245,18 @@ public interface RepositorySelector {
 
     <R> @Nullable R primaryLanguage(Function<LanguageSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> @Nullable R project(int number, Function<ProjectSelector, R> selection);
 
     <R> @Nullable R projectV2(int number, Function<ProjectV2Selector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> Page<R> projects(Paging paging, RepositoryProjectsFilter arguments, Function<ProjectSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> Page<R> projects(Paging paging, Function<ProjectSelector, R> selection);
 
     String projectsResourcePath();
@@ -345,11 +335,8 @@ public interface RepositorySelector {
 
     SquashMergeCommitTitle squashMergeCommitTitle();
 
-    /**
-     * @deprecated `squashPrTitleUsedAsDefault` will be removed. Use `Repository.squashMergeCommitTitle` instead.
-     *     Removal on 2023-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     boolean squashPrTitleUsedAsDefault();
 
     String sshUrl();
@@ -385,11 +372,8 @@ public interface RepositorySelector {
 
     boolean viewerCanCreateIssues();
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     boolean viewerCanCreateProjects();
 
     boolean viewerCanSeeIssueFields();

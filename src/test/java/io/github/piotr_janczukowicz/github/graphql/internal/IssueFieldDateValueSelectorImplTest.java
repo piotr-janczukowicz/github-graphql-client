@@ -8,12 +8,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class IssueFieldDateValueSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"field\":{\"__typename\": \"IssueFieldDate\", \"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
@@ -29,10 +26,8 @@ class IssueFieldDateValueSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new IssueFieldDateValueSelectorImpl(new RecordingCursor(root)));
-        final IssueFieldDateValueSelectorImpl selector =
-                new IssueFieldDateValueSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final IssueFieldDateValueSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, IssueFieldDateValueSelectorImpl::new, IssueFieldDateValueSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

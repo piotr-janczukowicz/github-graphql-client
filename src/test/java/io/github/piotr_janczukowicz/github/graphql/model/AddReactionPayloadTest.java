@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class AddReactionPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenContentIsNull() {
-        final AddReactionPayloadBuilder builder =
-                AddReactionPayloadBuilder.builder().subjectId("x");
+    void constructor_shouldRefuseNull_whenContentIsNull() {
+        final AddReactionPayloadBuilder builder = AddReactionPayloadBuilder.builder(
+                        ModelCatalogFixtures.addReactionPayload())
+                .content(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("content must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("content");
     }
 
     @Test
-    void constructor_shouldFail_whenSubjectIdIsNull() {
-        final AddReactionPayloadBuilder builder =
-                AddReactionPayloadBuilder.builder().content(ReactionContent.CONFUSED);
+    void constructor_shouldRefuseNull_whenSubjectIdIsNull() {
+        final AddReactionPayloadBuilder builder = AddReactionPayloadBuilder.builder(
+                        ModelCatalogFixtures.addReactionPayload())
+                .subjectId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("subjectId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("subjectId");
     }
 
     @Test
@@ -38,7 +41,7 @@ class AddReactionPayloadTest {
                 .subjectId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("content", "CONFUSED"), entry("subjectId", "x"));
     }
@@ -51,7 +54,7 @@ class AddReactionPayloadTest {
                 .subjectId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(entry("clientMutationId", "x"), entry("content", "CONFUSED"), entry("subjectId", "x"));

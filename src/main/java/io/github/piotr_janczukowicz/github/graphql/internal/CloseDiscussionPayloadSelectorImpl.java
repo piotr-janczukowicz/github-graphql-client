@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.DiscussionSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code CloseDiscussionPayload}; used by the generated selection code only. */
 final class CloseDiscussionPayloadSelectorImpl implements CloseDiscussionPayloadSelector {
 
     private final Cursor cursor;

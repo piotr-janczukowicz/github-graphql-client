@@ -84,38 +84,23 @@ import io.github.piotr_janczukowicz.github.graphql.model.VerifiableDomainSelecto
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code EnterpriseOwnerInfo}; used by the generated selection code only. */
 final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelector {
 
-    private static final String PAGING = "paging";
-
-    private static final String ARGUMENTS = "arguments";
-
+    private static final String TYPE_INT_NON_NULL = "Int!";
+    private static final String TYPE_STRING = "String";
+    private static final String TYPE_BOOLEAN = "Boolean";
+    private static final String TYPE_ENTERPRISE_MEMBER_ORDER = "EnterpriseMemberOrder";
+    private static final String TYPE_STRING_NON_NULL_LIST = "[String!]";
+    private static final String TYPE_ORGANIZATION_ORDER = "OrganizationOrder";
+    private static final String TYPE_BOOLEAN_NON_NULL = "Boolean!";
+    private static final String PARAM_PAGING = "paging";
+    private static final String PARAM_ARGUMENTS = "arguments";
     private static final String FIRST = "first";
-
-    private static final String INT = "Int!";
-
     private static final String AFTER = "after";
-
-    private static final String STRING = "String";
-
-    private static final String BOOLEAN = "Boolean";
-
     private static final String ORDER_BY = "orderBy";
-
-    private static final String ENTERPRISE_MEMBER_ORDER = "EnterpriseMemberOrder";
-
     private static final String ORGANIZATION_LOGINS = "organizationLogins";
-
-    private static final String STRING_2 = "[String!]";
-
     private static final String QUERY = "query";
-
-    private static final String ORGANIZATION_ORDER = "OrganizationOrder";
-
-    private static final String VALUE = "value";
-
-    private static final String BOOLEAN_2 = "Boolean!";
+    private static final String PARAM_VALUE = "value";
 
     private final Cursor cursor;
 
@@ -128,20 +113,20 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoAdminsFilter arguments,
             final Function<UserSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "admins",
                 child -> selection.apply(new UserSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("hasTwoFactorEnabled", BOOLEAN, arguments.hasTwoFactorEnabled()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("hasTwoFactorEnabled", TYPE_BOOLEAN, arguments.hasTwoFactorEnabled()),
                 Argument.of(
                         ORDER_BY,
-                        ENTERPRISE_MEMBER_ORDER,
+                        TYPE_ENTERPRISE_MEMBER_ORDER,
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(ORGANIZATION_LOGINS, STRING_2, arguments.organizationLogins()),
-                Argument.of(QUERY, STRING, arguments.query()),
+                Argument.of(ORGANIZATION_LOGINS, TYPE_STRING_NON_NULL_LIST, arguments.organizationLogins()),
+                Argument.of(QUERY, TYPE_STRING, arguments.query()),
                 Argument.of("role", "EnterpriseAdministratorRole", arguments.role()),
                 Argument.of(
                         "twoFactorMethodSecurity",
@@ -157,12 +142,12 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
     @Override
     public <R> Page<R> affiliatedUsersWithTwoFactorDisabled(
             final Paging paging, final Function<UserSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "affiliatedUsersWithTwoFactorDisabled",
                 child -> selection.apply(new UserSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -175,8 +160,7 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
         return cursor.getRequired(
                 "allowPrivateRepositoryForkingSetting",
                 ScalarType.enumeration(
-                        EnterpriseEnabledDisabledSettingValue::fromWire,
-                        EnterpriseEnabledDisabledSettingValue.DISABLED));
+                        EnterpriseEnabledDisabledSettingValue::of, EnterpriseEnabledDisabledSettingValue.DISABLED));
     }
 
     @Override
@@ -185,18 +169,18 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoAllowPrivateRepositoryForkingSettingOrganizationsFilter arguments,
             final Function<OrganizationSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "allowPrivateRepositoryForkingSettingOrganizations",
                 child -> selection.apply(new OrganizationSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
-                        ORGANIZATION_ORDER,
+                        TYPE_ORGANIZATION_ORDER,
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(VALUE, BOOLEAN_2, value));
+                Argument.of(PARAM_VALUE, TYPE_BOOLEAN_NON_NULL, value));
     }
 
     @Override
@@ -216,7 +200,7 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
         return cursor.get(
                 "allowPrivateRepositoryForkingSettingPolicyValue",
                 ScalarType.enumeration(
-                        EnterpriseAllowPrivateRepositoryForkingPolicyValue::fromWire,
+                        EnterpriseAllowPrivateRepositoryForkingPolicyValue::of,
                         EnterpriseAllowPrivateRepositoryForkingPolicyValue.ENTERPRISE_ORGANIZATIONS));
     }
 
@@ -225,7 +209,7 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
         return cursor.getRequired(
                 "defaultRepositoryPermissionSetting",
                 ScalarType.enumeration(
-                        EnterpriseDefaultRepositoryPermissionSettingValue::fromWire,
+                        EnterpriseDefaultRepositoryPermissionSettingValue::of,
                         EnterpriseDefaultRepositoryPermissionSettingValue.ADMIN));
     }
 
@@ -235,19 +219,19 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoDefaultRepositoryPermissionSettingOrganizationsFilter arguments,
             final Function<OrganizationSelector, R> selection) {
-        requireNonNull(value, VALUE);
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(value, PARAM_VALUE);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "defaultRepositoryPermissionSettingOrganizations",
                 child -> selection.apply(new OrganizationSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
-                        ORGANIZATION_ORDER,
+                        TYPE_ORGANIZATION_ORDER,
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(VALUE, "DefaultRepositoryPermissionField!", value));
+                Argument.of(PARAM_VALUE, "DefaultRepositoryPermissionField!", value));
     }
 
     @Override
@@ -268,15 +252,15 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoDomainsFilter arguments,
             final Function<VerifiableDomainSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "domains",
                 child -> selection.apply(new VerifiableDomainSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("isApproved", BOOLEAN, arguments.isApproved()),
-                Argument.of("isVerified", BOOLEAN, arguments.isVerified()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("isApproved", TYPE_BOOLEAN, arguments.isApproved()),
+                Argument.of("isVerified", TYPE_BOOLEAN, arguments.isVerified()),
                 Argument.of(
                         ORDER_BY,
                         "VerifiableDomainOrder",
@@ -293,14 +277,14 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoEnterpriseServerInstallationsFilter arguments,
             final Function<EnterpriseServerInstallationSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "enterpriseServerInstallations",
                 child -> selection.apply(new EnterpriseServerInstallationSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("connectedOnly", BOOLEAN, arguments.connectedOnly()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("connectedOnly", TYPE_BOOLEAN, arguments.connectedOnly()),
                 Argument.of(
                         ORDER_BY,
                         "EnterpriseServerInstallationOrder",
@@ -322,14 +306,14 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoFailedInvitationsFilter arguments,
             final Function<OrganizationInvitationSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "failedInvitations",
                 child -> selection.apply(new OrganizationInvitationSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of(QUERY, STRING, arguments.query()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of(QUERY, TYPE_STRING, arguments.query()));
     }
 
     @Override
@@ -345,8 +329,7 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
     public IpAllowListEnabledSettingValue ipAllowListEnabledSetting() {
         return cursor.getRequired(
                 "ipAllowListEnabledSetting",
-                ScalarType.enumeration(
-                        IpAllowListEnabledSettingValue::fromWire, IpAllowListEnabledSettingValue.DISABLED));
+                ScalarType.enumeration(IpAllowListEnabledSettingValue::of, IpAllowListEnabledSettingValue.DISABLED));
     }
 
     @Override
@@ -354,13 +337,13 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoIpAllowListEntriesFilter arguments,
             final Function<IpAllowListEntrySelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "ipAllowListEntries",
                 child -> selection.apply(new IpAllowListEntrySelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "IpAllowListEntryOrder",
@@ -380,7 +363,7 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
         return cursor.getRequired(
                 "ipAllowListForInstalledAppsEnabledSetting",
                 ScalarType.enumeration(
-                        IpAllowListForInstalledAppsEnabledSettingValue::fromWire,
+                        IpAllowListForInstalledAppsEnabledSettingValue::of,
                         IpAllowListForInstalledAppsEnabledSettingValue.DISABLED));
     }
 
@@ -389,7 +372,7 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
         return cursor.getRequired(
                 "ipAllowListUserLevelEnforcementEnabledSetting",
                 ScalarType.enumeration(
-                        IpAllowListUserLevelEnforcementEnabledSettingValue::fromWire,
+                        IpAllowListUserLevelEnforcementEnabledSettingValue::of,
                         IpAllowListUserLevelEnforcementEnabledSettingValue.DISABLED));
     }
 
@@ -408,8 +391,7 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
         return cursor.getRequired(
                 "membersCanChangeRepositoryVisibilitySetting",
                 ScalarType.enumeration(
-                        EnterpriseEnabledDisabledSettingValue::fromWire,
-                        EnterpriseEnabledDisabledSettingValue.DISABLED));
+                        EnterpriseEnabledDisabledSettingValue::of, EnterpriseEnabledDisabledSettingValue.DISABLED));
     }
 
     @Override
@@ -418,18 +400,18 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoMembersCanChangeRepositoryVisibilitySettingOrganizationsFilter arguments,
             final Function<OrganizationSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "membersCanChangeRepositoryVisibilitySettingOrganizations",
                 child -> selection.apply(new OrganizationSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
-                        ORGANIZATION_ORDER,
+                        TYPE_ORGANIZATION_ORDER,
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(VALUE, BOOLEAN_2, value));
+                Argument.of(PARAM_VALUE, TYPE_BOOLEAN_NON_NULL, value));
     }
 
     @Override
@@ -463,7 +445,7 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
         return cursor.get(
                 "membersCanCreateRepositoriesSetting",
                 ScalarType.enumeration(
-                        EnterpriseMembersCanCreateRepositoriesSettingValue::fromWire,
+                        EnterpriseMembersCanCreateRepositoriesSettingValue::of,
                         EnterpriseMembersCanCreateRepositoriesSettingValue.ALL));
     }
 
@@ -473,19 +455,19 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoMembersCanCreateRepositoriesSettingOrganizationsFilter arguments,
             final Function<OrganizationSelector, R> selection) {
-        requireNonNull(value, VALUE);
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(value, PARAM_VALUE);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "membersCanCreateRepositoriesSettingOrganizations",
                 child -> selection.apply(new OrganizationSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
-                        ORGANIZATION_ORDER,
+                        TYPE_ORGANIZATION_ORDER,
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(VALUE, "OrganizationMembersCanCreateRepositoriesSettingValue!", value));
+                Argument.of(PARAM_VALUE, "OrganizationMembersCanCreateRepositoriesSettingValue!", value));
     }
 
     @Override
@@ -506,8 +488,7 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
         return cursor.getRequired(
                 "membersCanDeleteIssuesSetting",
                 ScalarType.enumeration(
-                        EnterpriseEnabledDisabledSettingValue::fromWire,
-                        EnterpriseEnabledDisabledSettingValue.DISABLED));
+                        EnterpriseEnabledDisabledSettingValue::of, EnterpriseEnabledDisabledSettingValue.DISABLED));
     }
 
     @Override
@@ -516,18 +497,18 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoMembersCanDeleteIssuesSettingOrganizationsFilter arguments,
             final Function<OrganizationSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "membersCanDeleteIssuesSettingOrganizations",
                 child -> selection.apply(new OrganizationSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
-                        ORGANIZATION_ORDER,
+                        TYPE_ORGANIZATION_ORDER,
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(VALUE, BOOLEAN_2, value));
+                Argument.of(PARAM_VALUE, TYPE_BOOLEAN_NON_NULL, value));
     }
 
     @Override
@@ -546,8 +527,7 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
         return cursor.getRequired(
                 "membersCanDeleteRepositoriesSetting",
                 ScalarType.enumeration(
-                        EnterpriseEnabledDisabledSettingValue::fromWire,
-                        EnterpriseEnabledDisabledSettingValue.DISABLED));
+                        EnterpriseEnabledDisabledSettingValue::of, EnterpriseEnabledDisabledSettingValue.DISABLED));
     }
 
     @Override
@@ -556,18 +536,18 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoMembersCanDeleteRepositoriesSettingOrganizationsFilter arguments,
             final Function<OrganizationSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "membersCanDeleteRepositoriesSettingOrganizations",
                 child -> selection.apply(new OrganizationSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
-                        ORGANIZATION_ORDER,
+                        TYPE_ORGANIZATION_ORDER,
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(VALUE, BOOLEAN_2, value));
+                Argument.of(PARAM_VALUE, TYPE_BOOLEAN_NON_NULL, value));
     }
 
     @Override
@@ -586,8 +566,7 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
         return cursor.getRequired(
                 "membersCanInviteCollaboratorsSetting",
                 ScalarType.enumeration(
-                        EnterpriseEnabledDisabledSettingValue::fromWire,
-                        EnterpriseEnabledDisabledSettingValue.DISABLED));
+                        EnterpriseEnabledDisabledSettingValue::of, EnterpriseEnabledDisabledSettingValue.DISABLED));
     }
 
     @Override
@@ -596,18 +575,18 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoMembersCanInviteCollaboratorsSettingOrganizationsFilter arguments,
             final Function<OrganizationSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "membersCanInviteCollaboratorsSettingOrganizations",
                 child -> selection.apply(new OrganizationSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
-                        ORGANIZATION_ORDER,
+                        TYPE_ORGANIZATION_ORDER,
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(VALUE, BOOLEAN_2, value));
+                Argument.of(PARAM_VALUE, TYPE_BOOLEAN_NON_NULL, value));
     }
 
     @Override
@@ -626,7 +605,7 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
         return cursor.getRequired(
                 "membersCanMakePurchasesSetting",
                 ScalarType.enumeration(
-                        EnterpriseMembersCanMakePurchasesSettingValue::fromWire,
+                        EnterpriseMembersCanMakePurchasesSettingValue::of,
                         EnterpriseMembersCanMakePurchasesSettingValue.DISABLED));
     }
 
@@ -635,8 +614,7 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
         return cursor.getRequired(
                 "membersCanUpdateProtectedBranchesSetting",
                 ScalarType.enumeration(
-                        EnterpriseEnabledDisabledSettingValue::fromWire,
-                        EnterpriseEnabledDisabledSettingValue.DISABLED));
+                        EnterpriseEnabledDisabledSettingValue::of, EnterpriseEnabledDisabledSettingValue.DISABLED));
     }
 
     @Override
@@ -645,18 +623,18 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoMembersCanUpdateProtectedBranchesSettingOrganizationsFilter arguments,
             final Function<OrganizationSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "membersCanUpdateProtectedBranchesSettingOrganizations",
                 child -> selection.apply(new OrganizationSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
-                        ORGANIZATION_ORDER,
+                        TYPE_ORGANIZATION_ORDER,
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(VALUE, BOOLEAN_2, value));
+                Argument.of(PARAM_VALUE, TYPE_BOOLEAN_NON_NULL, value));
     }
 
     @Override
@@ -675,8 +653,7 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
         return cursor.getRequired(
                 "membersCanViewDependencyInsightsSetting",
                 ScalarType.enumeration(
-                        EnterpriseEnabledDisabledSettingValue::fromWire,
-                        EnterpriseEnabledDisabledSettingValue.DISABLED));
+                        EnterpriseEnabledDisabledSettingValue::of, EnterpriseEnabledDisabledSettingValue.DISABLED));
     }
 
     @Override
@@ -685,18 +662,18 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoMembersCanViewDependencyInsightsSettingOrganizationsFilter arguments,
             final Function<OrganizationSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "membersCanViewDependencyInsightsSettingOrganizations",
                 child -> selection.apply(new OrganizationSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
-                        ORGANIZATION_ORDER,
+                        TYPE_ORGANIZATION_ORDER,
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(VALUE, BOOLEAN_2, value));
+                Argument.of(PARAM_VALUE, TYPE_BOOLEAN_NON_NULL, value));
     }
 
     @Override
@@ -715,7 +692,7 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
         return cursor.getRequired(
                 "notificationDeliveryRestrictionEnabledSetting",
                 ScalarType.enumeration(
-                        NotificationRestrictionSettingValue::fromWire, NotificationRestrictionSettingValue.DISABLED));
+                        NotificationRestrictionSettingValue::of, NotificationRestrictionSettingValue.DISABLED));
     }
 
     @Override
@@ -728,8 +705,7 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
         return cursor.getRequired(
                 "organizationProjectsSetting",
                 ScalarType.enumeration(
-                        EnterpriseEnabledDisabledSettingValue::fromWire,
-                        EnterpriseEnabledDisabledSettingValue.DISABLED));
+                        EnterpriseEnabledDisabledSettingValue::of, EnterpriseEnabledDisabledSettingValue.DISABLED));
     }
 
     @Override
@@ -738,18 +714,18 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoOrganizationProjectsSettingOrganizationsFilter arguments,
             final Function<OrganizationSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "organizationProjectsSettingOrganizations",
                 child -> selection.apply(new OrganizationSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
-                        ORGANIZATION_ORDER,
+                        TYPE_ORGANIZATION_ORDER,
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(VALUE, BOOLEAN_2, value));
+                Argument.of(PARAM_VALUE, TYPE_BOOLEAN_NON_NULL, value));
     }
 
     @Override
@@ -768,21 +744,21 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoOutsideCollaboratorsFilter arguments,
             final Function<UserSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "outsideCollaborators",
                 child -> selection.apply(new UserSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("hasTwoFactorEnabled", BOOLEAN, arguments.hasTwoFactorEnabled()),
-                Argument.of("login", STRING, arguments.login()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("hasTwoFactorEnabled", TYPE_BOOLEAN, arguments.hasTwoFactorEnabled()),
+                Argument.of("login", TYPE_STRING, arguments.login()),
                 Argument.of(
                         ORDER_BY,
-                        ENTERPRISE_MEMBER_ORDER,
+                        TYPE_ENTERPRISE_MEMBER_ORDER,
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(ORGANIZATION_LOGINS, STRING_2, arguments.organizationLogins()),
-                Argument.of(QUERY, STRING, arguments.query()),
+                Argument.of(ORGANIZATION_LOGINS, TYPE_STRING_NON_NULL_LIST, arguments.organizationLogins()),
+                Argument.of(QUERY, TYPE_STRING, arguments.query()),
                 Argument.of(
                         "twoFactorMethodSecurity",
                         "TwoFactorCredentialSecurityType",
@@ -803,18 +779,18 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoPendingAdminInvitationsFilter arguments,
             final Function<EnterpriseAdministratorInvitationSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "pendingAdminInvitations",
                 child -> selection.apply(new EnterpriseAdministratorInvitationSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "EnterpriseAdministratorInvitationOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(QUERY, STRING, arguments.query()),
+                Argument.of(QUERY, TYPE_STRING, arguments.query()),
                 Argument.of("role", "EnterpriseAdministratorRole", arguments.role()));
     }
 
@@ -833,18 +809,18 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoPendingCollaboratorInvitationsFilter arguments,
             final Function<RepositoryInvitationSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "pendingCollaboratorInvitations",
                 child -> selection.apply(new RepositoryInvitationSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "RepositoryInvitationOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(QUERY, STRING, arguments.query()));
+                Argument.of(QUERY, TYPE_STRING, arguments.query()));
     }
 
     @Override
@@ -862,16 +838,16 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoPendingMemberInvitationsFilter arguments,
             final Function<OrganizationInvitationSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "pendingMemberInvitations",
                 child -> selection.apply(new OrganizationInvitationSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("invitationSource", "OrganizationInvitationSource", arguments.invitationSource()),
-                Argument.of(ORGANIZATION_LOGINS, STRING_2, arguments.organizationLogins()),
-                Argument.of(QUERY, STRING, arguments.query()));
+                Argument.of(ORGANIZATION_LOGINS, TYPE_STRING_NON_NULL_LIST, arguments.organizationLogins()),
+                Argument.of(QUERY, TYPE_STRING, arguments.query()));
     }
 
     @Override
@@ -889,18 +865,18 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoPendingUnaffiliatedMemberInvitationsFilter arguments,
             final Function<EnterpriseMemberInvitationSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "pendingUnaffiliatedMemberInvitations",
                 child -> selection.apply(new EnterpriseMemberInvitationSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "EnterpriseMemberInvitationOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(QUERY, STRING, arguments.query()));
+                Argument.of(QUERY, TYPE_STRING, arguments.query()));
     }
 
     @Override
@@ -918,8 +894,7 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
         return cursor.getRequired(
                 "repositoryDeployKeySetting",
                 ScalarType.enumeration(
-                        EnterpriseEnabledDisabledSettingValue::fromWire,
-                        EnterpriseEnabledDisabledSettingValue.DISABLED));
+                        EnterpriseEnabledDisabledSettingValue::of, EnterpriseEnabledDisabledSettingValue.DISABLED));
     }
 
     @Override
@@ -928,18 +903,18 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoRepositoryDeployKeySettingOrganizationsFilter arguments,
             final Function<OrganizationSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "repositoryDeployKeySettingOrganizations",
                 child -> selection.apply(new OrganizationSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
-                        ORGANIZATION_ORDER,
+                        TYPE_ORGANIZATION_ORDER,
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(VALUE, BOOLEAN_2, value));
+                Argument.of(PARAM_VALUE, TYPE_BOOLEAN_NON_NULL, value));
     }
 
     @Override
@@ -958,8 +933,7 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
         return cursor.getRequired(
                 "repositoryProjectsSetting",
                 ScalarType.enumeration(
-                        EnterpriseEnabledDisabledSettingValue::fromWire,
-                        EnterpriseEnabledDisabledSettingValue.DISABLED));
+                        EnterpriseEnabledDisabledSettingValue::of, EnterpriseEnabledDisabledSettingValue.DISABLED));
     }
 
     @Override
@@ -968,18 +942,18 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoRepositoryProjectsSettingOrganizationsFilter arguments,
             final Function<OrganizationSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "repositoryProjectsSettingOrganizations",
                 child -> selection.apply(new OrganizationSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
-                        ORGANIZATION_ORDER,
+                        TYPE_ORGANIZATION_ORDER,
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(VALUE, BOOLEAN_2, value));
+                Argument.of(PARAM_VALUE, TYPE_BOOLEAN_NON_NULL, value));
     }
 
     @Override
@@ -1005,19 +979,19 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoSamlIdentityProviderSettingOrganizationsFilter arguments,
             final Function<OrganizationSelector, R> selection) {
-        requireNonNull(value, VALUE);
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(value, PARAM_VALUE);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "samlIdentityProviderSettingOrganizations",
                 child -> selection.apply(new OrganizationSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
-                        ORGANIZATION_ORDER,
+                        TYPE_ORGANIZATION_ORDER,
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(VALUE, "IdentityProviderConfigurationState!", value));
+                Argument.of(PARAM_VALUE, "IdentityProviderConfigurationState!", value));
     }
 
     @Override
@@ -1038,16 +1012,16 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoSupportEntitlementsFilter arguments,
             final Function<EnterpriseMemberSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "supportEntitlements",
                 child -> selection.apply(new EnterpriseMemberSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
-                        ENTERPRISE_MEMBER_ORDER,
+                        TYPE_ENTERPRISE_MEMBER_ORDER,
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()));
     }
 
@@ -1059,20 +1033,13 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
                 selection);
     }
 
-    /**
-     * @deprecated The Team Discussions feature is deprecated in favor of Organization Discussions. Follow the guide at
-     *     https://github.blog/changelog/2023-02-08-sunset-notice-team-discussions/ to find a suitable replacement.
-     *     Removal on 2024-07-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings("removal")
     public EnterpriseEnabledDisabledSettingValue teamDiscussionsSetting() {
         return cursor.getRequired(
                 "teamDiscussionsSetting",
                 ScalarType.enumeration(
-                        EnterpriseEnabledDisabledSettingValue::fromWire,
-                        EnterpriseEnabledDisabledSettingValue.DISABLED));
+                        EnterpriseEnabledDisabledSettingValue::of, EnterpriseEnabledDisabledSettingValue.DISABLED));
     }
 
     @Override
@@ -1080,15 +1047,14 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
         return cursor.getRequired(
                 "twoFactorDisallowedMethodsSetting",
                 ScalarType.enumeration(
-                        EnterpriseDisallowedMethodsSettingValue::fromWire,
-                        EnterpriseDisallowedMethodsSettingValue.INSECURE));
+                        EnterpriseDisallowedMethodsSettingValue::of, EnterpriseDisallowedMethodsSettingValue.INSECURE));
     }
 
     @Override
     public EnterpriseEnabledSettingValue twoFactorRequiredSetting() {
         return cursor.getRequired(
                 "twoFactorRequiredSetting",
-                ScalarType.enumeration(EnterpriseEnabledSettingValue::fromWire, EnterpriseEnabledSettingValue.ENABLED));
+                ScalarType.enumeration(EnterpriseEnabledSettingValue::of, EnterpriseEnabledSettingValue.ENABLED));
     }
 
     @Override
@@ -1097,18 +1063,18 @@ final class EnterpriseOwnerInfoSelectorImpl implements EnterpriseOwnerInfoSelect
             final Paging paging,
             final EnterpriseOwnerInfoTwoFactorRequiredSettingOrganizationsFilter arguments,
             final Function<OrganizationSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "twoFactorRequiredSettingOrganizations",
                 child -> selection.apply(new OrganizationSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
-                        ORGANIZATION_ORDER,
+                        TYPE_ORGANIZATION_ORDER,
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(VALUE, BOOLEAN_2, value));
+                Argument.of(PARAM_VALUE, TYPE_BOOLEAN_NON_NULL, value));
     }
 
     @Override

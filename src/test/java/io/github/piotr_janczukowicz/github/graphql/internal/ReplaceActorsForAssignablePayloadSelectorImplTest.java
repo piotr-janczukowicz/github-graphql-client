@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class ReplaceActorsForAssignablePayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"assignable\":{\"viewerCanAssign\": true}" + "," + "\"clientMutationId\":\"x\"" + "}";
@@ -26,10 +23,10 @@ class ReplaceActorsForAssignablePayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ReplaceActorsForAssignablePayloadSelectorImpl(new RecordingCursor(root)));
-        final ReplaceActorsForAssignablePayloadSelectorImpl selector =
-                new ReplaceActorsForAssignablePayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ReplaceActorsForAssignablePayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                ReplaceActorsForAssignablePayloadSelectorImpl::new,
+                ReplaceActorsForAssignablePayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

@@ -7,12 +7,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class RateLimitSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"cost\":1" + "," + "\"limit\":1" + "," + "\"nodeCount\":1" + ","
             + "\"remaining\":1" + "," + "\"resetAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"used\":1" + "}";
@@ -30,10 +27,8 @@ class RateLimitSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new RateLimitSelectorImpl(new RecordingCursor(root)));
-        final RateLimitSelectorImpl selector =
-                new RateLimitSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final RateLimitSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, RateLimitSelectorImpl::new, RateLimitSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

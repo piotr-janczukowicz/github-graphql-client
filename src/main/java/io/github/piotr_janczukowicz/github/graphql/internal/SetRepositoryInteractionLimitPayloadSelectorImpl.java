@@ -5,10 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.SetRepositoryInteractio
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code SetRepositoryInteractionLimitPayload}; used by the generated selection code
- * only.
- */
 final class SetRepositoryInteractionLimitPayloadSelectorImpl implements SetRepositoryInteractionLimitPayloadSelector {
 
     private final Cursor cursor;

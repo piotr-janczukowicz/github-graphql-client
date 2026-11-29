@@ -6,9 +6,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemFieldMiles
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code ProjectV2ItemFieldMilestoneValue}; used by the generated selection code only.
- */
 final class ProjectV2ItemFieldMilestoneValueSelectorImpl implements ProjectV2ItemFieldMilestoneValueSelector {
 
     private final Cursor cursor;

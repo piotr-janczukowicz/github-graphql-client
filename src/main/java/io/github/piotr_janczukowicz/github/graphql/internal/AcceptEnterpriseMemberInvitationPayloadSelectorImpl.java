@@ -5,10 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.EnterpriseMemberInvitat
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code AcceptEnterpriseMemberInvitationPayload}; used by the generated selection code
- * only.
- */
 final class AcceptEnterpriseMemberInvitationPayloadSelectorImpl
         implements AcceptEnterpriseMemberInvitationPayloadSelector {
 

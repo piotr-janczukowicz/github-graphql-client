@@ -7,7 +7,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ParentIssueAddedEvent}; used by the generated selection code only. */
 final class ParentIssueAddedEventSelectorImpl implements ParentIssueAddedEventSelector {
 
     private final Cursor cursor;

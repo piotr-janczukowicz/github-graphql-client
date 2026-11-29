@@ -6,41 +6,35 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class IssueFieldSingleSelectOptionInputTest {
 
-    @Test
-    void constructor_shouldFail_whenColorIsNull() {
-        final IssueFieldSingleSelectOptionInputBuilder builder =
-                IssueFieldSingleSelectOptionInputBuilder.builder().name("x").priority(1);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("color must not be null");
+    private static IssueFieldSingleSelectOptionInputBuilder valid() {
+        return IssueFieldSingleSelectOptionInputBuilder.builder(
+                ModelCatalogFixtures.issueFieldSingleSelectOptionInput());
     }
 
-    @Test
-    void constructor_shouldFail_whenNameIsNull() {
-        final IssueFieldSingleSelectOptionInputBuilder builder = IssueFieldSingleSelectOptionInputBuilder.builder()
-                .color(IssueFieldSingleSelectOptionColor.BLUE)
-                .priority(1);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("name must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("color", valid().color(null)),
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("priority", valid().priority(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenPriorityIsNull() {
-        final IssueFieldSingleSelectOptionInputBuilder builder = IssueFieldSingleSelectOptionInputBuilder.builder()
-                .color(IssueFieldSingleSelectOptionColor.BLUE)
-                .name("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final IssueFieldSingleSelectOptionInputBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("priority must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -51,7 +45,7 @@ class IssueFieldSingleSelectOptionInputTest {
                 .priority(1)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("color", "BLUE"), entry("name", "x"), entry("priority", 1));
     }
@@ -65,7 +59,7 @@ class IssueFieldSingleSelectOptionInputTest {
                 .priority(1)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

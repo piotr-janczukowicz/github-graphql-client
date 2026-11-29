@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.VerifiableDomainOwnerSe
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code DeleteVerifiableDomainPayload}; used by the generated selection code only. */
 final class DeleteVerifiableDomainPayloadSelectorImpl implements DeleteVerifiableDomainPayloadSelector {
 
     private final Cursor cursor;

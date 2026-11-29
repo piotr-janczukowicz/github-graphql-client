@@ -3,9 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2MultiSelectFieldOptionSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2SingleSelectFieldOptionColor;
 
-/**
- * Reads and records the fields of {@code ProjectV2MultiSelectFieldOption}; used by the generated selection code only.
- */
 final class ProjectV2MultiSelectFieldOptionSelectorImpl implements ProjectV2MultiSelectFieldOptionSelector {
 
     private final Cursor cursor;
@@ -19,7 +16,7 @@ final class ProjectV2MultiSelectFieldOptionSelectorImpl implements ProjectV2Mult
         return cursor.getRequired(
                 "color",
                 ScalarType.enumeration(
-                        ProjectV2SingleSelectFieldOptionColor::fromWire, ProjectV2SingleSelectFieldOptionColor.BLUE));
+                        ProjectV2SingleSelectFieldOptionColor::of, ProjectV2SingleSelectFieldOptionColor.BLUE));
     }
 
     @Override

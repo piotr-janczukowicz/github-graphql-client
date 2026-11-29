@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.SponsorSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Sponsor}; used by the generated selection code only. */
 final class SponsorSelectorImpl implements SponsorSelector {
 
     private final Cursor cursor;

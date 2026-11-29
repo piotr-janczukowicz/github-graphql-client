@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RefUpdateRuleSelector;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code RefUpdateRule}; used by the generated selection code only. */
 final class RefUpdateRuleSelectorImpl implements RefUpdateRuleSelector {
 
     private final Cursor cursor;

@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.RequiredDeploymentsParametersSelector;
 import java.util.List;
 
-/** Reads and records the fields of {@code RequiredDeploymentsParameters}; used by the generated selection code only. */
 final class RequiredDeploymentsParametersSelectorImpl implements RequiredDeploymentsParametersSelector {
 
     private final Cursor cursor;

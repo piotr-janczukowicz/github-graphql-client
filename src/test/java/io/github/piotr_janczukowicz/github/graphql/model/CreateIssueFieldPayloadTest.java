@@ -7,43 +7,34 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class CreateIssueFieldPayloadTest {
 
-    private static final String NAME = "name";
-
-    @Test
-    void constructor_shouldFail_whenDataTypeIsNull() {
-        final CreateIssueFieldPayloadBuilder builder =
-                CreateIssueFieldPayloadBuilder.builder().name("x").ownerId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("dataType must not be null");
+    private static CreateIssueFieldPayloadBuilder valid() {
+        return CreateIssueFieldPayloadBuilder.builder(ModelCatalogFixtures.createIssueFieldPayload());
     }
 
-    @Test
-    void constructor_shouldFail_whenNameIsNull() {
-        final CreateIssueFieldPayloadBuilder builder = CreateIssueFieldPayloadBuilder.builder()
-                .dataType(IssueFieldDataType.DATE)
-                .ownerId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("name must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("dataType", valid().dataType(null)),
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("ownerId", valid().ownerId(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenOwnerIdIsNull() {
-        final CreateIssueFieldPayloadBuilder builder = CreateIssueFieldPayloadBuilder.builder()
-                .dataType(IssueFieldDataType.DATE)
-                .name("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final CreateIssueFieldPayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("ownerId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -54,9 +45,9 @@ class CreateIssueFieldPayloadTest {
                 .ownerId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
-        assertThat(variable).containsExactly(entry("dataType", "DATE"), entry(NAME, "x"), entry("ownerId", "x"));
+        assertThat(variable).containsExactly(entry("dataType", "DATE"), entry("name", "x"), entry("ownerId", "x"));
     }
 
     @Test
@@ -75,17 +66,18 @@ class CreateIssueFieldPayloadTest {
                 .visibility(IssueFieldVisibility.ALL)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
                         entry("clientMutationId", "x"),
                         entry("dataType", "DATE"),
                         entry("description", "x"),
-                        entry(NAME, "x"),
+                        entry("name", "x"),
                         entry(
                                 "options",
-                                List.of(Map.ofEntries(entry("color", "BLUE"), entry(NAME, "x"), entry("priority", 1)))),
+                                List.of(Map.ofEntries(
+                                        entry("color", "BLUE"), entry("name", "x"), entry("priority", 1)))),
                         entry("ownerId", "x"),
                         entry("visibility", "ALL"));
     }

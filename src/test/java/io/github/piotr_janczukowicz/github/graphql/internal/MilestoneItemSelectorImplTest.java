@@ -8,12 +8,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class MilestoneItemSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"activeLockReason\":\"OFF_TOPIC\"" + "," + "\"__typename\":\"Issue\"" + "}";
@@ -26,10 +23,8 @@ class MilestoneItemSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new MilestoneItemSelectorImpl(new RecordingCursor(root)));
-        final MilestoneItemSelectorImpl selector =
-                new MilestoneItemSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final MilestoneItemSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, MilestoneItemSelectorImpl::new, MilestoneItemSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

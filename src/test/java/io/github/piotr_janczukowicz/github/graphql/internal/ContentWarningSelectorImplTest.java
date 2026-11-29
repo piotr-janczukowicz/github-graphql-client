@@ -6,12 +6,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class ContentWarningSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"category\":\"x\"" + "," + "\"customSubCategory\":\"x\"" + "," + "\"subCategory\":\"x\"" + ","
@@ -30,10 +27,8 @@ class ContentWarningSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ContentWarningSelectorImpl(new RecordingCursor(root)));
-        final ContentWarningSelectorImpl selector =
-                new ContentWarningSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ContentWarningSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, ContentWarningSelectorImpl::new, ContentWarningSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

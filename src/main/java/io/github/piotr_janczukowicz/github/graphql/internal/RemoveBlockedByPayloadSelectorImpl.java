@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RemoveBlockedByPayloadS
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code RemoveBlockedByPayload}; used by the generated selection code only. */
 final class RemoveBlockedByPayloadSelectorImpl implements RemoveBlockedByPayloadSelector {
 
     private final Cursor cursor;

@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ActorSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.SuggestedReviewerActorSelector;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code SuggestedReviewerActor}; used by the generated selection code only. */
 final class SuggestedReviewerActorSelectorImpl implements SuggestedReviewerActorSelector {
 
     private final Cursor cursor;

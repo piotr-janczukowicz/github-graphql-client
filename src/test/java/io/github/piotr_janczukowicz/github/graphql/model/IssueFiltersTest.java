@@ -7,6 +7,7 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
@@ -16,7 +17,7 @@ class IssueFiltersTest {
     void toVariable_shouldContainOnlyTheRequiredFields_whenNothingElseIsSet() {
         final IssueFilters input = IssueFiltersBuilder.builder().build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).isEmpty();
     }
@@ -37,7 +38,7 @@ class IssueFiltersTest {
                 .viewerSubscribed(true)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

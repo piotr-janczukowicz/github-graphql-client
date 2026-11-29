@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class OrganizationAuditEntrySelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"enterpriseResourcePath\":\"x\"" + ","
             + "\"__typename\":\"MembersCanDeleteReposClearAuditEntry\"" + "}";
@@ -27,10 +24,10 @@ class OrganizationAuditEntrySelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new OrganizationAuditEntrySelectorImpl(new RecordingCursor(root)));
-        final OrganizationAuditEntrySelectorImpl selector =
-                new OrganizationAuditEntrySelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final OrganizationAuditEntrySelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                OrganizationAuditEntrySelectorImpl::new,
+                OrganizationAuditEntrySelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

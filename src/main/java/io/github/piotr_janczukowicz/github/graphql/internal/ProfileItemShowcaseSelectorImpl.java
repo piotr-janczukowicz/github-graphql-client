@@ -8,7 +8,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.PinnableItemSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProfileItemShowcaseSelector;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code ProfileItemShowcase}; used by the generated selection code only. */
 final class ProfileItemShowcaseSelectorImpl implements ProfileItemShowcaseSelector {
 
     private final Cursor cursor;

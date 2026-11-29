@@ -18,10 +18,9 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Milestone}; used by the generated selection code only. */
 final class MilestoneSelectorImpl implements MilestoneSelector {
 
-    private static final String STRING = "String";
+    private static final String TYPE_STRING = "String";
 
     private final Cursor cursor;
 
@@ -83,7 +82,7 @@ final class MilestoneSelectorImpl implements MilestoneSelector {
                 "issues",
                 child -> selection.apply(new IssueSelectorImpl(child)),
                 Argument.of("first", "Int!", paging.first()),
-                Argument.of("after", STRING, paging.after()),
+                Argument.of("after", TYPE_STRING, paging.after()),
                 Argument.of(
                         "filterBy",
                         "IssueFilters",
@@ -129,9 +128,9 @@ final class MilestoneSelectorImpl implements MilestoneSelector {
                 "pullRequests",
                 child -> selection.apply(new PullRequestSelectorImpl(child)),
                 Argument.of("first", "Int!", paging.first()),
-                Argument.of("after", STRING, paging.after()),
-                Argument.of("baseRefName", STRING, arguments.baseRefName()),
-                Argument.of("headRefName", STRING, arguments.headRefName()),
+                Argument.of("after", TYPE_STRING, paging.after()),
+                Argument.of("baseRefName", TYPE_STRING, arguments.baseRefName()),
+                Argument.of("headRefName", TYPE_STRING, arguments.headRefName()),
                 Argument.of("labels", "[String!]", arguments.labels()),
                 Argument.of(
                         "orderBy",
@@ -157,7 +156,7 @@ final class MilestoneSelectorImpl implements MilestoneSelector {
 
     @Override
     public MilestoneState state() {
-        return cursor.getRequired("state", ScalarType.enumeration(MilestoneState::fromWire, MilestoneState.CLOSED));
+        return cursor.getRequired("state", ScalarType.enumeration(MilestoneState::of, MilestoneState.CLOSED));
     }
 
     @Override

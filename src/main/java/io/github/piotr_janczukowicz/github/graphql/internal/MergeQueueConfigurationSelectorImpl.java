@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.MergeQueueMergingStrate
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestMergeMethod;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code MergeQueueConfiguration}; used by the generated selection code only. */
 final class MergeQueueConfigurationSelectorImpl implements MergeQueueConfigurationSelector {
 
     private final Cursor cursor;
@@ -32,14 +31,14 @@ final class MergeQueueConfigurationSelectorImpl implements MergeQueueConfigurati
     @Override
     public @Nullable PullRequestMergeMethod mergeMethod() {
         return cursor.get(
-                "mergeMethod", ScalarType.enumeration(PullRequestMergeMethod::fromWire, PullRequestMergeMethod.MERGE));
+                "mergeMethod", ScalarType.enumeration(PullRequestMergeMethod::of, PullRequestMergeMethod.MERGE));
     }
 
     @Override
     public @Nullable MergeQueueMergingStrategy mergingStrategy() {
         return cursor.get(
                 "mergingStrategy",
-                ScalarType.enumeration(MergeQueueMergingStrategy::fromWire, MergeQueueMergingStrategy.ALLGREEN));
+                ScalarType.enumeration(MergeQueueMergingStrategy::of, MergeQueueMergingStrategy.ALLGREEN));
     }
 
     @Override

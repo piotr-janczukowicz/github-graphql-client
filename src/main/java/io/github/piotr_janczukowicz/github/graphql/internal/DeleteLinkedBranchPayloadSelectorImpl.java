@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.IssueSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code DeleteLinkedBranchPayload}; used by the generated selection code only. */
 final class DeleteLinkedBranchPayloadSelectorImpl implements DeleteLinkedBranchPayloadSelector {
 
     private final Cursor cursor;

@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.DeploymentReviewerSelec
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code DeploymentReviewer}; used by the generated selection code only. */
 final class DeploymentReviewerSelectorImpl implements DeploymentReviewerSelector {
 
     private final Cursor cursor;

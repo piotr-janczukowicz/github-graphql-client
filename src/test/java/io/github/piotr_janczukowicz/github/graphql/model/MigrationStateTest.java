@@ -4,29 +4,25 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import io.github.piotr_janczukowicz.testsupport.enums.AbstractOpenStringEnumTest;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
-class MigrationStateTest {
+class MigrationStateTest extends AbstractOpenStringEnumTest<MigrationState> {
 
-    @Test
-    void fromWire_shouldReturnTheConstant_whenTheValueIsKnown() {
-        final MigrationState migrationState = MigrationState.fromWire("FAILED");
-
-        assertThat(migrationState).isEqualTo(MigrationState.FAILED);
+    MigrationStateTest() {
+        super(
+                MigrationState.class,
+                MigrationState::of,
+                MigrationState::value,
+                "unknown-value",
+                MigrationState.UNRECOGNIZED);
     }
 
     @Test
-    void fromWire_shouldReturnUnrecognized_whenTheValueIsUnknown() {
-        final MigrationState migrationState = MigrationState.fromWire("NOT_A_VALUE");
+    void value_shouldRefuse_whenTheConstantIsUnrecognized() {
+        final Throwable thrown = catchThrowable(MigrationState.UNRECOGNIZED::value);
 
-        assertThat(migrationState).isEqualTo(MigrationState.UNRECOGNIZED);
-    }
-
-    @Test
-    void fromWire_shouldFail_whenTheValueIsNull() {
-        final Throwable thrown = catchThrowable(() -> MigrationState.fromWire(null));
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("value must not be null");
+        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessage("UNRECOGNIZED cannot be sent");
     }
 }

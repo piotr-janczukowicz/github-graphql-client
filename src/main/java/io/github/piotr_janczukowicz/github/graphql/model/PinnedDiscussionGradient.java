@@ -1,32 +1,36 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/**
- * The GraphQL enum {@code PinnedDiscussionGradient}. {@link #UNRECOGNIZED} stands for a value GitHub added after this
- * version.
- */
 public enum PinnedDiscussionGradient {
-    BLUE_MINT,
-    BLUE_PURPLE,
-    PINK_BLUE,
-    PURPLE_CORAL,
-    RED_ORANGE,
-    UNRECOGNIZED;
+    BLUE_MINT("BLUE_MINT"),
+    BLUE_PURPLE("BLUE_PURPLE"),
+    PINK_BLUE("PINK_BLUE"),
+    PURPLE_CORAL("PURPLE_CORAL"),
+    RED_ORANGE("RED_ORANGE"),
+    UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<PinnedDiscussionGradient> WIRE_INDEX =
-            EnumUtils.index(PinnedDiscussionGradient.class, PinnedDiscussionGradient::name);
+    private static final EnumUtils.ValueIndex<PinnedDiscussionGradient> VALUE_INDEX =
+            EnumUtils.index(PinnedDiscussionGradient.class, PinnedDiscussionGradient::value);
+
+    private final String value;
+
+    PinnedDiscussionGradient(final String value) {
+        this.value = value;
+    }
+
+    public String value() {
+        return value;
+    }
 
     /**
-     * Returns the constant for a value GitHub sent.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value the GraphQL value name
-     * @return the constant, or {@link #UNRECOGNIZED} when this version does not know the value
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
+     * @throws NullPointerException if {@code value} is {@code null}
      */
-    public static PinnedDiscussionGradient fromWire(final String value) {
-        requireNonNull(value, "value");
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static PinnedDiscussionGradient of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

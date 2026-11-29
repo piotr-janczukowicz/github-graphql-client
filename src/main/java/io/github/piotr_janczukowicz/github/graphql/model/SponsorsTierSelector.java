@@ -4,7 +4,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code SponsorsTier}. */
 public interface SponsorsTierSelector {
 
     <R> @Nullable R adminInfo(Function<SponsorsTierAdminInfoSelector, R> selection);

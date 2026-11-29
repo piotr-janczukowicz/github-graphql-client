@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.PushAllowanceActorSelec
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code PushAllowanceActor}; used by the generated selection code only. */
 final class PushAllowanceActorSelectorImpl implements PushAllowanceActorSelector {
 
     private final Cursor cursor;

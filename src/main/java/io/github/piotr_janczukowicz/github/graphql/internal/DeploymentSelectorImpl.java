@@ -15,7 +15,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Deployment}; used by the generated selection code only. */
 final class DeploymentSelectorImpl implements DeploymentSelector {
 
     private final Cursor cursor;
@@ -96,7 +95,7 @@ final class DeploymentSelectorImpl implements DeploymentSelector {
 
     @Override
     public @Nullable DeploymentState state() {
-        return cursor.get("state", ScalarType.enumeration(DeploymentState::fromWire, DeploymentState.ABANDONED));
+        return cursor.get("state", ScalarType.enumeration(DeploymentState::of, DeploymentState.ABANDONED));
     }
 
     @Override

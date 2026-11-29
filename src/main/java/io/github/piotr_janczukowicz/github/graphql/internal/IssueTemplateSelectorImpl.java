@@ -13,7 +13,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UserSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code IssueTemplate}; used by the generated selection code only. */
 final class IssueTemplateSelectorImpl implements IssueTemplateSelector {
 
     private final Cursor cursor;

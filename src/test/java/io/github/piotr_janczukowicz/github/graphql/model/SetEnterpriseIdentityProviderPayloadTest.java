@@ -6,79 +6,37 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class SetEnterpriseIdentityProviderPayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenDigestMethodIsNull() {
-        final SetEnterpriseIdentityProviderPayloadBuilder builder =
-                SetEnterpriseIdentityProviderPayloadBuilder.builder()
-                        .enterpriseId("x")
-                        .idpCertificate("x")
-                        .signatureMethod(SamlSignatureAlgorithm.RSA_SHA1)
-                        .ssoUrl("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("digestMethod must not be null");
+    private static SetEnterpriseIdentityProviderPayloadBuilder valid() {
+        return SetEnterpriseIdentityProviderPayloadBuilder.builder(
+                ModelCatalogFixtures.setEnterpriseIdentityProviderPayload());
     }
 
-    @Test
-    void constructor_shouldFail_whenEnterpriseIdIsNull() {
-        final SetEnterpriseIdentityProviderPayloadBuilder builder =
-                SetEnterpriseIdentityProviderPayloadBuilder.builder()
-                        .digestMethod(SamlDigestAlgorithm.SHA1)
-                        .idpCertificate("x")
-                        .signatureMethod(SamlSignatureAlgorithm.RSA_SHA1)
-                        .ssoUrl("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("enterpriseId must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("digestMethod", valid().digestMethod(null)),
+                Arguments.of("enterpriseId", valid().enterpriseId(null)),
+                Arguments.of("idpCertificate", valid().idpCertificate(null)),
+                Arguments.of("signatureMethod", valid().signatureMethod(null)),
+                Arguments.of("ssoUrl", valid().ssoUrl(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenIdpCertificateIsNull() {
-        final SetEnterpriseIdentityProviderPayloadBuilder builder =
-                SetEnterpriseIdentityProviderPayloadBuilder.builder()
-                        .digestMethod(SamlDigestAlgorithm.SHA1)
-                        .enterpriseId("x")
-                        .signatureMethod(SamlSignatureAlgorithm.RSA_SHA1)
-                        .ssoUrl("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final SetEnterpriseIdentityProviderPayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("idpCertificate must not be null");
-    }
-
-    @Test
-    void constructor_shouldFail_whenSignatureMethodIsNull() {
-        final SetEnterpriseIdentityProviderPayloadBuilder builder =
-                SetEnterpriseIdentityProviderPayloadBuilder.builder()
-                        .digestMethod(SamlDigestAlgorithm.SHA1)
-                        .enterpriseId("x")
-                        .idpCertificate("x")
-                        .ssoUrl("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("signatureMethod must not be null");
-    }
-
-    @Test
-    void constructor_shouldFail_whenSsoUrlIsNull() {
-        final SetEnterpriseIdentityProviderPayloadBuilder builder =
-                SetEnterpriseIdentityProviderPayloadBuilder.builder()
-                        .digestMethod(SamlDigestAlgorithm.SHA1)
-                        .enterpriseId("x")
-                        .idpCertificate("x")
-                        .signatureMethod(SamlSignatureAlgorithm.RSA_SHA1);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("ssoUrl must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -91,7 +49,7 @@ class SetEnterpriseIdentityProviderPayloadTest {
                 .ssoUrl("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -114,7 +72,7 @@ class SetEnterpriseIdentityProviderPayloadTest {
                 .ssoUrl("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

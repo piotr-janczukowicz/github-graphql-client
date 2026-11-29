@@ -6,7 +6,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code ReactionGroup}. */
 public interface ReactionGroupSelector {
 
     ReactionContent content();
@@ -17,11 +16,8 @@ public interface ReactionGroupSelector {
 
     <R> R subject(Function<ReactableSelector, R> selection);
 
-    /**
-     * @deprecated Reactors can now be mannequins, bots, and organizations. Use the `reactors` field instead. Removal on
-     *     2021-10-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> Page<R> users(Paging paging, Function<UserSelector, R> selection);
 
     boolean viewerHasReacted();

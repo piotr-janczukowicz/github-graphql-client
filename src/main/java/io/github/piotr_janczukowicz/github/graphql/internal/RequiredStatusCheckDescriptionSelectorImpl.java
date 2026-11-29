@@ -5,9 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RequiredStatusCheckDesc
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code RequiredStatusCheckDescription}; used by the generated selection code only.
- */
 final class RequiredStatusCheckDescriptionSelectorImpl implements RequiredStatusCheckDescriptionSelector {
 
     private final Cursor cursor;

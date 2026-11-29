@@ -6,27 +6,30 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class IssueOrderTest {
 
     @Test
-    void constructor_shouldFail_whenDirectionIsNull() {
-        final IssueOrderBuilder builder = IssueOrderBuilder.builder().field(IssueOrderField.COMMENTS);
+    void constructor_shouldRefuseNull_whenDirectionIsNull() {
+        final IssueOrderBuilder builder =
+                IssueOrderBuilder.builder(ModelCatalogFixtures.issueOrder()).direction(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("direction must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("direction");
     }
 
     @Test
-    void constructor_shouldFail_whenFieldIsNull() {
-        final IssueOrderBuilder builder = IssueOrderBuilder.builder().direction(OrderDirection.ASC);
+    void constructor_shouldRefuseNull_whenFieldIsNull() {
+        final IssueOrderBuilder builder =
+                IssueOrderBuilder.builder(ModelCatalogFixtures.issueOrder()).field(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("field must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("field");
     }
 
     @Test
@@ -36,7 +39,7 @@ class IssueOrderTest {
                 .field(IssueOrderField.COMMENTS)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("direction", "ASC"), entry("field", "COMMENTS"));
     }

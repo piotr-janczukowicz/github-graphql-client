@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.model;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code BypassForcePushAllowance}. */
 public interface BypassForcePushAllowanceSelector {
 
     <R> @Nullable R actor(Function<BranchActorAllowanceActorSelector, R> selection);

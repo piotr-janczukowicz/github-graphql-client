@@ -7,12 +7,9 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class ContributionCalendarMonthSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"firstDay\":\"2024-05-01\"" + "," + "\"name\":\"x\"" + ","
             + "\"totalWeeks\":1" + "," + "\"year\":1" + "}";
@@ -28,10 +25,10 @@ class ContributionCalendarMonthSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ContributionCalendarMonthSelectorImpl(new RecordingCursor(root)));
-        final ContributionCalendarMonthSelectorImpl selector =
-                new ContributionCalendarMonthSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ContributionCalendarMonthSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                ContributionCalendarMonthSelectorImpl::new,
+                ContributionCalendarMonthSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

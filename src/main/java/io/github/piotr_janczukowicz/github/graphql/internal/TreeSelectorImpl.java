@@ -6,7 +6,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.TreeSelector;
 import java.util.List;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code Tree}; used by the generated selection code only. */
 final class TreeSelectorImpl implements TreeSelector {
 
     private final Cursor cursor;

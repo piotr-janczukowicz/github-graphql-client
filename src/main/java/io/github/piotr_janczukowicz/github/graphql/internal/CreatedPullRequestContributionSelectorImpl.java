@@ -6,9 +6,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UserSelector;
 import java.time.Instant;
 import java.util.function.Function;
 
-/**
- * Reads and records the fields of {@code CreatedPullRequestContribution}; used by the generated selection code only.
- */
 final class CreatedPullRequestContributionSelectorImpl implements CreatedPullRequestContributionSelector {
 
     private final Cursor cursor;

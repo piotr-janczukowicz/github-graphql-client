@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class ProjectV2ItemContentSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"body\":\"x\"" + "," + "\"__typename\":\"DraftIssue\"" + "}";
 
@@ -24,10 +21,10 @@ class ProjectV2ItemContentSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ProjectV2ItemContentSelectorImpl(new RecordingCursor(root)));
-        final ProjectV2ItemContentSelectorImpl selector =
-                new ProjectV2ItemContentSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ProjectV2ItemContentSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                ProjectV2ItemContentSelectorImpl::new,
+                ProjectV2ItemContentSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

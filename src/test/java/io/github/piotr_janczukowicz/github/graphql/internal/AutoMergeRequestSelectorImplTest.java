@@ -11,12 +11,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class AutoMergeRequestSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"authorEmail\":\"x\"" + "," + "\"commitBody\":\"x\"" + "," + "\"commitHeadline\":\"x\"" + ","
@@ -37,10 +34,8 @@ class AutoMergeRequestSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new AutoMergeRequestSelectorImpl(new RecordingCursor(root)));
-        final AutoMergeRequestSelectorImpl selector =
-                new AutoMergeRequestSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final AutoMergeRequestSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, AutoMergeRequestSelectorImpl::new, AutoMergeRequestSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

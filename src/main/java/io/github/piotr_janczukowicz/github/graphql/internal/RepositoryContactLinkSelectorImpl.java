@@ -2,7 +2,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 
 import io.github.piotr_janczukowicz.github.graphql.model.RepositoryContactLinkSelector;
 
-/** Reads and records the fields of {@code RepositoryContactLink}; used by the generated selection code only. */
 final class RepositoryContactLinkSelectorImpl implements RepositoryContactLinkSelector {
 
     private final Cursor cursor;

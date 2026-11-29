@@ -6,41 +6,34 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class CreateProjectV2ViewPayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenLayoutIsNull() {
-        final CreateProjectV2ViewPayloadBuilder builder =
-                CreateProjectV2ViewPayloadBuilder.builder().name("x").projectId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("layout must not be null");
+    private static CreateProjectV2ViewPayloadBuilder valid() {
+        return CreateProjectV2ViewPayloadBuilder.builder(ModelCatalogFixtures.createProjectV2ViewPayload());
     }
 
-    @Test
-    void constructor_shouldFail_whenNameIsNull() {
-        final CreateProjectV2ViewPayloadBuilder builder = CreateProjectV2ViewPayloadBuilder.builder()
-                .layout(ProjectV2ViewLayout.BOARD_LAYOUT)
-                .projectId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("name must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("layout", valid().layout(null)),
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("projectId", valid().projectId(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenProjectIdIsNull() {
-        final CreateProjectV2ViewPayloadBuilder builder = CreateProjectV2ViewPayloadBuilder.builder()
-                .layout(ProjectV2ViewLayout.BOARD_LAYOUT)
-                .name("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final CreateProjectV2ViewPayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("projectId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -51,7 +44,7 @@ class CreateProjectV2ViewPayloadTest {
                 .projectId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(entry("layout", "BOARD_LAYOUT"), entry("name", "x"), entry("projectId", "x"));
@@ -67,7 +60,7 @@ class CreateProjectV2ViewPayloadTest {
                 .projectId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

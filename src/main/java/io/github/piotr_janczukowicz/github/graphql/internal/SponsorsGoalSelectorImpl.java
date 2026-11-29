@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.SponsorsGoalKind;
 import io.github.piotr_janczukowicz.github.graphql.model.SponsorsGoalSelector;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code SponsorsGoal}; used by the generated selection code only. */
 final class SponsorsGoalSelectorImpl implements SponsorsGoalSelector {
 
     private final Cursor cursor;
@@ -21,8 +20,7 @@ final class SponsorsGoalSelectorImpl implements SponsorsGoalSelector {
     @Override
     public SponsorsGoalKind kind() {
         return cursor.getRequired(
-                "kind",
-                ScalarType.enumeration(SponsorsGoalKind::fromWire, SponsorsGoalKind.MONTHLY_SPONSORSHIP_AMOUNT));
+                "kind", ScalarType.enumeration(SponsorsGoalKind::of, SponsorsGoalKind.MONTHLY_SPONSORSHIP_AMOUNT));
     }
 
     @Override

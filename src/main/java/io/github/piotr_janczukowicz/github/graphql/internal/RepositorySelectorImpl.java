@@ -132,40 +132,23 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Repository}; used by the generated selection code only. */
 final class RepositorySelectorImpl implements RepositorySelector {
 
-    private static final String PAGING = "paging";
-
-    private static final String ARGUMENTS = "arguments";
-
+    private static final String TYPE_INT_NON_NULL = "Int!";
+    private static final String TYPE_STRING = "String";
+    private static final String TYPE_BOOLEAN = "Boolean";
+    private static final String TYPE_STRING_NON_NULL_LIST = "[String!]";
+    private static final String TYPE_STRING_NON_NULL = "String!";
+    private static final String PARAM_PAGING = "paging";
+    private static final String PARAM_ARGUMENTS = "arguments";
     private static final String FIRST = "first";
-
-    private static final String INT = "Int!";
-
     private static final String AFTER = "after";
-
-    private static final String STRING = "String";
-
     private static final String QUERY = "query";
-
-    private static final String BOOLEAN = "Boolean";
-
-    private static final String STRING_2 = "[String!]";
-
     private static final String ORDER_BY = "orderBy";
-
-    private static final String NUMBER = "number";
-
-    private static final String STRING_3 = "String!";
-
+    private static final String PARAM_NUMBER = "number";
     private static final String STATES = "states";
-
-    private static final String NAME = "name";
-
-    private static final String LABELS = "labels";
-
-    private static final String REMOVAL = "removal";
+    private static final String PARAM_NAME = "name";
+    private static final String PARAM_LABELS = "labels";
 
     private final Cursor cursor;
 
@@ -188,14 +171,14 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final Paging paging,
             final RepositoryAssignableUsersFilter arguments,
             final Function<UserSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "assignableUsers",
                 child -> selection.apply(new UserSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of(QUERY, STRING, arguments.query()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of(QUERY, TYPE_STRING, arguments.query()));
     }
 
     @Override
@@ -212,12 +195,12 @@ final class RepositorySelectorImpl implements RepositorySelector {
     @Override
     public <R> Page<R> branchProtectionRules(
             final Paging paging, final Function<BranchProtectionRuleSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "branchProtectionRules",
                 child -> selection.apply(new BranchProtectionRuleSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -228,11 +211,11 @@ final class RepositorySelectorImpl implements RepositorySelector {
     @Override
     public <R> @Nullable R codeowners(
             final RepositoryCodeownersFilter arguments, final Function<RepositoryCodeownersSelector, R> selection) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.object(
                 "codeowners",
                 child -> selection.apply(new RepositoryCodeownersSelectorImpl(child)),
-                Argument.of("refName", STRING, arguments.refName()));
+                Argument.of("refName", TYPE_STRING, arguments.refName()));
     }
 
     @Override
@@ -245,16 +228,16 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final Paging paging,
             final RepositoryCollaboratorsFilter arguments,
             final Function<UserSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "collaborators",
                 child -> selection.apply(new UserSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("affiliation", "CollaboratorAffiliation", arguments.affiliation()),
-                Argument.of("login", STRING, arguments.login()),
-                Argument.of(QUERY, STRING, arguments.query()));
+                Argument.of("login", TYPE_STRING, arguments.login()),
+                Argument.of(QUERY, TYPE_STRING, arguments.query()));
     }
 
     @Override
@@ -265,12 +248,12 @@ final class RepositorySelectorImpl implements RepositorySelector {
 
     @Override
     public <R> Page<R> commitComments(final Paging paging, final Function<CommitCommentSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "commitComments",
                 child -> selection.apply(new CommitCommentSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -309,16 +292,16 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final Paging paging,
             final RepositoryDependencyGraphManifestsFilter arguments,
             final Function<DependencyGraphManifestSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "dependencyGraphManifests",
                 child -> selection.apply(new DependencyGraphManifestSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("dependenciesAfter", STRING, arguments.dependenciesAfter()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("dependenciesAfter", TYPE_STRING, arguments.dependenciesAfter()),
                 Argument.of("dependenciesFirst", "Int", arguments.dependenciesFirst()),
-                Argument.of("withDependencies", BOOLEAN, arguments.withDependencies()));
+                Argument.of("withDependencies", TYPE_BOOLEAN, arguments.withDependencies()));
     }
 
     @Override
@@ -332,12 +315,12 @@ final class RepositorySelectorImpl implements RepositorySelector {
 
     @Override
     public <R> Page<R> deployKeys(final Paging paging, final Function<DeployKeySelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "deployKeys",
                 child -> selection.apply(new DeployKeySelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -345,14 +328,14 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final Paging paging,
             final RepositoryDeploymentsFilter arguments,
             final Function<DeploymentSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "deployments",
                 child -> selection.apply(new DeploymentSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("environments", STRING_2, arguments.environments()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("environments", TYPE_STRING_NON_NULL_LIST, arguments.environments()),
                 Argument.of(
                         ORDER_BY,
                         "DeploymentOrder",
@@ -379,7 +362,7 @@ final class RepositorySelectorImpl implements RepositorySelector {
         return cursor.object(
                 "discussion",
                 child -> selection.apply(new DiscussionSelectorImpl(child)),
-                Argument.of(NUMBER, INT, number));
+                Argument.of(PARAM_NUMBER, TYPE_INT_NON_NULL, number));
     }
 
     @Override
@@ -387,14 +370,14 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final Paging paging,
             final RepositoryDiscussionCategoriesFilter arguments,
             final Function<DiscussionCategorySelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "discussionCategories",
                 child -> selection.apply(new DiscussionCategorySelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("filterByAssignable", BOOLEAN, arguments.filterByAssignable()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("filterByAssignable", TYPE_BOOLEAN, arguments.filterByAssignable()));
     }
 
     @Override
@@ -411,7 +394,7 @@ final class RepositorySelectorImpl implements RepositorySelector {
         return cursor.object(
                 "discussionCategory",
                 child -> selection.apply(new DiscussionCategorySelectorImpl(child)),
-                Argument.of("slug", STRING_3, slug));
+                Argument.of("slug", TYPE_STRING_NON_NULL, slug));
     }
 
     @Override
@@ -419,14 +402,14 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final Paging paging,
             final RepositoryDiscussionsFilter arguments,
             final Function<DiscussionSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "discussions",
                 child -> selection.apply(new DiscussionSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("answered", BOOLEAN, arguments.answered()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("answered", TYPE_BOOLEAN, arguments.answered()),
                 Argument.of("categoryId", "ID", arguments.categoryId()),
                 Argument.of(
                         ORDER_BY,
@@ -447,11 +430,11 @@ final class RepositorySelectorImpl implements RepositorySelector {
 
     @Override
     public <R> @Nullable R environment(final String name, final Function<EnvironmentSelector, R> selection) {
-        requireNonNull(name, NAME);
+        requireNonNull(name, PARAM_NAME);
         return cursor.object(
                 "environment",
                 child -> selection.apply(new EnvironmentSelectorImpl(child)),
-                Argument.of(NAME, STRING_3, name));
+                Argument.of(PARAM_NAME, TYPE_STRING_NON_NULL, name));
     }
 
     @Override
@@ -459,14 +442,14 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final Paging paging,
             final RepositoryEnvironmentsFilter arguments,
             final Function<EnvironmentSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "environments",
                 child -> selection.apply(new EnvironmentSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("names", STRING_2, arguments.names()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("names", TYPE_STRING_NON_NULL_LIST, arguments.names()),
                 Argument.of(
                         ORDER_BY,
                         "Environments",
@@ -498,16 +481,16 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final Paging paging,
             final RepositoryForksFilter arguments,
             final Function<RepositorySelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "forks",
                 child -> selection.apply(new RepositorySelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("affiliations", "[RepositoryAffiliation]", arguments.affiliations()),
-                Argument.of("hasIssuesEnabled", BOOLEAN, arguments.hasIssuesEnabled()),
-                Argument.of("isLocked", BOOLEAN, arguments.isLocked()),
+                Argument.of("hasIssuesEnabled", TYPE_BOOLEAN, arguments.hasIssuesEnabled()),
+                Argument.of("isLocked", TYPE_BOOLEAN, arguments.isLocked()),
                 Argument.of(
                         ORDER_BY,
                         "RepositoryOrder",
@@ -646,13 +629,15 @@ final class RepositorySelectorImpl implements RepositorySelector {
     @Override
     public <R> @Nullable R issue(final int number, final Function<IssueSelector, R> selection) {
         return cursor.object(
-                "issue", child -> selection.apply(new IssueSelectorImpl(child)), Argument.of(NUMBER, INT, number));
+                "issue",
+                child -> selection.apply(new IssueSelectorImpl(child)),
+                Argument.of(PARAM_NUMBER, TYPE_INT_NON_NULL, number));
     }
 
     @Override
     public @Nullable IssueCreationPolicy issueCreationPolicy() {
         return cursor.get(
-                "issueCreationPolicy", ScalarType.enumeration(IssueCreationPolicy::fromWire, IssueCreationPolicy.ALL));
+                "issueCreationPolicy", ScalarType.enumeration(IssueCreationPolicy::of, IssueCreationPolicy.ALL));
     }
 
     @Override
@@ -660,13 +645,13 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final Paging paging,
             final RepositoryIssueFieldsFilter arguments,
             final Function<IssueFieldsSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "issueFields",
                 child -> selection.apply(new IssueFieldsSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "IssueFieldOrder",
@@ -684,7 +669,7 @@ final class RepositorySelectorImpl implements RepositorySelector {
         return cursor.object(
                 "issueOrPullRequest",
                 child -> selection.apply(new IssueOrPullRequestSelectorImpl(child)),
-                Argument.of(NUMBER, INT, number));
+                Argument.of(PARAM_NUMBER, TYPE_INT_NON_NULL, number));
     }
 
     @Override
@@ -694,11 +679,11 @@ final class RepositorySelectorImpl implements RepositorySelector {
 
     @Override
     public <R> @Nullable R issueType(final String name, final Function<IssueTypeSelector, R> selection) {
-        requireNonNull(name, NAME);
+        requireNonNull(name, PARAM_NAME);
         return cursor.object(
                 "issueType",
                 child -> selection.apply(new IssueTypeSelectorImpl(child)),
-                Argument.of(NAME, STRING_3, name));
+                Argument.of(PARAM_NAME, TYPE_STRING_NON_NULL, name));
     }
 
     @Override
@@ -706,13 +691,13 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final Paging paging,
             final RepositoryIssueTypesFilter arguments,
             final Function<IssueTypeSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "issueTypes",
                 child -> selection.apply(new IssueTypeSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "IssueTypeOrder",
@@ -727,20 +712,20 @@ final class RepositorySelectorImpl implements RepositorySelector {
     @Override
     public <R> Page<R> issues(
             final Paging paging, final RepositoryIssuesFilter arguments, final Function<IssueSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "issues",
                 child -> selection.apply(new IssueSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         "filterBy",
                         "IssueFilters",
                         arguments.filterBy() == null
                                 ? null
                                 : arguments.filterBy().toVariable()),
-                Argument.of(LABELS, STRING_2, arguments.labels()),
+                Argument.of(PARAM_LABELS, TYPE_STRING_NON_NULL_LIST, arguments.labels()),
                 Argument.of(
                         ORDER_BY,
                         "IssueOrder",
@@ -755,26 +740,28 @@ final class RepositorySelectorImpl implements RepositorySelector {
 
     @Override
     public <R> @Nullable R label(final String name, final Function<LabelSelector, R> selection) {
-        requireNonNull(name, NAME);
+        requireNonNull(name, PARAM_NAME);
         return cursor.object(
-                "label", child -> selection.apply(new LabelSelectorImpl(child)), Argument.of(NAME, STRING_3, name));
+                "label",
+                child -> selection.apply(new LabelSelectorImpl(child)),
+                Argument.of(PARAM_NAME, TYPE_STRING_NON_NULL, name));
     }
 
     @Override
     public <R> Page<R> labels(
             final Paging paging, final RepositoryLabelsFilter arguments, final Function<LabelSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
-                LABELS,
+                PARAM_LABELS,
                 child -> selection.apply(new LabelSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "LabelOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(QUERY, STRING, arguments.query()));
+                Argument.of(QUERY, TYPE_STRING, arguments.query()));
     }
 
     @Override
@@ -787,13 +774,13 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final Paging paging,
             final RepositoryLanguagesFilter arguments,
             final Function<LanguageSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "languages",
                 child -> selection.apply(new LanguageSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "LanguageOrder",
@@ -817,8 +804,7 @@ final class RepositorySelectorImpl implements RepositorySelector {
 
     @Override
     public @Nullable RepositoryLockReason lockReason() {
-        return cursor.get(
-                "lockReason", ScalarType.enumeration(RepositoryLockReason::fromWire, RepositoryLockReason.BILLING));
+        return cursor.get("lockReason", ScalarType.enumeration(RepositoryLockReason::of, RepositoryLockReason.BILLING));
     }
 
     @Override
@@ -826,14 +812,14 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final Paging paging,
             final RepositoryMentionableUsersFilter arguments,
             final Function<UserSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "mentionableUsers",
                 child -> selection.apply(new UserSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of(QUERY, STRING, arguments.query()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of(QUERY, TYPE_STRING, arguments.query()));
     }
 
     @Override
@@ -850,23 +836,23 @@ final class RepositorySelectorImpl implements RepositorySelector {
     @Override
     public MergeCommitMessage mergeCommitMessage() {
         return cursor.getRequired(
-                "mergeCommitMessage", ScalarType.enumeration(MergeCommitMessage::fromWire, MergeCommitMessage.BLANK));
+                "mergeCommitMessage", ScalarType.enumeration(MergeCommitMessage::of, MergeCommitMessage.BLANK));
     }
 
     @Override
     public MergeCommitTitle mergeCommitTitle() {
         return cursor.getRequired(
-                "mergeCommitTitle", ScalarType.enumeration(MergeCommitTitle::fromWire, MergeCommitTitle.MERGE_MESSAGE));
+                "mergeCommitTitle", ScalarType.enumeration(MergeCommitTitle::of, MergeCommitTitle.MERGE_MESSAGE));
     }
 
     @Override
     public <R> @Nullable R mergeQueue(
             final RepositoryMergeQueueFilter arguments, final Function<MergeQueueSelector, R> selection) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.object(
                 "mergeQueue",
                 child -> selection.apply(new MergeQueueSelectorImpl(child)),
-                Argument.of("branch", STRING, arguments.branch()));
+                Argument.of("branch", TYPE_STRING, arguments.branch()));
     }
 
     @Override
@@ -879,7 +865,7 @@ final class RepositorySelectorImpl implements RepositorySelector {
         return cursor.object(
                 "milestone",
                 child -> selection.apply(new MilestoneSelectorImpl(child)),
-                Argument.of(NUMBER, INT, number));
+                Argument.of(PARAM_NUMBER, TYPE_INT_NON_NULL, number));
     }
 
     @Override
@@ -887,18 +873,18 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final Paging paging,
             final RepositoryMilestonesFilter arguments,
             final Function<MilestoneSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "milestones",
                 child -> selection.apply(new MilestoneSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "MilestoneOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(QUERY, STRING, arguments.query()),
+                Argument.of(QUERY, TYPE_STRING, arguments.query()),
                 Argument.of(STATES, "[MilestoneState!]", arguments.states()));
     }
 
@@ -914,7 +900,7 @@ final class RepositorySelectorImpl implements RepositorySelector {
 
     @Override
     public String name() {
-        return cursor.getRequired(NAME, ScalarType.STRING);
+        return cursor.getRequired(PARAM_NAME, ScalarType.STRING);
     }
 
     @Override
@@ -925,11 +911,11 @@ final class RepositorySelectorImpl implements RepositorySelector {
     @Override
     public <R> @Nullable R object(
             final RepositoryObjectFilter arguments, final Function<GitObjectSelector, R> selection) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.object(
                 "object",
                 child -> selection.apply(new GitObjectSelectorImpl(child)),
-                Argument.of("expression", STRING, arguments.expression()),
+                Argument.of("expression", TYPE_STRING, arguments.expression()),
                 Argument.of("oid", "GitObjectID", arguments.oid()));
     }
 
@@ -953,13 +939,13 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final Paging paging,
             final RepositoryPackagesFilter arguments,
             final Function<PackageSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "packages",
                 child -> selection.apply(new PackageSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("names", "[String]", arguments.names()),
                 Argument.of(
                         ORDER_BY,
@@ -981,12 +967,12 @@ final class RepositorySelectorImpl implements RepositorySelector {
 
     @Override
     public <R> Page<R> pinnedDiscussions(final Paging paging, final Function<PinnedDiscussionSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "pinnedDiscussions",
                 child -> selection.apply(new PinnedDiscussionSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -994,13 +980,13 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final Paging paging,
             final RepositoryPinnedEnvironmentsFilter arguments,
             final Function<PinnedEnvironmentSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "pinnedEnvironments",
                 child -> selection.apply(new PinnedEnvironmentSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "PinnedEnvironmentOrder",
@@ -1015,12 +1001,12 @@ final class RepositorySelectorImpl implements RepositorySelector {
 
     @Override
     public <R> Page<R> pinnedIssues(final Paging paging, final Function<PinnedIssueSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.page(
                 "pinnedIssues",
                 child -> selection.apply(new PinnedIssueSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -1034,16 +1020,13 @@ final class RepositorySelectorImpl implements RepositorySelector {
         return cursor.object("primaryLanguage", child -> selection.apply(new LanguageSelectorImpl(child)));
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> @Nullable R project(final int number, final Function<ProjectSelector, R> selection) {
         return cursor.object(
-                "project", child -> selection.apply(new ProjectSelectorImpl(child)), Argument.of(NUMBER, INT, number));
+                "project",
+                child -> selection.apply(new ProjectSelectorImpl(child)),
+                Argument.of(PARAM_NUMBER, TYPE_INT_NON_NULL, number));
     }
 
     @Override
@@ -1051,42 +1034,32 @@ final class RepositorySelectorImpl implements RepositorySelector {
         return cursor.object(
                 "projectV2",
                 child -> selection.apply(new ProjectV2SelectorImpl(child)),
-                Argument.of(NUMBER, INT, number));
+                Argument.of(PARAM_NUMBER, TYPE_INT_NON_NULL, number));
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> Page<R> projects(
             final Paging paging,
             final RepositoryProjectsFilter arguments,
             final Function<ProjectSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "projects",
                 child -> selection.apply(new ProjectSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "ProjectOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of("search", STRING, arguments.search()),
+                Argument.of("search", TYPE_STRING, arguments.search()),
                 Argument.of(STATES, "[ProjectState!]", arguments.states()));
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> Page<R> projects(final Paging paging, final Function<ProjectSelector, R> selection) {
         return projects(paging, RepositoryProjectsFilterBuilder.builder().build(), selection);
     }
@@ -1106,19 +1079,19 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final Paging paging,
             final RepositoryProjectsV2Filter arguments,
             final Function<ProjectV2Selector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "projectsV2",
                 child -> selection.apply(new ProjectV2SelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("minPermissionLevel", "ProjectV2PermissionLevel", arguments.minPermissionLevel()),
                 Argument.of(
                         ORDER_BY,
                         "ProjectV2Order",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(QUERY, STRING, arguments.query()));
+                Argument.of(QUERY, TYPE_STRING, arguments.query()));
     }
 
     @Override
@@ -1131,7 +1104,7 @@ final class RepositorySelectorImpl implements RepositorySelector {
         return cursor.object(
                 "pullRequest",
                 child -> selection.apply(new PullRequestSelectorImpl(child)),
-                Argument.of(NUMBER, INT, number));
+                Argument.of(PARAM_NUMBER, TYPE_INT_NON_NULL, number));
     }
 
     @Override
@@ -1146,7 +1119,7 @@ final class RepositorySelectorImpl implements RepositorySelector {
     public @Nullable PullRequestCreationPolicy pullRequestCreationPolicy() {
         return cursor.get(
                 "pullRequestCreationPolicy",
-                ScalarType.enumeration(PullRequestCreationPolicy::fromWire, PullRequestCreationPolicy.ALL));
+                ScalarType.enumeration(PullRequestCreationPolicy::of, PullRequestCreationPolicy.ALL));
     }
 
     @Override
@@ -1160,16 +1133,16 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final Paging paging,
             final RepositoryPullRequestsFilter arguments,
             final Function<PullRequestSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "pullRequests",
                 child -> selection.apply(new PullRequestSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("baseRefName", STRING, arguments.baseRefName()),
-                Argument.of("headRefName", STRING, arguments.headRefName()),
-                Argument.of(LABELS, STRING_2, arguments.labels()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("baseRefName", TYPE_STRING, arguments.baseRefName()),
+                Argument.of("headRefName", TYPE_STRING, arguments.headRefName()),
+                Argument.of(PARAM_LABELS, TYPE_STRING_NON_NULL_LIST, arguments.labels()),
                 Argument.of(
                         ORDER_BY,
                         "IssueOrder",
@@ -1195,12 +1168,12 @@ final class RepositorySelectorImpl implements RepositorySelector {
 
     @Override
     public <R> Page<R> recentProjects(final Paging paging, final Function<ProjectV2Selector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "recentProjects",
                 child -> selection.apply(new ProjectV2SelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -1209,7 +1182,7 @@ final class RepositorySelectorImpl implements RepositorySelector {
         return cursor.object(
                 "ref",
                 child -> selection.apply(new RefSelectorImpl(child)),
-                Argument.of("qualifiedName", STRING_3, qualifiedName));
+                Argument.of("qualifiedName", TYPE_STRING_NON_NULL, qualifiedName));
     }
 
     @Override
@@ -1219,20 +1192,20 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final RepositoryRefsFilter arguments,
             final Function<RefSelector, R> selection) {
         requireNonNull(refPrefix, "refPrefix");
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "refs",
                 child -> selection.apply(new RefSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("direction", "OrderDirection", arguments.direction()),
                 Argument.of(
                         ORDER_BY,
                         "RefOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(QUERY, STRING, arguments.query()),
-                Argument.of("refPrefix", STRING_3, refPrefix));
+                Argument.of(QUERY, TYPE_STRING, arguments.query()),
+                Argument.of("refPrefix", TYPE_STRING_NON_NULL, refPrefix));
     }
 
     @Override
@@ -1246,7 +1219,7 @@ final class RepositorySelectorImpl implements RepositorySelector {
         return cursor.object(
                 "release",
                 child -> selection.apply(new ReleaseSelectorImpl(child)),
-                Argument.of("tagName", STRING_3, tagName));
+                Argument.of("tagName", TYPE_STRING_NON_NULL, tagName));
     }
 
     @Override
@@ -1254,13 +1227,13 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final Paging paging,
             final RepositoryReleasesFilter arguments,
             final Function<ReleaseSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "releases",
                 child -> selection.apply(new ReleaseSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "ReleaseOrder",
@@ -1287,28 +1260,28 @@ final class RepositorySelectorImpl implements RepositorySelector {
         return cursor.object(
                 "repositoryCustomPropertyValue",
                 child -> selection.apply(new RepositoryCustomPropertyValueSelectorImpl(child)),
-                Argument.of("propertyName", STRING_3, propertyName));
+                Argument.of("propertyName", TYPE_STRING_NON_NULL, propertyName));
     }
 
     @Override
     public <R> Page<R> repositoryCustomPropertyValues(
             final Paging paging, final Function<RepositoryCustomPropertyValueSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.page(
                 "repositoryCustomPropertyValues",
                 child -> selection.apply(new RepositoryCustomPropertyValueSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
     public <R> Page<R> repositoryTopics(final Paging paging, final Function<RepositoryTopicSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "repositoryTopics",
                 child -> selection.apply(new RepositoryTopicSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -1321,12 +1294,12 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final int databaseId,
             final RepositoryRulesetFilter arguments,
             final Function<RepositoryRulesetSelector, R> selection) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.object(
                 "ruleset",
                 child -> selection.apply(new RepositoryRulesetSelectorImpl(child)),
-                Argument.of("databaseId", INT, databaseId),
-                Argument.of("includeParents", BOOLEAN, arguments.includeParents()));
+                Argument.of("databaseId", TYPE_INT_NON_NULL, databaseId),
+                Argument.of("includeParents", TYPE_BOOLEAN, arguments.includeParents()));
     }
 
     @Override
@@ -1339,14 +1312,14 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final Paging paging,
             final RepositoryRulesetsFilter arguments,
             final Function<RepositoryRulesetSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "rulesets",
                 child -> selection.apply(new RepositoryRulesetSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("includeParents", BOOLEAN, arguments.includeParents()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("includeParents", TYPE_BOOLEAN, arguments.includeParents()),
                 Argument.of("targets", "[RepositoryRulesetTarget!]", arguments.targets()));
     }
 
@@ -1362,7 +1335,7 @@ final class RepositorySelectorImpl implements RepositorySelector {
 
     @Override
     public String shortDescriptionHTML(final RepositoryShortDescriptionHTMLFilter arguments) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.getRequired(
                 "shortDescriptionHTML", ScalarType.STRING, Argument.of("limit", "Int", arguments.limit()));
     }
@@ -1382,23 +1355,18 @@ final class RepositorySelectorImpl implements RepositorySelector {
     public SquashMergeCommitMessage squashMergeCommitMessage() {
         return cursor.getRequired(
                 "squashMergeCommitMessage",
-                ScalarType.enumeration(SquashMergeCommitMessage::fromWire, SquashMergeCommitMessage.BLANK));
+                ScalarType.enumeration(SquashMergeCommitMessage::of, SquashMergeCommitMessage.BLANK));
     }
 
     @Override
     public SquashMergeCommitTitle squashMergeCommitTitle() {
         return cursor.getRequired(
                 "squashMergeCommitTitle",
-                ScalarType.enumeration(SquashMergeCommitTitle::fromWire, SquashMergeCommitTitle.COMMIT_OR_PR_TITLE));
+                ScalarType.enumeration(SquashMergeCommitTitle::of, SquashMergeCommitTitle.COMMIT_OR_PR_TITLE));
     }
 
-    /**
-     * @deprecated `squashPrTitleUsedAsDefault` will be removed. Use `Repository.squashMergeCommitTitle` instead.
-     *     Removal on 2023-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public boolean squashPrTitleUsedAsDefault() {
         return cursor.getRequired("squashPrTitleUsedAsDefault", ScalarType.BOOLEAN);
     }
@@ -1418,13 +1386,13 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final Paging paging,
             final RepositoryStargazersFilter arguments,
             final Function<UserSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "stargazers",
                 child -> selection.apply(new UserSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "StarOrder",
@@ -1438,12 +1406,12 @@ final class RepositorySelectorImpl implements RepositorySelector {
 
     @Override
     public <R> Page<R> submodules(final Paging paging, final Function<SubmoduleSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "submodules",
                 child -> selection.apply(new SubmoduleSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -1453,16 +1421,16 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final RepositorySuggestedActorsFilter arguments,
             final Function<ActorSelector, R> selection) {
         requireNonNull(capabilities, "capabilities");
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "suggestedActors",
                 child -> selection.apply(new ActorSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("capabilities", "[RepositorySuggestedActorFilter!]!", capabilities),
-                Argument.of("loginNames", STRING, arguments.loginNames()),
-                Argument.of(QUERY, STRING, arguments.query()));
+                Argument.of("loginNames", TYPE_STRING, arguments.loginNames()),
+                Argument.of(QUERY, TYPE_STRING, arguments.query()));
     }
 
     @Override
@@ -1512,13 +1480,8 @@ final class RepositorySelectorImpl implements RepositorySelector {
         return cursor.getRequired("viewerCanCreateIssues", ScalarType.BOOLEAN);
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public boolean viewerCanCreateProjects() {
         return cursor.getRequired("viewerCanCreateProjects", ScalarType.BOOLEAN);
     }
@@ -1552,7 +1515,7 @@ final class RepositorySelectorImpl implements RepositorySelector {
     public PullRequestMergeMethod viewerDefaultMergeMethod() {
         return cursor.getRequired(
                 "viewerDefaultMergeMethod",
-                ScalarType.enumeration(PullRequestMergeMethod::fromWire, PullRequestMergeMethod.MERGE));
+                ScalarType.enumeration(PullRequestMergeMethod::of, PullRequestMergeMethod.MERGE));
     }
 
     @Override
@@ -1563,7 +1526,7 @@ final class RepositorySelectorImpl implements RepositorySelector {
     @Override
     public @Nullable RepositoryPermission viewerPermission() {
         return cursor.get(
-                "viewerPermission", ScalarType.enumeration(RepositoryPermission::fromWire, RepositoryPermission.ADMIN));
+                "viewerPermission", ScalarType.enumeration(RepositoryPermission::of, RepositoryPermission.ADMIN));
     }
 
     @Override
@@ -1574,13 +1537,13 @@ final class RepositorySelectorImpl implements RepositorySelector {
     @Override
     public @Nullable SubscriptionState viewerSubscription() {
         return cursor.get(
-                "viewerSubscription", ScalarType.enumeration(SubscriptionState::fromWire, SubscriptionState.IGNORED));
+                "viewerSubscription", ScalarType.enumeration(SubscriptionState::of, SubscriptionState.IGNORED));
     }
 
     @Override
     public RepositoryVisibility visibility() {
         return cursor.getRequired(
-                "visibility", ScalarType.enumeration(RepositoryVisibility::fromWire, RepositoryVisibility.INTERNAL));
+                "visibility", ScalarType.enumeration(RepositoryVisibility::of, RepositoryVisibility.INTERNAL));
     }
 
     @Override
@@ -1589,7 +1552,7 @@ final class RepositorySelectorImpl implements RepositorySelector {
         return cursor.object(
                 "vulnerabilityAlert",
                 child -> selection.apply(new RepositoryVulnerabilityAlertSelectorImpl(child)),
-                Argument.of(NUMBER, INT, number));
+                Argument.of(PARAM_NUMBER, TYPE_INT_NON_NULL, number));
     }
 
     @Override
@@ -1597,13 +1560,13 @@ final class RepositorySelectorImpl implements RepositorySelector {
             final Paging paging,
             final RepositoryVulnerabilityAlertsFilter arguments,
             final Function<RepositoryVulnerabilityAlertSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "vulnerabilityAlerts",
                 child -> selection.apply(new RepositoryVulnerabilityAlertSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("classifications", "[SecurityAdvisoryClassification!]", arguments.classifications()),
                 Argument.of(
                         "dependencyScopes",
@@ -1621,12 +1584,12 @@ final class RepositorySelectorImpl implements RepositorySelector {
 
     @Override
     public <R> Page<R> watchers(final Paging paging, final Function<UserSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "watchers",
                 child -> selection.apply(new UserSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override

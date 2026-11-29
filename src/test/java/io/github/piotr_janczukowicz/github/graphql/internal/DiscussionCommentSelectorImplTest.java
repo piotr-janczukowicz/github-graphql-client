@@ -23,14 +23,11 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class DiscussionCommentSelectorImplTest {
 
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"author\":{\"avatarUrl\": \"x\"}" + ","
             + "\"authorAssociation\":\"COLLABORATOR\"" + "," + "\"body\":\"x\"" + "," + "\"bodyHTML\":\"x\"" + ","
@@ -113,10 +110,8 @@ class DiscussionCommentSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new DiscussionCommentSelectorImpl(new RecordingCursor(root)));
-        final DiscussionCommentSelectorImpl selector =
-                new DiscussionCommentSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final DiscussionCommentSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, DiscussionCommentSelectorImpl::new, DiscussionCommentSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -164,10 +159,8 @@ class DiscussionCommentSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new DiscussionCommentSelectorImpl(new RecordingCursor(root)));
-        final DiscussionCommentSelectorImpl selector =
-                new DiscussionCommentSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final DiscussionCommentSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, DiscussionCommentSelectorImpl::new, DiscussionCommentSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

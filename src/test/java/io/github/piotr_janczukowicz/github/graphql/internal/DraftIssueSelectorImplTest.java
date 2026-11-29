@@ -13,14 +13,11 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class DraftIssueSelectorImplTest {
 
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{"
             + "\"assignees\":{\"nodes\": [{\"anyPinnableItems\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -50,10 +47,8 @@ class DraftIssueSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new DraftIssueSelectorImpl(new RecordingCursor(root)));
-        final DraftIssueSelectorImpl selector =
-                new DraftIssueSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final DraftIssueSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, DraftIssueSelectorImpl::new, DraftIssueSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

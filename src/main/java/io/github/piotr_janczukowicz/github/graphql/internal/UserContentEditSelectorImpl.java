@@ -6,7 +6,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code UserContentEdit}; used by the generated selection code only. */
 final class UserContentEditSelectorImpl implements UserContentEditSelector {
 
     private final Cursor cursor;

@@ -9,12 +9,9 @@ import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class GitActorSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"avatarUrl\":\"x\"" + "," + "\"date\":\"2024-05-01T10:15:30Z\"" + ","
             + "\"email\":\"x\"" + "," + "\"name\":\"x\"" + "," + "\"user\":{\"anyPinnableItems\": true}" + "}";
@@ -38,10 +35,8 @@ class GitActorSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new GitActorSelectorImpl(new RecordingCursor(root)));
         final GitActorSelectorImpl selector =
-                new GitActorSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+                SelectorReads.mapped(RESPONSE, GitActorSelectorImpl::new, GitActorSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -50,10 +45,8 @@ class GitActorSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new GitActorSelectorImpl(new RecordingCursor(root)));
-        final GitActorSelectorImpl selector =
-                new GitActorSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final GitActorSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, GitActorSelectorImpl::new, GitActorSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

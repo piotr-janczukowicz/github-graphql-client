@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RepositoryCodeownersSel
 import java.util.List;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code RepositoryCodeowners}; used by the generated selection code only. */
 final class RepositoryCodeownersSelectorImpl implements RepositoryCodeownersSelector {
 
     private final Cursor cursor;

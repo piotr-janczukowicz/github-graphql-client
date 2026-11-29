@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.PinIssuePayloadSelector
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code PinIssuePayload}; used by the generated selection code only. */
 final class PinIssuePayloadSelectorImpl implements PinIssuePayloadSelector {
 
     private final Cursor cursor;

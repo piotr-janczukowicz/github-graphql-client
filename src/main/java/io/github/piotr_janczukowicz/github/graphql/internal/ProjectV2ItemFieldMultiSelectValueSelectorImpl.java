@@ -10,10 +10,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code ProjectV2ItemFieldMultiSelectValue}; used by the generated selection code
- * only.
- */
 final class ProjectV2ItemFieldMultiSelectValueSelectorImpl implements ProjectV2ItemFieldMultiSelectValueSelector {
 
     private final Cursor cursor;

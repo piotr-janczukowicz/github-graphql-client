@@ -19,18 +19,13 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code DiscussionComment}; used by the generated selection code only. */
 final class DiscussionCommentSelectorImpl implements DiscussionCommentSelector {
 
-    private static final String PAGING = "paging";
-
+    private static final String TYPE_INT_NON_NULL = "Int!";
+    private static final String TYPE_STRING = "String";
+    private static final String PARAM_PAGING = "paging";
     private static final String FIRST = "first";
-
-    private static final String INT = "Int!";
-
     private static final String AFTER = "after";
-
-    private static final String STRING = "String";
 
     private final Cursor cursor;
 
@@ -47,7 +42,7 @@ final class DiscussionCommentSelectorImpl implements DiscussionCommentSelector {
     public CommentAuthorAssociation authorAssociation() {
         return cursor.getRequired(
                 "authorAssociation",
-                ScalarType.enumeration(CommentAuthorAssociation::fromWire, CommentAuthorAssociation.COLLABORATOR));
+                ScalarType.enumeration(CommentAuthorAssociation::of, CommentAuthorAssociation.COLLABORATOR));
     }
 
     @Override
@@ -140,13 +135,13 @@ final class DiscussionCommentSelectorImpl implements DiscussionCommentSelector {
             final Paging paging,
             final DiscussionCommentReactionsFilter arguments,
             final Function<ReactionSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         requireNonNull(arguments, "arguments");
         return cursor.pageRequired(
                 "reactions",
                 child -> selection.apply(new ReactionSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("content", "ReactionContent", arguments.content()),
                 Argument.of(
                         "orderBy",
@@ -162,12 +157,12 @@ final class DiscussionCommentSelectorImpl implements DiscussionCommentSelector {
 
     @Override
     public <R> Page<R> replies(final Paging paging, final Function<DiscussionCommentSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "replies",
                 child -> selection.apply(new DiscussionCommentSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -197,12 +192,12 @@ final class DiscussionCommentSelectorImpl implements DiscussionCommentSelector {
 
     @Override
     public <R> Page<R> userContentEdits(final Paging paging, final Function<UserContentEditSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.page(
                 "userContentEdits",
                 child -> selection.apply(new UserContentEditSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -249,7 +244,7 @@ final class DiscussionCommentSelectorImpl implements DiscussionCommentSelector {
     public List<CommentCannotUpdateReason> viewerCannotUpdateReasons() {
         return cursor.scalarListRequired(
                 "viewerCannotUpdateReasons",
-                ScalarType.enumeration(CommentCannotUpdateReason::fromWire, CommentCannotUpdateReason.ARCHIVED));
+                ScalarType.enumeration(CommentCannotUpdateReason::of, CommentCannotUpdateReason.ARCHIVED));
     }
 
     @Override

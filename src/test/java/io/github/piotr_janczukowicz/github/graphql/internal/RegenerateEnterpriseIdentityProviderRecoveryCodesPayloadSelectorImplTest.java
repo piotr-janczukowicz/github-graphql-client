@@ -8,12 +8,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class RegenerateEnterpriseIdentityProviderRecoveryCodesPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"clientMutationId\":\"x\"" + "," + "\"identityProvider\":{\"digestMethod\": \"SHA1\"}" + "}";
@@ -28,12 +25,10 @@ class RegenerateEnterpriseIdentityProviderRecoveryCodesPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(
-                new RegenerateEnterpriseIdentityProviderRecoveryCodesPayloadSelectorImpl(new RecordingCursor(root)));
-        final RegenerateEnterpriseIdentityProviderRecoveryCodesPayloadSelectorImpl selector =
-                new RegenerateEnterpriseIdentityProviderRecoveryCodesPayloadSelectorImpl(
-                        new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final RegenerateEnterpriseIdentityProviderRecoveryCodesPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                RegenerateEnterpriseIdentityProviderRecoveryCodesPayloadSelectorImpl::new,
+                RegenerateEnterpriseIdentityProviderRecoveryCodesPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

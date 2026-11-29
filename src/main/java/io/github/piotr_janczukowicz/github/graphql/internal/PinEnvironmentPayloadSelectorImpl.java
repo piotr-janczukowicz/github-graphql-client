@@ -6,7 +6,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.PinnedEnvironmentSelect
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code PinEnvironmentPayload}; used by the generated selection code only. */
 final class PinEnvironmentPayloadSelectorImpl implements PinEnvironmentPayloadSelector {
 
     private final Cursor cursor;

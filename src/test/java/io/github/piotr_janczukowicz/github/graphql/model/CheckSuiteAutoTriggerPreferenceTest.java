@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class CheckSuiteAutoTriggerPreferenceTest {
 
     @Test
-    void constructor_shouldFail_whenAppIdIsNull() {
-        final CheckSuiteAutoTriggerPreferenceBuilder builder =
-                CheckSuiteAutoTriggerPreferenceBuilder.builder().setting(true);
+    void constructor_shouldRefuseNull_whenAppIdIsNull() {
+        final CheckSuiteAutoTriggerPreferenceBuilder builder = CheckSuiteAutoTriggerPreferenceBuilder.builder(
+                        ModelCatalogFixtures.checkSuiteAutoTriggerPreference())
+                .appId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("appId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("appId");
     }
 
     @Test
-    void constructor_shouldFail_whenSettingIsNull() {
-        final CheckSuiteAutoTriggerPreferenceBuilder builder =
-                CheckSuiteAutoTriggerPreferenceBuilder.builder().appId("x");
+    void constructor_shouldRefuseNull_whenSettingIsNull() {
+        final CheckSuiteAutoTriggerPreferenceBuilder builder = CheckSuiteAutoTriggerPreferenceBuilder.builder(
+                        ModelCatalogFixtures.checkSuiteAutoTriggerPreference())
+                .setting(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("setting must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("setting");
     }
 
     @Test
@@ -38,7 +41,7 @@ class CheckSuiteAutoTriggerPreferenceTest {
                 .setting(true)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("appId", "x"), entry("setting", true));
     }

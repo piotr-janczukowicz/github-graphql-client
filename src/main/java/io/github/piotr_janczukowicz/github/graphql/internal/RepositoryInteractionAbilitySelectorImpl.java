@@ -6,7 +6,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RepositoryInteractionLi
 import java.time.Instant;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code RepositoryInteractionAbility}; used by the generated selection code only. */
 final class RepositoryInteractionAbilitySelectorImpl implements RepositoryInteractionAbilitySelector {
 
     private final Cursor cursor;
@@ -24,8 +23,7 @@ final class RepositoryInteractionAbilitySelectorImpl implements RepositoryIntera
     public RepositoryInteractionLimit limit() {
         return cursor.getRequired(
                 "limit",
-                ScalarType.enumeration(
-                        RepositoryInteractionLimit::fromWire, RepositoryInteractionLimit.COLLABORATORS_ONLY));
+                ScalarType.enumeration(RepositoryInteractionLimit::of, RepositoryInteractionLimit.COLLABORATORS_ONLY));
     }
 
     @Override
@@ -33,6 +31,6 @@ final class RepositoryInteractionAbilitySelectorImpl implements RepositoryIntera
         return cursor.getRequired(
                 "origin",
                 ScalarType.enumeration(
-                        RepositoryInteractionLimitOrigin::fromWire, RepositoryInteractionLimitOrigin.ORGANIZATION));
+                        RepositoryInteractionLimitOrigin::of, RepositoryInteractionLimitOrigin.ORGANIZATION));
     }
 }

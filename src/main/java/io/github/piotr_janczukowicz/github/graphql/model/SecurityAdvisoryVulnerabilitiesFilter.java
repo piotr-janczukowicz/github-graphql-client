@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.util.ListUtils;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
-/** The optional arguments of {@code SecurityAdvisory.vulnerabilities}; an argument left {@code null} is not sent. */
 @RecordBuilder
 public record SecurityAdvisoryVulnerabilitiesFilter(
         @Nullable List<SecurityAdvisoryClassification> classifications,
@@ -13,9 +12,8 @@ public record SecurityAdvisoryVulnerabilitiesFilter(
         @Nullable SecurityVulnerabilityOrder orderBy,
         @Nullable String packageValue,
         @Nullable List<SecurityAdvisorySeverity> severities) {
-
     public SecurityAdvisoryVulnerabilitiesFilter {
-        classifications = ListUtils.copyOrNull(classifications);
-        severities = ListUtils.copyOrNull(severities);
+        classifications = ListUtils.copy(classifications);
+        severities = ListUtils.copy(severities);
     }
 }

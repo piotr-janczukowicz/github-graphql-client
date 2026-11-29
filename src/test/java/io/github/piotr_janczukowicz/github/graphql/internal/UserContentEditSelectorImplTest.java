@@ -8,14 +8,11 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class UserContentEditSelectorImplTest {
 
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"deletedAt\":\"2024-05-01T10:15:30Z\"" + ","
@@ -38,10 +35,8 @@ class UserContentEditSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new UserContentEditSelectorImpl(new RecordingCursor(root)));
-        final UserContentEditSelectorImpl selector =
-                new UserContentEditSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final UserContentEditSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, UserContentEditSelectorImpl::new, UserContentEditSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

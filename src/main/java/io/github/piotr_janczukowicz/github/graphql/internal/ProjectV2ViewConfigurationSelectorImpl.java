@@ -8,7 +8,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2FieldConfigura
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ViewConfigurationSelector;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code ProjectV2ViewConfiguration}; used by the generated selection code only. */
 final class ProjectV2ViewConfigurationSelectorImpl implements ProjectV2ViewConfigurationSelector {
 
     private final Cursor cursor;

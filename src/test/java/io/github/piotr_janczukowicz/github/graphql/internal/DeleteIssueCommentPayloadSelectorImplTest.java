@@ -6,12 +6,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class DeleteIssueCommentPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"clientMutationId\":\"x\"" + "}";
 
@@ -23,10 +20,10 @@ class DeleteIssueCommentPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new DeleteIssueCommentPayloadSelectorImpl(new RecordingCursor(root)));
-        final DeleteIssueCommentPayloadSelectorImpl selector =
-                new DeleteIssueCommentPayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final DeleteIssueCommentPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                DeleteIssueCommentPayloadSelectorImpl::new,
+                DeleteIssueCommentPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

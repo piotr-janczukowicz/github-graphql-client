@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.PullRequestReviewCommen
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code PullRequestReviewCommentEdge}; used by the generated selection code only. */
 final class PullRequestReviewCommentEdgeSelectorImpl implements PullRequestReviewCommentEdgeSelector {
 
     private final Cursor cursor;

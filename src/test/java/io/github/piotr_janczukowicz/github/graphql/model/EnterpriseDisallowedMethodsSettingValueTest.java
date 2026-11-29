@@ -4,46 +4,26 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import io.github.piotr_janczukowicz.testsupport.enums.AbstractOpenStringEnumTest;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
-class EnterpriseDisallowedMethodsSettingValueTest {
+class EnterpriseDisallowedMethodsSettingValueTest
+        extends AbstractOpenStringEnumTest<EnterpriseDisallowedMethodsSettingValue> {
 
-    @Test
-    void fromWire_shouldReturnTheConstant_whenTheValueIsKnown() {
-        final EnterpriseDisallowedMethodsSettingValue enterpriseDisallowedMethodsSettingValue =
-                EnterpriseDisallowedMethodsSettingValue.fromWire("INSECURE");
-
-        assertThat(enterpriseDisallowedMethodsSettingValue).isEqualTo(EnterpriseDisallowedMethodsSettingValue.INSECURE);
+    EnterpriseDisallowedMethodsSettingValueTest() {
+        super(
+                EnterpriseDisallowedMethodsSettingValue.class,
+                EnterpriseDisallowedMethodsSettingValue::of,
+                EnterpriseDisallowedMethodsSettingValue::value,
+                "unknown-value",
+                EnterpriseDisallowedMethodsSettingValue.UNRECOGNIZED);
     }
 
     @Test
-    void fromWire_shouldReturnUnrecognized_whenTheValueIsUnknown() {
-        final EnterpriseDisallowedMethodsSettingValue enterpriseDisallowedMethodsSettingValue =
-                EnterpriseDisallowedMethodsSettingValue.fromWire("NOT_A_VALUE");
+    void value_shouldRefuse_whenTheConstantIsUnrecognized() {
+        final Throwable thrown = catchThrowable(EnterpriseDisallowedMethodsSettingValue.UNRECOGNIZED::value);
 
-        assertThat(enterpriseDisallowedMethodsSettingValue)
-                .isEqualTo(EnterpriseDisallowedMethodsSettingValue.UNRECOGNIZED);
-    }
-
-    @Test
-    void fromWire_shouldFail_whenTheValueIsNull() {
-        final Throwable thrown = catchThrowable(() -> EnterpriseDisallowedMethodsSettingValue.fromWire(null));
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("value must not be null");
-    }
-
-    @Test
-    void wireValue_shouldReturnTheName_whenTheConstantIsKnown() {
-        final String value = EnterpriseDisallowedMethodsSettingValue.INSECURE.wireValue();
-
-        assertThat(value).isEqualTo("INSECURE");
-    }
-
-    @Test
-    void wireValue_shouldFail_whenTheConstantIsUnrecognized() {
-        final Throwable thrown = catchThrowable(EnterpriseDisallowedMethodsSettingValue.UNRECOGNIZED::wireValue);
-
-        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("UNRECOGNIZED");
+        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessage("UNRECOGNIZED cannot be sent");
     }
 }

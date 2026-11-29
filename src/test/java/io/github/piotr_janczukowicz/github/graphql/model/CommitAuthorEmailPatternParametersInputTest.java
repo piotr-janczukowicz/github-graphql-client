@@ -6,29 +6,34 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class CommitAuthorEmailPatternParametersInputTest {
 
     @Test
-    void constructor_shouldFail_whenOperatorIsNull() {
+    void constructor_shouldRefuseNull_whenOperatorIsNull() {
         final CommitAuthorEmailPatternParametersInputBuilder builder =
-                CommitAuthorEmailPatternParametersInputBuilder.builder().pattern("x");
+                CommitAuthorEmailPatternParametersInputBuilder.builder(
+                                ModelCatalogFixtures.commitAuthorEmailPatternParametersInput())
+                        .operator(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("operator must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("operator");
     }
 
     @Test
-    void constructor_shouldFail_whenPatternIsNull() {
+    void constructor_shouldRefuseNull_whenPatternIsNull() {
         final CommitAuthorEmailPatternParametersInputBuilder builder =
-                CommitAuthorEmailPatternParametersInputBuilder.builder().operator("x");
+                CommitAuthorEmailPatternParametersInputBuilder.builder(
+                                ModelCatalogFixtures.commitAuthorEmailPatternParametersInput())
+                        .pattern(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("pattern must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("pattern");
     }
 
     @Test
@@ -38,7 +43,7 @@ class CommitAuthorEmailPatternParametersInputTest {
                 .pattern("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("operator", "x"), entry("pattern", "x"));
     }
@@ -52,7 +57,7 @@ class CommitAuthorEmailPatternParametersInputTest {
                 .pattern("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.DeleteEnvironmentPayloadSelector;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code DeleteEnvironmentPayload}; used by the generated selection code only. */
 final class DeleteEnvironmentPayloadSelectorImpl implements DeleteEnvironmentPayloadSelector {
 
     private final Cursor cursor;

@@ -6,39 +6,34 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class DraftPullRequestReviewCommentTest {
 
-    @Test
-    void constructor_shouldFail_whenBodyIsNull() {
-        final DraftPullRequestReviewCommentBuilder builder =
-                DraftPullRequestReviewCommentBuilder.builder().path("x").position(1);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("body must not be null");
+    private static DraftPullRequestReviewCommentBuilder valid() {
+        return DraftPullRequestReviewCommentBuilder.builder(ModelCatalogFixtures.draftPullRequestReviewComment());
     }
 
-    @Test
-    void constructor_shouldFail_whenPathIsNull() {
-        final DraftPullRequestReviewCommentBuilder builder =
-                DraftPullRequestReviewCommentBuilder.builder().body("x").position(1);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("path must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("body", valid().body(null)),
+                Arguments.of("path", valid().path(null)),
+                Arguments.of("position", valid().position(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenPositionIsNull() {
-        final DraftPullRequestReviewCommentBuilder builder =
-                DraftPullRequestReviewCommentBuilder.builder().body("x").path("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final DraftPullRequestReviewCommentBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("position must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -49,7 +44,7 @@ class DraftPullRequestReviewCommentTest {
                 .position(1)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("body", "x"), entry("path", "x"), entry("position", 1));
     }

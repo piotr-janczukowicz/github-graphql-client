@@ -6,10 +6,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.OrganizationSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code CreateEnterpriseOrganizationPayload}; used by the generated selection code
- * only.
- */
 final class CreateEnterpriseOrganizationPayloadSelectorImpl implements CreateEnterpriseOrganizationPayloadSelector {
 
     private final Cursor cursor;

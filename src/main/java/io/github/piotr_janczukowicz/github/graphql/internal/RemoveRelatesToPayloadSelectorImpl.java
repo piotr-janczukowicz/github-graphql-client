@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RemoveRelatesToPayloadS
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code RemoveRelatesToPayload}; used by the generated selection code only. */
 final class RemoveRelatesToPayloadSelectorImpl implements RemoveRelatesToPayloadSelector {
 
     private final Cursor cursor;

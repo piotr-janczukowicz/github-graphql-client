@@ -4,29 +4,20 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import io.github.piotr_janczukowicz.testsupport.enums.AbstractOpenStringEnumTest;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
-class TeamPrivacyTest {
+class TeamPrivacyTest extends AbstractOpenStringEnumTest<TeamPrivacy> {
 
-    @Test
-    void fromWire_shouldReturnTheConstant_whenTheValueIsKnown() {
-        final TeamPrivacy teamPrivacy = TeamPrivacy.fromWire("SECRET");
-
-        assertThat(teamPrivacy).isEqualTo(TeamPrivacy.SECRET);
+    TeamPrivacyTest() {
+        super(TeamPrivacy.class, TeamPrivacy::of, TeamPrivacy::value, "unknown-value", TeamPrivacy.UNRECOGNIZED);
     }
 
     @Test
-    void fromWire_shouldReturnUnrecognized_whenTheValueIsUnknown() {
-        final TeamPrivacy teamPrivacy = TeamPrivacy.fromWire("NOT_A_VALUE");
+    void value_shouldRefuse_whenTheConstantIsUnrecognized() {
+        final Throwable thrown = catchThrowable(TeamPrivacy.UNRECOGNIZED::value);
 
-        assertThat(teamPrivacy).isEqualTo(TeamPrivacy.UNRECOGNIZED);
-    }
-
-    @Test
-    void fromWire_shouldFail_whenTheValueIsNull() {
-        final Throwable thrown = catchThrowable(() -> TeamPrivacy.fromWire(null));
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("value must not be null");
+        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessage("UNRECOGNIZED cannot be sent");
     }
 }

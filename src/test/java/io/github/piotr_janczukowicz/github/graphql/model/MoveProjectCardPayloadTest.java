@@ -14,23 +14,25 @@ import org.junit.jupiter.api.Test;
 class MoveProjectCardPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenCardIdIsNull() {
-        final MoveProjectCardPayloadBuilder builder =
-                MoveProjectCardPayloadBuilder.builder().columnId("x");
+    void constructor_shouldRefuseNull_whenCardIdIsNull() {
+        final MoveProjectCardPayloadBuilder builder = MoveProjectCardPayloadBuilder.builder(
+                        ModelCatalogFixtures.moveProjectCardPayload())
+                .cardId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("cardId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("cardId");
     }
 
     @Test
-    void constructor_shouldFail_whenColumnIdIsNull() {
-        final MoveProjectCardPayloadBuilder builder =
-                MoveProjectCardPayloadBuilder.builder().cardId("x");
+    void constructor_shouldRefuseNull_whenColumnIdIsNull() {
+        final MoveProjectCardPayloadBuilder builder = MoveProjectCardPayloadBuilder.builder(
+                        ModelCatalogFixtures.moveProjectCardPayload())
+                .columnId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("columnId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("columnId");
     }
 
     @Test

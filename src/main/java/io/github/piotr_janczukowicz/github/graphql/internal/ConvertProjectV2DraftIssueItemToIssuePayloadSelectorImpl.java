@@ -5,10 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code ConvertProjectV2DraftIssueItemToIssuePayload}; used by the generated selection
- * code only.
- */
 final class ConvertProjectV2DraftIssueItemToIssuePayloadSelectorImpl
         implements ConvertProjectV2DraftIssueItemToIssuePayloadSelector {
 

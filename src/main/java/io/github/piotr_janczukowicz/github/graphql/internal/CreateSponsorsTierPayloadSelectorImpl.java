@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.SponsorsTierSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code CreateSponsorsTierPayload}; used by the generated selection code only. */
 final class CreateSponsorsTierPayloadSelectorImpl implements CreateSponsorsTierPayloadSelector {
 
     private final Cursor cursor;

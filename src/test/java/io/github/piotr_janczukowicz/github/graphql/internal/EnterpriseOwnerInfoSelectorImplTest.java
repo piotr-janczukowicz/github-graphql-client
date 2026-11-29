@@ -82,15 +82,12 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings("deprecation")
 @UnitTest
-@SuppressWarnings({"deprecation", "removal"})
 class EnterpriseOwnerInfoSelectorImplTest {
 
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{"
             + "\"admins\":{\"nodes\": [{\"anyPinnableItems\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -501,10 +498,8 @@ class EnterpriseOwnerInfoSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new EnterpriseOwnerInfoSelectorImpl(new RecordingCursor(root)));
-        final EnterpriseOwnerInfoSelectorImpl selector =
-                new EnterpriseOwnerInfoSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final EnterpriseOwnerInfoSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, EnterpriseOwnerInfoSelectorImpl::new, EnterpriseOwnerInfoSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -569,10 +564,10 @@ class EnterpriseOwnerInfoSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new EnterpriseOwnerInfoSelectorImpl(new RecordingCursor(root)));
-        final EnterpriseOwnerInfoSelectorImpl selector =
-                new EnterpriseOwnerInfoSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final EnterpriseOwnerInfoSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                EnterpriseOwnerInfoSelectorImpl::new,
+                EnterpriseOwnerInfoSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

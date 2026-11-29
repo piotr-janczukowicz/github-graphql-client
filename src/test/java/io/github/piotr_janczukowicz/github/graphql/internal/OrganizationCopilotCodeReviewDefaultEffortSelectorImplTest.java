@@ -8,12 +8,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class OrganizationCopilotCodeReviewDefaultEffortSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"configured\":\"AUTO\"" + "," + "\"editable\":true" + "," + "\"effective\":\"AUTO\"" + ","
@@ -32,11 +29,10 @@ class OrganizationCopilotCodeReviewDefaultEffortSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new OrganizationCopilotCodeReviewDefaultEffortSelectorImpl(new RecordingCursor(root)));
-        final OrganizationCopilotCodeReviewDefaultEffortSelectorImpl selector =
-                new OrganizationCopilotCodeReviewDefaultEffortSelectorImpl(
-                        new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final OrganizationCopilotCodeReviewDefaultEffortSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                OrganizationCopilotCodeReviewDefaultEffortSelectorImpl::new,
+                OrganizationCopilotCodeReviewDefaultEffortSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

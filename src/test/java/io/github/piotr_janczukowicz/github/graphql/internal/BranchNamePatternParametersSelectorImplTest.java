@@ -6,12 +6,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class BranchNamePatternParametersSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"name\":\"x\"" + "," + "\"negate\":true" + "," + "\"operator\":\"x\""
             + "," + "\"pattern\":\"x\"" + "}";
@@ -27,10 +24,10 @@ class BranchNamePatternParametersSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new BranchNamePatternParametersSelectorImpl(new RecordingCursor(root)));
-        final BranchNamePatternParametersSelectorImpl selector =
-                new BranchNamePatternParametersSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final BranchNamePatternParametersSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                BranchNamePatternParametersSelectorImpl::new,
+                BranchNamePatternParametersSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

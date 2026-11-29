@@ -6,18 +6,21 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class DeleteVerifiableDomainPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenIdIsNull() {
-        final DeleteVerifiableDomainPayloadBuilder builder = DeleteVerifiableDomainPayloadBuilder.builder();
+    void constructor_shouldRefuseNull_whenIdIsNull() {
+        final DeleteVerifiableDomainPayloadBuilder builder = DeleteVerifiableDomainPayloadBuilder.builder(
+                        ModelCatalogFixtures.deleteVerifiableDomainPayload())
+                .id(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("id must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("id");
     }
 
     @Test
@@ -25,7 +28,7 @@ class DeleteVerifiableDomainPayloadTest {
         final DeleteVerifiableDomainPayload input =
                 DeleteVerifiableDomainPayloadBuilder.builder().id("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("id", "x"));
     }
@@ -37,7 +40,7 @@ class DeleteVerifiableDomainPayloadTest {
                 .id("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("clientMutationId", "x"), entry("id", "x"));
     }

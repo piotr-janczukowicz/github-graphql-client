@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code License}; used by the generated selection code only. */
 final class LicenseSelectorImpl implements LicenseSelector {
 
     private final Cursor cursor;

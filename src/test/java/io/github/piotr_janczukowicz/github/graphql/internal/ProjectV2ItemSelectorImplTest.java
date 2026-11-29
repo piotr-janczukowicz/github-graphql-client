@@ -19,15 +19,12 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings("deprecation")
 @UnitTest
-@SuppressWarnings({"deprecation", "removal"})
 class ProjectV2ItemSelectorImplTest {
 
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"content\":{\"__typename\": \"DraftIssue\", \"body\": \"x\"}" + ","
             + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"creator\":{\"avatarUrl\": \"x\"}" + ","
@@ -79,10 +76,8 @@ class ProjectV2ItemSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ProjectV2ItemSelectorImpl(new RecordingCursor(root)));
-        final ProjectV2ItemSelectorImpl selector =
-                new ProjectV2ItemSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ProjectV2ItemSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, ProjectV2ItemSelectorImpl::new, ProjectV2ItemSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -104,10 +99,8 @@ class ProjectV2ItemSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new ProjectV2ItemSelectorImpl(new RecordingCursor(root)));
-        final ProjectV2ItemSelectorImpl selector =
-                new ProjectV2ItemSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ProjectV2ItemSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, ProjectV2ItemSelectorImpl::new, ProjectV2ItemSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

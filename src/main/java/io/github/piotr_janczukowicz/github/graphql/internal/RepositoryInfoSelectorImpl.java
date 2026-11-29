@@ -15,7 +15,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code RepositoryInfo}; used by the generated selection code only. */
 final class RepositoryInfoSelectorImpl implements RepositoryInfoSelector {
 
     private final Cursor cursor;
@@ -122,7 +121,7 @@ final class RepositoryInfoSelectorImpl implements RepositoryInfoSelector {
     @Override
     public @Nullable IssueCreationPolicy issueCreationPolicy() {
         return cursor.get(
-                "issueCreationPolicy", ScalarType.enumeration(IssueCreationPolicy::fromWire, IssueCreationPolicy.ALL));
+                "issueCreationPolicy", ScalarType.enumeration(IssueCreationPolicy::of, IssueCreationPolicy.ALL));
     }
 
     @Override
@@ -132,8 +131,7 @@ final class RepositoryInfoSelectorImpl implements RepositoryInfoSelector {
 
     @Override
     public @Nullable RepositoryLockReason lockReason() {
-        return cursor.get(
-                "lockReason", ScalarType.enumeration(RepositoryLockReason::fromWire, RepositoryLockReason.BILLING));
+        return cursor.get("lockReason", ScalarType.enumeration(RepositoryLockReason::of, RepositoryLockReason.BILLING));
     }
 
     @Override
@@ -165,7 +163,7 @@ final class RepositoryInfoSelectorImpl implements RepositoryInfoSelector {
     public @Nullable PullRequestCreationPolicy pullRequestCreationPolicy() {
         return cursor.get(
                 "pullRequestCreationPolicy",
-                ScalarType.enumeration(PullRequestCreationPolicy::fromWire, PullRequestCreationPolicy.ALL));
+                ScalarType.enumeration(PullRequestCreationPolicy::of, PullRequestCreationPolicy.ALL));
     }
 
     @Override
@@ -209,7 +207,7 @@ final class RepositoryInfoSelectorImpl implements RepositoryInfoSelector {
     @Override
     public RepositoryVisibility visibility() {
         return cursor.getRequired(
-                "visibility", ScalarType.enumeration(RepositoryVisibility::fromWire, RepositoryVisibility.INTERNAL));
+                "visibility", ScalarType.enumeration(RepositoryVisibility::of, RepositoryVisibility.INTERNAL));
     }
 
     @Override

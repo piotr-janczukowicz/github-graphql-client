@@ -4,7 +4,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code Sponsorship}. */
 public interface SponsorshipSelector {
 
     Instant createdAt();
@@ -17,22 +16,16 @@ public interface SponsorshipSelector {
 
     @Nullable Boolean isSponsorOptedIntoEmail();
 
-    /**
-     * @deprecated `Sponsorship.maintainer` will be removed. Use `Sponsorship.sponsorable` instead. Removal on
-     *     2020-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> R maintainer(Function<UserSelector, R> selection);
 
     @Nullable SponsorshipPaymentSource paymentSource();
 
     SponsorshipPrivacy privacyLevel();
 
-    /**
-     * @deprecated `Sponsorship.sponsor` will be removed. Use `Sponsorship.sponsorEntity` instead. Removal on 2020-10-01
-     *     UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> @Nullable R sponsor(Function<UserSelector, R> selection);
 
     <R> @Nullable R sponsorEntity(Function<SponsorSelector, R> selection);

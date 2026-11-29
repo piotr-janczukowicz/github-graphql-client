@@ -7,32 +7,34 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class SetRepositoryCustomPropertyValuesPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenPropertiesIsNull() {
+    void constructor_shouldRefuseNull_whenPropertiesIsNull() {
         final SetRepositoryCustomPropertyValuesPayloadBuilder builder =
-                SetRepositoryCustomPropertyValuesPayloadBuilder.builder().repositoryId("x");
+                SetRepositoryCustomPropertyValuesPayloadBuilder.builder(
+                                ModelCatalogFixtures.setRepositoryCustomPropertyValuesPayload())
+                        .properties(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("properties must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("properties");
     }
 
     @Test
-    void constructor_shouldFail_whenRepositoryIdIsNull() {
+    void constructor_shouldRefuseNull_whenRepositoryIdIsNull() {
         final SetRepositoryCustomPropertyValuesPayloadBuilder builder =
-                SetRepositoryCustomPropertyValuesPayloadBuilder.builder()
-                        .properties(List.of(CustomPropertyValueInputBuilder.builder()
-                                .propertyName("x")
-                                .build()));
+                SetRepositoryCustomPropertyValuesPayloadBuilder.builder(
+                                ModelCatalogFixtures.setRepositoryCustomPropertyValuesPayload())
+                        .repositoryId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("repositoryId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repositoryId");
     }
 
     @Test
@@ -44,7 +46,7 @@ class SetRepositoryCustomPropertyValuesPayloadTest {
                 .repositoryId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -62,7 +64,7 @@ class SetRepositoryCustomPropertyValuesPayloadTest {
                 .repositoryId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

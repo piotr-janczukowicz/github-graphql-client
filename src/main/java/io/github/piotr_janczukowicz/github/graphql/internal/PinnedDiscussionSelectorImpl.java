@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code PinnedDiscussion}; used by the generated selection code only. */
 final class PinnedDiscussionSelectorImpl implements PinnedDiscussionSelector {
 
     private final Cursor cursor;
@@ -48,8 +47,7 @@ final class PinnedDiscussionSelectorImpl implements PinnedDiscussionSelector {
     @Override
     public PinnedDiscussionPattern pattern() {
         return cursor.getRequired(
-                "pattern",
-                ScalarType.enumeration(PinnedDiscussionPattern::fromWire, PinnedDiscussionPattern.CHEVRON_UP));
+                "pattern", ScalarType.enumeration(PinnedDiscussionPattern::of, PinnedDiscussionPattern.CHEVRON_UP));
     }
 
     @Override
@@ -61,7 +59,7 @@ final class PinnedDiscussionSelectorImpl implements PinnedDiscussionSelector {
     public @Nullable PinnedDiscussionGradient preconfiguredGradient() {
         return cursor.get(
                 "preconfiguredGradient",
-                ScalarType.enumeration(PinnedDiscussionGradient::fromWire, PinnedDiscussionGradient.BLUE_MINT));
+                ScalarType.enumeration(PinnedDiscussionGradient::of, PinnedDiscussionGradient.BLUE_MINT));
     }
 
     @Override

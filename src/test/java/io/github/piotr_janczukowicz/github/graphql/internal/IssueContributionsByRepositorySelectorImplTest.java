@@ -13,12 +13,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class IssueContributionsByRepositorySelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{"
             + "\"contributions\":{\"nodes\": [{\"isRestricted\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -46,10 +43,10 @@ class IssueContributionsByRepositorySelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new IssueContributionsByRepositorySelectorImpl(new RecordingCursor(root)));
-        final IssueContributionsByRepositorySelectorImpl selector =
-                new IssueContributionsByRepositorySelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final IssueContributionsByRepositorySelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                IssueContributionsByRepositorySelectorImpl::new,
+                IssueContributionsByRepositorySelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -58,10 +55,10 @@ class IssueContributionsByRepositorySelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new IssueContributionsByRepositorySelectorImpl(new RecordingCursor(root)));
-        final IssueContributionsByRepositorySelectorImpl selector =
-                new IssueContributionsByRepositorySelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final IssueContributionsByRepositorySelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                IssueContributionsByRepositorySelectorImpl::new,
+                IssueContributionsByRepositorySelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

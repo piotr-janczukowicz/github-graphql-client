@@ -11,12 +11,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class TransferredEventSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"actor\":{\"avatarUrl\": \"x\"}" + ","
             + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"fromRepository\":{\"allowUpdateBranch\": true}" + ","
@@ -34,10 +31,8 @@ class TransferredEventSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new TransferredEventSelectorImpl(new RecordingCursor(root)));
-        final TransferredEventSelectorImpl selector =
-                new TransferredEventSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final TransferredEventSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, TransferredEventSelectorImpl::new, TransferredEventSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

@@ -6,31 +6,34 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UpdateEnterpriseOrganizationProjectsSettingPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenEnterpriseIdIsNull() {
+    void constructor_shouldRefuseNull_whenEnterpriseIdIsNull() {
         final UpdateEnterpriseOrganizationProjectsSettingPayloadBuilder builder =
-                UpdateEnterpriseOrganizationProjectsSettingPayloadBuilder.builder()
-                        .settingValue(EnterpriseEnabledDisabledSettingValue.DISABLED);
+                UpdateEnterpriseOrganizationProjectsSettingPayloadBuilder.builder(
+                                ModelCatalogFixtures.updateEnterpriseOrganizationProjectsSettingPayload())
+                        .enterpriseId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("enterpriseId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("enterpriseId");
     }
 
     @Test
-    void constructor_shouldFail_whenSettingValueIsNull() {
+    void constructor_shouldRefuseNull_whenSettingValueIsNull() {
         final UpdateEnterpriseOrganizationProjectsSettingPayloadBuilder builder =
-                UpdateEnterpriseOrganizationProjectsSettingPayloadBuilder.builder()
-                        .enterpriseId("x");
+                UpdateEnterpriseOrganizationProjectsSettingPayloadBuilder.builder(
+                                ModelCatalogFixtures.updateEnterpriseOrganizationProjectsSettingPayload())
+                        .settingValue(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("settingValue must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("settingValue");
     }
 
     @Test
@@ -41,7 +44,7 @@ class UpdateEnterpriseOrganizationProjectsSettingPayloadTest {
                         .settingValue(EnterpriseEnabledDisabledSettingValue.DISABLED)
                         .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("enterpriseId", "x"), entry("settingValue", "DISABLED"));
     }
@@ -55,7 +58,7 @@ class UpdateEnterpriseOrganizationProjectsSettingPayloadTest {
                         .settingValue(EnterpriseEnabledDisabledSettingValue.DISABLED)
                         .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code RemoveReactionPayload}; used by the generated selection code only. */
 final class RemoveReactionPayloadSelectorImpl implements RemoveReactionPayloadSelector {
 
     private final Cursor cursor;

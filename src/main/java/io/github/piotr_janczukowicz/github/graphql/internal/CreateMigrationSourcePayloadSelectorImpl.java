@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.MigrationSourceSelector
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code CreateMigrationSourcePayload}; used by the generated selection code only. */
 final class CreateMigrationSourcePayloadSelectorImpl implements CreateMigrationSourcePayloadSelector {
 
     private final Cursor cursor;

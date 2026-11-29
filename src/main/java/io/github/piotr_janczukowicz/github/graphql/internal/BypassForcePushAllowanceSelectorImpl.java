@@ -6,7 +6,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.BypassForcePushAllowanc
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code BypassForcePushAllowance}; used by the generated selection code only. */
 final class BypassForcePushAllowanceSelectorImpl implements BypassForcePushAllowanceSelector {
 
     private final Cursor cursor;

@@ -75,26 +75,16 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Issue}; used by the generated selection code only. */
 final class IssueSelectorImpl implements IssueSelector {
 
-    private static final String PAGING = "paging";
-
+    private static final String TYPE_INT_NON_NULL = "Int!";
+    private static final String TYPE_STRING = "String";
+    private static final String TYPE_BOOLEAN = "Boolean";
+    private static final String PARAM_PAGING = "paging";
     private static final String FIRST = "first";
-
-    private static final String INT = "Int!";
-
     private static final String AFTER = "after";
-
-    private static final String STRING = "String";
-
-    private static final String ARGUMENTS = "arguments";
-
+    private static final String PARAM_ARGUMENTS = "arguments";
     private static final String ORDER_BY = "orderBy";
-
-    private static final String BOOLEAN = "Boolean";
-
-    private static final String REMOVAL = "removal";
 
     private final Cursor cursor;
 
@@ -104,27 +94,27 @@ final class IssueSelectorImpl implements IssueSelector {
 
     @Override
     public @Nullable LockReason activeLockReason() {
-        return cursor.get("activeLockReason", ScalarType.enumeration(LockReason::fromWire, LockReason.OFF_TOPIC));
+        return cursor.get("activeLockReason", ScalarType.enumeration(LockReason::of, LockReason.OFF_TOPIC));
     }
 
     @Override
     public <R> Page<R> assignedActors(final Paging paging, final Function<AssigneeSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "assignedActors",
                 child -> selection.apply(new AssigneeSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
     public <R> Page<R> assignees(final Paging paging, final Function<UserSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "assignees",
                 child -> selection.apply(new UserSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -136,19 +126,19 @@ final class IssueSelectorImpl implements IssueSelector {
     public CommentAuthorAssociation authorAssociation() {
         return cursor.getRequired(
                 "authorAssociation",
-                ScalarType.enumeration(CommentAuthorAssociation::fromWire, CommentAuthorAssociation.COLLABORATOR));
+                ScalarType.enumeration(CommentAuthorAssociation::of, CommentAuthorAssociation.COLLABORATOR));
     }
 
     @Override
     public <R> Page<R> blockedBy(
             final Paging paging, final IssueBlockedByFilter arguments, final Function<IssueSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "blockedBy",
                 child -> selection.apply(new IssueSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "IssueDependencyOrder",
@@ -163,13 +153,13 @@ final class IssueSelectorImpl implements IssueSelector {
     @Override
     public <R> Page<R> blocking(
             final Paging paging, final IssueBlockingFilter arguments, final Function<IssueSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "blocking",
                 child -> selection.apply(new IssueSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "IssueDependencyOrder",
@@ -221,17 +211,17 @@ final class IssueSelectorImpl implements IssueSelector {
             final Paging paging,
             final IssueClosedByPullRequestsReferencesFilter arguments,
             final Function<PullRequestSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "closedByPullRequestsReferences",
                 child -> selection.apply(new PullRequestSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("excludeUserLinked", BOOLEAN, arguments.excludeUserLinked()),
-                Argument.of("includeClosedPrs", BOOLEAN, arguments.includeClosedPrs()),
-                Argument.of("orderByState", BOOLEAN, arguments.orderByState()),
-                Argument.of("userLinkedOnly", BOOLEAN, arguments.userLinkedOnly()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("excludeUserLinked", TYPE_BOOLEAN, arguments.excludeUserLinked()),
+                Argument.of("includeClosedPrs", TYPE_BOOLEAN, arguments.includeClosedPrs()),
+                Argument.of("orderByState", TYPE_BOOLEAN, arguments.orderByState()),
+                Argument.of("userLinkedOnly", TYPE_BOOLEAN, arguments.userLinkedOnly()));
     }
 
     @Override
@@ -248,13 +238,13 @@ final class IssueSelectorImpl implements IssueSelector {
             final Paging paging,
             final IssueCommentsFilter arguments,
             final Function<IssueCommentSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "comments",
                 child -> selection.apply(new IssueCommentSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "IssueCommentOrder",
@@ -298,11 +288,11 @@ final class IssueSelectorImpl implements IssueSelector {
 
     @Override
     public <R> R hovercard(final IssueHovercardFilter arguments, final Function<HovercardSelector, R> selection) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.objectRequired(
                 "hovercard",
                 child -> selection.apply(new HovercardSelectorImpl(child)),
-                Argument.of("includeNotificationContexts", BOOLEAN, arguments.includeNotificationContexts()));
+                Argument.of("includeNotificationContexts", TYPE_BOOLEAN, arguments.includeNotificationContexts()));
     }
 
     @Override
@@ -338,12 +328,12 @@ final class IssueSelectorImpl implements IssueSelector {
 
     @Override
     public <R> Page<R> issueFieldValues(final Paging paging, final Function<IssueFieldValueSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.page(
                 "issueFieldValues",
                 child -> selection.apply(new IssueFieldValueSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -354,13 +344,13 @@ final class IssueSelectorImpl implements IssueSelector {
     @Override
     public <R> Page<R> labels(
             final Paging paging, final IssueLabelsFilter arguments, final Function<LabelSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "labels",
                 child -> selection.apply(new LabelSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "LabelOrder",
@@ -379,12 +369,12 @@ final class IssueSelectorImpl implements IssueSelector {
 
     @Override
     public <R> Page<R> linkedBranches(final Paging paging, final Function<LinkedBranchSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "linkedBranches",
                 child -> selection.apply(new LinkedBranchSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -409,12 +399,12 @@ final class IssueSelectorImpl implements IssueSelector {
 
     @Override
     public <R> Page<R> participants(final Paging paging, final Function<UserSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "participants",
                 child -> selection.apply(new UserSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -428,34 +418,24 @@ final class IssueSelectorImpl implements IssueSelector {
         return cursor.object("pinnedIssueComment", child -> selection.apply(new PinnedIssueCommentSelectorImpl(child)));
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> Page<R> projectCards(
             final Paging paging,
             final IssueProjectCardsFilter arguments,
             final Function<ProjectCardSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "projectCards",
                 child -> selection.apply(new ProjectCardSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("archivedStates", "[ProjectCardArchivedState]", arguments.archivedStates()));
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> Page<R> projectCards(final Paging paging, final Function<ProjectCardSelector, R> selection) {
         return projectCards(paging, IssueProjectCardsFilterBuilder.builder().build(), selection);
     }
@@ -465,14 +445,14 @@ final class IssueSelectorImpl implements IssueSelector {
             final Paging paging,
             final IssueProjectItemsFilter arguments,
             final Function<ProjectV2ItemSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "projectItems",
                 child -> selection.apply(new ProjectV2ItemSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("includeArchived", BOOLEAN, arguments.includeArchived()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("includeArchived", TYPE_BOOLEAN, arguments.includeArchived()));
     }
 
     @Override
@@ -485,7 +465,7 @@ final class IssueSelectorImpl implements IssueSelector {
         return cursor.object(
                 "projectV2",
                 child -> selection.apply(new ProjectV2SelectorImpl(child)),
-                Argument.of("number", INT, number));
+                Argument.of("number", TYPE_INT_NON_NULL, number));
     }
 
     @Override
@@ -493,19 +473,19 @@ final class IssueSelectorImpl implements IssueSelector {
             final Paging paging,
             final IssueProjectsV2Filter arguments,
             final Function<ProjectV2Selector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "projectsV2",
                 child -> selection.apply(new ProjectV2SelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("minPermissionLevel", "ProjectV2PermissionLevel", arguments.minPermissionLevel()),
                 Argument.of(
                         ORDER_BY,
                         "ProjectV2Order",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of("query", STRING, arguments.query()));
+                Argument.of("query", TYPE_STRING, arguments.query()));
     }
 
     @Override
@@ -526,13 +506,13 @@ final class IssueSelectorImpl implements IssueSelector {
     @Override
     public <R> Page<R> reactions(
             final Paging paging, final IssueReactionsFilter arguments, final Function<ReactionSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "reactions",
                 child -> selection.apply(new ReactionSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("content", "ReactionContent", arguments.content()),
                 Argument.of(
                         ORDER_BY,
@@ -548,13 +528,13 @@ final class IssueSelectorImpl implements IssueSelector {
     @Override
     public <R> Page<R> relatesTo(
             final Paging paging, final IssueRelatesToFilter arguments, final Function<IssueSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "relatesTo",
                 child -> selection.apply(new IssueSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "IssueRelatesToOrder",
@@ -578,16 +558,16 @@ final class IssueSelectorImpl implements IssueSelector {
 
     @Override
     public IssueState state() {
-        return cursor.getRequired("state", ScalarType.enumeration(IssueState::fromWire, IssueState.CLOSED));
+        return cursor.getRequired("state", ScalarType.enumeration(IssueState::of, IssueState.CLOSED));
     }
 
     @Override
     public @Nullable IssueStateReason stateReason(final IssueStateReasonFilter arguments) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.get(
                 "stateReason",
-                ScalarType.enumeration(IssueStateReason::fromWire, IssueStateReason.COMPLETED),
-                Argument.of("enableDuplicate", BOOLEAN, arguments.enableDuplicate()));
+                ScalarType.enumeration(IssueStateReason::of, IssueStateReason.COMPLETED),
+                Argument.of("enableDuplicate", TYPE_BOOLEAN, arguments.enableDuplicate()));
     }
 
     @Override
@@ -597,12 +577,12 @@ final class IssueSelectorImpl implements IssueSelector {
 
     @Override
     public <R> Page<R> subIssues(final Paging paging, final Function<IssueSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "subIssues",
                 child -> selection.apply(new IssueSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -616,14 +596,14 @@ final class IssueSelectorImpl implements IssueSelector {
             final Paging paging,
             final IssueSuggestedActorsFilter arguments,
             final Function<AssigneeSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "suggestedActors",
                 child -> selection.apply(new AssigneeSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("query", STRING, arguments.query()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("query", TYPE_STRING, arguments.query()));
     }
 
     @Override
@@ -632,28 +612,24 @@ final class IssueSelectorImpl implements IssueSelector {
                 paging, IssueSuggestedActorsFilterBuilder.builder().build(), selection);
     }
 
-    /** @deprecated `timeline` will be removed Use Issue.timelineItems instead. Removal on 2020-10-01 UTC. */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> Page<R> timeline(
             final Paging paging,
             final IssueTimelineFilter arguments,
             final Function<IssueTimelineItemSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "timeline",
                 child -> selection.apply(new IssueTimelineItemSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("since", "DateTime", arguments.since()));
     }
 
-    /** @deprecated `timeline` will be removed Use Issue.timelineItems instead. Removal on 2020-10-01 UTC. */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> Page<R> timeline(final Paging paging, final Function<IssueTimelineItemSelector, R> selection) {
         return timeline(paging, IssueTimelineFilterBuilder.builder().build(), selection);
     }
@@ -663,13 +639,13 @@ final class IssueSelectorImpl implements IssueSelector {
             final Paging paging,
             final IssueTimelineItemsFilter arguments,
             final Function<IssueTimelineItemsSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "timelineItems",
                 child -> selection.apply(new IssueTimelineItemsSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("itemTypes", "[IssueTimelineItemsItemType!]", arguments.itemTypes()),
                 Argument.of("since", "DateTime", arguments.since()),
                 Argument.of("skip", "Int", arguments.skip()));
@@ -692,27 +668,27 @@ final class IssueSelectorImpl implements IssueSelector {
 
     @Override
     public <R> Page<R> trackedInIssues(final Paging paging, final Function<IssueSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "trackedInIssues",
                 child -> selection.apply(new IssueSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
     public <R> Page<R> trackedIssues(final Paging paging, final Function<IssueSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "trackedIssues",
                 child -> selection.apply(new IssueSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
     public int trackedIssuesCount(final IssueTrackedIssuesCountFilter arguments) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.getRequired(
                 "trackedIssuesCount",
                 ScalarType.INT,
@@ -736,12 +712,12 @@ final class IssueSelectorImpl implements IssueSelector {
 
     @Override
     public <R> Page<R> userContentEdits(final Paging paging, final Function<UserContentEditSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.page(
                 "userContentEdits",
                 child -> selection.apply(new UserContentEditSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -808,7 +784,7 @@ final class IssueSelectorImpl implements IssueSelector {
     public List<CommentCannotUpdateReason> viewerCannotUpdateReasons() {
         return cursor.scalarListRequired(
                 "viewerCannotUpdateReasons",
-                ScalarType.enumeration(CommentCannotUpdateReason::fromWire, CommentCannotUpdateReason.ARCHIVED));
+                ScalarType.enumeration(CommentCannotUpdateReason::of, CommentCannotUpdateReason.ARCHIVED));
     }
 
     @Override
@@ -819,20 +795,20 @@ final class IssueSelectorImpl implements IssueSelector {
     @Override
     public @Nullable SubscriptionState viewerSubscription() {
         return cursor.get(
-                "viewerSubscription", ScalarType.enumeration(SubscriptionState::fromWire, SubscriptionState.IGNORED));
+                "viewerSubscription", ScalarType.enumeration(SubscriptionState::of, SubscriptionState.IGNORED));
     }
 
     @Override
     public @Nullable ThreadSubscriptionFormAction viewerThreadSubscriptionFormAction() {
         return cursor.get(
                 "viewerThreadSubscriptionFormAction",
-                ScalarType.enumeration(ThreadSubscriptionFormAction::fromWire, ThreadSubscriptionFormAction.NONE));
+                ScalarType.enumeration(ThreadSubscriptionFormAction::of, ThreadSubscriptionFormAction.NONE));
     }
 
     @Override
     public @Nullable ThreadSubscriptionState viewerThreadSubscriptionStatus() {
         return cursor.get(
                 "viewerThreadSubscriptionStatus",
-                ScalarType.enumeration(ThreadSubscriptionState::fromWire, ThreadSubscriptionState.DISABLED));
+                ScalarType.enumeration(ThreadSubscriptionState::of, ThreadSubscriptionState.DISABLED));
     }
 }

@@ -12,12 +12,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class MergeQueueSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"configuration\":{\"checkResponseTimeout\": 1}" + ","
             + "\"entries\":{\"nodes\": [{\"enqueuedAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -39,10 +36,8 @@ class MergeQueueSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new MergeQueueSelectorImpl(new RecordingCursor(root)));
-        final MergeQueueSelectorImpl selector =
-                new MergeQueueSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final MergeQueueSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, MergeQueueSelectorImpl::new, MergeQueueSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

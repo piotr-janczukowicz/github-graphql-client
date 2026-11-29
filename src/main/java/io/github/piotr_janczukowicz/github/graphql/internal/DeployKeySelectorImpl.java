@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.DeployKeySelector;
 import java.time.Instant;
 
-/** Reads and records the fields of {@code DeployKey}; used by the generated selection code only. */
 final class DeployKeySelectorImpl implements DeployKeySelector {
 
     private final Cursor cursor;

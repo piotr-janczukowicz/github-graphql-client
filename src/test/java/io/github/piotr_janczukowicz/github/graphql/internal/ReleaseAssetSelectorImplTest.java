@@ -9,14 +9,11 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class ReleaseAssetSelectorImplTest {
 
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"contentType\":\"x\"" + "," + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"digest\":\"x\""
@@ -44,10 +41,8 @@ class ReleaseAssetSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ReleaseAssetSelectorImpl(new RecordingCursor(root)));
-        final ReleaseAssetSelectorImpl selector =
-                new ReleaseAssetSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ReleaseAssetSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, ReleaseAssetSelectorImpl::new, ReleaseAssetSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

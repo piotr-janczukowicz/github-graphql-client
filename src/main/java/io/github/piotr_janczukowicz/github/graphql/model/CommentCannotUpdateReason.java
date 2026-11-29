@@ -1,34 +1,38 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/**
- * The GraphQL enum {@code CommentCannotUpdateReason}. {@link #UNRECOGNIZED} stands for a value GitHub added after this
- * version.
- */
 public enum CommentCannotUpdateReason {
-    ARCHIVED,
-    DENIED,
-    INSUFFICIENT_ACCESS,
-    LOCKED,
-    LOGIN_REQUIRED,
-    MAINTENANCE,
-    VERIFIED_EMAIL_REQUIRED,
-    UNRECOGNIZED;
+    ARCHIVED("ARCHIVED"),
+    DENIED("DENIED"),
+    INSUFFICIENT_ACCESS("INSUFFICIENT_ACCESS"),
+    LOCKED("LOCKED"),
+    LOGIN_REQUIRED("LOGIN_REQUIRED"),
+    MAINTENANCE("MAINTENANCE"),
+    VERIFIED_EMAIL_REQUIRED("VERIFIED_EMAIL_REQUIRED"),
+    UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<CommentCannotUpdateReason> WIRE_INDEX =
-            EnumUtils.index(CommentCannotUpdateReason.class, CommentCannotUpdateReason::name);
+    private static final EnumUtils.ValueIndex<CommentCannotUpdateReason> VALUE_INDEX =
+            EnumUtils.index(CommentCannotUpdateReason.class, CommentCannotUpdateReason::value);
+
+    private final String value;
+
+    CommentCannotUpdateReason(final String value) {
+        this.value = value;
+    }
+
+    public String value() {
+        return value;
+    }
 
     /**
-     * Returns the constant for a value GitHub sent.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value the GraphQL value name
-     * @return the constant, or {@link #UNRECOGNIZED} when this version does not know the value
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
+     * @throws NullPointerException if {@code value} is {@code null}
      */
-    public static CommentCannotUpdateReason fromWire(final String value) {
-        requireNonNull(value, "value");
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static CommentCannotUpdateReason of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

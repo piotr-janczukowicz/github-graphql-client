@@ -7,7 +7,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.NodeSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code AddCommentPayload}; used by the generated selection code only. */
 final class AddCommentPayloadSelectorImpl implements AddCommentPayloadSelector {
 
     private final Cursor cursor;

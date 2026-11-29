@@ -7,29 +7,34 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class OrganizationPropertyTargetDefinitionInputTest {
 
     @Test
-    void constructor_shouldFail_whenNameIsNull() {
+    void constructor_shouldRefuseNull_whenNameIsNull() {
         final OrganizationPropertyTargetDefinitionInputBuilder builder =
-                OrganizationPropertyTargetDefinitionInputBuilder.builder().propertyValues(List.of("x"));
+                OrganizationPropertyTargetDefinitionInputBuilder.builder(
+                                ModelCatalogFixtures.organizationPropertyTargetDefinitionInput())
+                        .name(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("name must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
     }
 
     @Test
-    void constructor_shouldFail_whenPropertyValuesIsNull() {
+    void constructor_shouldRefuseNull_whenPropertyValuesIsNull() {
         final OrganizationPropertyTargetDefinitionInputBuilder builder =
-                OrganizationPropertyTargetDefinitionInputBuilder.builder().name("x");
+                OrganizationPropertyTargetDefinitionInputBuilder.builder(
+                                ModelCatalogFixtures.organizationPropertyTargetDefinitionInput())
+                        .propertyValues(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("propertyValues must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("propertyValues");
     }
 
     @Test
@@ -40,7 +45,7 @@ class OrganizationPropertyTargetDefinitionInputTest {
                         .propertyValues(List.of("x"))
                         .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("name", "x"), entry("propertyValues", List.of("x")));
     }

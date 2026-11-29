@@ -6,7 +6,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.PullRequestReviewSelect
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code AddPullRequestReviewPayload}; used by the generated selection code only. */
 final class AddPullRequestReviewPayloadSelectorImpl implements AddPullRequestReviewPayloadSelector {
 
     private final Cursor cursor;

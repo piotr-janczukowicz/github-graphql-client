@@ -4,7 +4,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code MergeQueueEntry}. */
 public interface MergeQueueEntrySelector {
 
     <R> @Nullable R baseCommit(Function<CommitSelector, R> selection);

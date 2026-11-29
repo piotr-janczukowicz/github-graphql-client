@@ -7,84 +7,36 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class PullRequestParametersInputTest {
 
-    @Test
-    void constructor_shouldFail_whenDismissStaleReviewsOnPushIsNull() {
-        final PullRequestParametersInputBuilder builder = PullRequestParametersInputBuilder.builder()
-                .requireCodeOwnerReview(true)
-                .requireLastPushApproval(true)
-                .requiredApprovingReviewCount(1)
-                .requiredReviewThreadResolution(true);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown)
-                .isInstanceOf(NullPointerException.class)
-                .hasMessage("dismissStaleReviewsOnPush must not be null");
+    private static PullRequestParametersInputBuilder valid() {
+        return PullRequestParametersInputBuilder.builder(ModelCatalogFixtures.pullRequestParametersInput());
     }
 
-    @Test
-    void constructor_shouldFail_whenRequireCodeOwnerReviewIsNull() {
-        final PullRequestParametersInputBuilder builder = PullRequestParametersInputBuilder.builder()
-                .dismissStaleReviewsOnPush(true)
-                .requireLastPushApproval(true)
-                .requiredApprovingReviewCount(1)
-                .requiredReviewThreadResolution(true);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown)
-                .isInstanceOf(NullPointerException.class)
-                .hasMessage("requireCodeOwnerReview must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("dismissStaleReviewsOnPush", valid().dismissStaleReviewsOnPush(null)),
+                Arguments.of("requireCodeOwnerReview", valid().requireCodeOwnerReview(null)),
+                Arguments.of("requireLastPushApproval", valid().requireLastPushApproval(null)),
+                Arguments.of("requiredApprovingReviewCount", valid().requiredApprovingReviewCount(null)),
+                Arguments.of("requiredReviewThreadResolution", valid().requiredReviewThreadResolution(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenRequireLastPushApprovalIsNull() {
-        final PullRequestParametersInputBuilder builder = PullRequestParametersInputBuilder.builder()
-                .dismissStaleReviewsOnPush(true)
-                .requireCodeOwnerReview(true)
-                .requiredApprovingReviewCount(1)
-                .requiredReviewThreadResolution(true);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final PullRequestParametersInputBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown)
-                .isInstanceOf(NullPointerException.class)
-                .hasMessage("requireLastPushApproval must not be null");
-    }
-
-    @Test
-    void constructor_shouldFail_whenRequiredApprovingReviewCountIsNull() {
-        final PullRequestParametersInputBuilder builder = PullRequestParametersInputBuilder.builder()
-                .dismissStaleReviewsOnPush(true)
-                .requireCodeOwnerReview(true)
-                .requireLastPushApproval(true)
-                .requiredReviewThreadResolution(true);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown)
-                .isInstanceOf(NullPointerException.class)
-                .hasMessage("requiredApprovingReviewCount must not be null");
-    }
-
-    @Test
-    void constructor_shouldFail_whenRequiredReviewThreadResolutionIsNull() {
-        final PullRequestParametersInputBuilder builder = PullRequestParametersInputBuilder.builder()
-                .dismissStaleReviewsOnPush(true)
-                .requireCodeOwnerReview(true)
-                .requireLastPushApproval(true)
-                .requiredApprovingReviewCount(1);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown)
-                .isInstanceOf(NullPointerException.class)
-                .hasMessage("requiredReviewThreadResolution must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -97,7 +49,7 @@ class PullRequestParametersInputTest {
                 .requiredReviewThreadResolution(true)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -127,7 +79,7 @@ class PullRequestParametersInputTest {
                         .build()))
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

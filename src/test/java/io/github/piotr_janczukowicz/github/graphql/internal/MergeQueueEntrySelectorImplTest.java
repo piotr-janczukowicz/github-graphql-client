@@ -13,12 +13,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class MergeQueueEntrySelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"baseCommit\":{\"abbreviatedOid\": \"x\"}" + ","
             + "\"enqueuedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"enqueuer\":{\"avatarUrl\": \"x\"}" + ","
@@ -46,10 +43,8 @@ class MergeQueueEntrySelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new MergeQueueEntrySelectorImpl(new RecordingCursor(root)));
-        final MergeQueueEntrySelectorImpl selector =
-                new MergeQueueEntrySelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final MergeQueueEntrySelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, MergeQueueEntrySelectorImpl::new, MergeQueueEntrySelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

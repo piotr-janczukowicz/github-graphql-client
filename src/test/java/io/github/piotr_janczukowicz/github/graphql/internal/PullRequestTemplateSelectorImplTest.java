@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class PullRequestTemplateSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"body\":\"x\"" + "," + "\"filename\":\"x\"" + ","
             + "\"repository\":{\"allowUpdateBranch\": true}" + "}";
@@ -27,10 +24,8 @@ class PullRequestTemplateSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new PullRequestTemplateSelectorImpl(new RecordingCursor(root)));
-        final PullRequestTemplateSelectorImpl selector =
-                new PullRequestTemplateSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final PullRequestTemplateSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, PullRequestTemplateSelectorImpl::new, PullRequestTemplateSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

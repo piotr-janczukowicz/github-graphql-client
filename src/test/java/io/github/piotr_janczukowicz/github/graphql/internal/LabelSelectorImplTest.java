@@ -21,12 +21,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class LabelSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"color\":\"x\"" + "," + "\"createdAt\":\"2024-05-01T10:15:30Z\""
             + "," + "\"description\":\"x\"" + "," + "\"id\":\"x\"" + "," + "\"isDefault\":true" + ","
@@ -85,9 +82,8 @@ class LabelSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new LabelSelectorImpl(new RecordingCursor(root)));
-        final LabelSelectorImpl selector = new LabelSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final LabelSelectorImpl selector =
+                SelectorReads.mapped(RESPONSE, LabelSelectorImpl::new, LabelSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -109,9 +105,8 @@ class LabelSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new LabelSelectorImpl(new RecordingCursor(root)));
-        final LabelSelectorImpl selector = new LabelSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final LabelSelectorImpl selector =
+                SelectorReads.mapped(RESPONSE, LabelSelectorImpl::new, LabelSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

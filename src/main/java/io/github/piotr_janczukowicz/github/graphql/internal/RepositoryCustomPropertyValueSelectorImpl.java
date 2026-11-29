@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.CustomPropertyValue;
 import io.github.piotr_janczukowicz.github.graphql.model.RepositoryCustomPropertyValueSelector;
 
-/** Reads and records the fields of {@code RepositoryCustomPropertyValue}; used by the generated selection code only. */
 final class RepositoryCustomPropertyValueSelectorImpl implements RepositoryCustomPropertyValueSelector {
 
     private final Cursor cursor;

@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UserSelector;
 import java.time.Instant;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code JoinedGitHubContribution}; used by the generated selection code only. */
 final class JoinedGitHubContributionSelectorImpl implements JoinedGitHubContributionSelector {
 
     private final Cursor cursor;

@@ -10,12 +10,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class DeploymentProtectionRuleSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"databaseId\":1" + "," + "\"preventSelfReview\":true" + ","
             + "\"reviewers\":{\"nodes\": [{\"__typename\": \"Team\", \"avatarUrl\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -33,10 +30,10 @@ class DeploymentProtectionRuleSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new DeploymentProtectionRuleSelectorImpl(new RecordingCursor(root)));
-        final DeploymentProtectionRuleSelectorImpl selector =
-                new DeploymentProtectionRuleSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final DeploymentProtectionRuleSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                DeploymentProtectionRuleSelectorImpl::new,
+                DeploymentProtectionRuleSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

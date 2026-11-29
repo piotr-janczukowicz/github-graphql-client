@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RuleParametersSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code RuleParameters}; used by the generated selection code only. */
 final class RuleParametersSelectorImpl implements RuleParametersSelector {
 
     private final Cursor cursor;

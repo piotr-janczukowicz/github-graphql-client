@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.IpAllowListOwnerSelecto
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code IpAllowListOwner}; used by the generated selection code only. */
 final class IpAllowListOwnerSelectorImpl implements IpAllowListOwnerSelector {
 
     private final Cursor cursor;

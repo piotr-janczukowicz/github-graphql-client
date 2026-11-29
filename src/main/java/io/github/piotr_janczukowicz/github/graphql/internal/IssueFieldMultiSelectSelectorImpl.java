@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code IssueFieldMultiSelect}; used by the generated selection code only. */
 final class IssueFieldMultiSelectSelectorImpl implements IssueFieldMultiSelectSelector {
 
     private final Cursor cursor;
@@ -26,8 +25,7 @@ final class IssueFieldMultiSelectSelectorImpl implements IssueFieldMultiSelectSe
 
     @Override
     public IssueFieldDataType dataType() {
-        return cursor.getRequired(
-                "dataType", ScalarType.enumeration(IssueFieldDataType::fromWire, IssueFieldDataType.DATE));
+        return cursor.getRequired("dataType", ScalarType.enumeration(IssueFieldDataType::of, IssueFieldDataType.DATE));
     }
 
     @Override
@@ -59,6 +57,6 @@ final class IssueFieldMultiSelectSelectorImpl implements IssueFieldMultiSelectSe
     @Override
     public IssueFieldVisibility visibility() {
         return cursor.getRequired(
-                "visibility", ScalarType.enumeration(IssueFieldVisibility::fromWire, IssueFieldVisibility.ALL));
+                "visibility", ScalarType.enumeration(IssueFieldVisibility::of, IssueFieldVisibility.ALL));
     }
 }

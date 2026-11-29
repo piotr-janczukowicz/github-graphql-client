@@ -1,74 +1,74 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/**
- * The GraphQL enum {@code RepositoryRuleType}. {@link #UNRECOGNIZED} stands for a value GitHub added after this
- * version.
- */
 public enum RepositoryRuleType {
-    AUTHORIZATION,
-    BRANCH_NAME_PATTERN,
-    CODE_COVERAGE,
-    CODE_QUALITY,
-    CODE_SCANNING,
-    COMMITTER_EMAIL_PATTERN,
-    COMMIT_AUTHOR_EMAIL_PATTERN,
-    COMMIT_MESSAGE_PATTERN,
-    COPILOT_CODE_REVIEW,
-    CREATION,
-    DELETION,
-    FILE_EXTENSION_RESTRICTION,
-    FILE_PATH_RESTRICTION,
-    LICENSE_COMPLIANCE_SCANNING,
-    LOCK_BRANCH,
-    MAX_FILE_PATH_LENGTH,
-    MAX_FILE_SIZE,
-    MAX_REF_UPDATES,
-    MERGE_QUEUE,
-    MERGE_QUEUE_LOCKED_REF,
-    NON_FAST_FORWARD,
-    PULL_REQUEST,
-    REQUIRED_DEPLOYMENTS,
-    REQUIRED_LINEAR_HISTORY,
-    REQUIRED_REVIEW_THREAD_RESOLUTION,
-    REQUIRED_SIGNATURES,
-    REQUIRED_STATUS_CHECKS,
-    REQUIRED_WORKFLOW_STATUS_CHECKS,
-    SECRET_SCANNING,
-    TAG,
-    TAG_NAME_PATTERN,
-    UPDATE,
-    WORKFLOWS,
-    WORKFLOW_UPDATES,
-    UNRECOGNIZED;
+    AUTHORIZATION("AUTHORIZATION"),
+    BRANCH_NAME_PATTERN("BRANCH_NAME_PATTERN"),
+    CODE_COVERAGE("CODE_COVERAGE"),
+    CODE_QUALITY("CODE_QUALITY"),
+    CODE_SCANNING("CODE_SCANNING"),
+    COMMITTER_EMAIL_PATTERN("COMMITTER_EMAIL_PATTERN"),
+    COMMIT_AUTHOR_EMAIL_PATTERN("COMMIT_AUTHOR_EMAIL_PATTERN"),
+    COMMIT_MESSAGE_PATTERN("COMMIT_MESSAGE_PATTERN"),
+    COPILOT_CODE_REVIEW("COPILOT_CODE_REVIEW"),
+    CREATION("CREATION"),
+    DELETION("DELETION"),
+    FILE_EXTENSION_RESTRICTION("FILE_EXTENSION_RESTRICTION"),
+    FILE_PATH_RESTRICTION("FILE_PATH_RESTRICTION"),
+    LICENSE_COMPLIANCE_SCANNING("LICENSE_COMPLIANCE_SCANNING"),
+    LOCK_BRANCH("LOCK_BRANCH"),
+    MAX_FILE_PATH_LENGTH("MAX_FILE_PATH_LENGTH"),
+    MAX_FILE_SIZE("MAX_FILE_SIZE"),
+    MAX_REF_UPDATES("MAX_REF_UPDATES"),
+    MERGE_QUEUE("MERGE_QUEUE"),
+    MERGE_QUEUE_LOCKED_REF("MERGE_QUEUE_LOCKED_REF"),
+    NON_FAST_FORWARD("NON_FAST_FORWARD"),
+    PULL_REQUEST("PULL_REQUEST"),
+    REQUIRED_DEPLOYMENTS("REQUIRED_DEPLOYMENTS"),
+    REQUIRED_LINEAR_HISTORY("REQUIRED_LINEAR_HISTORY"),
+    REQUIRED_REVIEW_THREAD_RESOLUTION("REQUIRED_REVIEW_THREAD_RESOLUTION"),
+    REQUIRED_SIGNATURES("REQUIRED_SIGNATURES"),
+    REQUIRED_STATUS_CHECKS("REQUIRED_STATUS_CHECKS"),
+    REQUIRED_WORKFLOW_STATUS_CHECKS("REQUIRED_WORKFLOW_STATUS_CHECKS"),
+    SECRET_SCANNING("SECRET_SCANNING"),
+    TAG("TAG"),
+    TAG_NAME_PATTERN("TAG_NAME_PATTERN"),
+    UPDATE("UPDATE"),
+    WORKFLOWS("WORKFLOWS"),
+    WORKFLOW_UPDATES("WORKFLOW_UPDATES"),
+    UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<RepositoryRuleType> WIRE_INDEX =
-            EnumUtils.index(RepositoryRuleType.class, RepositoryRuleType::name);
+    private static final EnumUtils.ValueIndex<RepositoryRuleType> VALUE_INDEX =
+            EnumUtils.index(RepositoryRuleType.class, constant -> constant.value);
 
-    /**
-     * Returns the constant for a value GitHub sent.
-     *
-     * @param value the GraphQL value name
-     * @return the constant, or {@link #UNRECOGNIZED} when this version does not know the value
-     */
-    public static RepositoryRuleType fromWire(final String value) {
-        requireNonNull(value, "value");
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    private final String value;
+
+    RepositoryRuleType(final String value) {
+        this.value = value;
     }
 
     /**
-     * Returns the value name GraphQL expects when this constant is sent.
+     * Returns the value sent and expected in JSON.
      *
-     * @return the GraphQL value name
-     * @throws IllegalArgumentException when this is {@link #UNRECOGNIZED}, which cannot be sent
+     * @return the value
+     * @throws IllegalArgumentException if this is {@link #UNRECOGNIZED}
      */
-    public String wireValue() {
+    public String value() {
         if (this == UNRECOGNIZED) {
-            throw new IllegalArgumentException("UNRECOGNIZED cannot be sent to GitHub");
+            throw new IllegalArgumentException("UNRECOGNIZED cannot be sent");
         }
-        return name();
+        return value;
+    }
+
+    /**
+     * Resolves the constant that has {@code value}.
+     *
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
+     * @throws NullPointerException if {@code value} is {@code null}
+     */
+    public static RepositoryRuleType of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

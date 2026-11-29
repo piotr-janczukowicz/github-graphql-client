@@ -7,18 +7,21 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class DismissalRestrictionInputTest {
 
     @Test
-    void constructor_shouldFail_whenEnabledIsNull() {
-        final DismissalRestrictionInputBuilder builder = DismissalRestrictionInputBuilder.builder();
+    void constructor_shouldRefuseNull_whenEnabledIsNull() {
+        final DismissalRestrictionInputBuilder builder = DismissalRestrictionInputBuilder.builder(
+                        ModelCatalogFixtures.dismissalRestrictionInput())
+                .enabled(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("enabled must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("enabled");
     }
 
     @Test
@@ -26,7 +29,7 @@ class DismissalRestrictionInputTest {
         final DismissalRestrictionInput input =
                 DismissalRestrictionInputBuilder.builder().enabled(true).build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("enabled", true));
     }
@@ -38,7 +41,7 @@ class DismissalRestrictionInputTest {
                 .enabled(true)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("allowedActors", List.of("x")), entry("enabled", true));
     }

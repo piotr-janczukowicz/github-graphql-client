@@ -8,9 +8,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code DeploymentEnvironmentChangedEvent}; used by the generated selection code only.
- */
 final class DeploymentEnvironmentChangedEventSelectorImpl implements DeploymentEnvironmentChangedEventSelector {
 
     private final Cursor cursor;

@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2IssueFieldValu
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ProjectV2IssueFieldValues}; used by the generated selection code only. */
 final class ProjectV2IssueFieldValuesSelectorImpl implements ProjectV2IssueFieldValuesSelector {
 
     private final Cursor cursor;

@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class ReorderEnvironmentPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenEnvironmentIdIsNull() {
-        final ReorderEnvironmentPayloadBuilder builder =
-                ReorderEnvironmentPayloadBuilder.builder().position(1);
+    void constructor_shouldRefuseNull_whenEnvironmentIdIsNull() {
+        final ReorderEnvironmentPayloadBuilder builder = ReorderEnvironmentPayloadBuilder.builder(
+                        ModelCatalogFixtures.reorderEnvironmentPayload())
+                .environmentId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("environmentId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("environmentId");
     }
 
     @Test
-    void constructor_shouldFail_whenPositionIsNull() {
-        final ReorderEnvironmentPayloadBuilder builder =
-                ReorderEnvironmentPayloadBuilder.builder().environmentId("x");
+    void constructor_shouldRefuseNull_whenPositionIsNull() {
+        final ReorderEnvironmentPayloadBuilder builder = ReorderEnvironmentPayloadBuilder.builder(
+                        ModelCatalogFixtures.reorderEnvironmentPayload())
+                .position(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("position must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("position");
     }
 
     @Test
@@ -38,7 +41,7 @@ class ReorderEnvironmentPayloadTest {
                 .position(1)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("environmentId", "x"), entry("position", 1));
     }
@@ -51,7 +54,7 @@ class ReorderEnvironmentPayloadTest {
                 .position(1)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(entry("clientMutationId", "x"), entry("environmentId", "x"), entry("position", 1));

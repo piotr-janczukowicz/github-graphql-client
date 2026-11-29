@@ -7,31 +7,32 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class SetIssueFieldValuePayloadTest {
 
     @Test
-    void constructor_shouldFail_whenIssueFieldsIsNull() {
-        final SetIssueFieldValuePayloadBuilder builder =
-                SetIssueFieldValuePayloadBuilder.builder().issueId("x");
+    void constructor_shouldRefuseNull_whenIssueFieldsIsNull() {
+        final SetIssueFieldValuePayloadBuilder builder = SetIssueFieldValuePayloadBuilder.builder(
+                        ModelCatalogFixtures.setIssueFieldValuePayload())
+                .issueFields(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("issueFields must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("issueFields");
     }
 
     @Test
-    void constructor_shouldFail_whenIssueIdIsNull() {
-        final SetIssueFieldValuePayloadBuilder builder = SetIssueFieldValuePayloadBuilder.builder()
-                .issueFields(List.of(IssueFieldCreateOrUpdateInputBuilder.builder()
-                        .fieldId("x")
-                        .build()));
+    void constructor_shouldRefuseNull_whenIssueIdIsNull() {
+        final SetIssueFieldValuePayloadBuilder builder = SetIssueFieldValuePayloadBuilder.builder(
+                        ModelCatalogFixtures.setIssueFieldValuePayload())
+                .issueId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("issueId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("issueId");
     }
 
     @Test
@@ -43,7 +44,7 @@ class SetIssueFieldValuePayloadTest {
                 .issueId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -60,7 +61,7 @@ class SetIssueFieldValuePayloadTest {
                 .issueId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

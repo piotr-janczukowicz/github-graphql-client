@@ -5,9 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.DiscussionCommentSelect
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code DeleteDiscussionCommentPayload}; used by the generated selection code only.
- */
 final class DeleteDiscussionCommentPayloadSelectorImpl implements DeleteDiscussionCommentPayloadSelector {
 
     private final Cursor cursor;

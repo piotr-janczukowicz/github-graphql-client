@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.IssueEventConfidenceLev
 import io.github.piotr_janczukowicz.github.graphql.model.IssueUpdateIntentSelector;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code IssueUpdateIntent}; used by the generated selection code only. */
 final class IssueUpdateIntentSelectorImpl implements IssueUpdateIntentSelector {
 
     private final Cursor cursor;
@@ -16,8 +15,7 @@ final class IssueUpdateIntentSelectorImpl implements IssueUpdateIntentSelector {
     @Override
     public @Nullable IssueEventConfidenceLevel confidence() {
         return cursor.get(
-                "confidence",
-                ScalarType.enumeration(IssueEventConfidenceLevel::fromWire, IssueEventConfidenceLevel.HIGH));
+                "confidence", ScalarType.enumeration(IssueEventConfidenceLevel::of, IssueEventConfidenceLevel.HIGH));
     }
 
     @Override

@@ -6,10 +6,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.OrganizationCopilotCode
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code OrganizationCopilotCodeReviewRunnerConfiguration}; used by the generated
- * selection code only.
- */
 final class OrganizationCopilotCodeReviewRunnerConfigurationSelectorImpl
         implements OrganizationCopilotCodeReviewRunnerConfigurationSelector {
 
@@ -29,8 +25,7 @@ final class OrganizationCopilotCodeReviewRunnerConfigurationSelectorImpl
         return cursor.getRequired(
                 "configuredBy",
                 ScalarType.enumeration(
-                        CopilotCodeReviewRunnerConfiguredBy::fromWire,
-                        CopilotCodeReviewRunnerConfiguredBy.CODE_REVIEW));
+                        CopilotCodeReviewRunnerConfiguredBy::of, CopilotCodeReviewRunnerConfiguredBy.CODE_REVIEW));
     }
 
     @Override
@@ -47,6 +42,6 @@ final class OrganizationCopilotCodeReviewRunnerConfigurationSelectorImpl
     public CopilotCodeReviewRunnerType runnerType() {
         return cursor.getRequired(
                 "runnerType",
-                ScalarType.enumeration(CopilotCodeReviewRunnerType::fromWire, CopilotCodeReviewRunnerType.LABELED));
+                ScalarType.enumeration(CopilotCodeReviewRunnerType::of, CopilotCodeReviewRunnerType.LABELED));
     }
 }

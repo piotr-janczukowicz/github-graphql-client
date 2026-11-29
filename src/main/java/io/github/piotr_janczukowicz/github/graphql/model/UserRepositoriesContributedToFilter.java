@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.util.ListUtils;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
-/** The optional arguments of {@code User.repositoriesContributedTo}; an argument left {@code null} is not sent. */
 @RecordBuilder
 public record UserRepositoriesContributedToFilter(
         @Nullable List<RepositoryContributionType> contributionTypes,
@@ -14,8 +13,7 @@ public record UserRepositoriesContributedToFilter(
         @Nullable Boolean isLocked,
         @Nullable RepositoryOrder orderBy,
         @Nullable RepositoryPrivacy privacy) {
-
     public UserRepositoriesContributedToFilter {
-        contributionTypes = ListUtils.copyOrNull(contributionTypes);
+        contributionTypes = ListUtils.copy(contributionTypes);
     }
 }

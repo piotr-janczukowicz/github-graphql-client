@@ -15,12 +15,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class PackageVersionSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{"
             + "\"files\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -58,10 +55,8 @@ class PackageVersionSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new PackageVersionSelectorImpl(new RecordingCursor(root)));
-        final PackageVersionSelectorImpl selector =
-                new PackageVersionSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final PackageVersionSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, PackageVersionSelectorImpl::new, PackageVersionSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -81,10 +76,8 @@ class PackageVersionSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new PackageVersionSelectorImpl(new RecordingCursor(root)));
-        final PackageVersionSelectorImpl selector =
-                new PackageVersionSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final PackageVersionSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, PackageVersionSelectorImpl::new, PackageVersionSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

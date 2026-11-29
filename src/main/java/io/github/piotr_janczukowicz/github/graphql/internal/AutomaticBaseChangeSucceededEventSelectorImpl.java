@@ -7,9 +7,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code AutomaticBaseChangeSucceededEvent}; used by the generated selection code only.
- */
 final class AutomaticBaseChangeSucceededEventSelectorImpl implements AutomaticBaseChangeSucceededEventSelector {
 
     private final Cursor cursor;

@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UpdateLabelPayloadSelec
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code UpdateLabelPayload}; used by the generated selection code only. */
 final class UpdateLabelPayloadSelectorImpl implements UpdateLabelPayloadSelector {
 
     private final Cursor cursor;

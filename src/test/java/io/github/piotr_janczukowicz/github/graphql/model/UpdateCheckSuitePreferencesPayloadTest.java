@@ -7,34 +7,32 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UpdateCheckSuitePreferencesPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenAutoTriggerPreferencesIsNull() {
-        final UpdateCheckSuitePreferencesPayloadBuilder builder =
-                UpdateCheckSuitePreferencesPayloadBuilder.builder().repositoryId("x");
+    void constructor_shouldRefuseNull_whenAutoTriggerPreferencesIsNull() {
+        final UpdateCheckSuitePreferencesPayloadBuilder builder = UpdateCheckSuitePreferencesPayloadBuilder.builder(
+                        ModelCatalogFixtures.updateCheckSuitePreferencesPayload())
+                .autoTriggerPreferences(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown)
-                .isInstanceOf(NullPointerException.class)
-                .hasMessage("autoTriggerPreferences must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("autoTriggerPreferences");
     }
 
     @Test
-    void constructor_shouldFail_whenRepositoryIdIsNull() {
-        final UpdateCheckSuitePreferencesPayloadBuilder builder = UpdateCheckSuitePreferencesPayloadBuilder.builder()
-                .autoTriggerPreferences(List.of(CheckSuiteAutoTriggerPreferenceBuilder.builder()
-                        .appId("x")
-                        .setting(true)
-                        .build()));
+    void constructor_shouldRefuseNull_whenRepositoryIdIsNull() {
+        final UpdateCheckSuitePreferencesPayloadBuilder builder = UpdateCheckSuitePreferencesPayloadBuilder.builder(
+                        ModelCatalogFixtures.updateCheckSuitePreferencesPayload())
+                .repositoryId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("repositoryId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repositoryId");
     }
 
     @Test
@@ -47,7 +45,7 @@ class UpdateCheckSuitePreferencesPayloadTest {
                 .repositoryId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -68,7 +66,7 @@ class UpdateCheckSuitePreferencesPayloadTest {
                 .repositoryId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

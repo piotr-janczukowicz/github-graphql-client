@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class SocialAccountSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"displayName\":\"x\"" + "," + "\"provider\":\"BLUESKY\"" + "," + "\"url\":\"x\"" + "}";
@@ -27,10 +24,8 @@ class SocialAccountSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new SocialAccountSelectorImpl(new RecordingCursor(root)));
-        final SocialAccountSelectorImpl selector =
-                new SocialAccountSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final SocialAccountSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, SocialAccountSelectorImpl::new, SocialAccountSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

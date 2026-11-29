@@ -8,7 +8,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.TreeEntrySelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code TreeEntry}; used by the generated selection code only. */
 final class TreeEntrySelectorImpl implements TreeEntrySelector {
 
     private final Cursor cursor;

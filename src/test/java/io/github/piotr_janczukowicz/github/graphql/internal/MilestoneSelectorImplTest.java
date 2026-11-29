@@ -23,14 +23,11 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class MilestoneSelectorImplTest {
 
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"closed\":true" + "," + "\"closedAt\":\"2024-05-01T10:15:30Z\"" + ","
             + "\"closedIssueCount\":1" + "," + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + ","
@@ -102,10 +99,8 @@ class MilestoneSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new MilestoneSelectorImpl(new RecordingCursor(root)));
-        final MilestoneSelectorImpl selector =
-                new MilestoneSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final MilestoneSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, MilestoneSelectorImpl::new, MilestoneSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -137,10 +132,8 @@ class MilestoneSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new MilestoneSelectorImpl(new RecordingCursor(root)));
-        final MilestoneSelectorImpl selector =
-                new MilestoneSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final MilestoneSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, MilestoneSelectorImpl::new, MilestoneSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

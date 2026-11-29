@@ -7,29 +7,32 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UpdateTeamReviewAssignmentPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenEnabledIsNull() {
-        final UpdateTeamReviewAssignmentPayloadBuilder builder =
-                UpdateTeamReviewAssignmentPayloadBuilder.builder().id("x");
+    void constructor_shouldRefuseNull_whenEnabledIsNull() {
+        final UpdateTeamReviewAssignmentPayloadBuilder builder = UpdateTeamReviewAssignmentPayloadBuilder.builder(
+                        ModelCatalogFixtures.updateTeamReviewAssignmentPayload())
+                .enabled(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("enabled must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("enabled");
     }
 
     @Test
-    void constructor_shouldFail_whenIdIsNull() {
-        final UpdateTeamReviewAssignmentPayloadBuilder builder =
-                UpdateTeamReviewAssignmentPayloadBuilder.builder().enabled(true);
+    void constructor_shouldRefuseNull_whenIdIsNull() {
+        final UpdateTeamReviewAssignmentPayloadBuilder builder = UpdateTeamReviewAssignmentPayloadBuilder.builder(
+                        ModelCatalogFixtures.updateTeamReviewAssignmentPayload())
+                .id(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("id must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("id");
     }
 
     @Test
@@ -39,7 +42,7 @@ class UpdateTeamReviewAssignmentPayloadTest {
                 .id("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("enabled", true), entry("id", "x"));
     }
@@ -59,7 +62,7 @@ class UpdateTeamReviewAssignmentPayloadTest {
                 .teamMemberCount(1)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

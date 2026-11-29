@@ -13,12 +13,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class PullRequestReviewContributionsByRepositorySelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{"
             + "\"contributions\":{\"nodes\": [{\"isRestricted\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -48,11 +45,10 @@ class PullRequestReviewContributionsByRepositorySelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new PullRequestReviewContributionsByRepositorySelectorImpl(new RecordingCursor(root)));
-        final PullRequestReviewContributionsByRepositorySelectorImpl selector =
-                new PullRequestReviewContributionsByRepositorySelectorImpl(
-                        new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final PullRequestReviewContributionsByRepositorySelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                PullRequestReviewContributionsByRepositorySelectorImpl::new,
+                PullRequestReviewContributionsByRepositorySelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -61,11 +57,10 @@ class PullRequestReviewContributionsByRepositorySelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new PullRequestReviewContributionsByRepositorySelectorImpl(new RecordingCursor(root)));
-        final PullRequestReviewContributionsByRepositorySelectorImpl selector =
-                new PullRequestReviewContributionsByRepositorySelectorImpl(
-                        new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final PullRequestReviewContributionsByRepositorySelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                PullRequestReviewContributionsByRepositorySelectorImpl::new,
+                PullRequestReviewContributionsByRepositorySelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

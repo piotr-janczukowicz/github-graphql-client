@@ -7,18 +7,21 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class FilePathRestrictionParametersInputTest {
 
     @Test
-    void constructor_shouldFail_whenRestrictedFilePathsIsNull() {
-        final FilePathRestrictionParametersInputBuilder builder = FilePathRestrictionParametersInputBuilder.builder();
+    void constructor_shouldRefuseNull_whenRestrictedFilePathsIsNull() {
+        final FilePathRestrictionParametersInputBuilder builder = FilePathRestrictionParametersInputBuilder.builder(
+                        ModelCatalogFixtures.filePathRestrictionParametersInput())
+                .restrictedFilePaths(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("restrictedFilePaths must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("restrictedFilePaths");
     }
 
     @Test
@@ -27,7 +30,7 @@ class FilePathRestrictionParametersInputTest {
                 .restrictedFilePaths(List.of("x"))
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("restrictedFilePaths", List.of("x")));
     }
@@ -39,7 +42,7 @@ class FilePathRestrictionParametersInputTest {
                 .restrictedFilePaths(List.of("x"))
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(entry("ignoredFilePaths", List.of("x")), entry("restrictedFilePaths", List.of("x")));

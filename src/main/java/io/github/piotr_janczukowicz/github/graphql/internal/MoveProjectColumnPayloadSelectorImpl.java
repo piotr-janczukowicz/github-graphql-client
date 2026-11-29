@@ -5,7 +5,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.ProjectColumnEdgeSelect
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code MoveProjectColumnPayload}; used by the generated selection code only. */
+@Deprecated
 final class MoveProjectColumnPayloadSelectorImpl implements MoveProjectColumnPayloadSelector {
 
     private final Cursor cursor;

@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.AuditEntryActorSelector
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code AuditEntryActor}; used by the generated selection code only. */
 final class AuditEntryActorSelectorImpl implements AuditEntryActorSelector {
 
     private final Cursor cursor;

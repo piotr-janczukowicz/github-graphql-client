@@ -11,10 +11,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.ProjectSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ProjectOwner}; used by the generated selection code only. */
 final class ProjectOwnerSelectorImpl implements ProjectOwnerSelector {
-
-    private static final String REMOVAL = "removal";
 
     private final Cursor cursor;
 
@@ -22,24 +19,14 @@ final class ProjectOwnerSelectorImpl implements ProjectOwnerSelector {
         this.cursor = cursor;
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public String id() {
         return cursor.getRequired("id", ScalarType.STRING);
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> @Nullable R project(final int number, final Function<ProjectSelector, R> selection) {
         return cursor.object(
                 "project",
@@ -47,13 +34,8 @@ final class ProjectOwnerSelectorImpl implements ProjectOwnerSelector {
                 Argument.of("number", "Int!", number));
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> Page<R> projects(
             final Paging paging,
             final ProjectOwnerProjectsFilter arguments,
@@ -73,46 +55,26 @@ final class ProjectOwnerSelectorImpl implements ProjectOwnerSelector {
                 Argument.of("states", "[ProjectState!]", arguments.states()));
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> Page<R> projects(final Paging paging, final Function<ProjectSelector, R> selection) {
         return projects(paging, ProjectOwnerProjectsFilterBuilder.builder().build(), selection);
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public String projectsResourcePath() {
         return cursor.getRequired("projectsResourcePath", ScalarType.STRING);
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public String projectsUrl() {
         return cursor.getRequired("projectsUrl", ScalarType.STRING);
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public boolean viewerCanCreateProjects() {
         return cursor.getRequired("viewerCanCreateProjects", ScalarType.BOOLEAN);
     }

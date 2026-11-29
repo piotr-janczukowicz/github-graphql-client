@@ -10,7 +10,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ReviewDismissedEvent}; used by the generated selection code only. */
 final class ReviewDismissedEventSelectorImpl implements ReviewDismissedEventSelector {
 
     private final Cursor cursor;
@@ -53,7 +52,7 @@ final class ReviewDismissedEventSelectorImpl implements ReviewDismissedEventSele
     public PullRequestReviewState previousReviewState() {
         return cursor.getRequired(
                 "previousReviewState",
-                ScalarType.enumeration(PullRequestReviewState::fromWire, PullRequestReviewState.APPROVED));
+                ScalarType.enumeration(PullRequestReviewState::of, PullRequestReviewState.APPROVED));
     }
 
     @Override

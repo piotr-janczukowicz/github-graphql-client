@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.LabelSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code CreateLabelPayload}; used by the generated selection code only. */
 final class CreateLabelPayloadSelectorImpl implements CreateLabelPayloadSelector {
 
     private final Cursor cursor;

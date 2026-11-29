@@ -31,23 +31,15 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Team}; used by the generated selection code only. */
 final class TeamSelectorImpl implements TeamSelector {
 
-    private static final String PAGING = "paging";
-
+    private static final String TYPE_INT_NON_NULL = "Int!";
+    private static final String TYPE_STRING = "String";
+    private static final String PARAM_PAGING = "paging";
     private static final String FIRST = "first";
-
-    private static final String INT = "Int!";
-
     private static final String AFTER = "after";
-
-    private static final String STRING = "String";
-
-    private static final String ARGUMENTS = "arguments";
-
+    private static final String PARAM_ARGUMENTS = "arguments";
     private static final String ORDER_BY = "orderBy";
-
     private static final String QUERY = "query";
 
     private final Cursor cursor;
@@ -58,17 +50,17 @@ final class TeamSelectorImpl implements TeamSelector {
 
     @Override
     public <R> Page<R> ancestors(final Paging paging, final Function<TeamSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "ancestors",
                 child -> selection.apply(new TeamSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
     public @Nullable String avatarUrl(final TeamAvatarUrlFilter arguments) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.get("avatarUrl", ScalarType.STRING, Argument.of("size", "Int", arguments.size()));
     }
 
@@ -80,13 +72,13 @@ final class TeamSelectorImpl implements TeamSelector {
     @Override
     public <R> Page<R> childTeams(
             final Paging paging, final TeamChildTeamsFilter arguments, final Function<TeamSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "childTeams",
                 child -> selection.apply(new TeamSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("immediateOnly", "Boolean", arguments.immediateOnly()),
                 Argument.of(
                         ORDER_BY,
@@ -137,12 +129,12 @@ final class TeamSelectorImpl implements TeamSelector {
 
     @Override
     public <R> Page<R> invitations(final Paging paging, final Function<OrganizationInvitationSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.page(
                 "invitations",
                 child -> selection.apply(new OrganizationInvitationSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -150,13 +142,13 @@ final class TeamSelectorImpl implements TeamSelector {
             final Paging paging,
             final TeamMemberStatusesFilter arguments,
             final Function<UserStatusSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "memberStatuses",
                 child -> selection.apply(new UserStatusSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "UserStatusOrder",
@@ -171,19 +163,19 @@ final class TeamSelectorImpl implements TeamSelector {
     @Override
     public <R> Page<R> members(
             final Paging paging, final TeamMembersFilter arguments, final Function<UserSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "members",
                 child -> selection.apply(new UserSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("membership", "TeamMembershipType", arguments.membership()),
                 Argument.of(
                         ORDER_BY,
                         "TeamMemberOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(QUERY, STRING, arguments.query()),
+                Argument.of(QUERY, TYPE_STRING, arguments.query()),
                 Argument.of("role", "TeamMemberRole", arguments.role()));
     }
 
@@ -221,8 +213,7 @@ final class TeamSelectorImpl implements TeamSelector {
     public TeamNotificationSetting notificationSetting() {
         return cursor.getRequired(
                 "notificationSetting",
-                ScalarType.enumeration(
-                        TeamNotificationSetting::fromWire, TeamNotificationSetting.NOTIFICATIONS_DISABLED));
+                ScalarType.enumeration(TeamNotificationSetting::of, TeamNotificationSetting.NOTIFICATIONS_DISABLED));
     }
 
     @Override
@@ -237,7 +228,7 @@ final class TeamSelectorImpl implements TeamSelector {
 
     @Override
     public TeamPrivacy privacy() {
-        return cursor.getRequired("privacy", ScalarType.enumeration(TeamPrivacy::fromWire, TeamPrivacy.SECRET));
+        return cursor.getRequired("privacy", ScalarType.enumeration(TeamPrivacy::of, TeamPrivacy.SECRET));
     }
 
     @Override
@@ -245,19 +236,19 @@ final class TeamSelectorImpl implements TeamSelector {
         return cursor.object(
                 "projectV2",
                 child -> selection.apply(new ProjectV2SelectorImpl(child)),
-                Argument.of("number", INT, number));
+                Argument.of("number", TYPE_INT_NON_NULL, number));
     }
 
     @Override
     public <R> Page<R> projectsV2(
             final Paging paging, final TeamProjectsV2Filter arguments, final Function<ProjectV2Selector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "projectsV2",
                 child -> selection.apply(new ProjectV2SelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         "filterBy",
                         "ProjectV2Filters",
@@ -269,7 +260,7 @@ final class TeamSelectorImpl implements TeamSelector {
                         ORDER_BY,
                         "ProjectV2Order",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(QUERY, STRING, arguments.query()));
+                Argument.of(QUERY, TYPE_STRING, arguments.query()));
     }
 
     @Override
@@ -282,18 +273,18 @@ final class TeamSelectorImpl implements TeamSelector {
             final Paging paging,
             final TeamRepositoriesFilter arguments,
             final Function<RepositorySelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "repositories",
                 child -> selection.apply(new RepositorySelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "TeamRepositoryOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(QUERY, STRING, arguments.query()));
+                Argument.of(QUERY, TYPE_STRING, arguments.query()));
     }
 
     @Override
@@ -320,8 +311,7 @@ final class TeamSelectorImpl implements TeamSelector {
     public @Nullable TeamReviewAssignmentAlgorithm reviewRequestDelegationAlgorithm() {
         return cursor.get(
                 "reviewRequestDelegationAlgorithm",
-                ScalarType.enumeration(
-                        TeamReviewAssignmentAlgorithm::fromWire, TeamReviewAssignmentAlgorithm.LOAD_BALANCE));
+                ScalarType.enumeration(TeamReviewAssignmentAlgorithm::of, TeamReviewAssignmentAlgorithm.LOAD_BALANCE));
     }
 
     @Override
@@ -369,26 +359,16 @@ final class TeamSelectorImpl implements TeamSelector {
         return cursor.getRequired("viewerCanAdminister", ScalarType.BOOLEAN);
     }
 
-    /**
-     * @deprecated `Team.viewerCanSubscribe` will be removed. Team notifications subscriptions are being deprecated.
-     *     Removal on 2026-07-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings("removal")
     public boolean viewerCanSubscribe() {
         return cursor.getRequired("viewerCanSubscribe", ScalarType.BOOLEAN);
     }
 
-    /**
-     * @deprecated `Team.viewerSubscription` will be removed. Team notifications subscriptions are being deprecated.
-     *     Removal on 2026-07-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings("removal")
     public @Nullable SubscriptionState viewerSubscription() {
         return cursor.get(
-                "viewerSubscription", ScalarType.enumeration(SubscriptionState::fromWire, SubscriptionState.IGNORED));
+                "viewerSubscription", ScalarType.enumeration(SubscriptionState::of, SubscriptionState.IGNORED));
     }
 }

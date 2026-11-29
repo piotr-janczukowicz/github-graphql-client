@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.ContributionCalendarMonthSelector;
 import java.time.LocalDate;
 
-/** Reads and records the fields of {@code ContributionCalendarMonth}; used by the generated selection code only. */
 final class ContributionCalendarMonthSelectorImpl implements ContributionCalendarMonthSelector {
 
     private final Cursor cursor;

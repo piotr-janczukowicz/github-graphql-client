@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.MergeBranchPayloadSelec
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code MergeBranchPayload}; used by the generated selection code only. */
 final class MergeBranchPayloadSelectorImpl implements MergeBranchPayloadSelector {
 
     private final Cursor cursor;

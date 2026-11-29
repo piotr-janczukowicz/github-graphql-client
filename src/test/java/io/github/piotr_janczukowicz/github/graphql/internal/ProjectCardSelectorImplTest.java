@@ -13,15 +13,12 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings("deprecation")
 @UnitTest
-@SuppressWarnings({"deprecation", "removal"})
 class ProjectCardSelectorImplTest {
 
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"column\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
             + "\"content\":{\"__typename\": \"Issue\", \"activeLockReason\": \"OFF_TOPIC\"}" + ","
@@ -50,10 +47,8 @@ class ProjectCardSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ProjectCardSelectorImpl(new RecordingCursor(root)));
-        final ProjectCardSelectorImpl selector =
-                new ProjectCardSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ProjectCardSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, ProjectCardSelectorImpl::new, ProjectCardSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

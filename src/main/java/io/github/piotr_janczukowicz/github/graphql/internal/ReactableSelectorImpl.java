@@ -13,7 +13,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Reactable}; used by the generated selection code only. */
 final class ReactableSelectorImpl implements ReactableSelector {
 
     private final Cursor cursor;

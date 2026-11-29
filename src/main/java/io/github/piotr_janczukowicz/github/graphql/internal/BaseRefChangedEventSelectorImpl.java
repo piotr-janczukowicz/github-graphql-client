@@ -7,7 +7,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code BaseRefChangedEvent}; used by the generated selection code only. */
 final class BaseRefChangedEventSelectorImpl implements BaseRefChangedEventSelector {
 
     private final Cursor cursor;

@@ -5,7 +5,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code AddedToStackEvent}. */
 public interface AddedToStackEventSelector {
 
     <R> @Nullable R actor(Function<ActorSelector, R> selection);

@@ -7,45 +7,35 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class CreateRepositoryCustomPropertyPayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenPropertyNameIsNull() {
-        final CreateRepositoryCustomPropertyPayloadBuilder builder =
-                CreateRepositoryCustomPropertyPayloadBuilder.builder()
-                        .sourceId("x")
-                        .valueType(CustomPropertyValueType.MULTI_SELECT);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("propertyName must not be null");
+    private static CreateRepositoryCustomPropertyPayloadBuilder valid() {
+        return CreateRepositoryCustomPropertyPayloadBuilder.builder(
+                ModelCatalogFixtures.createRepositoryCustomPropertyPayload());
     }
 
-    @Test
-    void constructor_shouldFail_whenSourceIdIsNull() {
-        final CreateRepositoryCustomPropertyPayloadBuilder builder =
-                CreateRepositoryCustomPropertyPayloadBuilder.builder()
-                        .propertyName("x")
-                        .valueType(CustomPropertyValueType.MULTI_SELECT);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("sourceId must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("propertyName", valid().propertyName(null)),
+                Arguments.of("sourceId", valid().sourceId(null)),
+                Arguments.of("valueType", valid().valueType(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenValueTypeIsNull() {
-        final CreateRepositoryCustomPropertyPayloadBuilder builder =
-                CreateRepositoryCustomPropertyPayloadBuilder.builder()
-                        .propertyName("x")
-                        .sourceId("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final CreateRepositoryCustomPropertyPayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("valueType must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -56,7 +46,7 @@ class CreateRepositoryCustomPropertyPayloadTest {
                 .valueType(CustomPropertyValueType.MULTI_SELECT)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -79,7 +69,7 @@ class CreateRepositoryCustomPropertyPayloadTest {
                 .valuesEditableBy(RepositoryCustomPropertyValuesEditableBy.ORG_ACTORS)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

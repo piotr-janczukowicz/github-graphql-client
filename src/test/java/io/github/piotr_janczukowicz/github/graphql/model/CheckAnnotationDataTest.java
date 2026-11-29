@@ -6,66 +6,35 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class CheckAnnotationDataTest {
 
-    @Test
-    void constructor_shouldFail_whenAnnotationLevelIsNull() {
-        final CheckAnnotationDataBuilder builder = CheckAnnotationDataBuilder.builder()
-                .location(CheckAnnotationRangeBuilder.builder()
-                        .endLine(1)
-                        .startLine(1)
-                        .build())
-                .message("x")
-                .path("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("annotationLevel must not be null");
+    private static CheckAnnotationDataBuilder valid() {
+        return CheckAnnotationDataBuilder.builder(ModelCatalogFixtures.checkAnnotationData());
     }
 
-    @Test
-    void constructor_shouldFail_whenLocationIsNull() {
-        final CheckAnnotationDataBuilder builder = CheckAnnotationDataBuilder.builder()
-                .annotationLevel(CheckAnnotationLevel.FAILURE)
-                .message("x")
-                .path("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("location must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("annotationLevel", valid().annotationLevel(null)),
+                Arguments.of("location", valid().location(null)),
+                Arguments.of("message", valid().message(null)),
+                Arguments.of("path", valid().path(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenMessageIsNull() {
-        final CheckAnnotationDataBuilder builder = CheckAnnotationDataBuilder.builder()
-                .annotationLevel(CheckAnnotationLevel.FAILURE)
-                .location(CheckAnnotationRangeBuilder.builder()
-                        .endLine(1)
-                        .startLine(1)
-                        .build())
-                .path("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final CheckAnnotationDataBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("message must not be null");
-    }
-
-    @Test
-    void constructor_shouldFail_whenPathIsNull() {
-        final CheckAnnotationDataBuilder builder = CheckAnnotationDataBuilder.builder()
-                .annotationLevel(CheckAnnotationLevel.FAILURE)
-                .location(CheckAnnotationRangeBuilder.builder()
-                        .endLine(1)
-                        .startLine(1)
-                        .build())
-                .message("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("path must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -80,7 +49,7 @@ class CheckAnnotationDataTest {
                 .path("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -104,7 +73,7 @@ class CheckAnnotationDataTest {
                 .title("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

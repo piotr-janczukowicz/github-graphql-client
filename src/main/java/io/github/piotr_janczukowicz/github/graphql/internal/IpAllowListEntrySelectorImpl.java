@@ -6,7 +6,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code IpAllowListEntry}; used by the generated selection code only. */
 final class IpAllowListEntrySelectorImpl implements IpAllowListEntrySelector {
 
     private final Cursor cursor;

@@ -14,7 +14,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code App}; used by the generated selection code only. */
 final class AppSelectorImpl implements AppSelector {
 
     private final Cursor cursor;

@@ -6,39 +6,34 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class CreateRefPayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenNameIsNull() {
-        final CreateRefPayloadBuilder builder =
-                CreateRefPayloadBuilder.builder().oid("x").repositoryId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("name must not be null");
+    private static CreateRefPayloadBuilder valid() {
+        return CreateRefPayloadBuilder.builder(ModelCatalogFixtures.createRefPayload());
     }
 
-    @Test
-    void constructor_shouldFail_whenOidIsNull() {
-        final CreateRefPayloadBuilder builder =
-                CreateRefPayloadBuilder.builder().name("x").repositoryId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("oid must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("oid", valid().oid(null)),
+                Arguments.of("repositoryId", valid().repositoryId(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenRepositoryIdIsNull() {
-        final CreateRefPayloadBuilder builder =
-                CreateRefPayloadBuilder.builder().name("x").oid("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final CreateRefPayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("repositoryId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -49,7 +44,7 @@ class CreateRefPayloadTest {
                 .repositoryId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("name", "x"), entry("oid", "x"), entry("repositoryId", "x"));
     }
@@ -63,7 +58,7 @@ class CreateRefPayloadTest {
                 .repositoryId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

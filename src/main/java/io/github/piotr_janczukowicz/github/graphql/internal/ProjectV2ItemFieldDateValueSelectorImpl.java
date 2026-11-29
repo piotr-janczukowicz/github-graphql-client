@@ -9,7 +9,6 @@ import java.time.LocalDate;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ProjectV2ItemFieldDateValue}; used by the generated selection code only. */
 final class ProjectV2ItemFieldDateValueSelectorImpl implements ProjectV2ItemFieldDateValueSelector {
 
     private final Cursor cursor;

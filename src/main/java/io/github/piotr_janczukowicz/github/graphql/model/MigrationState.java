@@ -1,33 +1,47 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/**
- * The GraphQL enum {@code MigrationState}. {@link #UNRECOGNIZED} stands for a value GitHub added after this version.
- */
 public enum MigrationState {
-    FAILED,
-    FAILED_VALIDATION,
-    IN_PROGRESS,
-    NOT_STARTED,
-    PENDING_VALIDATION,
-    QUEUED,
-    SUCCEEDED,
-    UNRECOGNIZED;
+    FAILED("FAILED"),
+    FAILED_VALIDATION("FAILED_VALIDATION"),
+    IN_PROGRESS("IN_PROGRESS"),
+    NOT_STARTED("NOT_STARTED"),
+    PENDING_VALIDATION("PENDING_VALIDATION"),
+    QUEUED("QUEUED"),
+    SUCCEEDED("SUCCEEDED"),
+    UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<MigrationState> WIRE_INDEX =
-            EnumUtils.index(MigrationState.class, MigrationState::name);
+    private static final EnumUtils.ValueIndex<MigrationState> VALUE_INDEX =
+            EnumUtils.index(MigrationState.class, constant -> constant.value);
+
+    private final String value;
+
+    MigrationState(final String value) {
+        this.value = value;
+    }
 
     /**
-     * Returns the constant for a value GitHub sent.
+     * Returns the value sent and expected in JSON.
      *
-     * @param value the GraphQL value name
-     * @return the constant, or {@link #UNRECOGNIZED} when this version does not know the value
+     * @return the value
+     * @throws IllegalArgumentException if this is {@link #UNRECOGNIZED}
      */
-    public static MigrationState fromWire(final String value) {
-        requireNonNull(value, "value");
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public String value() {
+        if (this == UNRECOGNIZED) {
+            throw new IllegalArgumentException("UNRECOGNIZED cannot be sent");
+        }
+        return value;
+    }
+
+    /**
+     * Resolves the constant that has {@code value}.
+     *
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
+     * @throws NullPointerException if {@code value} is {@code null}
+     */
+    public static MigrationState of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

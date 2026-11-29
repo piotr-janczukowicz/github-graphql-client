@@ -6,7 +6,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code CheckRun}. */
 public interface CheckRunSelector {
 
     <R> Page<R> annotations(Paging paging, Function<CheckAnnotationSelector, R> selection);

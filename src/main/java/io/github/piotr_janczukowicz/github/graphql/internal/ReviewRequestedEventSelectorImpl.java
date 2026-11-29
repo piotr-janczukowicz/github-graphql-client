@@ -8,7 +8,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ReviewRequestedEvent}; used by the generated selection code only. */
 final class ReviewRequestedEventSelectorImpl implements ReviewRequestedEventSelector {
 
     private final Cursor cursor;

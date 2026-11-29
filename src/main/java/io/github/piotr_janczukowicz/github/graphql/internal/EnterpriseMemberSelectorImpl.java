@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.EnterpriseMemberSelecto
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code EnterpriseMember}; used by the generated selection code only. */
 final class EnterpriseMemberSelectorImpl implements EnterpriseMemberSelector {
 
     private final Cursor cursor;

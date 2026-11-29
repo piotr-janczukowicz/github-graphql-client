@@ -14,12 +14,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class SponsorsTierAdminInfoSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"isDraft\":true" + "," + "\"isPublished\":true" + "," + "\"isRetired\":true" + ","
@@ -52,10 +49,10 @@ class SponsorsTierAdminInfoSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new SponsorsTierAdminInfoSelectorImpl(new RecordingCursor(root)));
-        final SponsorsTierAdminInfoSelectorImpl selector =
-                new SponsorsTierAdminInfoSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final SponsorsTierAdminInfoSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                SponsorsTierAdminInfoSelectorImpl::new,
+                SponsorsTierAdminInfoSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -66,10 +63,10 @@ class SponsorsTierAdminInfoSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new SponsorsTierAdminInfoSelectorImpl(new RecordingCursor(root)));
-        final SponsorsTierAdminInfoSelectorImpl selector =
-                new SponsorsTierAdminInfoSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final SponsorsTierAdminInfoSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                SponsorsTierAdminInfoSelectorImpl::new,
+                SponsorsTierAdminInfoSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

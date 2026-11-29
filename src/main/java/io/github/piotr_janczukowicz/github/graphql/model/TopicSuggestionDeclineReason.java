@@ -1,17 +1,39 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-/** The GraphQL enum {@code TopicSuggestionDeclineReason}; it is only sent to GitHub, never read. */
+import io.github.piotr_janczukowicz.util.EnumUtils;
+
 public enum TopicSuggestionDeclineReason {
-    /** @deprecated Suggested topics are no longer supported Removal on 2024-04-01 UTC. */
-    @Deprecated(forRemoval = true)
-    NOT_RELEVANT,
-    /** @deprecated Suggested topics are no longer supported Removal on 2024-04-01 UTC. */
-    @Deprecated(forRemoval = true)
-    PERSONAL_PREFERENCE,
-    /** @deprecated Suggested topics are no longer supported Removal on 2024-04-01 UTC. */
-    @Deprecated(forRemoval = true)
-    TOO_GENERAL,
-    /** @deprecated Suggested topics are no longer supported Removal on 2024-04-01 UTC. */
-    @Deprecated(forRemoval = true)
-    TOO_SPECIFIC
+    @Deprecated
+    NOT_RELEVANT("NOT_RELEVANT"),
+    @Deprecated
+    PERSONAL_PREFERENCE("PERSONAL_PREFERENCE"),
+    @Deprecated
+    TOO_GENERAL("TOO_GENERAL"),
+    @Deprecated
+    TOO_SPECIFIC("TOO_SPECIFIC");
+
+    private static final EnumUtils.ValueIndex<TopicSuggestionDeclineReason> VALUE_INDEX =
+            EnumUtils.index(TopicSuggestionDeclineReason.class, TopicSuggestionDeclineReason::value);
+
+    private final String value;
+
+    TopicSuggestionDeclineReason(final String value) {
+        this.value = value;
+    }
+
+    public String value() {
+        return value;
+    }
+
+    /**
+     * Resolves the constant that has {@code value}.
+     *
+     * @param value the value of a constant
+     * @return the matching constant
+     * @throws NullPointerException if {@code value} is {@code null}
+     * @throws IllegalArgumentException if no constant has {@code value}
+     */
+    public static TopicSuggestionDeclineReason of(final String value) {
+        return VALUE_INDEX.require(value, "topic suggestion decline reason");
+    }
 }

@@ -8,7 +8,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code AutoMergeRequest}; used by the generated selection code only. */
 final class AutoMergeRequestSelectorImpl implements AutoMergeRequestSelector {
 
     private final Cursor cursor;
@@ -45,7 +44,7 @@ final class AutoMergeRequestSelectorImpl implements AutoMergeRequestSelector {
     @Override
     public PullRequestMergeMethod mergeMethod() {
         return cursor.getRequired(
-                "mergeMethod", ScalarType.enumeration(PullRequestMergeMethod::fromWire, PullRequestMergeMethod.MERGE));
+                "mergeMethod", ScalarType.enumeration(PullRequestMergeMethod::of, PullRequestMergeMethod.MERGE));
     }
 
     @Override

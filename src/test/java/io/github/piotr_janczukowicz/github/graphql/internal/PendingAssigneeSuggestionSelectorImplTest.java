@@ -9,12 +9,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class PendingAssigneeSuggestionSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"actor\":{\"avatarUrl\": \"x\"}" + ","
             + "\"assignee\":{\"__typename\": \"Bot\", \"avatarUrl\": \"x\"}" + ","
@@ -34,10 +31,10 @@ class PendingAssigneeSuggestionSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new PendingAssigneeSuggestionSelectorImpl(new RecordingCursor(root)));
-        final PendingAssigneeSuggestionSelectorImpl selector =
-                new PendingAssigneeSuggestionSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final PendingAssigneeSuggestionSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                PendingAssigneeSuggestionSelectorImpl::new,
+                PendingAssigneeSuggestionSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

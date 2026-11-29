@@ -19,12 +19,10 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code EnterpriseUserAccount}; used by the generated selection code only. */
 final class EnterpriseUserAccountSelectorImpl implements EnterpriseUserAccountSelector {
 
-    private static final String ARGUMENTS = "arguments";
-
-    private static final String STRING = "String";
+    private static final String TYPE_STRING = "String";
+    private static final String PARAM_ARGUMENTS = "arguments";
 
     private final Cursor cursor;
 
@@ -34,7 +32,7 @@ final class EnterpriseUserAccountSelectorImpl implements EnterpriseUserAccountSe
 
     @Override
     public String avatarUrl(final EnterpriseUserAccountAvatarUrlFilter arguments) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.getRequired("avatarUrl", ScalarType.STRING, Argument.of("size", "Int", arguments.size()));
     }
 
@@ -59,17 +57,17 @@ final class EnterpriseUserAccountSelectorImpl implements EnterpriseUserAccountSe
             final EnterpriseUserAccountEnterpriseInstallationsFilter arguments,
             final Function<EnterpriseServerInstallationSelector, R> selection) {
         requireNonNull(paging, "paging");
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "enterpriseInstallations",
                 child -> selection.apply(new EnterpriseServerInstallationSelectorImpl(child)),
                 Argument.of("first", "Int!", paging.first()),
-                Argument.of("after", STRING, paging.after()),
+                Argument.of("after", TYPE_STRING, paging.after()),
                 Argument.of(
                         "orderBy",
                         "EnterpriseServerInstallationOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of("query", STRING, arguments.query()),
+                Argument.of("query", TYPE_STRING, arguments.query()),
                 Argument.of("role", "EnterpriseUserAccountMembershipRole", arguments.role()));
     }
 
@@ -104,17 +102,17 @@ final class EnterpriseUserAccountSelectorImpl implements EnterpriseUserAccountSe
             final EnterpriseUserAccountOrganizationsFilter arguments,
             final Function<OrganizationSelector, R> selection) {
         requireNonNull(paging, "paging");
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "organizations",
                 child -> selection.apply(new OrganizationSelectorImpl(child)),
                 Argument.of("first", "Int!", paging.first()),
-                Argument.of("after", STRING, paging.after()),
+                Argument.of("after", TYPE_STRING, paging.after()),
                 Argument.of(
                         "orderBy",
                         "OrganizationOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of("query", STRING, arguments.query()),
+                Argument.of("query", TYPE_STRING, arguments.query()),
                 Argument.of("role", "EnterpriseUserAccountMembershipRole", arguments.role()));
     }
 

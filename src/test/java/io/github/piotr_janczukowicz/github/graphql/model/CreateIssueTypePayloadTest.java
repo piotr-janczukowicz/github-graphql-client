@@ -6,39 +6,34 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class CreateIssueTypePayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenIsEnabledIsNull() {
-        final CreateIssueTypePayloadBuilder builder =
-                CreateIssueTypePayloadBuilder.builder().name("x").ownerId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("isEnabled must not be null");
+    private static CreateIssueTypePayloadBuilder valid() {
+        return CreateIssueTypePayloadBuilder.builder(ModelCatalogFixtures.createIssueTypePayload());
     }
 
-    @Test
-    void constructor_shouldFail_whenNameIsNull() {
-        final CreateIssueTypePayloadBuilder builder =
-                CreateIssueTypePayloadBuilder.builder().isEnabled(true).ownerId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("name must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("isEnabled", valid().isEnabled(null)),
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("ownerId", valid().ownerId(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenOwnerIdIsNull() {
-        final CreateIssueTypePayloadBuilder builder =
-                CreateIssueTypePayloadBuilder.builder().isEnabled(true).name("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final CreateIssueTypePayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("ownerId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -49,7 +44,7 @@ class CreateIssueTypePayloadTest {
                 .ownerId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("isEnabled", true), entry("name", "x"), entry("ownerId", "x"));
     }
@@ -65,7 +60,7 @@ class CreateIssueTypePayloadTest {
                 .ownerId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

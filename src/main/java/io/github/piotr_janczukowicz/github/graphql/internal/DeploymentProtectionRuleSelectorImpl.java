@@ -10,7 +10,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.DeploymentReviewerSelec
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code DeploymentProtectionRule}; used by the generated selection code only. */
 final class DeploymentProtectionRuleSelectorImpl implements DeploymentProtectionRuleSelector {
 
     private final Cursor cursor;
@@ -48,7 +47,6 @@ final class DeploymentProtectionRuleSelectorImpl implements DeploymentProtection
     public DeploymentProtectionRuleType type() {
         return cursor.getRequired(
                 "type",
-                ScalarType.enumeration(
-                        DeploymentProtectionRuleType::fromWire, DeploymentProtectionRuleType.BRANCH_POLICY));
+                ScalarType.enumeration(DeploymentProtectionRuleType::of, DeploymentProtectionRuleType.BRANCH_POLICY));
     }
 }

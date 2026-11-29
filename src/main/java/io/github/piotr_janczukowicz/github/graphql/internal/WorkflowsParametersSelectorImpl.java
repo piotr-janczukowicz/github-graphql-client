@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.WorkflowsParametersSele
 import java.util.List;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code WorkflowsParameters}; used by the generated selection code only. */
 final class WorkflowsParametersSelectorImpl implements WorkflowsParametersSelector {
 
     private final Cursor cursor;

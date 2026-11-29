@@ -2,7 +2,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 
 import io.github.piotr_janczukowicz.github.graphql.model.EnterpriseBillingInfoSelector;
 
-/** Reads and records the fields of {@code EnterpriseBillingInfo}; used by the generated selection code only. */
 final class EnterpriseBillingInfoSelectorImpl implements EnterpriseBillingInfoSelector {
 
     private final Cursor cursor;
@@ -16,9 +15,8 @@ final class EnterpriseBillingInfoSelectorImpl implements EnterpriseBillingInfoSe
         return cursor.getRequired("allLicensableUsersCount", ScalarType.INT);
     }
 
-    /** @deprecated LFS data packs have been removed. Always returns 0. */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = false)
     public int assetPacks() {
         return cursor.getRequired("assetPacks", ScalarType.INT);
     }

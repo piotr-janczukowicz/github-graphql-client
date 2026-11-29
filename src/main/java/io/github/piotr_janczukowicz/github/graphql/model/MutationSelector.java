@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.model;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code Mutation}. */
 public interface MutationSelector {
 
     <R> @Nullable R abortQueuedMigrations(
@@ -54,18 +53,12 @@ public interface MutationSelector {
     <R> @Nullable R addLabelsToLabelable(
             AddLabelsToLabelablePayload input, Function<AddLabelsToLabelablePayloadSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> @Nullable R addProjectCard(AddProjectCardPayload input, Function<AddProjectCardPayloadSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> @Nullable R addProjectColumn(
             AddProjectColumnPayload input, Function<AddProjectColumnPayloadSelector, R> selection);
 
@@ -146,11 +139,8 @@ public interface MutationSelector {
             ClearProjectV2ItemFieldValuePayload input,
             Function<ClearProjectV2ItemFieldValuePayloadSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> @Nullable R cloneProject(CloneProjectPayload input, Function<CloneProjectPayloadSelector, R> selection);
 
     <R> @Nullable R cloneTemplateRepository(
@@ -164,11 +154,8 @@ public interface MutationSelector {
     <R> @Nullable R closePullRequest(
             ClosePullRequestPayload input, Function<ClosePullRequestPayloadSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> @Nullable R convertProjectCardNoteToIssue(
             ConvertProjectCardNoteToIssuePayload input,
             Function<ConvertProjectCardNoteToIssuePayloadSelector, R> selection);
@@ -235,11 +222,8 @@ public interface MutationSelector {
     <R> @Nullable R createMigrationSource(
             CreateMigrationSourcePayload input, Function<CreateMigrationSourcePayloadSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> @Nullable R createProject(CreateProjectPayload input, Function<CreateProjectPayloadSelector, R> selection);
 
     <R> @Nullable R createProjectV2(
@@ -330,26 +314,17 @@ public interface MutationSelector {
     <R> @Nullable R deletePackageVersion(
             DeletePackageVersionPayload input, Function<DeletePackageVersionPayloadSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> @Nullable R deleteProject(DeleteProjectPayload input, Function<DeleteProjectPayloadSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> @Nullable R deleteProjectCard(
             DeleteProjectCardPayload input, Function<DeleteProjectCardPayloadSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> @Nullable R deleteProjectColumn(
             DeleteProjectColumnPayload input, Function<DeleteProjectColumnPayloadSelector, R> selection);
 
@@ -425,11 +400,8 @@ public interface MutationSelector {
     <R> @Nullable R grantMigratorRole(
             GrantMigratorRolePayload input, Function<GrantMigratorRolePayloadSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> @Nullable R importProject(ImportProjectPayload input, Function<ImportProjectPayloadSelector, R> selection);
 
     <R> @Nullable R inviteEnterpriseAdmin(
@@ -444,11 +416,8 @@ public interface MutationSelector {
     <R> @Nullable R linkProjectV2ToTeam(
             LinkProjectV2ToTeamPayload input, Function<LinkProjectV2ToTeamPayloadSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> @Nullable R linkRepositoryToProject(
             LinkRepositoryToProjectPayload input, Function<LinkRepositoryToProjectPayloadSelector, R> selection);
 
@@ -476,19 +445,13 @@ public interface MutationSelector {
     <R> @Nullable R minimizeComment(
             MinimizeCommentPayload input, Function<MinimizeCommentPayloadSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> @Nullable R moveProjectCard(
             MoveProjectCardPayload input, Function<MoveProjectCardPayloadSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> @Nullable R moveProjectColumn(
             MoveProjectColumnPayload input, Function<MoveProjectColumnPayloadSelector, R> selection);
 
@@ -675,11 +638,8 @@ public interface MutationSelector {
     <R> @Nullable R unlinkProjectV2FromTeam(
             UnlinkProjectV2FromTeamPayload input, Function<UnlinkProjectV2FromTeamPayloadSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> @Nullable R unlinkRepositoryFromProject(
             UnlinkRepositoryFromProjectPayload input,
             Function<UnlinkRepositoryFromProjectPayloadSelector, R> selection);
@@ -865,26 +825,17 @@ public interface MutationSelector {
             UpdatePatreonSponsorabilityPayload input,
             Function<UpdatePatreonSponsorabilityPayloadSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> @Nullable R updateProject(UpdateProjectPayload input, Function<UpdateProjectPayloadSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> @Nullable R updateProjectCard(
             UpdateProjectCardPayload input, Function<UpdateProjectCardPayloadSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> @Nullable R updateProjectColumn(
             UpdateProjectColumnPayload input, Function<UpdateProjectColumnPayloadSelector, R> selection);
 

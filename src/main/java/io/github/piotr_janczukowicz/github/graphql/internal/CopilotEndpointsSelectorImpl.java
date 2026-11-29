@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.CopilotEndpointsSelector;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code CopilotEndpoints}; used by the generated selection code only. */
 final class CopilotEndpointsSelectorImpl implements CopilotEndpointsSelector {
 
     private final Cursor cursor;

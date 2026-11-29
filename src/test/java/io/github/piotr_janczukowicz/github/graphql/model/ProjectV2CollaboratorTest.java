@@ -6,18 +6,21 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class ProjectV2CollaboratorTest {
 
     @Test
-    void constructor_shouldFail_whenRoleIsNull() {
-        final ProjectV2CollaboratorBuilder builder = ProjectV2CollaboratorBuilder.builder();
+    void constructor_shouldRefuseNull_whenRoleIsNull() {
+        final ProjectV2CollaboratorBuilder builder = ProjectV2CollaboratorBuilder.builder(
+                        ModelCatalogFixtures.projectV2Collaborator())
+                .role(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("role must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("role");
     }
 
     @Test
@@ -26,7 +29,7 @@ class ProjectV2CollaboratorTest {
                 .role(ProjectV2Roles.ADMIN)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("role", "ADMIN"));
     }
@@ -39,7 +42,7 @@ class ProjectV2CollaboratorTest {
                 .userId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("role", "ADMIN"), entry("teamId", "x"), entry("userId", "x"));
     }

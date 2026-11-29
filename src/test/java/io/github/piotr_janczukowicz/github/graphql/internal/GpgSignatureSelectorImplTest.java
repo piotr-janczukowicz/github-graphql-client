@@ -9,12 +9,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class GpgSignatureSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"email\":\"x\"" + "," + "\"isValid\":true" + "," + "\"keyId\":\"x\""
             + "," + "\"payload\":\"x\"" + "," + "\"signature\":\"x\"" + "," + "\"signer\":{\"anyPinnableItems\": true}"
@@ -37,10 +34,8 @@ class GpgSignatureSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new GpgSignatureSelectorImpl(new RecordingCursor(root)));
-        final GpgSignatureSelectorImpl selector =
-                new GpgSignatureSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final GpgSignatureSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, GpgSignatureSelectorImpl::new, GpgSignatureSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

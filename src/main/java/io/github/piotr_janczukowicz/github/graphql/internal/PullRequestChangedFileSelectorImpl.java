@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.FileViewedState;
 import io.github.piotr_janczukowicz.github.graphql.model.PatchStatus;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestChangedFileSelector;
 
-/** Reads and records the fields of {@code PullRequestChangedFile}; used by the generated selection code only. */
 final class PullRequestChangedFileSelectorImpl implements PullRequestChangedFileSelector {
 
     private final Cursor cursor;
@@ -20,7 +19,7 @@ final class PullRequestChangedFileSelectorImpl implements PullRequestChangedFile
 
     @Override
     public PatchStatus changeType() {
-        return cursor.getRequired("changeType", ScalarType.enumeration(PatchStatus::fromWire, PatchStatus.ADDED));
+        return cursor.getRequired("changeType", ScalarType.enumeration(PatchStatus::of, PatchStatus.ADDED));
     }
 
     @Override
@@ -36,6 +35,6 @@ final class PullRequestChangedFileSelectorImpl implements PullRequestChangedFile
     @Override
     public FileViewedState viewerViewedState() {
         return cursor.getRequired(
-                "viewerViewedState", ScalarType.enumeration(FileViewedState::fromWire, FileViewedState.DISMISSED));
+                "viewerViewedState", ScalarType.enumeration(FileViewedState::of, FileViewedState.DISMISSED));
     }
 }

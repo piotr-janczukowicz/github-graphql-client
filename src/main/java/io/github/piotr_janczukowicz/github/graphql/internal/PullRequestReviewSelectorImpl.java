@@ -26,18 +26,13 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code PullRequestReview}; used by the generated selection code only. */
 final class PullRequestReviewSelectorImpl implements PullRequestReviewSelector {
 
-    private static final String PAGING = "paging";
-
+    private static final String TYPE_INT_NON_NULL = "Int!";
+    private static final String TYPE_STRING = "String";
+    private static final String PARAM_PAGING = "paging";
     private static final String FIRST = "first";
-
-    private static final String INT = "Int!";
-
     private static final String AFTER = "after";
-
-    private static final String STRING = "String";
 
     private final Cursor cursor;
 
@@ -54,7 +49,7 @@ final class PullRequestReviewSelectorImpl implements PullRequestReviewSelector {
     public CommentAuthorAssociation authorAssociation() {
         return cursor.getRequired(
                 "authorAssociation",
-                ScalarType.enumeration(CommentAuthorAssociation::fromWire, CommentAuthorAssociation.COLLABORATOR));
+                ScalarType.enumeration(CommentAuthorAssociation::of, CommentAuthorAssociation.COLLABORATOR));
     }
 
     @Override
@@ -79,12 +74,12 @@ final class PullRequestReviewSelectorImpl implements PullRequestReviewSelector {
 
     @Override
     public <R> Page<R> comments(final Paging paging, final Function<PullRequestReviewCommentSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "comments",
                 child -> selection.apply(new PullRequestReviewCommentSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -96,7 +91,7 @@ final class PullRequestReviewSelectorImpl implements PullRequestReviewSelector {
     public @Nullable CopilotCodeReviewEffort copilotCodeReviewEffort() {
         return cursor.get(
                 "copilotCodeReviewEffort",
-                ScalarType.enumeration(CopilotCodeReviewEffort::fromWire, CopilotCodeReviewEffort.AUTO));
+                ScalarType.enumeration(CopilotCodeReviewEffort::of, CopilotCodeReviewEffort.AUTO));
     }
 
     @Override
@@ -109,13 +104,8 @@ final class PullRequestReviewSelectorImpl implements PullRequestReviewSelector {
         return cursor.getRequired("createdViaEmail", ScalarType.BOOLEAN);
     }
 
-    /**
-     * @deprecated `databaseId` will be removed because it does not support 64-bit signed integer identifiers. Use
-     *     `fullDatabaseId` instead. Removal on 2024-07-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings("removal")
     public @Nullable Integer databaseId() {
         return cursor.get("databaseId", ScalarType.INT);
     }
@@ -162,12 +152,12 @@ final class PullRequestReviewSelectorImpl implements PullRequestReviewSelector {
 
     @Override
     public <R> Page<R> onBehalfOf(final Paging paging, final Function<TeamSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "onBehalfOf",
                 child -> selection.apply(new TeamSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -190,13 +180,13 @@ final class PullRequestReviewSelectorImpl implements PullRequestReviewSelector {
             final Paging paging,
             final PullRequestReviewReactionsFilter arguments,
             final Function<ReactionSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         requireNonNull(arguments, "arguments");
         return cursor.pageRequired(
                 "reactions",
                 child -> selection.apply(new ReactionSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("content", "ReactionContent", arguments.content()),
                 Argument.of(
                         "orderBy",
@@ -223,7 +213,7 @@ final class PullRequestReviewSelectorImpl implements PullRequestReviewSelector {
     @Override
     public PullRequestReviewState state() {
         return cursor.getRequired(
-                "state", ScalarType.enumeration(PullRequestReviewState::fromWire, PullRequestReviewState.APPROVED));
+                "state", ScalarType.enumeration(PullRequestReviewState::of, PullRequestReviewState.APPROVED));
     }
 
     @Override
@@ -243,12 +233,12 @@ final class PullRequestReviewSelectorImpl implements PullRequestReviewSelector {
 
     @Override
     public <R> Page<R> userContentEdits(final Paging paging, final Function<UserContentEditSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.page(
                 "userContentEdits",
                 child -> selection.apply(new UserContentEditSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -280,7 +270,7 @@ final class PullRequestReviewSelectorImpl implements PullRequestReviewSelector {
     public List<CommentCannotUpdateReason> viewerCannotUpdateReasons() {
         return cursor.scalarListRequired(
                 "viewerCannotUpdateReasons",
-                ScalarType.enumeration(CommentCannotUpdateReason::fromWire, CommentCannotUpdateReason.ARCHIVED));
+                ScalarType.enumeration(CommentCannotUpdateReason::of, CommentCannotUpdateReason.ARCHIVED));
     }
 
     @Override

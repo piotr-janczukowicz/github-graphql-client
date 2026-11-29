@@ -5,9 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ReplaceActorsForAssigna
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code ReplaceActorsForAssignablePayload}; used by the generated selection code only.
- */
 final class ReplaceActorsForAssignablePayloadSelectorImpl implements ReplaceActorsForAssignablePayloadSelector {
 
     private final Cursor cursor;

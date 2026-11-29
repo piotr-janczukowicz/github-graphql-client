@@ -8,12 +8,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class BotSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"avatarUrl\":\"x\"" + "," + "\"createdAt\":\"2024-05-01T10:15:30Z\""
             + "," + "\"databaseId\":1" + "," + "\"id\":\"x\"" + "," + "\"login\":\"x\"" + "," + "\"resourcePath\":\"x\""
@@ -41,9 +38,8 @@ class BotSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new BotSelectorImpl(new RecordingCursor(root)));
-        final BotSelectorImpl selector = new BotSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final BotSelectorImpl selector =
+                SelectorReads.mapped(RESPONSE, BotSelectorImpl::new, BotSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -61,9 +57,8 @@ class BotSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new BotSelectorImpl(new RecordingCursor(root)));
-        final BotSelectorImpl selector = new BotSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final BotSelectorImpl selector =
+                SelectorReads.mapped(RESPONSE, BotSelectorImpl::new, BotSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

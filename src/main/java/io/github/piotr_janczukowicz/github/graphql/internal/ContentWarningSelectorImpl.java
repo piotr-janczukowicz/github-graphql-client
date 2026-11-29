@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.ContentWarningSelector;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ContentWarning}; used by the generated selection code only. */
 final class ContentWarningSelectorImpl implements ContentWarningSelector {
 
     private final Cursor cursor;

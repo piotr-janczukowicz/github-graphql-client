@@ -8,7 +8,6 @@ import java.math.BigInteger;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code RepositoryRulesetBypassActor}; used by the generated selection code only. */
 final class RepositoryRulesetBypassActorSelectorImpl implements RepositoryRulesetBypassActorSelector {
 
     private final Cursor cursor;
@@ -27,8 +26,7 @@ final class RepositoryRulesetBypassActorSelectorImpl implements RepositoryRulese
         return cursor.get(
                 "bypassMode",
                 ScalarType.enumeration(
-                        RepositoryRulesetBypassActorBypassMode::fromWire,
-                        RepositoryRulesetBypassActorBypassMode.ALWAYS));
+                        RepositoryRulesetBypassActorBypassMode::of, RepositoryRulesetBypassActorBypassMode.ALWAYS));
     }
 
     @Override

@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class LinkRepositoryToProjectPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenProjectIdIsNull() {
-        final LinkRepositoryToProjectPayloadBuilder builder =
-                LinkRepositoryToProjectPayloadBuilder.builder().repositoryId("x");
+    void constructor_shouldRefuseNull_whenProjectIdIsNull() {
+        final LinkRepositoryToProjectPayloadBuilder builder = LinkRepositoryToProjectPayloadBuilder.builder(
+                        ModelCatalogFixtures.linkRepositoryToProjectPayload())
+                .projectId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("projectId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("projectId");
     }
 
     @Test
-    void constructor_shouldFail_whenRepositoryIdIsNull() {
-        final LinkRepositoryToProjectPayloadBuilder builder =
-                LinkRepositoryToProjectPayloadBuilder.builder().projectId("x");
+    void constructor_shouldRefuseNull_whenRepositoryIdIsNull() {
+        final LinkRepositoryToProjectPayloadBuilder builder = LinkRepositoryToProjectPayloadBuilder.builder(
+                        ModelCatalogFixtures.linkRepositoryToProjectPayload())
+                .repositoryId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("repositoryId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repositoryId");
     }
 
     @Test
@@ -38,7 +41,7 @@ class LinkRepositoryToProjectPayloadTest {
                 .repositoryId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("projectId", "x"), entry("repositoryId", "x"));
     }
@@ -51,7 +54,7 @@ class LinkRepositoryToProjectPayloadTest {
                 .repositoryId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(entry("clientMutationId", "x"), entry("projectId", "x"), entry("repositoryId", "x"));

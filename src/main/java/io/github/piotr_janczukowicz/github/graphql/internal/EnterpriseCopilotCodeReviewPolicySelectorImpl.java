@@ -4,9 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.EnterpriseCopilotCodeRe
 import io.github.piotr_janczukowicz.github.graphql.model.EnterpriseCopilotCodeReviewPolicyState;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code EnterpriseCopilotCodeReviewPolicy}; used by the generated selection code only.
- */
 final class EnterpriseCopilotCodeReviewPolicySelectorImpl implements EnterpriseCopilotCodeReviewPolicySelector {
 
     private final Cursor cursor;
@@ -20,7 +17,7 @@ final class EnterpriseCopilotCodeReviewPolicySelectorImpl implements EnterpriseC
         return cursor.get(
                 "policyState",
                 ScalarType.enumeration(
-                        EnterpriseCopilotCodeReviewPolicyState::fromWire,
+                        EnterpriseCopilotCodeReviewPolicyState::of,
                         EnterpriseCopilotCodeReviewPolicyState.CONFIGURED_BY_ORGANIZATION_ADMINS));
     }
 }

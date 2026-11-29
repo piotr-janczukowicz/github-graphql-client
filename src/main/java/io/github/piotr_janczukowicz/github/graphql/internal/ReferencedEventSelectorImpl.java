@@ -9,7 +9,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ReferencedEvent}; used by the generated selection code only. */
 final class ReferencedEventSelectorImpl implements ReferencedEventSelector {
 
     private final Cursor cursor;

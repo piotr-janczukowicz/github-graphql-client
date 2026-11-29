@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.CopilotCodeReviewSource
 import io.github.piotr_janczukowicz.github.graphql.model.CopilotCodeReviewSourceSelector;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code CopilotCodeReviewSource}; used by the generated selection code only. */
 final class CopilotCodeReviewSourceSelectorImpl implements CopilotCodeReviewSourceSelector {
 
     private final Cursor cursor;
@@ -18,7 +17,7 @@ final class CopilotCodeReviewSourceSelectorImpl implements CopilotCodeReviewSour
         return cursor.getRequired(
                 "kind",
                 ScalarType.enumeration(
-                        CopilotCodeReviewSourceKind::fromWire, CopilotCodeReviewSourceKind.CUSTOM_INSTRUCTIONS));
+                        CopilotCodeReviewSourceKind::of, CopilotCodeReviewSourceKind.CUSTOM_INSTRUCTIONS));
     }
 
     @Override

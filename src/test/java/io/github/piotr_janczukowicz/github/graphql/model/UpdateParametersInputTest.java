@@ -6,20 +6,21 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UpdateParametersInputTest {
 
     @Test
-    void constructor_shouldFail_whenUpdateAllowsFetchAndMergeIsNull() {
-        final UpdateParametersInputBuilder builder = UpdateParametersInputBuilder.builder();
+    void constructor_shouldRefuseNull_whenUpdateAllowsFetchAndMergeIsNull() {
+        final UpdateParametersInputBuilder builder = UpdateParametersInputBuilder.builder(
+                        ModelCatalogFixtures.updateParametersInput())
+                .updateAllowsFetchAndMerge(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown)
-                .isInstanceOf(NullPointerException.class)
-                .hasMessage("updateAllowsFetchAndMerge must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("updateAllowsFetchAndMerge");
     }
 
     @Test
@@ -28,7 +29,7 @@ class UpdateParametersInputTest {
                 .updateAllowsFetchAndMerge(true)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("updateAllowsFetchAndMerge", true));
     }

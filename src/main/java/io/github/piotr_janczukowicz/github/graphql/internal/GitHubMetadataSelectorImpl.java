@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubMetadataSelector;
 import java.util.List;
 
-/** Reads and records the fields of {@code GitHubMetadata}; used by the generated selection code only. */
 final class GitHubMetadataSelectorImpl implements GitHubMetadataSelector {
 
     private final Cursor cursor;

@@ -7,74 +7,37 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class CreateEnterpriseOrganizationPayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenAdminLoginsIsNull() {
-        final CreateEnterpriseOrganizationPayloadBuilder builder = CreateEnterpriseOrganizationPayloadBuilder.builder()
-                .billingEmail("x")
-                .enterpriseId("x")
-                .login("x")
-                .profileName("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("adminLogins must not be null");
+    private static CreateEnterpriseOrganizationPayloadBuilder valid() {
+        return CreateEnterpriseOrganizationPayloadBuilder.builder(
+                ModelCatalogFixtures.createEnterpriseOrganizationPayload());
     }
 
-    @Test
-    void constructor_shouldFail_whenBillingEmailIsNull() {
-        final CreateEnterpriseOrganizationPayloadBuilder builder = CreateEnterpriseOrganizationPayloadBuilder.builder()
-                .adminLogins(List.of("x"))
-                .enterpriseId("x")
-                .login("x")
-                .profileName("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("billingEmail must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("adminLogins", valid().adminLogins(null)),
+                Arguments.of("billingEmail", valid().billingEmail(null)),
+                Arguments.of("enterpriseId", valid().enterpriseId(null)),
+                Arguments.of("login", valid().login(null)),
+                Arguments.of("profileName", valid().profileName(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenEnterpriseIdIsNull() {
-        final CreateEnterpriseOrganizationPayloadBuilder builder = CreateEnterpriseOrganizationPayloadBuilder.builder()
-                .adminLogins(List.of("x"))
-                .billingEmail("x")
-                .login("x")
-                .profileName("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final CreateEnterpriseOrganizationPayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("enterpriseId must not be null");
-    }
-
-    @Test
-    void constructor_shouldFail_whenLoginIsNull() {
-        final CreateEnterpriseOrganizationPayloadBuilder builder = CreateEnterpriseOrganizationPayloadBuilder.builder()
-                .adminLogins(List.of("x"))
-                .billingEmail("x")
-                .enterpriseId("x")
-                .profileName("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("login must not be null");
-    }
-
-    @Test
-    void constructor_shouldFail_whenProfileNameIsNull() {
-        final CreateEnterpriseOrganizationPayloadBuilder builder = CreateEnterpriseOrganizationPayloadBuilder.builder()
-                .adminLogins(List.of("x"))
-                .billingEmail("x")
-                .enterpriseId("x")
-                .login("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("profileName must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -87,7 +50,7 @@ class CreateEnterpriseOrganizationPayloadTest {
                 .profileName("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -109,7 +72,7 @@ class CreateEnterpriseOrganizationPayloadTest {
                 .profileName("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

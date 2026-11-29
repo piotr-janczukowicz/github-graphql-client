@@ -16,14 +16,11 @@ import io.github.piotr_janczukowicz.github.graphql.model.UserSelector;
 import java.util.List;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code Topic}; used by the generated selection code only. */
 final class TopicSelectorImpl implements TopicSelector {
 
-    private static final String ARGUMENTS = "arguments";
-
+    private static final String TYPE_BOOLEAN = "Boolean";
+    private static final String PARAM_ARGUMENTS = "arguments";
     private static final String FIRST = "first";
-
-    private static final String BOOLEAN = "Boolean";
 
     private final Cursor cursor;
 
@@ -44,7 +41,7 @@ final class TopicSelectorImpl implements TopicSelector {
     @Override
     public <R> List<R> relatedTopics(
             final TopicRelatedTopicsFilter arguments, final Function<TopicSelector, R> selection) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.listRequired(
                 "relatedTopics",
                 child -> selection.apply(new TopicSelectorImpl(child)),
@@ -62,22 +59,22 @@ final class TopicSelectorImpl implements TopicSelector {
             final TopicRepositoriesFilter arguments,
             final Function<RepositorySelector, R> selection) {
         requireNonNull(paging, "paging");
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "repositories",
                 child -> selection.apply(new RepositorySelectorImpl(child)),
                 Argument.of(FIRST, "Int!", paging.first()),
                 Argument.of("after", "String", paging.after()),
                 Argument.of("affiliations", "[RepositoryAffiliation]", arguments.affiliations()),
-                Argument.of("hasIssuesEnabled", BOOLEAN, arguments.hasIssuesEnabled()),
-                Argument.of("isLocked", BOOLEAN, arguments.isLocked()),
+                Argument.of("hasIssuesEnabled", TYPE_BOOLEAN, arguments.hasIssuesEnabled()),
+                Argument.of("isLocked", TYPE_BOOLEAN, arguments.isLocked()),
                 Argument.of(
                         "orderBy",
                         "RepositoryOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
                 Argument.of("ownerAffiliations", "[RepositoryAffiliation]", arguments.ownerAffiliations()),
                 Argument.of("privacy", "RepositoryPrivacy", arguments.privacy()),
-                Argument.of("sponsorableOnly", BOOLEAN, arguments.sponsorableOnly()),
+                Argument.of("sponsorableOnly", TYPE_BOOLEAN, arguments.sponsorableOnly()),
                 Argument.of("visibility", "RepositoryVisibility", arguments.visibility()));
     }
 
@@ -95,7 +92,7 @@ final class TopicSelectorImpl implements TopicSelector {
     public <R> Page<R> stargazers(
             final Paging paging, final TopicStargazersFilter arguments, final Function<UserSelector, R> selection) {
         requireNonNull(paging, "paging");
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "stargazers",
                 child -> selection.apply(new UserSelectorImpl(child)),

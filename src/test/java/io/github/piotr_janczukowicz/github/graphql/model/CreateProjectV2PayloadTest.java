@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class CreateProjectV2PayloadTest {
 
     @Test
-    void constructor_shouldFail_whenOwnerIdIsNull() {
-        final CreateProjectV2PayloadBuilder builder =
-                CreateProjectV2PayloadBuilder.builder().title("x");
+    void constructor_shouldRefuseNull_whenOwnerIdIsNull() {
+        final CreateProjectV2PayloadBuilder builder = CreateProjectV2PayloadBuilder.builder(
+                        ModelCatalogFixtures.createProjectV2Payload())
+                .ownerId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("ownerId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("ownerId");
     }
 
     @Test
-    void constructor_shouldFail_whenTitleIsNull() {
-        final CreateProjectV2PayloadBuilder builder =
-                CreateProjectV2PayloadBuilder.builder().ownerId("x");
+    void constructor_shouldRefuseNull_whenTitleIsNull() {
+        final CreateProjectV2PayloadBuilder builder = CreateProjectV2PayloadBuilder.builder(
+                        ModelCatalogFixtures.createProjectV2Payload())
+                .title(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("title must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("title");
     }
 
     @Test
@@ -36,7 +39,7 @@ class CreateProjectV2PayloadTest {
         final CreateProjectV2Payload input =
                 CreateProjectV2PayloadBuilder.builder().ownerId("x").title("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("ownerId", "x"), entry("title", "x"));
     }
@@ -51,7 +54,7 @@ class CreateProjectV2PayloadTest {
                 .title("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

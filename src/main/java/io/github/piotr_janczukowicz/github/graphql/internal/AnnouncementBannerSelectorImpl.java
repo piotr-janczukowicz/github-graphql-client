@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.AnnouncementBannerSelec
 import java.time.Instant;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code AnnouncementBanner}; used by the generated selection code only. */
 final class AnnouncementBannerSelectorImpl implements AnnouncementBannerSelector {
 
     private final Cursor cursor;

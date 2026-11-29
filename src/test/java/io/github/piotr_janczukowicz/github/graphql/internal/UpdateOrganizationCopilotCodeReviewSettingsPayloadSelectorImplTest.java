@@ -9,12 +9,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class UpdateOrganizationCopilotCodeReviewSettingsPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"clientMutationId\":\"x\"" + "," + "\"conflict\":\"SETTING_NOT_EDITABLE\"" + ","
@@ -31,12 +28,10 @@ class UpdateOrganizationCopilotCodeReviewSettingsPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(
-                new UpdateOrganizationCopilotCodeReviewSettingsPayloadSelectorImpl(new RecordingCursor(root)));
-        final UpdateOrganizationCopilotCodeReviewSettingsPayloadSelectorImpl selector =
-                new UpdateOrganizationCopilotCodeReviewSettingsPayloadSelectorImpl(
-                        new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final UpdateOrganizationCopilotCodeReviewSettingsPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                UpdateOrganizationCopilotCodeReviewSettingsPayloadSelectorImpl::new,
+                UpdateOrganizationCopilotCodeReviewSettingsPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

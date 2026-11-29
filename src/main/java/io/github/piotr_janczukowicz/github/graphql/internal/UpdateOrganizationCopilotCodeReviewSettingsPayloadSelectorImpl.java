@@ -6,10 +6,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UpdateOrganizationCopil
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code UpdateOrganizationCopilotCodeReviewSettingsPayload}; used by the generated
- * selection code only.
- */
 final class UpdateOrganizationCopilotCodeReviewSettingsPayloadSelectorImpl
         implements UpdateOrganizationCopilotCodeReviewSettingsPayloadSelector {
 
@@ -29,7 +25,7 @@ final class UpdateOrganizationCopilotCodeReviewSettingsPayloadSelectorImpl
         return cursor.get(
                 "conflict",
                 ScalarType.enumeration(
-                        OrganizationCopilotCodeReviewSettingsConflict::fromWire,
+                        OrganizationCopilotCodeReviewSettingsConflict::of,
                         OrganizationCopilotCodeReviewSettingsConflict.SETTING_NOT_EDITABLE));
     }
 

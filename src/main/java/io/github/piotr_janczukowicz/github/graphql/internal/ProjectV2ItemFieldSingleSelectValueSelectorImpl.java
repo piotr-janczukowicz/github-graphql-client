@@ -9,10 +9,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code ProjectV2ItemFieldSingleSelectValue}; used by the generated selection code
- * only.
- */
 final class ProjectV2ItemFieldSingleSelectValueSelectorImpl implements ProjectV2ItemFieldSingleSelectValueSelector {
 
     private final Cursor cursor;
@@ -26,7 +22,7 @@ final class ProjectV2ItemFieldSingleSelectValueSelectorImpl implements ProjectV2
         return cursor.getRequired(
                 "color",
                 ScalarType.enumeration(
-                        ProjectV2SingleSelectFieldOptionColor::fromWire, ProjectV2SingleSelectFieldOptionColor.BLUE));
+                        ProjectV2SingleSelectFieldOptionColor::of, ProjectV2SingleSelectFieldOptionColor.BLUE));
     }
 
     @Override

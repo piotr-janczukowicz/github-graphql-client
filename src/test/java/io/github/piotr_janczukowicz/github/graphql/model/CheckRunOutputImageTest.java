@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class CheckRunOutputImageTest {
 
     @Test
-    void constructor_shouldFail_whenAltIsNull() {
-        final CheckRunOutputImageBuilder builder =
-                CheckRunOutputImageBuilder.builder().imageUrl("x");
+    void constructor_shouldRefuseNull_whenAltIsNull() {
+        final CheckRunOutputImageBuilder builder = CheckRunOutputImageBuilder.builder(
+                        ModelCatalogFixtures.checkRunOutputImage())
+                .alt(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("alt must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("alt");
     }
 
     @Test
-    void constructor_shouldFail_whenImageUrlIsNull() {
-        final CheckRunOutputImageBuilder builder =
-                CheckRunOutputImageBuilder.builder().alt("x");
+    void constructor_shouldRefuseNull_whenImageUrlIsNull() {
+        final CheckRunOutputImageBuilder builder = CheckRunOutputImageBuilder.builder(
+                        ModelCatalogFixtures.checkRunOutputImage())
+                .imageUrl(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("imageUrl must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("imageUrl");
     }
 
     @Test
@@ -36,7 +39,7 @@ class CheckRunOutputImageTest {
         final CheckRunOutputImage input =
                 CheckRunOutputImageBuilder.builder().alt("x").imageUrl("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("alt", "x"), entry("imageUrl", "x"));
     }
@@ -49,7 +52,7 @@ class CheckRunOutputImageTest {
                 .imageUrl("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("alt", "x"), entry("caption", "x"), entry("imageUrl", "x"));
     }

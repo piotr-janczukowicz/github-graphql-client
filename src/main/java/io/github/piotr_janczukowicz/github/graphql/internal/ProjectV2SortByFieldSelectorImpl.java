@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2FieldConfigura
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2SortByFieldSelector;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code ProjectV2SortByField}; used by the generated selection code only. */
 final class ProjectV2SortByFieldSelectorImpl implements ProjectV2SortByFieldSelector {
 
     private final Cursor cursor;
@@ -16,7 +15,7 @@ final class ProjectV2SortByFieldSelectorImpl implements ProjectV2SortByFieldSele
 
     @Override
     public OrderDirection direction() {
-        return cursor.getRequired("direction", ScalarType.enumeration(OrderDirection::fromWire, OrderDirection.ASC));
+        return cursor.getRequired("direction", ScalarType.enumeration(OrderDirection::of, OrderDirection.ASC));
     }
 
     @Override

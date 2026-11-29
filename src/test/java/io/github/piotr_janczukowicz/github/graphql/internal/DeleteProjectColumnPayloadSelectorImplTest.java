@@ -7,12 +7,10 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings("deprecation")
 @UnitTest
 class DeleteProjectColumnPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"clientMutationId\":\"x\"" + "," + "\"deletedColumnId\":\"x\"" + ","
             + "\"project\":{\"closed\": true}" + "}";
@@ -27,10 +25,10 @@ class DeleteProjectColumnPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new DeleteProjectColumnPayloadSelectorImpl(new RecordingCursor(root)));
-        final DeleteProjectColumnPayloadSelectorImpl selector =
-                new DeleteProjectColumnPayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final DeleteProjectColumnPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                DeleteProjectColumnPayloadSelectorImpl::new,
+                DeleteProjectColumnPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

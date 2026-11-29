@@ -11,10 +11,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemFieldPullR
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestSelector;
 import java.util.function.Function;
 
-/**
- * Reads and records the fields of {@code ProjectV2ItemFieldPullRequestValue}; used by the generated selection code
- * only.
- */
 final class ProjectV2ItemFieldPullRequestValueSelectorImpl implements ProjectV2ItemFieldPullRequestValueSelector {
 
     private final Cursor cursor;

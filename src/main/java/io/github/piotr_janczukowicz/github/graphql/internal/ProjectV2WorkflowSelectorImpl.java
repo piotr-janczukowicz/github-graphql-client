@@ -7,7 +7,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ProjectV2Workflow}; used by the generated selection code only. */
 final class ProjectV2WorkflowSelectorImpl implements ProjectV2WorkflowSelector {
 
     private final Cursor cursor;
@@ -21,13 +20,8 @@ final class ProjectV2WorkflowSelectorImpl implements ProjectV2WorkflowSelector {
         return cursor.getRequired("createdAt", ScalarType.INSTANT);
     }
 
-    /**
-     * @deprecated `databaseId` will be removed because it does not support 64-bit signed integer identifiers. Use
-     *     `fullDatabaseId` instead. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings("removal")
     public @Nullable Integer databaseId() {
         return cursor.get("databaseId", ScalarType.INT);
     }

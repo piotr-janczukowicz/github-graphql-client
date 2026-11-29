@@ -8,7 +8,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code UserBlockedEvent}; used by the generated selection code only. */
 final class UserBlockedEventSelectorImpl implements UserBlockedEventSelector {
 
     private final Cursor cursor;
@@ -25,7 +24,7 @@ final class UserBlockedEventSelectorImpl implements UserBlockedEventSelector {
     @Override
     public UserBlockDuration blockDuration() {
         return cursor.getRequired(
-                "blockDuration", ScalarType.enumeration(UserBlockDuration::fromWire, UserBlockDuration.ONE_DAY));
+                "blockDuration", ScalarType.enumeration(UserBlockDuration::of, UserBlockDuration.ONE_DAY));
     }
 
     @Override

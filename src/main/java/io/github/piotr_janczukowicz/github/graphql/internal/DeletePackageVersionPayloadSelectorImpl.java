@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.DeletePackageVersionPayloadSelector;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code DeletePackageVersionPayload}; used by the generated selection code only. */
 final class DeletePackageVersionPayloadSelectorImpl implements DeletePackageVersionPayloadSelector {
 
     private final Cursor cursor;

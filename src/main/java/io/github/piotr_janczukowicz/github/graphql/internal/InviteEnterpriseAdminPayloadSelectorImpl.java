@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.InviteEnterpriseAdminPa
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code InviteEnterpriseAdminPayload}; used by the generated selection code only. */
 final class InviteEnterpriseAdminPayloadSelectorImpl implements InviteEnterpriseAdminPayloadSelector {
 
     private final Cursor cursor;

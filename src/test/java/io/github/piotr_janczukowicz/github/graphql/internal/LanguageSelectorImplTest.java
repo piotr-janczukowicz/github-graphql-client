@@ -6,12 +6,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class LanguageSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"color\":\"x\"" + "," + "\"id\":\"x\"" + "," + "\"name\":\"x\"" + "}";
@@ -26,10 +23,8 @@ class LanguageSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new LanguageSelectorImpl(new RecordingCursor(root)));
         final LanguageSelectorImpl selector =
-                new LanguageSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+                SelectorReads.mapped(RESPONSE, LanguageSelectorImpl::new, LanguageSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

@@ -10,7 +10,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code OrganizationInvitation}; used by the generated selection code only. */
 final class OrganizationInvitationSelectorImpl implements OrganizationInvitationSelector {
 
     private final Cursor cursor;
@@ -39,7 +38,7 @@ final class OrganizationInvitationSelectorImpl implements OrganizationInvitation
         return cursor.getRequired(
                 "invitationSource",
                 ScalarType.enumeration(
-                        OrganizationInvitationSource::fromWire,
+                        OrganizationInvitationSource::of,
                         OrganizationInvitationSource.ENTERPRISE_ORGANIZATION_CREATION));
     }
 
@@ -47,7 +46,7 @@ final class OrganizationInvitationSelectorImpl implements OrganizationInvitation
     public OrganizationInvitationType invitationType() {
         return cursor.getRequired(
                 "invitationType",
-                ScalarType.enumeration(OrganizationInvitationType::fromWire, OrganizationInvitationType.EMAIL));
+                ScalarType.enumeration(OrganizationInvitationType::of, OrganizationInvitationType.EMAIL));
     }
 
     @Override
@@ -55,12 +54,8 @@ final class OrganizationInvitationSelectorImpl implements OrganizationInvitation
         return cursor.object("invitee", child -> selection.apply(new UserSelectorImpl(child)));
     }
 
-    /**
-     * @deprecated `inviter` will be removed. `inviter` will be replaced by `inviterActor`. Removal on 2024-07-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings("removal")
     public <R> R inviter(final Function<UserSelector, R> selection) {
         return cursor.objectRequired("inviter", child -> selection.apply(new UserSelectorImpl(child)));
     }
@@ -78,6 +73,6 @@ final class OrganizationInvitationSelectorImpl implements OrganizationInvitation
     @Override
     public OrganizationInvitationRole role() {
         return cursor.getRequired(
-                "role", ScalarType.enumeration(OrganizationInvitationRole::fromWire, OrganizationInvitationRole.ADMIN));
+                "role", ScalarType.enumeration(OrganizationInvitationRole::of, OrganizationInvitationRole.ADMIN));
     }
 }

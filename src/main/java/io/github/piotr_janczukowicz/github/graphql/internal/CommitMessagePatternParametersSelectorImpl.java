@@ -3,9 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.CommitMessagePatternParametersSelector;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code CommitMessagePatternParameters}; used by the generated selection code only.
- */
 final class CommitMessagePatternParametersSelectorImpl implements CommitMessagePatternParametersSelector {
 
     private final Cursor cursor;

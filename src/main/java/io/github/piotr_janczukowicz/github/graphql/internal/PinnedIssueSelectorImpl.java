@@ -8,7 +8,6 @@ import java.math.BigInteger;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code PinnedIssue}; used by the generated selection code only. */
 final class PinnedIssueSelectorImpl implements PinnedIssueSelector {
 
     private final Cursor cursor;

@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.DeleteProjectV2ItemPayloadSelector;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code DeleteProjectV2ItemPayload}; used by the generated selection code only. */
 final class DeleteProjectV2ItemPayloadSelectorImpl implements DeleteProjectV2ItemPayloadSelector {
 
     private final Cursor cursor;

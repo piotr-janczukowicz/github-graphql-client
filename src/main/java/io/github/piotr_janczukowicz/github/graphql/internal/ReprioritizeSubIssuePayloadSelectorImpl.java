@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ReprioritizeSubIssuePay
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ReprioritizeSubIssuePayload}; used by the generated selection code only. */
 final class ReprioritizeSubIssuePayloadSelectorImpl implements ReprioritizeSubIssuePayloadSelector {
 
     private final Cursor cursor;

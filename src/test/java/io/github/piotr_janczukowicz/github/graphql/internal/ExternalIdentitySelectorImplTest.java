@@ -11,12 +11,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class ExternalIdentitySelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"guid\":\"x\"" + "," + "\"id\":\"x\"" + ","
             + "\"organizationInvitation\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
@@ -36,10 +33,8 @@ class ExternalIdentitySelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ExternalIdentitySelectorImpl(new RecordingCursor(root)));
-        final ExternalIdentitySelectorImpl selector =
-                new ExternalIdentitySelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ExternalIdentitySelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, ExternalIdentitySelectorImpl::new, ExternalIdentitySelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

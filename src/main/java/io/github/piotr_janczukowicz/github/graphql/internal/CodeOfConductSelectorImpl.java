@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.CodeOfConductSelector;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code CodeOfConduct}; used by the generated selection code only. */
 final class CodeOfConductSelectorImpl implements CodeOfConductSelector {
 
     private final Cursor cursor;

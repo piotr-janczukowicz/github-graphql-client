@@ -13,12 +13,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class PullRequestContributionsByRepositorySelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{"
             + "\"contributions\":{\"nodes\": [{\"isRestricted\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -46,11 +43,10 @@ class PullRequestContributionsByRepositorySelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new PullRequestContributionsByRepositorySelectorImpl(new RecordingCursor(root)));
-        final PullRequestContributionsByRepositorySelectorImpl selector =
-                new PullRequestContributionsByRepositorySelectorImpl(
-                        new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final PullRequestContributionsByRepositorySelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                PullRequestContributionsByRepositorySelectorImpl::new,
+                PullRequestContributionsByRepositorySelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -59,11 +55,10 @@ class PullRequestContributionsByRepositorySelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new PullRequestContributionsByRepositorySelectorImpl(new RecordingCursor(root)));
-        final PullRequestContributionsByRepositorySelectorImpl selector =
-                new PullRequestContributionsByRepositorySelectorImpl(
-                        new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final PullRequestContributionsByRepositorySelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                PullRequestContributionsByRepositorySelectorImpl::new,
+                PullRequestContributionsByRepositorySelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

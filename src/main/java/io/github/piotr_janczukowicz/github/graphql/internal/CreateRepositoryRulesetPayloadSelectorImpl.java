@@ -5,9 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RepositoryRulesetSelect
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code CreateRepositoryRulesetPayload}; used by the generated selection code only.
- */
 final class CreateRepositoryRulesetPayloadSelectorImpl implements CreateRepositoryRulesetPayloadSelector {
 
     private final Cursor cursor;

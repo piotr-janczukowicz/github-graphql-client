@@ -4,7 +4,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code BaseRefChangedEvent}. */
 public interface BaseRefChangedEventSelector {
 
     <R> @Nullable R actor(Function<ActorSelector, R> selection);

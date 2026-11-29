@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code MarketplaceListing}; used by the generated selection code only. */
 final class MarketplaceListingSelectorImpl implements MarketplaceListingSelector {
 
     private final Cursor cursor;

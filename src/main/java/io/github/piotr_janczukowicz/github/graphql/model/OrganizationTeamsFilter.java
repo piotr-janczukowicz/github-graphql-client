@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.util.ListUtils;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
-/** The optional arguments of {@code Organization.teams}; an argument left {@code null} is not sent. */
 @RecordBuilder
 public record OrganizationTeamsFilter(
         @Nullable Boolean ldapMapped,
@@ -16,8 +15,7 @@ public record OrganizationTeamsFilter(
         @Nullable TeamRole role,
         @Nullable Boolean rootTeamsOnly,
         @Nullable List<String> userLogins) {
-
     public OrganizationTeamsFilter {
-        userLogins = ListUtils.copyOrNull(userLogins);
+        userLogins = ListUtils.copy(userLogins);
     }
 }

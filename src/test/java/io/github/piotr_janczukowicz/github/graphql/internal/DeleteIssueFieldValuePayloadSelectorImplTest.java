@@ -8,12 +8,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class DeleteIssueFieldValuePayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"clientMutationId\":\"x\"" + ","
             + "\"issue\":{\"activeLockReason\": \"OFF_TOPIC\"}" + "," + "\"success\":true" + "}";
@@ -28,10 +25,10 @@ class DeleteIssueFieldValuePayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new DeleteIssueFieldValuePayloadSelectorImpl(new RecordingCursor(root)));
-        final DeleteIssueFieldValuePayloadSelectorImpl selector =
-                new DeleteIssueFieldValuePayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final DeleteIssueFieldValuePayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                DeleteIssueFieldValuePayloadSelectorImpl::new,
+                DeleteIssueFieldValuePayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

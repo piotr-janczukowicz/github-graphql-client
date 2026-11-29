@@ -2,7 +2,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 
 import io.github.piotr_janczukowicz.github.graphql.model.CWESelector;
 
-/** Reads and records the fields of {@code CWE}; used by the generated selection code only. */
 final class CWESelectorImpl implements CWESelector {
 
     private final Cursor cursor;

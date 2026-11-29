@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class UpdatePatreonSponsorabilityPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"clientMutationId\":\"x\"" + "," + "\"sponsorsListing\":{\"billingCountryOrRegion\": \"x\"}" + "}";
@@ -26,10 +23,10 @@ class UpdatePatreonSponsorabilityPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new UpdatePatreonSponsorabilityPayloadSelectorImpl(new RecordingCursor(root)));
-        final UpdatePatreonSponsorabilityPayloadSelectorImpl selector =
-                new UpdatePatreonSponsorabilityPayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final UpdatePatreonSponsorabilityPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                UpdatePatreonSponsorabilityPayloadSelectorImpl::new,
+                UpdatePatreonSponsorabilityPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

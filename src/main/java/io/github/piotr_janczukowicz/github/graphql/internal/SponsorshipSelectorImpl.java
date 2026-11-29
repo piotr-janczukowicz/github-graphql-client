@@ -11,7 +11,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Sponsorship}; used by the generated selection code only. */
 final class SponsorshipSelectorImpl implements SponsorshipSelector {
 
     private final Cursor cursor;
@@ -45,13 +44,8 @@ final class SponsorshipSelectorImpl implements SponsorshipSelector {
         return cursor.get("isSponsorOptedIntoEmail", ScalarType.BOOLEAN);
     }
 
-    /**
-     * @deprecated `Sponsorship.maintainer` will be removed. Use `Sponsorship.sponsorable` instead. Removal on
-     *     2020-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings("removal")
     public <R> R maintainer(final Function<UserSelector, R> selection) {
         return cursor.objectRequired("maintainer", child -> selection.apply(new UserSelectorImpl(child)));
     }
@@ -59,23 +53,17 @@ final class SponsorshipSelectorImpl implements SponsorshipSelector {
     @Override
     public @Nullable SponsorshipPaymentSource paymentSource() {
         return cursor.get(
-                "paymentSource",
-                ScalarType.enumeration(SponsorshipPaymentSource::fromWire, SponsorshipPaymentSource.GITHUB));
+                "paymentSource", ScalarType.enumeration(SponsorshipPaymentSource::of, SponsorshipPaymentSource.GITHUB));
     }
 
     @Override
     public SponsorshipPrivacy privacyLevel() {
         return cursor.getRequired(
-                "privacyLevel", ScalarType.enumeration(SponsorshipPrivacy::fromWire, SponsorshipPrivacy.PRIVATE));
+                "privacyLevel", ScalarType.enumeration(SponsorshipPrivacy::of, SponsorshipPrivacy.PRIVATE));
     }
 
-    /**
-     * @deprecated `Sponsorship.sponsor` will be removed. Use `Sponsorship.sponsorEntity` instead. Removal on 2020-10-01
-     *     UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings("removal")
     public <R> @Nullable R sponsor(final Function<UserSelector, R> selection) {
         return cursor.object("sponsor", child -> selection.apply(new UserSelectorImpl(child)));
     }

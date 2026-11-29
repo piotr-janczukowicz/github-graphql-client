@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.RequiredReviewerConfigurationSelector;
 import java.util.List;
 
-/** Reads and records the fields of {@code RequiredReviewerConfiguration}; used by the generated selection code only. */
 final class RequiredReviewerConfigurationSelectorImpl implements RequiredReviewerConfigurationSelector {
 
     private final Cursor cursor;

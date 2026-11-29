@@ -6,12 +6,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class LicenseRuleSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"description\":\"x\"" + "," + "\"key\":\"x\"" + "," + "\"label\":\"x\"" + "}";
@@ -26,10 +23,8 @@ class LicenseRuleSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new LicenseRuleSelectorImpl(new RecordingCursor(root)));
-        final LicenseRuleSelectorImpl selector =
-                new LicenseRuleSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final LicenseRuleSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, LicenseRuleSelectorImpl::new, LicenseRuleSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

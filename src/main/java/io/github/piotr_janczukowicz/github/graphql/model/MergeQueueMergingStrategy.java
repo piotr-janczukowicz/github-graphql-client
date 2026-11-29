@@ -1,29 +1,33 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/**
- * The GraphQL enum {@code MergeQueueMergingStrategy}. {@link #UNRECOGNIZED} stands for a value GitHub added after this
- * version.
- */
 public enum MergeQueueMergingStrategy {
-    ALLGREEN,
-    HEADGREEN,
-    UNRECOGNIZED;
+    ALLGREEN("ALLGREEN"),
+    HEADGREEN("HEADGREEN"),
+    UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<MergeQueueMergingStrategy> WIRE_INDEX =
-            EnumUtils.index(MergeQueueMergingStrategy.class, MergeQueueMergingStrategy::name);
+    private static final EnumUtils.ValueIndex<MergeQueueMergingStrategy> VALUE_INDEX =
+            EnumUtils.index(MergeQueueMergingStrategy.class, MergeQueueMergingStrategy::value);
+
+    private final String value;
+
+    MergeQueueMergingStrategy(final String value) {
+        this.value = value;
+    }
+
+    public String value() {
+        return value;
+    }
 
     /**
-     * Returns the constant for a value GitHub sent.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value the GraphQL value name
-     * @return the constant, or {@link #UNRECOGNIZED} when this version does not know the value
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
+     * @throws NullPointerException if {@code value} is {@code null}
      */
-    public static MergeQueueMergingStrategy fromWire(final String value) {
-        requireNonNull(value, "value");
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static MergeQueueMergingStrategy of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

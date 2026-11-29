@@ -5,9 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RepositoryPropertyCondi
 import java.util.List;
 import java.util.function.Function;
 
-/**
- * Reads and records the fields of {@code RepositoryPropertyConditionTarget}; used by the generated selection code only.
- */
 final class RepositoryPropertyConditionTargetSelectorImpl implements RepositoryPropertyConditionTargetSelector {
 
     private final Cursor cursor;

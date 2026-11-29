@@ -6,12 +6,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class OrganizationPropertyTargetDefinitionSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"name\":\"x\"" + "," + "\"propertyValues\":[\"x\"]" + "}";
 
@@ -24,11 +21,10 @@ class OrganizationPropertyTargetDefinitionSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new OrganizationPropertyTargetDefinitionSelectorImpl(new RecordingCursor(root)));
-        final OrganizationPropertyTargetDefinitionSelectorImpl selector =
-                new OrganizationPropertyTargetDefinitionSelectorImpl(
-                        new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final OrganizationPropertyTargetDefinitionSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                OrganizationPropertyTargetDefinitionSelectorImpl::new,
+                OrganizationPropertyTargetDefinitionSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

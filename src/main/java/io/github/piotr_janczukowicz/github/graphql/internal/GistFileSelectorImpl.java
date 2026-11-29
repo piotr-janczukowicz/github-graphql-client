@@ -9,7 +9,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.LanguageSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code GistFile}; used by the generated selection code only. */
 final class GistFileSelectorImpl implements GistFileSelector {
 
     private final Cursor cursor;

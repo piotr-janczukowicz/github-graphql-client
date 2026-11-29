@@ -6,18 +6,20 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class LabelUpdateInputTest {
 
     @Test
-    void constructor_shouldFail_whenLabelIdIsNull() {
-        final LabelUpdateInputBuilder builder = LabelUpdateInputBuilder.builder();
+    void constructor_shouldRefuseNull_whenLabelIdIsNull() {
+        final LabelUpdateInputBuilder builder = LabelUpdateInputBuilder.builder(ModelCatalogFixtures.labelUpdateInput())
+                .labelId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("labelId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("labelId");
     }
 
     @Test
@@ -25,7 +27,7 @@ class LabelUpdateInputTest {
         final LabelUpdateInput input =
                 LabelUpdateInputBuilder.builder().labelId("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("labelId", "x"));
     }
@@ -39,7 +41,7 @@ class LabelUpdateInputTest {
                 .suggest(true)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

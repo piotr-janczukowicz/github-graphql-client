@@ -21,8 +21,7 @@ import tools.jackson.databind.json.JsonMapper;
 class ScalarTypeTest {
 
     private static final JsonMapper MAPPER = JsonMapper.builder().build();
-    private static final ScalarType<IssueState> STATE =
-            ScalarType.enumeration(IssueState::fromWire, IssueState.UNRECOGNIZED);
+    private static final ScalarType<IssueState> STATE = ScalarType.enumeration(IssueState::of, IssueState.UNRECOGNIZED);
 
     @Test
     void enumeration_shouldReturnTheConstant_whenTheWireValueIsKnown() {
@@ -32,7 +31,7 @@ class ScalarTypeTest {
     }
 
     @Test
-    void enumeration_shouldReturnTheFallback_whenTheWireValueIsUnknown() {
+    void enumeration_shouldReturnTheFallback_whenTheValueIsUnknown() {
         final IssueState state = STATE.read(MAPPER.readTree("\"DRAFT\""));
 
         assertThat(state).isEqualTo(IssueState.UNRECOGNIZED);
@@ -121,5 +120,45 @@ class ScalarTypeTest {
         final CustomPropertyValue placeholder = ScalarType.CUSTOM_PROPERTY_VALUE.placeholder();
 
         assertThat(placeholder).isEqualTo(CustomPropertyValue.ofText(""));
+    }
+
+    @Test
+    void read_shouldReadTheNumberAndBoolean_whenTheValuesHaveTheRightJsonType() throws Exception {
+        final Integer count = ScalarType.INT.read(MAPPER.readTree("42"));
+        final Boolean flag = ScalarType.BOOLEAN.read(MAPPER.readTree("true"));
+        final Double ratio = ScalarType.FLOAT.read(MAPPER.readTree("1.5"));
+
+        assertSoftly(softly -> {
+            softly.assertThat(count).isEqualTo(42);
+            softly.assertThat(flag).isTrue();
+            softly.assertThat(ratio).isEqualTo(1.5);
+        });
+    }
+
+    @Test
+    void read_shouldRefuseAValueOfAnotherJsonType_whenAnIntBooleanOrFloatIsExpected() throws Exception {
+        final JsonNode text = MAPPER.readTree("\"x\"");
+        final JsonNode fraction = MAPPER.readTree("1.5");
+        final JsonNode huge = MAPPER.readTree("99999999999");
+
+        final Throwable notInt = catchThrowable(() -> ScalarType.INT.read(text));
+        final Throwable fractionalInt = catchThrowable(() -> ScalarType.INT.read(fraction));
+        final Throwable hugeInt = catchThrowable(() -> ScalarType.INT.read(huge));
+        final Throwable notBoolean = catchThrowable(() -> ScalarType.BOOLEAN.read(text));
+        final Throwable notFloat = catchThrowable(() -> ScalarType.FLOAT.read(text));
+
+        assertSoftly(softly -> {
+            softly.assertThat(notInt)
+                    .isInstanceOf(IllegalArgumentException.class)
+                    .hasMessageContaining("Integer");
+            softly.assertThat(fractionalInt).isInstanceOf(IllegalArgumentException.class);
+            softly.assertThat(hugeInt).isInstanceOf(IllegalArgumentException.class);
+            softly.assertThat(notBoolean)
+                    .isInstanceOf(IllegalArgumentException.class)
+                    .hasMessageContaining("Boolean");
+            softly.assertThat(notFloat)
+                    .isInstanceOf(IllegalArgumentException.class)
+                    .hasMessageContaining("Double");
+        });
     }
 }

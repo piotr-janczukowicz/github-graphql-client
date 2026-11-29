@@ -2,7 +2,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 
 import io.github.piotr_janczukowicz.github.graphql.model.RepositoryPlanFeaturesSelector;
 
-/** Reads and records the fields of {@code RepositoryPlanFeatures}; used by the generated selection code only. */
 final class RepositoryPlanFeaturesSelectorImpl implements RepositoryPlanFeaturesSelector {
 
     private final Cursor cursor;

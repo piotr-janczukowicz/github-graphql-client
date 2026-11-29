@@ -10,7 +10,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.SponsorsTierAdminInfoSp
 import io.github.piotr_janczukowicz.github.graphql.model.SponsorshipSelector;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code SponsorsTierAdminInfo}; used by the generated selection code only. */
 final class SponsorsTierAdminInfoSelectorImpl implements SponsorsTierAdminInfoSelector {
 
     private final Cursor cursor;

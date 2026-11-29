@@ -6,57 +6,35 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class CloneTemplateRepositoryPayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenNameIsNull() {
-        final CloneTemplateRepositoryPayloadBuilder builder = CloneTemplateRepositoryPayloadBuilder.builder()
-                .ownerId("x")
-                .repositoryId("x")
-                .visibility(RepositoryVisibility.INTERNAL);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("name must not be null");
+    private static CloneTemplateRepositoryPayloadBuilder valid() {
+        return CloneTemplateRepositoryPayloadBuilder.builder(ModelCatalogFixtures.cloneTemplateRepositoryPayload());
     }
 
-    @Test
-    void constructor_shouldFail_whenOwnerIdIsNull() {
-        final CloneTemplateRepositoryPayloadBuilder builder = CloneTemplateRepositoryPayloadBuilder.builder()
-                .name("x")
-                .repositoryId("x")
-                .visibility(RepositoryVisibility.INTERNAL);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("ownerId must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("ownerId", valid().ownerId(null)),
+                Arguments.of("repositoryId", valid().repositoryId(null)),
+                Arguments.of("visibility", valid().visibility(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenRepositoryIdIsNull() {
-        final CloneTemplateRepositoryPayloadBuilder builder = CloneTemplateRepositoryPayloadBuilder.builder()
-                .name("x")
-                .ownerId("x")
-                .visibility(RepositoryVisibility.INTERNAL);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final CloneTemplateRepositoryPayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("repositoryId must not be null");
-    }
-
-    @Test
-    void constructor_shouldFail_whenVisibilityIsNull() {
-        final CloneTemplateRepositoryPayloadBuilder builder = CloneTemplateRepositoryPayloadBuilder.builder()
-                .name("x")
-                .ownerId("x")
-                .repositoryId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("visibility must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -68,7 +46,7 @@ class CloneTemplateRepositoryPayloadTest {
                 .visibility(RepositoryVisibility.INTERNAL)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -90,7 +68,7 @@ class CloneTemplateRepositoryPayloadTest {
                 .visibility(RepositoryVisibility.INTERNAL)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

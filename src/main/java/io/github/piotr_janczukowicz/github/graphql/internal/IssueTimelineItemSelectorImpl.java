@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.IssueTimelineItemSelect
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code IssueTimelineItem}; used by the generated selection code only. */
 final class IssueTimelineItemSelectorImpl implements IssueTimelineItemSelector {
 
     private final Cursor cursor;

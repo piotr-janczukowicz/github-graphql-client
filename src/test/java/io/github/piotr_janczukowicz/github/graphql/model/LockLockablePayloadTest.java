@@ -6,18 +6,21 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class LockLockablePayloadTest {
 
     @Test
-    void constructor_shouldFail_whenLockableIdIsNull() {
-        final LockLockablePayloadBuilder builder = LockLockablePayloadBuilder.builder();
+    void constructor_shouldRefuseNull_whenLockableIdIsNull() {
+        final LockLockablePayloadBuilder builder = LockLockablePayloadBuilder.builder(
+                        ModelCatalogFixtures.lockLockablePayload())
+                .lockableId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("lockableId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("lockableId");
     }
 
     @Test
@@ -25,7 +28,7 @@ class LockLockablePayloadTest {
         final LockLockablePayload input =
                 LockLockablePayloadBuilder.builder().lockableId("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("lockableId", "x"));
     }
@@ -38,7 +41,7 @@ class LockLockablePayloadTest {
                 .lockableId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

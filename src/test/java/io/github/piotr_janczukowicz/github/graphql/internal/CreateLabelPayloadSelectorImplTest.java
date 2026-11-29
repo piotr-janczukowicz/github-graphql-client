@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class CreateLabelPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"clientMutationId\":\"x\"" + "," + "\"label\":{\"color\": \"x\"}" + "}";
@@ -26,10 +23,8 @@ class CreateLabelPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new CreateLabelPayloadSelectorImpl(new RecordingCursor(root)));
-        final CreateLabelPayloadSelectorImpl selector =
-                new CreateLabelPayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final CreateLabelPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, CreateLabelPayloadSelectorImpl::new, CreateLabelPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

@@ -7,7 +7,7 @@ import java.util.function.Function;
 
 final class RecordingCursor implements Cursor {
 
-    private static final String TYPENAME = "__typename";
+    private static final String FIELD_TYPENAME = "__typename";
     private static final String READS_NO_FIELD = "selection reads no field: ";
 
     private final FieldSelection selection;
@@ -44,7 +44,7 @@ final class RecordingCursor implements Cursor {
 
     @Override
     public <R> R branch(final String typeName, final Function<Cursor, R> reader) {
-        selection.select(TYPENAME, List.of());
+        selection.select(FIELD_TYPENAME, List.of());
         final FieldSelection fragment = selection.select(FieldSelection.fragmentName(typeName), List.of());
         final R result = reader.apply(new RecordingCursor(fragment));
         if (fragment.isEmpty()) {

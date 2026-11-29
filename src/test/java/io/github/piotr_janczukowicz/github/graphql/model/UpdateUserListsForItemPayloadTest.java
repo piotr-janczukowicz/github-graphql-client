@@ -7,29 +7,32 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UpdateUserListsForItemPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenItemIdIsNull() {
-        final UpdateUserListsForItemPayloadBuilder builder =
-                UpdateUserListsForItemPayloadBuilder.builder().listIds(List.of("x"));
+    void constructor_shouldRefuseNull_whenItemIdIsNull() {
+        final UpdateUserListsForItemPayloadBuilder builder = UpdateUserListsForItemPayloadBuilder.builder(
+                        ModelCatalogFixtures.updateUserListsForItemPayload())
+                .itemId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("itemId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("itemId");
     }
 
     @Test
-    void constructor_shouldFail_whenListIdsIsNull() {
-        final UpdateUserListsForItemPayloadBuilder builder =
-                UpdateUserListsForItemPayloadBuilder.builder().itemId("x");
+    void constructor_shouldRefuseNull_whenListIdsIsNull() {
+        final UpdateUserListsForItemPayloadBuilder builder = UpdateUserListsForItemPayloadBuilder.builder(
+                        ModelCatalogFixtures.updateUserListsForItemPayload())
+                .listIds(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("listIds must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("listIds");
     }
 
     @Test
@@ -39,7 +42,7 @@ class UpdateUserListsForItemPayloadTest {
                 .listIds(List.of("x"))
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("itemId", "x"), entry("listIds", List.of("x")));
     }
@@ -53,7 +56,7 @@ class UpdateUserListsForItemPayloadTest {
                 .suggestedListIds(List.of("x"))
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

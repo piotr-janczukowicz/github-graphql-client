@@ -4,7 +4,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code ProjectV2ItemFieldTextValue}. */
 public interface ProjectV2ItemFieldTextValueSelector {
 
     Instant createdAt();

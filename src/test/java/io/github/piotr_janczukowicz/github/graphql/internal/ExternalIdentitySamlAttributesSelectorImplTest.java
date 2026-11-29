@@ -8,12 +8,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class ExternalIdentitySamlAttributesSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"attributes\":[{\"metadata\": \"x\"}]" + ","
             + "\"emails\":[{\"primary\": true}]" + "," + "\"familyName\":\"x\"" + "," + "\"givenName\":\"x\"" + ","
@@ -33,10 +30,10 @@ class ExternalIdentitySamlAttributesSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ExternalIdentitySamlAttributesSelectorImpl(new RecordingCursor(root)));
-        final ExternalIdentitySamlAttributesSelectorImpl selector =
-                new ExternalIdentitySamlAttributesSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ExternalIdentitySamlAttributesSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                ExternalIdentitySamlAttributesSelectorImpl::new,
+                ExternalIdentitySamlAttributesSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

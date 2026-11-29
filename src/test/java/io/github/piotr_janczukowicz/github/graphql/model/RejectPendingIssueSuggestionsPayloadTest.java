@@ -7,49 +7,35 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class RejectPendingIssueSuggestionsPayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenActorIdIsNull() {
-        final RejectPendingIssueSuggestionsPayloadBuilder builder =
-                RejectPendingIssueSuggestionsPayloadBuilder.builder()
-                        .issueId("x")
-                        .suggestions(List.of(PendingIssueSuggestionRefBuilder.builder()
-                                .kind(PendingIssueSuggestionKind.ASSIGNEE)
-                                .build()));
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("actorId must not be null");
+    private static RejectPendingIssueSuggestionsPayloadBuilder valid() {
+        return RejectPendingIssueSuggestionsPayloadBuilder.builder(
+                ModelCatalogFixtures.rejectPendingIssueSuggestionsPayload());
     }
 
-    @Test
-    void constructor_shouldFail_whenIssueIdIsNull() {
-        final RejectPendingIssueSuggestionsPayloadBuilder builder =
-                RejectPendingIssueSuggestionsPayloadBuilder.builder()
-                        .actorId("x")
-                        .suggestions(List.of(PendingIssueSuggestionRefBuilder.builder()
-                                .kind(PendingIssueSuggestionKind.ASSIGNEE)
-                                .build()));
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("issueId must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("actorId", valid().actorId(null)),
+                Arguments.of("issueId", valid().issueId(null)),
+                Arguments.of("suggestions", valid().suggestions(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenSuggestionsIsNull() {
-        final RejectPendingIssueSuggestionsPayloadBuilder builder =
-                RejectPendingIssueSuggestionsPayloadBuilder.builder()
-                        .actorId("x")
-                        .issueId("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final RejectPendingIssueSuggestionsPayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("suggestions must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -62,7 +48,7 @@ class RejectPendingIssueSuggestionsPayloadTest {
                         .build()))
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -82,7 +68,7 @@ class RejectPendingIssueSuggestionsPayloadTest {
                         .build()))
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

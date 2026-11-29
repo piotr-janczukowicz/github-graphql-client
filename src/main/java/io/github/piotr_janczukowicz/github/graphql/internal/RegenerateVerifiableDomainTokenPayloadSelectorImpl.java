@@ -3,10 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.RegenerateVerifiableDomainTokenPayloadSelector;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code RegenerateVerifiableDomainTokenPayload}; used by the generated selection code
- * only.
- */
 final class RegenerateVerifiableDomainTokenPayloadSelectorImpl
         implements RegenerateVerifiableDomainTokenPayloadSelector {
 

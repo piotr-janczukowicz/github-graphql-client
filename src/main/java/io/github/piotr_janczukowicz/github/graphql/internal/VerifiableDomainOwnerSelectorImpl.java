@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.VerifiableDomainOwnerSe
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code VerifiableDomainOwner}; used by the generated selection code only. */
 final class VerifiableDomainOwnerSelectorImpl implements VerifiableDomainOwnerSelector {
 
     private final Cursor cursor;

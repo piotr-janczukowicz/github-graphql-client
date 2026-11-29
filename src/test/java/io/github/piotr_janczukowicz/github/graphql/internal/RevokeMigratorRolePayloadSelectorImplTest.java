@@ -6,12 +6,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class RevokeMigratorRolePayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"clientMutationId\":\"x\"" + "," + "\"success\":true" + "}";
 
@@ -24,10 +21,10 @@ class RevokeMigratorRolePayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new RevokeMigratorRolePayloadSelectorImpl(new RecordingCursor(root)));
-        final RevokeMigratorRolePayloadSelectorImpl selector =
-                new RevokeMigratorRolePayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final RevokeMigratorRolePayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                RevokeMigratorRolePayloadSelectorImpl::new,
+                RevokeMigratorRolePayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

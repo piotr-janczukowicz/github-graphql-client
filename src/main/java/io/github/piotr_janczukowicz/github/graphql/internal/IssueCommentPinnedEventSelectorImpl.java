@@ -7,7 +7,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code IssueCommentPinnedEvent}; used by the generated selection code only. */
 final class IssueCommentPinnedEventSelectorImpl implements IssueCommentPinnedEventSelector {
 
     private final Cursor cursor;

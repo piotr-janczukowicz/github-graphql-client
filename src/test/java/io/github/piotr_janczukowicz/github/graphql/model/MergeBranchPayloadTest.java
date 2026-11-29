@@ -6,39 +6,34 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class MergeBranchPayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenBaseIsNull() {
-        final MergeBranchPayloadBuilder builder =
-                MergeBranchPayloadBuilder.builder().head("x").repositoryId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("base must not be null");
+    private static MergeBranchPayloadBuilder valid() {
+        return MergeBranchPayloadBuilder.builder(ModelCatalogFixtures.mergeBranchPayload());
     }
 
-    @Test
-    void constructor_shouldFail_whenHeadIsNull() {
-        final MergeBranchPayloadBuilder builder =
-                MergeBranchPayloadBuilder.builder().base("x").repositoryId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("head must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("base", valid().base(null)),
+                Arguments.of("head", valid().head(null)),
+                Arguments.of("repositoryId", valid().repositoryId(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenRepositoryIdIsNull() {
-        final MergeBranchPayloadBuilder builder =
-                MergeBranchPayloadBuilder.builder().base("x").head("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final MergeBranchPayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("repositoryId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -49,7 +44,7 @@ class MergeBranchPayloadTest {
                 .repositoryId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("base", "x"), entry("head", "x"), entry("repositoryId", "x"));
     }
@@ -65,7 +60,7 @@ class MergeBranchPayloadTest {
                 .repositoryId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

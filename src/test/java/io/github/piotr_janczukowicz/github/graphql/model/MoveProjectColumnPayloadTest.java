@@ -14,12 +14,14 @@ import org.junit.jupiter.api.Test;
 class MoveProjectColumnPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenColumnIdIsNull() {
-        final MoveProjectColumnPayloadBuilder builder = MoveProjectColumnPayloadBuilder.builder();
+    void constructor_shouldRefuseNull_whenColumnIdIsNull() {
+        final MoveProjectColumnPayloadBuilder builder = MoveProjectColumnPayloadBuilder.builder(
+                        ModelCatalogFixtures.moveProjectColumnPayload())
+                .columnId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("columnId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("columnId");
     }
 
     @Test

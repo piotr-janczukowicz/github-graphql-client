@@ -6,20 +6,17 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class RuleParametersInputTest {
 
-    private static final String OPERATOR = "operator";
-
-    private static final String PATTERN = "pattern";
-
     @Test
     void toVariable_shouldContainOnlyTheRequiredFields_whenNothingElseIsSet() {
         final RuleParametersInput input = RuleParametersInputBuilder.builder().build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).isEmpty();
     }
@@ -108,11 +105,11 @@ class RuleParametersInputTest {
                         .build())
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
-                        entry("branchNamePattern", Map.ofEntries(entry(OPERATOR, "x"), entry(PATTERN, "x"))),
+                        entry("branchNamePattern", Map.ofEntries(entry("operator", "x"), entry("pattern", "x"))),
                         entry("codeCoverage", Map.ofEntries()),
                         entry("codeQuality", Map.ofEntries(entry("severity", "ALL"))),
                         entry(
@@ -123,9 +120,9 @@ class RuleParametersInputTest {
                                                 entry("alertsThreshold", "x"),
                                                 entry("securityAlertsThreshold", "x"),
                                                 entry("tool", "x")))))),
-                        entry("commitAuthorEmailPattern", Map.ofEntries(entry(OPERATOR, "x"), entry(PATTERN, "x"))),
-                        entry("commitMessagePattern", Map.ofEntries(entry(OPERATOR, "x"), entry(PATTERN, "x"))),
-                        entry("committerEmailPattern", Map.ofEntries(entry(OPERATOR, "x"), entry(PATTERN, "x"))),
+                        entry("commitAuthorEmailPattern", Map.ofEntries(entry("operator", "x"), entry("pattern", "x"))),
+                        entry("commitMessagePattern", Map.ofEntries(entry("operator", "x"), entry("pattern", "x"))),
+                        entry("committerEmailPattern", Map.ofEntries(entry("operator", "x"), entry("pattern", "x"))),
                         entry("copilotCodeReview", Map.ofEntries()),
                         entry(
                                 "fileExtensionRestriction",
@@ -159,7 +156,7 @@ class RuleParametersInputTest {
                                 Map.ofEntries(
                                         entry("requiredStatusChecks", List.of(Map.ofEntries(entry("context", "x")))),
                                         entry("strictRequiredStatusChecksPolicy", true))),
-                        entry("tagNamePattern", Map.ofEntries(entry(OPERATOR, "x"), entry(PATTERN, "x"))),
+                        entry("tagNamePattern", Map.ofEntries(entry("operator", "x"), entry("pattern", "x"))),
                         entry("update", Map.ofEntries(entry("updateAllowsFetchAndMerge", true))),
                         entry(
                                 "workflows",

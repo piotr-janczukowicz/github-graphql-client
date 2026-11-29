@@ -9,7 +9,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RepositoryRuleCondition
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code RepositoryRuleConditions}; used by the generated selection code only. */
 final class RepositoryRuleConditionsSelectorImpl implements RepositoryRuleConditionsSelector {
 
     private final Cursor cursor;

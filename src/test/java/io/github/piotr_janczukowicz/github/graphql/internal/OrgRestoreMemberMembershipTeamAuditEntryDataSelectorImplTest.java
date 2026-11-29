@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class OrgRestoreMemberMembershipTeamAuditEntryDataSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"team\":{\"avatarUrl\": \"x\"}" + "," + "\"teamName\":\"x\"" + ","
             + "\"teamResourcePath\":\"x\"" + "," + "\"teamUrl\":\"x\"" + "}";
@@ -29,11 +26,10 @@ class OrgRestoreMemberMembershipTeamAuditEntryDataSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new OrgRestoreMemberMembershipTeamAuditEntryDataSelectorImpl(new RecordingCursor(root)));
-        final OrgRestoreMemberMembershipTeamAuditEntryDataSelectorImpl selector =
-                new OrgRestoreMemberMembershipTeamAuditEntryDataSelectorImpl(
-                        new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final OrgRestoreMemberMembershipTeamAuditEntryDataSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                OrgRestoreMemberMembershipTeamAuditEntryDataSelectorImpl::new,
+                OrgRestoreMemberMembershipTeamAuditEntryDataSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

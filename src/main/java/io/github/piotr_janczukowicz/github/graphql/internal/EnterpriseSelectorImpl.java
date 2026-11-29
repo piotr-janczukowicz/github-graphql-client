@@ -32,25 +32,16 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Enterprise}; used by the generated selection code only. */
 final class EnterpriseSelectorImpl implements EnterpriseSelector {
 
-    private static final String ARGUMENTS = "arguments";
-
-    private static final String SLUG = "slug";
-
-    private static final String PAGING = "paging";
-
+    private static final String TYPE_INT_NON_NULL = "Int!";
+    private static final String TYPE_STRING = "String";
+    private static final String PARAM_ARGUMENTS = "arguments";
+    private static final String PARAM_SLUG = "slug";
+    private static final String PARAM_PAGING = "paging";
     private static final String FIRST = "first";
-
-    private static final String INT = "Int!";
-
     private static final String AFTER = "after";
-
-    private static final String STRING = "String";
-
     private static final String ORDER_BY = "orderBy";
-
     private static final String QUERY = "query";
 
     private final Cursor cursor;
@@ -66,7 +57,7 @@ final class EnterpriseSelectorImpl implements EnterpriseSelector {
 
     @Override
     public String avatarUrl(final EnterpriseAvatarUrlFilter arguments) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.getRequired("avatarUrl", ScalarType.STRING, Argument.of("size", "Int", arguments.size()));
     }
 
@@ -115,11 +106,11 @@ final class EnterpriseSelectorImpl implements EnterpriseSelector {
 
     @Override
     public <R> @Nullable R enterpriseTeam(final String slug, final Function<EnterpriseTeamSelector, R> selection) {
-        requireNonNull(slug, SLUG);
+        requireNonNull(slug, PARAM_SLUG);
         return cursor.object(
                 "enterpriseTeam",
                 child -> selection.apply(new EnterpriseTeamSelectorImpl(child)),
-                Argument.of(SLUG, "String!", slug));
+                Argument.of(PARAM_SLUG, "String!", slug));
     }
 
     @Override
@@ -127,18 +118,18 @@ final class EnterpriseSelectorImpl implements EnterpriseSelector {
             final Paging paging,
             final EnterpriseEnterpriseTeamsFilter arguments,
             final Function<EnterpriseTeamSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "enterpriseTeams",
                 child -> selection.apply(new EnterpriseTeamSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "EnterpriseTeamOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(QUERY, STRING, arguments.query()),
+                Argument.of(QUERY, TYPE_STRING, arguments.query()),
                 Argument.of("userLogins", "[String!]", arguments.userLogins()));
     }
 
@@ -158,19 +149,19 @@ final class EnterpriseSelectorImpl implements EnterpriseSelector {
             final Paging paging,
             final EnterpriseInnersourceVulnerabilitiesFilter arguments,
             final Function<SecurityVulnerabilitySelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "innersourceVulnerabilities",
                 child -> selection.apply(new SecurityVulnerabilitySelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("ecosystem", "SecurityAdvisoryEcosystem", arguments.ecosystem()),
                 Argument.of(
                         ORDER_BY,
                         "SecurityVulnerabilityOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of("package", STRING, arguments.packageValue()),
+                Argument.of("package", TYPE_STRING, arguments.packageValue()),
                 Argument.of("severities", "[SecurityAdvisorySeverity!]", arguments.severities()));
     }
 
@@ -193,13 +184,13 @@ final class EnterpriseSelectorImpl implements EnterpriseSelector {
             final Paging paging,
             final EnterpriseMembersFilter arguments,
             final Function<EnterpriseMemberSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "members",
                 child -> selection.apply(new EnterpriseMemberSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("deployment", "EnterpriseUserDeployment", arguments.deployment()),
                 Argument.of("hasTwoFactorEnabled", "Boolean", arguments.hasTwoFactorEnabled()),
                 Argument.of(
@@ -207,7 +198,7 @@ final class EnterpriseSelectorImpl implements EnterpriseSelector {
                         "EnterpriseMemberOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
                 Argument.of("organizationLogins", "[String!]", arguments.organizationLogins()),
-                Argument.of(QUERY, STRING, arguments.query()),
+                Argument.of(QUERY, TYPE_STRING, arguments.query()),
                 Argument.of("role", "EnterpriseUserAccountMembershipRole", arguments.role()),
                 Argument.of(
                         "twoFactorMethodSecurity",
@@ -230,18 +221,18 @@ final class EnterpriseSelectorImpl implements EnterpriseSelector {
             final Paging paging,
             final EnterpriseOrganizationsFilter arguments,
             final Function<OrganizationSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "organizations",
                 child -> selection.apply(new OrganizationSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "OrganizationOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(QUERY, STRING, arguments.query()),
+                Argument.of(QUERY, TYPE_STRING, arguments.query()),
                 Argument.of("viewerOrganizationRole", "RoleInOrganization", arguments.viewerOrganizationRole()));
     }
 
@@ -269,12 +260,12 @@ final class EnterpriseSelectorImpl implements EnterpriseSelector {
     @Override
     public <R> Page<R> repositoryCustomProperties(
             final Paging paging, final Function<RepositoryCustomPropertySelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.page(
                 "repositoryCustomProperties",
                 child -> selection.apply(new RepositoryCustomPropertySelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -297,17 +288,17 @@ final class EnterpriseSelectorImpl implements EnterpriseSelector {
         return cursor.object(
                 "ruleset",
                 child -> selection.apply(new RepositoryRulesetSelectorImpl(child)),
-                Argument.of("databaseId", INT, databaseId));
+                Argument.of("databaseId", TYPE_INT_NON_NULL, databaseId));
     }
 
     @Override
     public <R> Page<R> rulesets(final Paging paging, final Function<RepositoryRulesetSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.page(
                 "rulesets",
                 child -> selection.apply(new RepositoryRulesetSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -317,7 +308,7 @@ final class EnterpriseSelectorImpl implements EnterpriseSelector {
 
     @Override
     public String slug() {
-        return cursor.getRequired(SLUG, ScalarType.STRING);
+        return cursor.getRequired(PARAM_SLUG, ScalarType.STRING);
     }
 
     @Override
@@ -335,18 +326,18 @@ final class EnterpriseSelectorImpl implements EnterpriseSelector {
             final Paging paging,
             final EnterpriseUserNamespaceRepositoriesFilter arguments,
             final Function<UserNamespaceRepositorySelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "userNamespaceRepositories",
                 child -> selection.apply(new UserNamespaceRepositorySelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "RepositoryOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(QUERY, STRING, arguments.query()));
+                Argument.of(QUERY, TYPE_STRING, arguments.query()));
     }
 
     @Override

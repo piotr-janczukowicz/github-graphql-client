@@ -4,7 +4,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code UnassignedEvent}. */
 public interface UnassignedEventSelector {
 
     <R> @Nullable R actor(Function<ActorSelector, R> selection);
@@ -17,7 +16,7 @@ public interface UnassignedEventSelector {
 
     String id();
 
-    /** @deprecated Assignees can now be mannequins. Use the `assignee` field instead. Removal on 2020-01-01 UTC. */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> @Nullable R user(Function<UserSelector, R> selection);
 }

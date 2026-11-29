@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class CreateDeploymentPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"autoMerged\":true" + "," + "\"clientMutationId\":\"x\"" + ","
             + "\"deployment\":{\"commitOid\": \"x\"}" + "}";
@@ -27,10 +24,10 @@ class CreateDeploymentPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new CreateDeploymentPayloadSelectorImpl(new RecordingCursor(root)));
-        final CreateDeploymentPayloadSelectorImpl selector =
-                new CreateDeploymentPayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final CreateDeploymentPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                CreateDeploymentPayloadSelectorImpl::new,
+                CreateDeploymentPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

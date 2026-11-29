@@ -7,7 +7,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code RepositoryMigration}; used by the generated selection code only. */
 final class RepositoryMigrationSelectorImpl implements RepositoryMigrationSelector {
 
     private final Cursor cursor;
@@ -64,7 +63,7 @@ final class RepositoryMigrationSelectorImpl implements RepositoryMigrationSelect
 
     @Override
     public MigrationState state() {
-        return cursor.getRequired("state", ScalarType.enumeration(MigrationState::fromWire, MigrationState.FAILED));
+        return cursor.getRequired("state", ScalarType.enumeration(MigrationState::of, MigrationState.FAILED));
     }
 
     @Override

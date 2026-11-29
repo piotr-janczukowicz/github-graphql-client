@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UpdateEnvironmentPayloa
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code UpdateEnvironmentPayload}; used by the generated selection code only. */
 final class UpdateEnvironmentPayloadSelectorImpl implements UpdateEnvironmentPayloadSelector {
 
     private final Cursor cursor;

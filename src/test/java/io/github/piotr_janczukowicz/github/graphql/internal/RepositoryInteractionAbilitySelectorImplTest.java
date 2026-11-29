@@ -9,12 +9,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class RepositoryInteractionAbilitySelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"expiresAt\":\"2024-05-01T10:15:30Z\"" + ","
             + "\"limit\":\"COLLABORATORS_ONLY\"" + "," + "\"origin\":\"ORGANIZATION\"" + "}";
@@ -29,10 +26,10 @@ class RepositoryInteractionAbilitySelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new RepositoryInteractionAbilitySelectorImpl(new RecordingCursor(root)));
-        final RepositoryInteractionAbilitySelectorImpl selector =
-                new RepositoryInteractionAbilitySelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final RepositoryInteractionAbilitySelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                RepositoryInteractionAbilitySelectorImpl::new,
+                RepositoryInteractionAbilitySelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

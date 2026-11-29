@@ -5,7 +5,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.ProjectCardEdgeSelector
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code MoveProjectCardPayload}; used by the generated selection code only. */
+@Deprecated
 final class MoveProjectCardPayloadSelectorImpl implements MoveProjectCardPayloadSelector {
 
     private final Cursor cursor;

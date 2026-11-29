@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.RateLimitSelector;
 import java.time.Instant;
 
-/** Reads and records the fields of {@code RateLimit}; used by the generated selection code only. */
 final class RateLimitSelectorImpl implements RateLimitSelector {
 
     private final Cursor cursor;

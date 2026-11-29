@@ -4,43 +4,25 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import io.github.piotr_janczukowicz.testsupport.enums.AbstractOpenStringEnumTest;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
-class IssueFieldDataTypeTest {
+class IssueFieldDataTypeTest extends AbstractOpenStringEnumTest<IssueFieldDataType> {
 
-    @Test
-    void fromWire_shouldReturnTheConstant_whenTheValueIsKnown() {
-        final IssueFieldDataType issueFieldDataType = IssueFieldDataType.fromWire("DATE");
-
-        assertThat(issueFieldDataType).isEqualTo(IssueFieldDataType.DATE);
+    IssueFieldDataTypeTest() {
+        super(
+                IssueFieldDataType.class,
+                IssueFieldDataType::of,
+                IssueFieldDataType::value,
+                "unknown-value",
+                IssueFieldDataType.UNRECOGNIZED);
     }
 
     @Test
-    void fromWire_shouldReturnUnrecognized_whenTheValueIsUnknown() {
-        final IssueFieldDataType issueFieldDataType = IssueFieldDataType.fromWire("NOT_A_VALUE");
+    void value_shouldRefuse_whenTheConstantIsUnrecognized() {
+        final Throwable thrown = catchThrowable(IssueFieldDataType.UNRECOGNIZED::value);
 
-        assertThat(issueFieldDataType).isEqualTo(IssueFieldDataType.UNRECOGNIZED);
-    }
-
-    @Test
-    void fromWire_shouldFail_whenTheValueIsNull() {
-        final Throwable thrown = catchThrowable(() -> IssueFieldDataType.fromWire(null));
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("value must not be null");
-    }
-
-    @Test
-    void wireValue_shouldReturnTheName_whenTheConstantIsKnown() {
-        final String value = IssueFieldDataType.DATE.wireValue();
-
-        assertThat(value).isEqualTo("DATE");
-    }
-
-    @Test
-    void wireValue_shouldFail_whenTheConstantIsUnrecognized() {
-        final Throwable thrown = catchThrowable(IssueFieldDataType.UNRECOGNIZED::wireValue);
-
-        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("UNRECOGNIZED");
+        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessage("UNRECOGNIZED cannot be sent");
     }
 }

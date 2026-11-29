@@ -6,7 +6,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code WorkflowRun}. */
 public interface WorkflowRunSelector {
 
     <R> R checkSuite(Function<CheckSuiteSelector, R> selection);

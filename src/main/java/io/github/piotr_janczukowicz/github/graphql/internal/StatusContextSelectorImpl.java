@@ -14,7 +14,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code StatusContext}; used by the generated selection code only. */
 final class StatusContextSelectorImpl implements StatusContextSelector {
 
     private final Cursor cursor;
@@ -81,7 +80,7 @@ final class StatusContextSelectorImpl implements StatusContextSelector {
 
     @Override
     public StatusState state() {
-        return cursor.getRequired("state", ScalarType.enumeration(StatusState::fromWire, StatusState.ERROR));
+        return cursor.getRequired("state", ScalarType.enumeration(StatusState::of, StatusState.ERROR));
     }
 
     @Override

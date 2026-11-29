@@ -10,12 +10,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class LockedEventSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"actor\":{\"avatarUrl\": \"x\"}" + ","
             + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"id\":\"x\"" + "," + "\"lockReason\":\"OFF_TOPIC\""
@@ -33,10 +30,8 @@ class LockedEventSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new LockedEventSelectorImpl(new RecordingCursor(root)));
-        final LockedEventSelectorImpl selector =
-                new LockedEventSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final LockedEventSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, LockedEventSelectorImpl::new, LockedEventSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

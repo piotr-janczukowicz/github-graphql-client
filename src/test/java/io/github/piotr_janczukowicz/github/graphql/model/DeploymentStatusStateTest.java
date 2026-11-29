@@ -4,43 +4,25 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import io.github.piotr_janczukowicz.testsupport.enums.AbstractOpenStringEnumTest;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
-class DeploymentStatusStateTest {
+class DeploymentStatusStateTest extends AbstractOpenStringEnumTest<DeploymentStatusState> {
 
-    @Test
-    void fromWire_shouldReturnTheConstant_whenTheValueIsKnown() {
-        final DeploymentStatusState deploymentStatusState = DeploymentStatusState.fromWire("ERROR");
-
-        assertThat(deploymentStatusState).isEqualTo(DeploymentStatusState.ERROR);
+    DeploymentStatusStateTest() {
+        super(
+                DeploymentStatusState.class,
+                DeploymentStatusState::of,
+                DeploymentStatusState::value,
+                "unknown-value",
+                DeploymentStatusState.UNRECOGNIZED);
     }
 
     @Test
-    void fromWire_shouldReturnUnrecognized_whenTheValueIsUnknown() {
-        final DeploymentStatusState deploymentStatusState = DeploymentStatusState.fromWire("NOT_A_VALUE");
+    void value_shouldRefuse_whenTheConstantIsUnrecognized() {
+        final Throwable thrown = catchThrowable(DeploymentStatusState.UNRECOGNIZED::value);
 
-        assertThat(deploymentStatusState).isEqualTo(DeploymentStatusState.UNRECOGNIZED);
-    }
-
-    @Test
-    void fromWire_shouldFail_whenTheValueIsNull() {
-        final Throwable thrown = catchThrowable(() -> DeploymentStatusState.fromWire(null));
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("value must not be null");
-    }
-
-    @Test
-    void wireValue_shouldReturnTheName_whenTheConstantIsKnown() {
-        final String value = DeploymentStatusState.ERROR.wireValue();
-
-        assertThat(value).isEqualTo("ERROR");
-    }
-
-    @Test
-    void wireValue_shouldFail_whenTheConstantIsUnrecognized() {
-        final Throwable thrown = catchThrowable(DeploymentStatusState.UNRECOGNIZED::wireValue);
-
-        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("UNRECOGNIZED");
+        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessage("UNRECOGNIZED cannot be sent");
     }
 }

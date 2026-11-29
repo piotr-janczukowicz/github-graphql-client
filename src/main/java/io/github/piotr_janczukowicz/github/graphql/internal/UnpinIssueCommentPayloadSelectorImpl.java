@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UnpinIssueCommentPayloa
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code UnpinIssueCommentPayload}; used by the generated selection code only. */
 final class UnpinIssueCommentPayloadSelectorImpl implements UnpinIssueCommentPayloadSelector {
 
     private final Cursor cursor;

@@ -8,12 +8,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class WorkflowRunFileSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"id\":\"x\"" + "," + "\"path\":\"x\"" + ","
             + "\"repositoryFileUrl\":\"x\"" + "," + "\"repositoryName\":\"x\"" + "," + "\"resourcePath\":\"x\"" + ","
@@ -36,10 +33,8 @@ class WorkflowRunFileSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new WorkflowRunFileSelectorImpl(new RecordingCursor(root)));
-        final WorkflowRunFileSelectorImpl selector =
-                new WorkflowRunFileSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final WorkflowRunFileSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, WorkflowRunFileSelectorImpl::new, WorkflowRunFileSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

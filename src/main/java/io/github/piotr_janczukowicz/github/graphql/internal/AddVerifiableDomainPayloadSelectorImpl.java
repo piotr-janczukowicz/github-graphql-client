@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.VerifiableDomainSelecto
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code AddVerifiableDomainPayload}; used by the generated selection code only. */
 final class AddVerifiableDomainPayloadSelectorImpl implements AddVerifiableDomainPayloadSelector {
 
     private final Cursor cursor;

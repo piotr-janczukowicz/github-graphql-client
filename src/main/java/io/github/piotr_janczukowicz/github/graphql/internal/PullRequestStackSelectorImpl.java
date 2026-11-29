@@ -8,7 +8,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.PullRequestStackEntrySe
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestStackSelector;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code PullRequestStack}; used by the generated selection code only. */
 final class PullRequestStackSelectorImpl implements PullRequestStackSelector {
 
     private final Cursor cursor;

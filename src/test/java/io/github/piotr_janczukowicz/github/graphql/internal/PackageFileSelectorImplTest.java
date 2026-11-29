@@ -8,12 +8,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class PackageFileSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"id\":\"x\"" + "," + "\"md5\":\"x\"" + "," + "\"name\":\"x\"" + ","
             + "\"packageVersion\":{\"id\": \"x\"}" + "," + "\"sha1\":\"x\"" + "," + "\"sha256\":\"x\"" + ","
@@ -35,10 +32,8 @@ class PackageFileSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new PackageFileSelectorImpl(new RecordingCursor(root)));
-        final PackageFileSelectorImpl selector =
-                new PackageFileSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final PackageFileSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, PackageFileSelectorImpl::new, PackageFileSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

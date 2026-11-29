@@ -6,12 +6,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class CopilotEndpointsSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"api\":\"x\"" + "," + "\"exp\":\"x\"" + ","
             + "\"originTracker\":\"x\"" + "," + "\"proxy\":\"x\"" + "," + "\"telemetry\":\"x\"" + "}";
@@ -28,10 +25,8 @@ class CopilotEndpointsSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new CopilotEndpointsSelectorImpl(new RecordingCursor(root)));
-        final CopilotEndpointsSelectorImpl selector =
-                new CopilotEndpointsSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final CopilotEndpointsSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, CopilotEndpointsSelectorImpl::new, CopilotEndpointsSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

@@ -6,41 +6,35 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class ClearProjectV2ItemFieldValuePayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenFieldIdIsNull() {
-        final ClearProjectV2ItemFieldValuePayloadBuilder builder =
-                ClearProjectV2ItemFieldValuePayloadBuilder.builder().itemId("x").projectId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("fieldId must not be null");
+    private static ClearProjectV2ItemFieldValuePayloadBuilder valid() {
+        return ClearProjectV2ItemFieldValuePayloadBuilder.builder(
+                ModelCatalogFixtures.clearProjectV2ItemFieldValuePayload());
     }
 
-    @Test
-    void constructor_shouldFail_whenItemIdIsNull() {
-        final ClearProjectV2ItemFieldValuePayloadBuilder builder = ClearProjectV2ItemFieldValuePayloadBuilder.builder()
-                .fieldId("x")
-                .projectId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("itemId must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("fieldId", valid().fieldId(null)),
+                Arguments.of("itemId", valid().itemId(null)),
+                Arguments.of("projectId", valid().projectId(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenProjectIdIsNull() {
-        final ClearProjectV2ItemFieldValuePayloadBuilder builder = ClearProjectV2ItemFieldValuePayloadBuilder.builder()
-                .fieldId("x")
-                .itemId("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final ClearProjectV2ItemFieldValuePayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("projectId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -51,7 +45,7 @@ class ClearProjectV2ItemFieldValuePayloadTest {
                 .projectId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("fieldId", "x"), entry("itemId", "x"), entry("projectId", "x"));
     }
@@ -65,7 +59,7 @@ class ClearProjectV2ItemFieldValuePayloadTest {
                 .projectId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

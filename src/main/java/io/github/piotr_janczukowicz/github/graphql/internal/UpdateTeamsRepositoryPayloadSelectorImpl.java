@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code UpdateTeamsRepositoryPayload}; used by the generated selection code only. */
 final class UpdateTeamsRepositoryPayloadSelectorImpl implements UpdateTeamsRepositoryPayloadSelector {
 
     private final Cursor cursor;

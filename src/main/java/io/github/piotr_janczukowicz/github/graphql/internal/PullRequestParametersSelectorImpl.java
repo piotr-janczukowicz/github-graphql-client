@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code PullRequestParameters}; used by the generated selection code only. */
 final class PullRequestParametersSelectorImpl implements PullRequestParametersSelector {
 
     private final Cursor cursor;
@@ -21,7 +20,7 @@ final class PullRequestParametersSelectorImpl implements PullRequestParametersSe
     public List<PullRequestAllowedMergeMethods> allowedMergeMethods() {
         return cursor.scalarList(
                 "allowedMergeMethods",
-                ScalarType.enumeration(PullRequestAllowedMergeMethods::fromWire, PullRequestAllowedMergeMethods.MERGE));
+                ScalarType.enumeration(PullRequestAllowedMergeMethods::of, PullRequestAllowedMergeMethods.MERGE));
     }
 
     @Override

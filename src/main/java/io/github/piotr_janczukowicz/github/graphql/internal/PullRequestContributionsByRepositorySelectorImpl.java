@@ -11,10 +11,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.PullRequestContribution
 import io.github.piotr_janczukowicz.github.graphql.model.RepositorySelector;
 import java.util.function.Function;
 
-/**
- * Reads and records the fields of {@code PullRequestContributionsByRepository}; used by the generated selection code
- * only.
- */
 final class PullRequestContributionsByRepositorySelectorImpl implements PullRequestContributionsByRepositorySelector {
 
     private final Cursor cursor;

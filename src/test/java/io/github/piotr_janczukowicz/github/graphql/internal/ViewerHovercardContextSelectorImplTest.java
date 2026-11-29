@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class ViewerHovercardContextSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"message\":\"x\"" + "," + "\"octicon\":\"x\"" + ","
             + "\"viewer\":{\"anyPinnableItems\": true}" + "}";
@@ -27,10 +24,10 @@ class ViewerHovercardContextSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ViewerHovercardContextSelectorImpl(new RecordingCursor(root)));
-        final ViewerHovercardContextSelectorImpl selector =
-                new ViewerHovercardContextSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ViewerHovercardContextSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                ViewerHovercardContextSelectorImpl::new,
+                ViewerHovercardContextSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

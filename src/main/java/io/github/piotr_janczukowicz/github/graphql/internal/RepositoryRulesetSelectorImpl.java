@@ -17,7 +17,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code RepositoryRuleset}; used by the generated selection code only. */
 final class RepositoryRulesetSelectorImpl implements RepositoryRulesetSelector {
 
     private final Cursor cursor;
@@ -55,8 +54,7 @@ final class RepositoryRulesetSelectorImpl implements RepositoryRulesetSelector {
 
     @Override
     public RuleEnforcement enforcement() {
-        return cursor.getRequired(
-                "enforcement", ScalarType.enumeration(RuleEnforcement::fromWire, RuleEnforcement.ACTIVE));
+        return cursor.getRequired("enforcement", ScalarType.enumeration(RuleEnforcement::of, RuleEnforcement.ACTIVE));
     }
 
     @Override
@@ -97,7 +95,7 @@ final class RepositoryRulesetSelectorImpl implements RepositoryRulesetSelector {
     @Override
     public @Nullable RepositoryRulesetTarget target() {
         return cursor.get(
-                "target", ScalarType.enumeration(RepositoryRulesetTarget::fromWire, RepositoryRulesetTarget.BRANCH));
+                "target", ScalarType.enumeration(RepositoryRulesetTarget::of, RepositoryRulesetTarget.BRANCH));
     }
 
     @Override

@@ -4,7 +4,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code OrganizationInvitation}. */
 public interface OrganizationInvitationSelector {
 
     Instant createdAt();
@@ -19,10 +18,8 @@ public interface OrganizationInvitationSelector {
 
     <R> @Nullable R invitee(Function<UserSelector, R> selection);
 
-    /**
-     * @deprecated `inviter` will be removed. `inviter` will be replaced by `inviterActor`. Removal on 2024-07-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> R inviter(Function<UserSelector, R> selection);
 
     <R> @Nullable R inviterActor(Function<UserSelector, R> selection);

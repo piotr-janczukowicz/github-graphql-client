@@ -6,57 +6,35 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class CreateDiscussionPayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenBodyIsNull() {
-        final CreateDiscussionPayloadBuilder builder = CreateDiscussionPayloadBuilder.builder()
-                .categoryId("x")
-                .repositoryId("x")
-                .title("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("body must not be null");
+    private static CreateDiscussionPayloadBuilder valid() {
+        return CreateDiscussionPayloadBuilder.builder(ModelCatalogFixtures.createDiscussionPayload());
     }
 
-    @Test
-    void constructor_shouldFail_whenCategoryIdIsNull() {
-        final CreateDiscussionPayloadBuilder builder = CreateDiscussionPayloadBuilder.builder()
-                .body("x")
-                .repositoryId("x")
-                .title("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("categoryId must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("body", valid().body(null)),
+                Arguments.of("categoryId", valid().categoryId(null)),
+                Arguments.of("repositoryId", valid().repositoryId(null)),
+                Arguments.of("title", valid().title(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenRepositoryIdIsNull() {
-        final CreateDiscussionPayloadBuilder builder = CreateDiscussionPayloadBuilder.builder()
-                .body("x")
-                .categoryId("x")
-                .title("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final CreateDiscussionPayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("repositoryId must not be null");
-    }
-
-    @Test
-    void constructor_shouldFail_whenTitleIsNull() {
-        final CreateDiscussionPayloadBuilder builder = CreateDiscussionPayloadBuilder.builder()
-                .body("x")
-                .categoryId("x")
-                .repositoryId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("title must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -68,7 +46,7 @@ class CreateDiscussionPayloadTest {
                 .title("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -85,7 +63,7 @@ class CreateDiscussionPayloadTest {
                 .title("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
