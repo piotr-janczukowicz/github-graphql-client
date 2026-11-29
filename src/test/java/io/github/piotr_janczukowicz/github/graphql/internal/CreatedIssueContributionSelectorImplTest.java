@@ -10,12 +10,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class CreatedIssueContributionSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"isRestricted\":true" + ","
             + "\"issue\":{\"activeLockReason\": \"OFF_TOPIC\"}" + "," + "\"occurredAt\":\"2024-05-01T10:15:30Z\"" + ","
@@ -34,10 +31,10 @@ class CreatedIssueContributionSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new CreatedIssueContributionSelectorImpl(new RecordingCursor(root)));
-        final CreatedIssueContributionSelectorImpl selector =
-                new CreatedIssueContributionSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final CreatedIssueContributionSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                CreatedIssueContributionSelectorImpl::new,
+                CreatedIssueContributionSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

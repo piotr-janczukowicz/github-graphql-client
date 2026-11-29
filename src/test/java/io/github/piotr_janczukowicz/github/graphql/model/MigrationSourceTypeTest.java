@@ -4,43 +4,25 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import io.github.piotr_janczukowicz.testsupport.enums.AbstractOpenStringEnumTest;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
-class MigrationSourceTypeTest {
+class MigrationSourceTypeTest extends AbstractOpenStringEnumTest<MigrationSourceType> {
 
-    @Test
-    void fromWire_shouldReturnTheConstant_whenTheValueIsKnown() {
-        final MigrationSourceType migrationSourceType = MigrationSourceType.fromWire("AZURE_DEVOPS");
-
-        assertThat(migrationSourceType).isEqualTo(MigrationSourceType.AZURE_DEVOPS);
+    MigrationSourceTypeTest() {
+        super(
+                MigrationSourceType.class,
+                MigrationSourceType::of,
+                MigrationSourceType::value,
+                "unknown-value",
+                MigrationSourceType.UNRECOGNIZED);
     }
 
     @Test
-    void fromWire_shouldReturnUnrecognized_whenTheValueIsUnknown() {
-        final MigrationSourceType migrationSourceType = MigrationSourceType.fromWire("NOT_A_VALUE");
+    void value_shouldRefuse_whenTheConstantIsUnrecognized() {
+        final Throwable thrown = catchThrowable(MigrationSourceType.UNRECOGNIZED::value);
 
-        assertThat(migrationSourceType).isEqualTo(MigrationSourceType.UNRECOGNIZED);
-    }
-
-    @Test
-    void fromWire_shouldFail_whenTheValueIsNull() {
-        final Throwable thrown = catchThrowable(() -> MigrationSourceType.fromWire(null));
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("value must not be null");
-    }
-
-    @Test
-    void wireValue_shouldReturnTheName_whenTheConstantIsKnown() {
-        final String value = MigrationSourceType.AZURE_DEVOPS.wireValue();
-
-        assertThat(value).isEqualTo("AZURE_DEVOPS");
-    }
-
-    @Test
-    void wireValue_shouldFail_whenTheConstantIsUnrecognized() {
-        final Throwable thrown = catchThrowable(MigrationSourceType.UNRECOGNIZED::wireValue);
-
-        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("UNRECOGNIZED");
+        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessage("UNRECOGNIZED cannot be sent");
     }
 }

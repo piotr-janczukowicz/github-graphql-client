@@ -32,22 +32,15 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Commit}; used by the generated selection code only. */
 final class CommitSelectorImpl implements CommitSelector {
 
-    private static final String PAGING = "paging";
-
-    private static final String ARGUMENTS = "arguments";
-
+    private static final String TYPE_INT_NON_NULL = "Int!";
+    private static final String TYPE_STRING = "String";
+    private static final String PARAM_PAGING = "paging";
+    private static final String PARAM_ARGUMENTS = "arguments";
     private static final String FIRST = "first";
-
-    private static final String INT = "Int!";
-
     private static final String AFTER = "after";
-
-    private static final String STRING = "String";
-
-    private static final String PATH = "path";
+    private static final String PARAM_PATH = "path";
 
     private final Cursor cursor;
 
@@ -70,13 +63,13 @@ final class CommitSelectorImpl implements CommitSelector {
             final Paging paging,
             final CommitAssociatedPullRequestsFilter arguments,
             final Function<PullRequestSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "associatedPullRequests",
                 child -> selection.apply(new PullRequestSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         "orderBy",
                         "PullRequestOrder",
@@ -106,25 +99,25 @@ final class CommitSelectorImpl implements CommitSelector {
 
     @Override
     public <R> Page<R> authors(final Paging paging, final Function<GitActorSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "authors",
                 child -> selection.apply(new GitActorSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
     public <R> R blame(final String path, final Function<BlameSelector, R> selection) {
-        requireNonNull(path, PATH);
+        requireNonNull(path, PARAM_PATH);
         return cursor.objectRequired(
-                "blame", child -> selection.apply(new BlameSelectorImpl(child)), Argument.of(PATH, "String!", path));
+                "blame",
+                child -> selection.apply(new BlameSelectorImpl(child)),
+                Argument.of(PARAM_PATH, "String!", path));
     }
 
-    /** @deprecated `changedFiles` will be removed. Use `changedFilesIfAvailable` instead. Removal on 2023-01-01 UTC. */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings("removal")
     public int changedFiles() {
         return cursor.getRequired("changedFiles", ScalarType.INT);
     }
@@ -139,13 +132,13 @@ final class CommitSelectorImpl implements CommitSelector {
             final Paging paging,
             final CommitCheckSuitesFilter arguments,
             final Function<CheckSuiteSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "checkSuites",
                 child -> selection.apply(new CheckSuiteSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         "filterBy",
                         "CheckSuiteFilter",
@@ -161,12 +154,12 @@ final class CommitSelectorImpl implements CommitSelector {
 
     @Override
     public <R> Page<R> comments(final Paging paging, final Function<CommitCommentSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "comments",
                 child -> selection.apply(new CommitCommentSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -204,13 +197,13 @@ final class CommitSelectorImpl implements CommitSelector {
             final Paging paging,
             final CommitDeploymentsFilter arguments,
             final Function<DeploymentSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "deployments",
                 child -> selection.apply(new DeploymentSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("environments", "[String!]", arguments.environments()),
                 Argument.of(
                         "orderBy",
@@ -225,26 +218,28 @@ final class CommitSelectorImpl implements CommitSelector {
 
     @Override
     public <R> @Nullable R file(final String path, final Function<TreeEntrySelector, R> selection) {
-        requireNonNull(path, PATH);
+        requireNonNull(path, PARAM_PATH);
         return cursor.object(
-                "file", child -> selection.apply(new TreeEntrySelectorImpl(child)), Argument.of(PATH, "String!", path));
+                "file",
+                child -> selection.apply(new TreeEntrySelectorImpl(child)),
+                Argument.of(PARAM_PATH, "String!", path));
     }
 
     @Override
     public <R> Page<R> history(
             final Paging paging, final CommitHistoryFilter arguments, final Function<CommitSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "history",
                 child -> selection.apply(new CommitSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         "author",
                         "CommitAuthor",
                         arguments.author() == null ? null : arguments.author().toVariable()),
-                Argument.of(PATH, STRING, arguments.path()),
+                Argument.of(PARAM_PATH, TYPE_STRING, arguments.path()),
                 Argument.of("since", "GitTimestamp", arguments.since()),
                 Argument.of("until", "GitTimestamp", arguments.until()));
     }
@@ -296,18 +291,16 @@ final class CommitSelectorImpl implements CommitSelector {
 
     @Override
     public <R> Page<R> parents(final Paging paging, final Function<CommitSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "parents",
                 child -> selection.apply(new CommitSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
-    /** @deprecated `pushedDate` is no longer supported. Removal on 2023-07-01 UTC. */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings("removal")
     public @Nullable Instant pushedDate() {
         return cursor.get("pushedDate", ScalarType.INSTANT);
     }
@@ -339,12 +332,12 @@ final class CommitSelectorImpl implements CommitSelector {
 
     @Override
     public <R> Page<R> submodules(final Paging paging, final Function<SubmoduleSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "submodules",
                 child -> selection.apply(new SubmoduleSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -380,7 +373,7 @@ final class CommitSelectorImpl implements CommitSelector {
     @Override
     public @Nullable SubscriptionState viewerSubscription() {
         return cursor.get(
-                "viewerSubscription", ScalarType.enumeration(SubscriptionState::fromWire, SubscriptionState.IGNORED));
+                "viewerSubscription", ScalarType.enumeration(SubscriptionState::of, SubscriptionState.IGNORED));
     }
 
     @Override

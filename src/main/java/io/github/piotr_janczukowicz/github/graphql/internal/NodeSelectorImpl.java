@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.NodeSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Node}; used by the generated selection code only. */
 final class NodeSelectorImpl implements NodeSelector {
 
     private final Cursor cursor;

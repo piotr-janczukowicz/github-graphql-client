@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ProjectCardItemSelector
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ProjectCardItem}; used by the generated selection code only. */
 final class ProjectCardItemSelectorImpl implements ProjectCardItemSelector {
 
     private final Cursor cursor;

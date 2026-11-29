@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.BypassActorSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code BypassActor}; used by the generated selection code only. */
 final class BypassActorSelectorImpl implements BypassActorSelector {
 
     private final Cursor cursor;

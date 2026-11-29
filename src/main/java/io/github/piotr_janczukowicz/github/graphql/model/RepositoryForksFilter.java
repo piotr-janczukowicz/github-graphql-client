@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.util.ListUtils;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
-/** The optional arguments of {@code Repository.forks}; an argument left {@code null} is not sent. */
 @RecordBuilder
 public record RepositoryForksFilter(
         @Nullable List<RepositoryAffiliation> affiliations,
@@ -15,9 +14,8 @@ public record RepositoryForksFilter(
         @Nullable List<RepositoryAffiliation> ownerAffiliations,
         @Nullable RepositoryPrivacy privacy,
         @Nullable RepositoryVisibility visibility) {
-
     public RepositoryForksFilter {
-        affiliations = ListUtils.copyOrNull(affiliations);
-        ownerAffiliations = ListUtils.copyOrNull(ownerAffiliations);
+        affiliations = ListUtils.copy(affiliations);
+        ownerAffiliations = ListUtils.copy(ownerAffiliations);
     }
 }

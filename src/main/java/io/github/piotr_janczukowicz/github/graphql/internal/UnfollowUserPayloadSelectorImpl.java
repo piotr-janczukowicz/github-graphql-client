@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UserSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code UnfollowUserPayload}; used by the generated selection code only. */
 final class UnfollowUserPayloadSelectorImpl implements UnfollowUserPayloadSelector {
 
     private final Cursor cursor;

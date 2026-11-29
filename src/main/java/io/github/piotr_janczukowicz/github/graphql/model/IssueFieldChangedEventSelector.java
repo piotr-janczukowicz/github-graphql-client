@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code IssueFieldChangedEvent}. */
 public interface IssueFieldChangedEventSelector {
 
     <R> @Nullable R actor(Function<ActorSelector, R> selection);

@@ -8,13 +8,10 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings("deprecation")
 @UnitTest
-@SuppressWarnings({"deprecation", "removal"})
 class DeleteProjectCardPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"clientMutationId\":\"x\"" + ","
             + "\"column\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + "," + "\"deletedCardId\":\"x\"" + "}";
@@ -29,10 +26,10 @@ class DeleteProjectCardPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new DeleteProjectCardPayloadSelectorImpl(new RecordingCursor(root)));
-        final DeleteProjectCardPayloadSelectorImpl selector =
-                new DeleteProjectCardPayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final DeleteProjectCardPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                DeleteProjectCardPayloadSelectorImpl::new,
+                DeleteProjectCardPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

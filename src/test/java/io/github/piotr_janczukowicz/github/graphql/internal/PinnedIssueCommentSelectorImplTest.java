@@ -13,12 +13,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class PinnedIssueCommentSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"databaseId\":1" + "," + "\"fullDatabaseId\":\"1\"" + ","
             + "\"id\":\"x\"" + "," + "\"issue\":{\"activeLockReason\": \"OFF_TOPIC\"}" + ","
@@ -39,10 +36,8 @@ class PinnedIssueCommentSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new PinnedIssueCommentSelectorImpl(new RecordingCursor(root)));
-        final PinnedIssueCommentSelectorImpl selector =
-                new PinnedIssueCommentSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final PinnedIssueCommentSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, PinnedIssueCommentSelectorImpl::new, PinnedIssueCommentSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

@@ -3,60 +3,71 @@ package io.github.piotr_janczukowicz.github.graphql.model;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.Assertions.entry;
+import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class StartRepositoryMigrationPayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenOwnerIdIsNull() {
-        final StartRepositoryMigrationPayloadBuilder builder = StartRepositoryMigrationPayloadBuilder.builder()
-                .repositoryName("x")
-                .sourceId("x")
-                .sourceRepositoryUrl("x");
+    private static StartRepositoryMigrationPayloadBuilder valid() {
+        return StartRepositoryMigrationPayloadBuilder.builder(ModelCatalogFixtures.startRepositoryMigrationPayload());
+    }
 
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("ownerId", valid().ownerId(null)),
+                Arguments.of("repositoryName", valid().repositoryName(null)),
+                Arguments.of("sourceId", valid().sourceId(null)),
+                Arguments.of("sourceRepositoryUrl", valid().sourceRepositoryUrl(null)));
+    }
+
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final StartRepositoryMigrationPayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("ownerId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
-    void constructor_shouldFail_whenRepositoryNameIsNull() {
-        final StartRepositoryMigrationPayloadBuilder builder = StartRepositoryMigrationPayloadBuilder.builder()
-                .ownerId("x")
-                .sourceId("x")
-                .sourceRepositoryUrl("x");
+    void toString_shouldMaskTheValue_whenAccessTokenIsACredential() {
+        final StartRepositoryMigrationPayload value = StartRepositoryMigrationPayloadBuilder.builder(
+                        ModelCatalogFixtures.startRepositoryMigrationPayload())
+                .accessToken("s3cr3t-pr0be")
+                .build();
 
-        final Throwable thrown = catchThrowable(builder::build);
+        final String text = value.toString();
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("repositoryName must not be null");
+        assertSoftly(softly -> {
+            softly.assertThat(text).contains("accessToken=<redacted>");
+            softly.assertThat(text).doesNotContain("s3cr3t-pr0be");
+            softly.assertThat(value.accessToken()).isEqualTo("s3cr3t-pr0be");
+        });
     }
 
     @Test
-    void constructor_shouldFail_whenSourceIdIsNull() {
-        final StartRepositoryMigrationPayloadBuilder builder = StartRepositoryMigrationPayloadBuilder.builder()
-                .ownerId("x")
-                .repositoryName("x")
-                .sourceRepositoryUrl("x");
+    void toString_shouldMaskTheValue_whenGithubPatIsACredential() {
+        final StartRepositoryMigrationPayload value = StartRepositoryMigrationPayloadBuilder.builder(
+                        ModelCatalogFixtures.startRepositoryMigrationPayload())
+                .githubPat("s3cr3t-pr0be")
+                .build();
 
-        final Throwable thrown = catchThrowable(builder::build);
+        final String text = value.toString();
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("sourceId must not be null");
-    }
-
-    @Test
-    void constructor_shouldFail_whenSourceRepositoryUrlIsNull() {
-        final StartRepositoryMigrationPayloadBuilder builder = StartRepositoryMigrationPayloadBuilder.builder()
-                .ownerId("x")
-                .repositoryName("x")
-                .sourceId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("sourceRepositoryUrl must not be null");
+        assertSoftly(softly -> {
+            softly.assertThat(text).contains("githubPat=<redacted>");
+            softly.assertThat(text).doesNotContain("s3cr3t-pr0be");
+            softly.assertThat(value.githubPat()).isEqualTo("s3cr3t-pr0be");
+        });
     }
 
     @Test
@@ -68,7 +79,7 @@ class StartRepositoryMigrationPayloadTest {
                 .sourceRepositoryUrl("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -96,7 +107,7 @@ class StartRepositoryMigrationPayloadTest {
                 .targetRepoVisibility("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

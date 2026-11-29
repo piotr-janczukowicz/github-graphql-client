@@ -6,7 +6,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RefSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code BranchProtectionRuleConflict}; used by the generated selection code only. */
 final class BranchProtectionRuleConflictSelectorImpl implements BranchProtectionRuleConflictSelector {
 
     private final Cursor cursor;

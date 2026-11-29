@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RenamedTitleSubjectSele
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code RenamedTitleSubject}; used by the generated selection code only. */
 final class RenamedTitleSubjectSelectorImpl implements RenamedTitleSubjectSelector {
 
     private final Cursor cursor;

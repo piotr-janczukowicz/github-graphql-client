@@ -6,12 +6,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class RepositoryPlanFeaturesSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"codeowners\":true" + "," + "\"draftPullRequests\":true" + "," + "\"maximumAssignees\":1" + ","
@@ -29,10 +26,10 @@ class RepositoryPlanFeaturesSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new RepositoryPlanFeaturesSelectorImpl(new RecordingCursor(root)));
-        final RepositoryPlanFeaturesSelectorImpl selector =
-                new RepositoryPlanFeaturesSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final RepositoryPlanFeaturesSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                RepositoryPlanFeaturesSelectorImpl::new,
+                RepositoryPlanFeaturesSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

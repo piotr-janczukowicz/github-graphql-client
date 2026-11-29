@@ -9,13 +9,10 @@ import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings("deprecation")
 @UnitTest
-@SuppressWarnings({"deprecation", "removal"})
 class CheckAnnotationSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"annotationLevel\":\"FAILURE\"" + "," + "\"blobUrl\":\"x\"" + ","
             + "\"databaseId\":1" + "," + "\"fullDatabaseId\":\"1\"" + "," + "\"location\":{\"end\": {\"column\": 1}}"
@@ -38,10 +35,8 @@ class CheckAnnotationSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new CheckAnnotationSelectorImpl(new RecordingCursor(root)));
-        final CheckAnnotationSelectorImpl selector =
-                new CheckAnnotationSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final CheckAnnotationSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, CheckAnnotationSelectorImpl::new, CheckAnnotationSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

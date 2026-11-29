@@ -15,14 +15,11 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class RepositoryInfoSelectorImplTest {
 
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"archivedAt\":\"2024-05-01T10:15:30Z\"" + ","
             + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"description\":\"x\"" + ","
@@ -92,10 +89,8 @@ class RepositoryInfoSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new RepositoryInfoSelectorImpl(new RecordingCursor(root)));
-        final RepositoryInfoSelectorImpl selector =
-                new RepositoryInfoSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final RepositoryInfoSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, RepositoryInfoSelectorImpl::new, RepositoryInfoSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -141,10 +136,8 @@ class RepositoryInfoSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new RepositoryInfoSelectorImpl(new RecordingCursor(root)));
-        final RepositoryInfoSelectorImpl selector =
-                new RepositoryInfoSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final RepositoryInfoSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, RepositoryInfoSelectorImpl::new, RepositoryInfoSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

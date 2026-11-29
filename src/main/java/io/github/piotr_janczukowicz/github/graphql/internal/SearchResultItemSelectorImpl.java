@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.SearchResultItemSelecto
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code SearchResultItem}; used by the generated selection code only. */
 final class SearchResultItemSelectorImpl implements SearchResultItemSelector {
 
     private final Cursor cursor;

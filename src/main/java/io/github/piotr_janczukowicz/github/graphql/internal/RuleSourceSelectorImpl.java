@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RuleSourceSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code RuleSource}; used by the generated selection code only. */
 final class RuleSourceSelectorImpl implements RuleSourceSelector {
 
     private final Cursor cursor;

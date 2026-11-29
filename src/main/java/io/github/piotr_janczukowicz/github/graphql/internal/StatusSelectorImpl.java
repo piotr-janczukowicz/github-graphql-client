@@ -13,7 +13,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Status}; used by the generated selection code only. */
 final class StatusSelectorImpl implements StatusSelector {
 
     private final Cursor cursor;
@@ -59,6 +58,6 @@ final class StatusSelectorImpl implements StatusSelector {
 
     @Override
     public StatusState state() {
-        return cursor.getRequired("state", ScalarType.enumeration(StatusState::fromWire, StatusState.ERROR));
+        return cursor.getRequired("state", ScalarType.enumeration(StatusState::of, StatusState.ERROR));
     }
 }

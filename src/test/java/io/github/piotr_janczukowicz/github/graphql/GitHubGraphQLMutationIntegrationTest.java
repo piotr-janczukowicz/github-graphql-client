@@ -8,6 +8,7 @@ import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
 import io.github.piotr_janczukowicz.github.client.GitHubClient;
+import io.github.piotr_janczukowicz.github.client.GitHubClientConfiguration;
 import io.github.piotr_janczukowicz.github.client.GitHubClients;
 import io.github.piotr_janczukowicz.github.graphql.model.AddCommentPayload;
 import io.github.piotr_janczukowicz.github.graphql.model.AddCommentPayloadBuilder;
@@ -18,7 +19,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.SetRepositoryCustomProp
 import io.github.piotr_janczukowicz.github.graphql.model.SetRepositoryCustomPropertyValuesPayloadSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.UpdateProjectV2ItemPositionPayloadBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.UpdateProjectV2ItemPositionPayloadSelector;
-import io.github.piotr_janczukowicz.http.client.HttpClientConfiguration;
 import io.github.piotr_janczukowicz.http.client.authentication.AuthenticationProviders;
 import io.github.piotr_janczukowicz.json.OptionalNull;
 import io.github.piotr_janczukowicz.test.http.StubHttpServer;
@@ -40,7 +40,8 @@ class GitHubGraphQLMutationIntegrationTest {
     record Comment(String id, String body) {}
 
     private static GitHubClient client() {
-        final HttpClientConfiguration configuration = HttpClientConfiguration.builder(URI.create(HTTP.baseUri() + "/"))
+        final GitHubClientConfiguration configuration = GitHubClientConfiguration.builder()
+                .baseUri(URI.create(HTTP.baseUri() + "/"))
                 .build();
         return GitHubClients.create(AuthenticationProviders.bearer("gh-token"), "test-agent/1.0", configuration);
     }

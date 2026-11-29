@@ -4,7 +4,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code CommentDeletedEvent}. */
 public interface CommentDeletedEventSelector {
 
     <R> @Nullable R actor(Function<ActorSelector, R> selection);

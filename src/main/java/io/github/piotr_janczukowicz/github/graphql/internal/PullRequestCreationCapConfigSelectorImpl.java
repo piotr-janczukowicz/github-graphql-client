@@ -8,7 +8,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.PullRequestCreationCapC
 import io.github.piotr_janczukowicz.github.graphql.model.UserSelector;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code PullRequestCreationCapConfig}; used by the generated selection code only. */
 final class PullRequestCreationCapConfigSelectorImpl implements PullRequestCreationCapConfigSelector {
 
     private final Cursor cursor;

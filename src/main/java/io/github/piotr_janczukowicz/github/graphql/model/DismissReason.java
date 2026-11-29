@@ -1,10 +1,36 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-/** The GraphQL enum {@code DismissReason}; it is only sent to GitHub, never read. */
+import io.github.piotr_janczukowicz.util.EnumUtils;
+
 public enum DismissReason {
-    FIX_STARTED,
-    INACCURATE,
-    NOT_USED,
-    NO_BANDWIDTH,
-    TOLERABLE_RISK
+    FIX_STARTED("FIX_STARTED"),
+    INACCURATE("INACCURATE"),
+    NOT_USED("NOT_USED"),
+    NO_BANDWIDTH("NO_BANDWIDTH"),
+    TOLERABLE_RISK("TOLERABLE_RISK");
+
+    private static final EnumUtils.ValueIndex<DismissReason> VALUE_INDEX =
+            EnumUtils.index(DismissReason.class, DismissReason::value);
+
+    private final String value;
+
+    DismissReason(final String value) {
+        this.value = value;
+    }
+
+    public String value() {
+        return value;
+    }
+
+    /**
+     * Resolves the constant that has {@code value}.
+     *
+     * @param value the value of a constant
+     * @return the matching constant
+     * @throws NullPointerException if {@code value} is {@code null}
+     * @throws IllegalArgumentException if no constant has {@code value}
+     */
+    public static DismissReason of(final String value) {
+        return VALUE_INDEX.require(value, "dismiss reason");
+    }
 }

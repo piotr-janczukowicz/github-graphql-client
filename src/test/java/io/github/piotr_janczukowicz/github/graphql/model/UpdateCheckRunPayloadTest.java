@@ -8,31 +8,32 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UpdateCheckRunPayloadTest {
 
-    private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
-
     @Test
-    void constructor_shouldFail_whenCheckRunIdIsNull() {
-        final UpdateCheckRunPayloadBuilder builder =
-                UpdateCheckRunPayloadBuilder.builder().repositoryId("x");
+    void constructor_shouldRefuseNull_whenCheckRunIdIsNull() {
+        final UpdateCheckRunPayloadBuilder builder = UpdateCheckRunPayloadBuilder.builder(
+                        ModelCatalogFixtures.updateCheckRunPayload())
+                .checkRunId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("checkRunId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("checkRunId");
     }
 
     @Test
-    void constructor_shouldFail_whenRepositoryIdIsNull() {
-        final UpdateCheckRunPayloadBuilder builder =
-                UpdateCheckRunPayloadBuilder.builder().checkRunId("x");
+    void constructor_shouldRefuseNull_whenRepositoryIdIsNull() {
+        final UpdateCheckRunPayloadBuilder builder = UpdateCheckRunPayloadBuilder.builder(
+                        ModelCatalogFixtures.updateCheckRunPayload())
+                .repositoryId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("repositoryId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repositoryId");
     }
 
     @Test
@@ -42,7 +43,7 @@ class UpdateCheckRunPayloadTest {
                 .repositoryId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("checkRunId", "x"), entry("repositoryId", "x"));
     }
@@ -57,18 +58,18 @@ class UpdateCheckRunPayloadTest {
                         .build()))
                 .checkRunId("x")
                 .clientMutationId("x")
-                .completedAt(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                .completedAt(Instant.parse("2024-05-01T10:15:30Z"))
                 .conclusion(CheckConclusionState.ACTION_REQUIRED)
                 .detailsUrl("x")
                 .externalId("x")
                 .name("x")
                 .output(CheckRunOutputBuilder.builder().summary("x").title("x").build())
                 .repositoryId("x")
-                .startedAt(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                .startedAt(Instant.parse("2024-05-01T10:15:30Z"))
                 .status(RequestableCheckStatusState.COMPLETED)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -78,14 +79,14 @@ class UpdateCheckRunPayloadTest {
                                         entry("description", "x"), entry("identifier", "x"), entry("label", "x")))),
                         entry("checkRunId", "x"),
                         entry("clientMutationId", "x"),
-                        entry("completedAt", VALUE_2024_05_01_T10_15_30_Z),
+                        entry("completedAt", "2024-05-01T10:15:30Z"),
                         entry("conclusion", "ACTION_REQUIRED"),
                         entry("detailsUrl", "x"),
                         entry("externalId", "x"),
                         entry("name", "x"),
                         entry("output", Map.ofEntries(entry("summary", "x"), entry("title", "x"))),
                         entry("repositoryId", "x"),
-                        entry("startedAt", VALUE_2024_05_01_T10_15_30_Z),
+                        entry("startedAt", "2024-05-01T10:15:30Z"),
                         entry("status", "COMPLETED"));
     }
 }

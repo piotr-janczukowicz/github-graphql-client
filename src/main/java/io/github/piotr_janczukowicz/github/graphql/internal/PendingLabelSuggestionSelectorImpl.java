@@ -7,7 +7,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code PendingLabelSuggestion}; used by the generated selection code only. */
 final class PendingLabelSuggestionSelectorImpl implements PendingLabelSuggestionSelector {
 
     private final Cursor cursor;

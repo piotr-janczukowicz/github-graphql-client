@@ -7,20 +7,21 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class AddPullRequestReviewPayloadTest {
 
-    private static final String BODY = "body";
-
     @Test
-    void constructor_shouldFail_whenPullRequestIdIsNull() {
-        final AddPullRequestReviewPayloadBuilder builder = AddPullRequestReviewPayloadBuilder.builder();
+    void constructor_shouldRefuseNull_whenPullRequestIdIsNull() {
+        final AddPullRequestReviewPayloadBuilder builder = AddPullRequestReviewPayloadBuilder.builder(
+                        ModelCatalogFixtures.addPullRequestReviewPayload())
+                .pullRequestId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("pullRequestId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("pullRequestId");
     }
 
     @Test
@@ -28,7 +29,7 @@ class AddPullRequestReviewPayloadTest {
         final AddPullRequestReviewPayload input =
                 AddPullRequestReviewPayloadBuilder.builder().pullRequestId("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("pullRequestId", "x"));
     }
@@ -50,18 +51,18 @@ class AddPullRequestReviewPayloadTest {
                         DraftPullRequestReviewThreadBuilder.builder().body("x").build()))
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
-                        entry(BODY, "x"),
+                        entry("body", "x"),
                         entry("clientMutationId", "x"),
                         entry(
                                 "comments",
-                                List.of(Map.ofEntries(entry(BODY, "x"), entry("path", "x"), entry("position", 1)))),
+                                List.of(Map.ofEntries(entry("body", "x"), entry("path", "x"), entry("position", 1)))),
                         entry("commitOID", "x"),
                         entry("event", "APPROVE"),
                         entry("pullRequestId", "x"),
-                        entry("threads", List.of(Map.ofEntries(entry(BODY, "x")))));
+                        entry("threads", List.of(Map.ofEntries(entry("body", "x")))));
     }
 }

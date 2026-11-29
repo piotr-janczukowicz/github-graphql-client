@@ -15,14 +15,11 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class DeploymentSelectorImplTest {
 
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"commit\":{\"abbreviatedOid\": \"x\"}" + "," + "\"commitOid\":\"x\""
             + "," + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"creator\":{\"avatarUrl\": \"x\"}" + ","
@@ -58,10 +55,8 @@ class DeploymentSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new DeploymentSelectorImpl(new RecordingCursor(root)));
-        final DeploymentSelectorImpl selector =
-                new DeploymentSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final DeploymentSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, DeploymentSelectorImpl::new, DeploymentSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

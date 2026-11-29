@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class DiscussionPollOptionSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"id\":\"x\"" + "," + "\"option\":\"x\"" + ","
             + "\"poll\":{\"id\": \"x\"}" + "," + "\"totalVoteCount\":1" + "," + "\"viewerHasVoted\":true" + "}";
@@ -29,10 +26,10 @@ class DiscussionPollOptionSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new DiscussionPollOptionSelectorImpl(new RecordingCursor(root)));
-        final DiscussionPollOptionSelectorImpl selector =
-                new DiscussionPollOptionSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final DiscussionPollOptionSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                DiscussionPollOptionSelectorImpl::new,
+                DiscussionPollOptionSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

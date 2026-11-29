@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.RepositoryNameConditionTargetSelector;
 import java.util.List;
 
-/** Reads and records the fields of {@code RepositoryNameConditionTarget}; used by the generated selection code only. */
 final class RepositoryNameConditionTargetSelectorImpl implements RepositoryNameConditionTargetSelector {
 
     private final Cursor cursor;

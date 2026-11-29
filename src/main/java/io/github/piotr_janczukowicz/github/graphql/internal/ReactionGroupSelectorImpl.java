@@ -13,7 +13,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ReactionGroup}; used by the generated selection code only. */
 final class ReactionGroupSelectorImpl implements ReactionGroupSelector {
 
     private final Cursor cursor;
@@ -24,8 +23,7 @@ final class ReactionGroupSelectorImpl implements ReactionGroupSelector {
 
     @Override
     public ReactionContent content() {
-        return cursor.getRequired(
-                "content", ScalarType.enumeration(ReactionContent::fromWire, ReactionContent.CONFUSED));
+        return cursor.getRequired("content", ScalarType.enumeration(ReactionContent::of, ReactionContent.CONFUSED));
     }
 
     @Override
@@ -48,13 +46,8 @@ final class ReactionGroupSelectorImpl implements ReactionGroupSelector {
         return cursor.objectRequired("subject", child -> selection.apply(new ReactableSelectorImpl(child)));
     }
 
-    /**
-     * @deprecated Reactors can now be mannequins, bots, and organizations. Use the `reactors` field instead. Removal on
-     *     2021-10-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings("removal")
     public <R> Page<R> users(final Paging paging, final Function<UserSelector, R> selection) {
         requireNonNull(paging, "paging");
         return cursor.pageRequired(

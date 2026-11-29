@@ -5,10 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.SetRepositoryCustomProp
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code SetRepositoryCustomPropertyValuesPayload}; used by the generated selection
- * code only.
- */
 final class SetRepositoryCustomPropertyValuesPayloadSelectorImpl
         implements SetRepositoryCustomPropertyValuesPayloadSelector {
 

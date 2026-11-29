@@ -18,12 +18,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class BranchProtectionRuleSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"allowsDeletions\":true" + "," + "\"allowsForcePushes\":true" + ","
             + "\"blocksCreations\":true" + ","
@@ -101,10 +98,10 @@ class BranchProtectionRuleSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new BranchProtectionRuleSelectorImpl(new RecordingCursor(root)));
-        final BranchProtectionRuleSelectorImpl selector =
-                new BranchProtectionRuleSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final BranchProtectionRuleSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                BranchProtectionRuleSelectorImpl::new,
+                BranchProtectionRuleSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -147,10 +144,10 @@ class BranchProtectionRuleSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new BranchProtectionRuleSelectorImpl(new RecordingCursor(root)));
-        final BranchProtectionRuleSelectorImpl selector =
-                new BranchProtectionRuleSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final BranchProtectionRuleSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                BranchProtectionRuleSelectorImpl::new,
+                BranchProtectionRuleSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

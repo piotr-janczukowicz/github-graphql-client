@@ -4,29 +4,25 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import io.github.piotr_janczukowicz.testsupport.enums.AbstractOpenStringEnumTest;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
-class SecurityAdvisorySeverityTest {
+class SecurityAdvisorySeverityTest extends AbstractOpenStringEnumTest<SecurityAdvisorySeverity> {
 
-    @Test
-    void fromWire_shouldReturnTheConstant_whenTheValueIsKnown() {
-        final SecurityAdvisorySeverity securityAdvisorySeverity = SecurityAdvisorySeverity.fromWire("CRITICAL");
-
-        assertThat(securityAdvisorySeverity).isEqualTo(SecurityAdvisorySeverity.CRITICAL);
+    SecurityAdvisorySeverityTest() {
+        super(
+                SecurityAdvisorySeverity.class,
+                SecurityAdvisorySeverity::of,
+                SecurityAdvisorySeverity::value,
+                "unknown-value",
+                SecurityAdvisorySeverity.UNRECOGNIZED);
     }
 
     @Test
-    void fromWire_shouldReturnUnrecognized_whenTheValueIsUnknown() {
-        final SecurityAdvisorySeverity securityAdvisorySeverity = SecurityAdvisorySeverity.fromWire("NOT_A_VALUE");
+    void value_shouldRefuse_whenTheConstantIsUnrecognized() {
+        final Throwable thrown = catchThrowable(SecurityAdvisorySeverity.UNRECOGNIZED::value);
 
-        assertThat(securityAdvisorySeverity).isEqualTo(SecurityAdvisorySeverity.UNRECOGNIZED);
-    }
-
-    @Test
-    void fromWire_shouldFail_whenTheValueIsNull() {
-        final Throwable thrown = catchThrowable(() -> SecurityAdvisorySeverity.fromWire(null));
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("value must not be null");
+        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessage("UNRECOGNIZED cannot be sent");
     }
 }

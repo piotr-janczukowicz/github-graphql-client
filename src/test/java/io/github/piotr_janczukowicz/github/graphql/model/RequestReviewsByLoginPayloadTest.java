@@ -7,18 +7,21 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class RequestReviewsByLoginPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenPullRequestIdIsNull() {
-        final RequestReviewsByLoginPayloadBuilder builder = RequestReviewsByLoginPayloadBuilder.builder();
+    void constructor_shouldRefuseNull_whenPullRequestIdIsNull() {
+        final RequestReviewsByLoginPayloadBuilder builder = RequestReviewsByLoginPayloadBuilder.builder(
+                        ModelCatalogFixtures.requestReviewsByLoginPayload())
+                .pullRequestId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("pullRequestId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("pullRequestId");
     }
 
     @Test
@@ -26,7 +29,7 @@ class RequestReviewsByLoginPayloadTest {
         final RequestReviewsByLoginPayload input =
                 RequestReviewsByLoginPayloadBuilder.builder().pullRequestId("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("pullRequestId", "x"));
     }
@@ -42,7 +45,7 @@ class RequestReviewsByLoginPayloadTest {
                 .userLogins(List.of("x"))
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

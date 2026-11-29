@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.PullRequestCommitSelect
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestSelector;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code PullRequestCommit}; used by the generated selection code only. */
 final class PullRequestCommitSelectorImpl implements PullRequestCommitSelector {
 
     private final Cursor cursor;

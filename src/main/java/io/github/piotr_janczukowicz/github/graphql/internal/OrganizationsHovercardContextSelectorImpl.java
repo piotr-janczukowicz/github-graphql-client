@@ -10,7 +10,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.OrganizationsHovercardC
 import io.github.piotr_janczukowicz.github.graphql.model.OrganizationsHovercardContextSelector;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code OrganizationsHovercardContext}; used by the generated selection code only. */
 final class OrganizationsHovercardContextSelectorImpl implements OrganizationsHovercardContextSelector {
 
     private final Cursor cursor;

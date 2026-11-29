@@ -1,32 +1,36 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/**
- * The GraphQL enum {@code MergeQueueEntryState}. {@link #UNRECOGNIZED} stands for a value GitHub added after this
- * version.
- */
 public enum MergeQueueEntryState {
-    AWAITING_CHECKS,
-    LOCKED,
-    MERGEABLE,
-    QUEUED,
-    UNMERGEABLE,
-    UNRECOGNIZED;
+    AWAITING_CHECKS("AWAITING_CHECKS"),
+    LOCKED("LOCKED"),
+    MERGEABLE("MERGEABLE"),
+    QUEUED("QUEUED"),
+    UNMERGEABLE("UNMERGEABLE"),
+    UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<MergeQueueEntryState> WIRE_INDEX =
-            EnumUtils.index(MergeQueueEntryState.class, MergeQueueEntryState::name);
+    private static final EnumUtils.ValueIndex<MergeQueueEntryState> VALUE_INDEX =
+            EnumUtils.index(MergeQueueEntryState.class, MergeQueueEntryState::value);
+
+    private final String value;
+
+    MergeQueueEntryState(final String value) {
+        this.value = value;
+    }
+
+    public String value() {
+        return value;
+    }
 
     /**
-     * Returns the constant for a value GitHub sent.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value the GraphQL value name
-     * @return the constant, or {@link #UNRECOGNIZED} when this version does not know the value
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
+     * @throws NullPointerException if {@code value} is {@code null}
      */
-    public static MergeQueueEntryState fromWire(final String value) {
-        requireNonNull(value, "value");
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static MergeQueueEntryState of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

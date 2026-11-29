@@ -6,30 +6,34 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class EnterpriseServerUserAccountsUploadOrderTest {
 
     @Test
-    void constructor_shouldFail_whenDirectionIsNull() {
+    void constructor_shouldRefuseNull_whenDirectionIsNull() {
         final EnterpriseServerUserAccountsUploadOrderBuilder builder =
-                EnterpriseServerUserAccountsUploadOrderBuilder.builder()
-                        .field(EnterpriseServerUserAccountsUploadOrderField.CREATED_AT);
+                EnterpriseServerUserAccountsUploadOrderBuilder.builder(
+                                ModelCatalogFixtures.enterpriseServerUserAccountsUploadOrder())
+                        .direction(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("direction must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("direction");
     }
 
     @Test
-    void constructor_shouldFail_whenFieldIsNull() {
+    void constructor_shouldRefuseNull_whenFieldIsNull() {
         final EnterpriseServerUserAccountsUploadOrderBuilder builder =
-                EnterpriseServerUserAccountsUploadOrderBuilder.builder().direction(OrderDirection.ASC);
+                EnterpriseServerUserAccountsUploadOrderBuilder.builder(
+                                ModelCatalogFixtures.enterpriseServerUserAccountsUploadOrder())
+                        .field(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("field must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("field");
     }
 
     @Test
@@ -39,7 +43,7 @@ class EnterpriseServerUserAccountsUploadOrderTest {
                 .field(EnterpriseServerUserAccountsUploadOrderField.CREATED_AT)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("direction", "ASC"), entry("field", "CREATED_AT"));
     }

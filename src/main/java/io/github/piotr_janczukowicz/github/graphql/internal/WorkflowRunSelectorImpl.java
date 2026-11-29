@@ -14,7 +14,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code WorkflowRun}; used by the generated selection code only. */
 final class WorkflowRunSelectorImpl implements WorkflowRunSelector {
 
     private final Cursor cursor;

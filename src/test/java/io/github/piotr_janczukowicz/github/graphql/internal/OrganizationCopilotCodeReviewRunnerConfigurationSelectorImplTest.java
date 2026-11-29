@@ -8,12 +8,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class OrganizationCopilotCodeReviewRunnerConfigurationSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"allowRepositoryCustomization\":true" + ","
             + "\"configuredBy\":\"CODE_REVIEW\"" + "," + "\"runnerGroupName\":\"x\"" + "," + "\"runnerLabels\":[\"x\"]"
@@ -32,11 +29,10 @@ class OrganizationCopilotCodeReviewRunnerConfigurationSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new OrganizationCopilotCodeReviewRunnerConfigurationSelectorImpl(new RecordingCursor(root)));
-        final OrganizationCopilotCodeReviewRunnerConfigurationSelectorImpl selector =
-                new OrganizationCopilotCodeReviewRunnerConfigurationSelectorImpl(
-                        new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final OrganizationCopilotCodeReviewRunnerConfigurationSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                OrganizationCopilotCodeReviewRunnerConfigurationSelectorImpl::new,
+                OrganizationCopilotCodeReviewRunnerConfigurationSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

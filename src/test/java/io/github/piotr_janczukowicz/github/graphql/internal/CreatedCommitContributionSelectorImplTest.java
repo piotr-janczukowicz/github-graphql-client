@@ -9,12 +9,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class CreatedCommitContributionSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"commitCount\":1" + "," + "\"isRestricted\":true" + ","
             + "\"occurredAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"repository\":{\"allowUpdateBranch\": true}" + ","
@@ -34,10 +31,10 @@ class CreatedCommitContributionSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new CreatedCommitContributionSelectorImpl(new RecordingCursor(root)));
-        final CreatedCommitContributionSelectorImpl selector =
-                new CreatedCommitContributionSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final CreatedCommitContributionSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                CreatedCommitContributionSelectorImpl::new,
+                CreatedCommitContributionSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.VotableSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code AddUpvotePayload}; used by the generated selection code only. */
 final class AddUpvotePayloadSelectorImpl implements AddUpvotePayloadSelector {
 
     private final Cursor cursor;

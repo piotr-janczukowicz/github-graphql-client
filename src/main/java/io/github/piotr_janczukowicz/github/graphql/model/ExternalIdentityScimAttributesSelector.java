@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code ExternalIdentityScimAttributes}. */
 public interface ExternalIdentityScimAttributesSelector {
 
     <R> List<R> emails(Function<UserEmailMetadataSelector, R> selection);

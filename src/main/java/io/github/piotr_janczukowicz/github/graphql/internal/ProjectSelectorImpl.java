@@ -17,10 +17,7 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Project}; used by the generated selection code only. */
 final class ProjectSelectorImpl implements ProjectSelector {
-
-    private static final String REMOVAL = "removal";
 
     private final Cursor cursor;
 
@@ -28,24 +25,14 @@ final class ProjectSelectorImpl implements ProjectSelector {
         this.cursor = cursor;
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public @Nullable String body() {
         return cursor.get("body", ScalarType.STRING);
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public String bodyHTML() {
         return cursor.getRequired("bodyHTML", ScalarType.STRING);
     }
@@ -60,13 +47,8 @@ final class ProjectSelectorImpl implements ProjectSelector {
         return cursor.get("closedAt", ScalarType.INSTANT);
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> Page<R> columns(final Paging paging, final Function<ProjectColumnSelector, R> selection) {
         requireNonNull(paging, "paging");
         return cursor.pageRequired(
@@ -76,90 +58,50 @@ final class ProjectSelectorImpl implements ProjectSelector {
                 Argument.of("after", "String", paging.after()));
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public Instant createdAt() {
         return cursor.getRequired("createdAt", ScalarType.INSTANT);
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> @Nullable R creator(final Function<ActorSelector, R> selection) {
         return cursor.object("creator", child -> selection.apply(new ActorSelectorImpl(child)));
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public @Nullable Integer databaseId() {
         return cursor.get("databaseId", ScalarType.INT);
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public String id() {
         return cursor.getRequired("id", ScalarType.STRING);
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public String name() {
         return cursor.getRequired("name", ScalarType.STRING);
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public int number() {
         return cursor.getRequired("number", ScalarType.INT);
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> R owner(final Function<ProjectOwnerSelector, R> selection) {
         return cursor.objectRequired("owner", child -> selection.apply(new ProjectOwnerSelectorImpl(child)));
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> Page<R> pendingCards(
             final Paging paging,
             final ProjectPendingCardsFilter arguments,
@@ -174,68 +116,38 @@ final class ProjectSelectorImpl implements ProjectSelector {
                 Argument.of("archivedStates", "[ProjectCardArchivedState]", arguments.archivedStates()));
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> Page<R> pendingCards(final Paging paging, final Function<ProjectCardSelector, R> selection) {
         return pendingCards(paging, ProjectPendingCardsFilterBuilder.builder().build(), selection);
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> R progress(final Function<ProjectProgressSelector, R> selection) {
         return cursor.objectRequired("progress", child -> selection.apply(new ProjectProgressSelectorImpl(child)));
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public String resourcePath() {
         return cursor.getRequired("resourcePath", ScalarType.STRING);
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public ProjectState state() {
-        return cursor.getRequired("state", ScalarType.enumeration(ProjectState::fromWire, ProjectState.CLOSED));
+        return cursor.getRequired("state", ScalarType.enumeration(ProjectState::of, ProjectState.CLOSED));
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public Instant updatedAt() {
         return cursor.getRequired("updatedAt", ScalarType.INSTANT);
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public String url() {
         return cursor.getRequired("url", ScalarType.STRING);
     }

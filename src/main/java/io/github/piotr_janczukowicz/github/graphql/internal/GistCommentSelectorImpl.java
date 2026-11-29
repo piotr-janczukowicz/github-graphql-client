@@ -15,7 +15,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code GistComment}; used by the generated selection code only. */
 final class GistCommentSelectorImpl implements GistCommentSelector {
 
     private final Cursor cursor;
@@ -33,7 +32,7 @@ final class GistCommentSelectorImpl implements GistCommentSelector {
     public CommentAuthorAssociation authorAssociation() {
         return cursor.getRequired(
                 "authorAssociation",
-                ScalarType.enumeration(CommentAuthorAssociation::fromWire, CommentAuthorAssociation.COLLABORATOR));
+                ScalarType.enumeration(CommentAuthorAssociation::of, CommentAuthorAssociation.COLLABORATOR));
     }
 
     @Override
@@ -145,7 +144,7 @@ final class GistCommentSelectorImpl implements GistCommentSelector {
     public List<CommentCannotUpdateReason> viewerCannotUpdateReasons() {
         return cursor.scalarListRequired(
                 "viewerCannotUpdateReasons",
-                ScalarType.enumeration(CommentCannotUpdateReason::fromWire, CommentCannotUpdateReason.ARCHIVED));
+                ScalarType.enumeration(CommentCannotUpdateReason::of, CommentCannotUpdateReason.ARCHIVED));
     }
 
     @Override

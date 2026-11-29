@@ -403,7 +403,6 @@ import java.util.Map;
 import java.util.Set;
 import org.jspecify.annotations.Nullable;
 
-/** Entry points of the generated selection code: the root selector of each root type and the branch registry. */
 final class Selectors {
 
     private static final Map<Class<?>, Branch> BRANCHES = Map.ofEntries(

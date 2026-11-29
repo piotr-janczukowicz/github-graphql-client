@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class UniformResourceLocatableSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"resourcePath\":\"x\"" + "," + "\"url\":\"x\"" + ","
             + "\"avatarUrl\":\"x\"" + "," + "\"__typename\":\"Bot\"" + "}";
@@ -27,10 +24,10 @@ class UniformResourceLocatableSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new UniformResourceLocatableSelectorImpl(new RecordingCursor(root)));
-        final UniformResourceLocatableSelectorImpl selector =
-                new UniformResourceLocatableSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final UniformResourceLocatableSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                UniformResourceLocatableSelectorImpl::new,
+                UniformResourceLocatableSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

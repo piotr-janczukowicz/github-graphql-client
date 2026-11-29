@@ -8,12 +8,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class EnqueuePullRequestPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"clientMutationId\":\"x\"" + ","
             + "\"mergeQueueEntry\":{\"enqueuedAt\": \"2024-05-01T10:15:30Z\"}" + "}";
@@ -27,10 +24,10 @@ class EnqueuePullRequestPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new EnqueuePullRequestPayloadSelectorImpl(new RecordingCursor(root)));
-        final EnqueuePullRequestPayloadSelectorImpl selector =
-                new EnqueuePullRequestPayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final EnqueuePullRequestPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                EnqueuePullRequestPayloadSelectorImpl::new,
+                EnqueuePullRequestPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

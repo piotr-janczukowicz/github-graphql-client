@@ -20,18 +20,13 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code BranchProtectionRule}; used by the generated selection code only. */
 final class BranchProtectionRuleSelectorImpl implements BranchProtectionRuleSelector {
 
-    private static final String PAGING = "paging";
-
+    private static final String TYPE_INT_NON_NULL = "Int!";
+    private static final String TYPE_STRING = "String";
+    private static final String PARAM_PAGING = "paging";
     private static final String FIRST = "first";
-
-    private static final String INT = "Int!";
-
     private static final String AFTER = "after";
-
-    private static final String STRING = "String";
 
     private final Cursor cursor;
 
@@ -57,34 +52,34 @@ final class BranchProtectionRuleSelectorImpl implements BranchProtectionRuleSele
     @Override
     public <R> Page<R> branchProtectionRuleConflicts(
             final Paging paging, final Function<BranchProtectionRuleConflictSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "branchProtectionRuleConflicts",
                 child -> selection.apply(new BranchProtectionRuleConflictSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
     public <R> Page<R> bypassForcePushAllowances(
             final Paging paging, final Function<BypassForcePushAllowanceSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "bypassForcePushAllowances",
                 child -> selection.apply(new BypassForcePushAllowanceSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
     public <R> Page<R> bypassPullRequestAllowances(
             final Paging paging, final Function<BypassPullRequestAllowanceSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "bypassPullRequestAllowances",
                 child -> selection.apply(new BypassPullRequestAllowanceSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -127,14 +122,14 @@ final class BranchProtectionRuleSelectorImpl implements BranchProtectionRuleSele
             final Paging paging,
             final BranchProtectionRuleMatchingRefsFilter arguments,
             final Function<RefSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         requireNonNull(arguments, "arguments");
         return cursor.pageRequired(
                 "matchingRefs",
                 child -> selection.apply(new RefSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("query", STRING, arguments.query()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("query", TYPE_STRING, arguments.query()));
     }
 
     @Override
@@ -150,12 +145,12 @@ final class BranchProtectionRuleSelectorImpl implements BranchProtectionRuleSele
 
     @Override
     public <R> Page<R> pushAllowances(final Paging paging, final Function<PushAllowanceSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "pushAllowances",
                 child -> selection.apply(new PushAllowanceSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -243,11 +238,11 @@ final class BranchProtectionRuleSelectorImpl implements BranchProtectionRuleSele
     @Override
     public <R> Page<R> reviewDismissalAllowances(
             final Paging paging, final Function<ReviewDismissalAllowanceSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "reviewDismissalAllowances",
                 child -> selection.apply(new ReviewDismissalAllowanceSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 }

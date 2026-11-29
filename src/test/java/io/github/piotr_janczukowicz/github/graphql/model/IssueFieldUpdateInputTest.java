@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class IssueFieldUpdateInputTest {
 
     @Test
-    void constructor_shouldFail_whenFieldNameIsNull() {
-        final IssueFieldUpdateInputBuilder builder =
-                IssueFieldUpdateInputBuilder.builder().operation(IssueFieldUpdateOperation.ADD);
+    void constructor_shouldRefuseNull_whenFieldNameIsNull() {
+        final IssueFieldUpdateInputBuilder builder = IssueFieldUpdateInputBuilder.builder(
+                        ModelCatalogFixtures.issueFieldUpdateInput())
+                .fieldName(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("fieldName must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("fieldName");
     }
 
     @Test
-    void constructor_shouldFail_whenOperationIsNull() {
-        final IssueFieldUpdateInputBuilder builder =
-                IssueFieldUpdateInputBuilder.builder().fieldName("x");
+    void constructor_shouldRefuseNull_whenOperationIsNull() {
+        final IssueFieldUpdateInputBuilder builder = IssueFieldUpdateInputBuilder.builder(
+                        ModelCatalogFixtures.issueFieldUpdateInput())
+                .operation(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("operation must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("operation");
     }
 
     @Test
@@ -38,7 +41,7 @@ class IssueFieldUpdateInputTest {
                 .operation(IssueFieldUpdateOperation.ADD)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("fieldName", "x"), entry("operation", "ADD"));
     }
@@ -51,7 +54,7 @@ class IssueFieldUpdateInputTest {
                 .value("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("fieldName", "x"), entry("operation", "ADD"), entry("value", "x"));
     }

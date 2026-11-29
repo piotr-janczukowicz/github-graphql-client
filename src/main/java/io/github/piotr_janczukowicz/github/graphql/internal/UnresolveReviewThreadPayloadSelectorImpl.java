@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UnresolveReviewThreadPa
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code UnresolveReviewThreadPayload}; used by the generated selection code only. */
 final class UnresolveReviewThreadPayloadSelectorImpl implements UnresolveReviewThreadPayloadSelector {
 
     private final Cursor cursor;

@@ -1,39 +1,44 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/**
- * The GraphQL enum {@code FundingPlatform}. {@link #UNRECOGNIZED} stands for a value GitHub added after this version.
- */
 public enum FundingPlatform {
-    BUY_ME_A_COFFEE,
-    COMMUNITY_BRIDGE,
-    CUSTOM,
-    GITHUB,
-    ISSUEHUNT,
-    KO_FI,
-    LFX_CROWDFUNDING,
-    LIBERAPAY,
-    OPEN_COLLECTIVE,
-    PATREON,
-    POLAR,
-    THANKS_DEV,
-    TIDELIFT,
-    UNRECOGNIZED;
+    BUY_ME_A_COFFEE("BUY_ME_A_COFFEE"),
+    COMMUNITY_BRIDGE("COMMUNITY_BRIDGE"),
+    CUSTOM("CUSTOM"),
+    GITHUB("GITHUB"),
+    ISSUEHUNT("ISSUEHUNT"),
+    KO_FI("KO_FI"),
+    LFX_CROWDFUNDING("LFX_CROWDFUNDING"),
+    LIBERAPAY("LIBERAPAY"),
+    OPEN_COLLECTIVE("OPEN_COLLECTIVE"),
+    PATREON("PATREON"),
+    POLAR("POLAR"),
+    THANKS_DEV("THANKS_DEV"),
+    TIDELIFT("TIDELIFT"),
+    UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<FundingPlatform> WIRE_INDEX =
-            EnumUtils.index(FundingPlatform.class, FundingPlatform::name);
+    private static final EnumUtils.ValueIndex<FundingPlatform> VALUE_INDEX =
+            EnumUtils.index(FundingPlatform.class, FundingPlatform::value);
+
+    private final String value;
+
+    FundingPlatform(final String value) {
+        this.value = value;
+    }
+
+    public String value() {
+        return value;
+    }
 
     /**
-     * Returns the constant for a value GitHub sent.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value the GraphQL value name
-     * @return the constant, or {@link #UNRECOGNIZED} when this version does not know the value
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
+     * @throws NullPointerException if {@code value} is {@code null}
      */
-    public static FundingPlatform fromWire(final String value) {
-        requireNonNull(value, "value");
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static FundingPlatform of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

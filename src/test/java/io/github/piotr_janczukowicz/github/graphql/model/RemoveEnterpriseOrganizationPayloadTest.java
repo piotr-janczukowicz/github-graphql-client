@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class RemoveEnterpriseOrganizationPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenEnterpriseIdIsNull() {
-        final RemoveEnterpriseOrganizationPayloadBuilder builder =
-                RemoveEnterpriseOrganizationPayloadBuilder.builder().organizationId("x");
+    void constructor_shouldRefuseNull_whenEnterpriseIdIsNull() {
+        final RemoveEnterpriseOrganizationPayloadBuilder builder = RemoveEnterpriseOrganizationPayloadBuilder.builder(
+                        ModelCatalogFixtures.removeEnterpriseOrganizationPayload())
+                .enterpriseId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("enterpriseId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("enterpriseId");
     }
 
     @Test
-    void constructor_shouldFail_whenOrganizationIdIsNull() {
-        final RemoveEnterpriseOrganizationPayloadBuilder builder =
-                RemoveEnterpriseOrganizationPayloadBuilder.builder().enterpriseId("x");
+    void constructor_shouldRefuseNull_whenOrganizationIdIsNull() {
+        final RemoveEnterpriseOrganizationPayloadBuilder builder = RemoveEnterpriseOrganizationPayloadBuilder.builder(
+                        ModelCatalogFixtures.removeEnterpriseOrganizationPayload())
+                .organizationId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("organizationId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("organizationId");
     }
 
     @Test
@@ -38,7 +41,7 @@ class RemoveEnterpriseOrganizationPayloadTest {
                 .organizationId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("enterpriseId", "x"), entry("organizationId", "x"));
     }
@@ -51,7 +54,7 @@ class RemoveEnterpriseOrganizationPayloadTest {
                 .organizationId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

@@ -7,29 +7,32 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class RepositoryNameConditionTargetInputTest {
 
     @Test
-    void constructor_shouldFail_whenExcludeIsNull() {
-        final RepositoryNameConditionTargetInputBuilder builder =
-                RepositoryNameConditionTargetInputBuilder.builder().include(List.of("x"));
+    void constructor_shouldRefuseNull_whenExcludeIsNull() {
+        final RepositoryNameConditionTargetInputBuilder builder = RepositoryNameConditionTargetInputBuilder.builder(
+                        ModelCatalogFixtures.repositoryNameConditionTargetInput())
+                .exclude(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("exclude must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("exclude");
     }
 
     @Test
-    void constructor_shouldFail_whenIncludeIsNull() {
-        final RepositoryNameConditionTargetInputBuilder builder =
-                RepositoryNameConditionTargetInputBuilder.builder().exclude(List.of("x"));
+    void constructor_shouldRefuseNull_whenIncludeIsNull() {
+        final RepositoryNameConditionTargetInputBuilder builder = RepositoryNameConditionTargetInputBuilder.builder(
+                        ModelCatalogFixtures.repositoryNameConditionTargetInput())
+                .include(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("include must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("include");
     }
 
     @Test
@@ -39,7 +42,7 @@ class RepositoryNameConditionTargetInputTest {
                 .include(List.of("x"))
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("exclude", List.of("x")), entry("include", List.of("x")));
     }
@@ -52,7 +55,7 @@ class RepositoryNameConditionTargetInputTest {
                 .protectedValue(true)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

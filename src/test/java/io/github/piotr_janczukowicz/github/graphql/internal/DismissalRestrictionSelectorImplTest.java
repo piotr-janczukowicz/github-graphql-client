@@ -6,12 +6,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class DismissalRestrictionSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"allowedActors\":[\"x\"]" + "," + "\"enabled\":true" + "}";
 
@@ -24,10 +21,10 @@ class DismissalRestrictionSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new DismissalRestrictionSelectorImpl(new RecordingCursor(root)));
-        final DismissalRestrictionSelectorImpl selector =
-                new DismissalRestrictionSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final DismissalRestrictionSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                DismissalRestrictionSelectorImpl::new,
+                DismissalRestrictionSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

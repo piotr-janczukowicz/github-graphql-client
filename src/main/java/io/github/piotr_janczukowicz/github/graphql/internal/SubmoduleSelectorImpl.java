@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.SubmoduleSelector;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Submodule}; used by the generated selection code only. */
 final class SubmoduleSelectorImpl implements SubmoduleSelector {
 
     private final Cursor cursor;

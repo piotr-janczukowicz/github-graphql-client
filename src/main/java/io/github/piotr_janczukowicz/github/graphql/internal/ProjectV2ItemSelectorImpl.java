@@ -17,7 +17,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ProjectV2Item}; used by the generated selection code only. */
 final class ProjectV2ItemSelectorImpl implements ProjectV2ItemSelector {
 
     private final Cursor cursor;
@@ -41,13 +40,8 @@ final class ProjectV2ItemSelectorImpl implements ProjectV2ItemSelector {
         return cursor.object("creator", child -> selection.apply(new ActorSelectorImpl(child)));
     }
 
-    /**
-     * @deprecated `databaseId` will be removed because it does not support 64-bit signed integer identifiers. Use
-     *     `fullDatabaseId` instead. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings("removal")
     public @Nullable Integer databaseId() {
         return cursor.get("databaseId", ScalarType.INT);
     }
@@ -108,8 +102,7 @@ final class ProjectV2ItemSelectorImpl implements ProjectV2ItemSelector {
 
     @Override
     public ProjectV2ItemType type() {
-        return cursor.getRequired(
-                "type", ScalarType.enumeration(ProjectV2ItemType::fromWire, ProjectV2ItemType.DRAFT_ISSUE));
+        return cursor.getRequired("type", ScalarType.enumeration(ProjectV2ItemType::of, ProjectV2ItemType.DRAFT_ISSUE));
     }
 
     @Override

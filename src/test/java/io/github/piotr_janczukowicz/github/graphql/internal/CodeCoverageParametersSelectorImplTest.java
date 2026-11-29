@@ -6,12 +6,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class CodeCoverageParametersSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"maxCoverageDrop\":1.5" + "," + "\"minimumCoverage\":1.5" + "}";
 
@@ -24,10 +21,10 @@ class CodeCoverageParametersSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new CodeCoverageParametersSelectorImpl(new RecordingCursor(root)));
-        final CodeCoverageParametersSelectorImpl selector =
-                new CodeCoverageParametersSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final CodeCoverageParametersSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                CodeCoverageParametersSelectorImpl::new,
+                CodeCoverageParametersSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

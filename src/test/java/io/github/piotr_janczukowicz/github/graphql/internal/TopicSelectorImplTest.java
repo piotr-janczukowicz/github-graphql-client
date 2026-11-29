@@ -22,12 +22,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class TopicSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"id\":\"x\"" + "," + "\"name\":\"x\"" + "," + "\"relatedTopics\":[{\"id\": \"x\"}]" + ","
@@ -82,9 +79,8 @@ class TopicSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new TopicSelectorImpl(new RecordingCursor(root)));
-        final TopicSelectorImpl selector = new TopicSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final TopicSelectorImpl selector =
+                SelectorReads.mapped(RESPONSE, TopicSelectorImpl::new, TopicSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -101,9 +97,8 @@ class TopicSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new TopicSelectorImpl(new RecordingCursor(root)));
-        final TopicSelectorImpl selector = new TopicSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final TopicSelectorImpl selector =
+                SelectorReads.mapped(RESPONSE, TopicSelectorImpl::new, TopicSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

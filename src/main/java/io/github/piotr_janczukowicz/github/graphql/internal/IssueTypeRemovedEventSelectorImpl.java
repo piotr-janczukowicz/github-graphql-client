@@ -8,7 +8,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code IssueTypeRemovedEvent}; used by the generated selection code only. */
 final class IssueTypeRemovedEventSelectorImpl implements IssueTypeRemovedEventSelector {
 
     private final Cursor cursor;

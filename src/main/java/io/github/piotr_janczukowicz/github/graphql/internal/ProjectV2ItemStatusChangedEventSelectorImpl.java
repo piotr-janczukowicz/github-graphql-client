@@ -7,9 +7,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code ProjectV2ItemStatusChangedEvent}; used by the generated selection code only.
- */
 final class ProjectV2ItemStatusChangedEventSelectorImpl implements ProjectV2ItemStatusChangedEventSelector {
 
     private final Cursor cursor;

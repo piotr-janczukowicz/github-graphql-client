@@ -6,18 +6,21 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class AddDiscussionPollVotePayloadTest {
 
     @Test
-    void constructor_shouldFail_whenPollOptionIdIsNull() {
-        final AddDiscussionPollVotePayloadBuilder builder = AddDiscussionPollVotePayloadBuilder.builder();
+    void constructor_shouldRefuseNull_whenPollOptionIdIsNull() {
+        final AddDiscussionPollVotePayloadBuilder builder = AddDiscussionPollVotePayloadBuilder.builder(
+                        ModelCatalogFixtures.addDiscussionPollVotePayload())
+                .pollOptionId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("pollOptionId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("pollOptionId");
     }
 
     @Test
@@ -25,7 +28,7 @@ class AddDiscussionPollVotePayloadTest {
         final AddDiscussionPollVotePayload input =
                 AddDiscussionPollVotePayloadBuilder.builder().pollOptionId("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("pollOptionId", "x"));
     }
@@ -37,7 +40,7 @@ class AddDiscussionPollVotePayloadTest {
                 .pollOptionId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("clientMutationId", "x"), entry("pollOptionId", "x"));
     }

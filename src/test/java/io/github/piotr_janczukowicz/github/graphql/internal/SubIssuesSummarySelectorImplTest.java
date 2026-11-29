@@ -6,12 +6,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class SubIssuesSummarySelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"completed\":1" + "," + "\"percentCompleted\":1" + "," + "\"total\":1" + "}";
@@ -26,10 +23,8 @@ class SubIssuesSummarySelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new SubIssuesSummarySelectorImpl(new RecordingCursor(root)));
-        final SubIssuesSummarySelectorImpl selector =
-                new SubIssuesSummarySelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final SubIssuesSummarySelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, SubIssuesSummarySelectorImpl::new, SubIssuesSummarySelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

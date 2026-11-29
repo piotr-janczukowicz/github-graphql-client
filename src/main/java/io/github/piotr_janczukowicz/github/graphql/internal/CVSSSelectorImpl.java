@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.CVSSSelector;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code CVSS}; used by the generated selection code only. */
 final class CVSSSelectorImpl implements CVSSSelector {
 
     private final Cursor cursor;

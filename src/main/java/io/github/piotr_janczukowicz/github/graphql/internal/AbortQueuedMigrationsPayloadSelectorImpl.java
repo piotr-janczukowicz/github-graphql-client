@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.AbortQueuedMigrationsPayloadSelector;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code AbortQueuedMigrationsPayload}; used by the generated selection code only. */
 final class AbortQueuedMigrationsPayloadSelectorImpl implements AbortQueuedMigrationsPayloadSelector {
 
     private final Cursor cursor;

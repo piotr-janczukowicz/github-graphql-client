@@ -7,7 +7,6 @@ import java.math.BigInteger;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code CheckAnnotation}; used by the generated selection code only. */
 final class CheckAnnotationSelectorImpl implements CheckAnnotationSelector {
 
     private final Cursor cursor;
@@ -19,8 +18,7 @@ final class CheckAnnotationSelectorImpl implements CheckAnnotationSelector {
     @Override
     public @Nullable CheckAnnotationLevel annotationLevel() {
         return cursor.get(
-                "annotationLevel",
-                ScalarType.enumeration(CheckAnnotationLevel::fromWire, CheckAnnotationLevel.FAILURE));
+                "annotationLevel", ScalarType.enumeration(CheckAnnotationLevel::of, CheckAnnotationLevel.FAILURE));
     }
 
     @Override
@@ -28,13 +26,8 @@ final class CheckAnnotationSelectorImpl implements CheckAnnotationSelector {
         return cursor.getRequired("blobUrl", ScalarType.STRING);
     }
 
-    /**
-     * @deprecated `databaseId` will be removed because it does not support 64-bit signed integer identifiers. Use
-     *     `fullDatabaseId` instead. Removal on 2027-01-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings("removal")
     public @Nullable Integer databaseId() {
         return cursor.get("databaseId", ScalarType.INT);
     }

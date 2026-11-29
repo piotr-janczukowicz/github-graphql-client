@@ -9,12 +9,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class PullRequestCreationCapConfigSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{"
             + "\"bypassedUsers\":{\"nodes\": [{\"anyPinnableItems\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -28,10 +25,10 @@ class PullRequestCreationCapConfigSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new PullRequestCreationCapConfigSelectorImpl(new RecordingCursor(root)));
-        final PullRequestCreationCapConfigSelectorImpl selector =
-                new PullRequestCreationCapConfigSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final PullRequestCreationCapConfigSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                PullRequestCreationCapConfigSelectorImpl::new,
+                PullRequestCreationCapConfigSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

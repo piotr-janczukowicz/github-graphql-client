@@ -13,12 +13,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class AssignableSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{"
             + "\"assignedActors\":{\"nodes\": [{\"__typename\": \"Bot\", \"avatarUrl\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -52,10 +49,8 @@ class AssignableSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new AssignableSelectorImpl(new RecordingCursor(root)));
-        final AssignableSelectorImpl selector =
-                new AssignableSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final AssignableSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, AssignableSelectorImpl::new, AssignableSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -70,10 +65,8 @@ class AssignableSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new AssignableSelectorImpl(new RecordingCursor(root)));
-        final AssignableSelectorImpl selector =
-                new AssignableSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final AssignableSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, AssignableSelectorImpl::new, AssignableSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

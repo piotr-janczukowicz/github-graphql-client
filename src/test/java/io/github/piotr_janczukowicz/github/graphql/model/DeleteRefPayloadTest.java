@@ -6,18 +6,20 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class DeleteRefPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenRefIdIsNull() {
-        final DeleteRefPayloadBuilder builder = DeleteRefPayloadBuilder.builder();
+    void constructor_shouldRefuseNull_whenRefIdIsNull() {
+        final DeleteRefPayloadBuilder builder = DeleteRefPayloadBuilder.builder(ModelCatalogFixtures.deleteRefPayload())
+                .refId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("refId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("refId");
     }
 
     @Test
@@ -25,7 +27,7 @@ class DeleteRefPayloadTest {
         final DeleteRefPayload input =
                 DeleteRefPayloadBuilder.builder().refId("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("refId", "x"));
     }
@@ -37,7 +39,7 @@ class DeleteRefPayloadTest {
                 .refId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("clientMutationId", "x"), entry("refId", "x"));
     }

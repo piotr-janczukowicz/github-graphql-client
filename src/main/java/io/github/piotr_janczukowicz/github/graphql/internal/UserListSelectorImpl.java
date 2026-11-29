@@ -11,7 +11,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code UserList}; used by the generated selection code only. */
 final class UserListSelectorImpl implements UserListSelector {
 
     private final Cursor cursor;

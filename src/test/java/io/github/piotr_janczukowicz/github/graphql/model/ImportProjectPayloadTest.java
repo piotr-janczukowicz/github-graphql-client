@@ -7,47 +7,34 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class ImportProjectPayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenColumnImportsIsNull() {
-        final ImportProjectPayloadBuilder builder =
-                ImportProjectPayloadBuilder.builder().name("x").ownerName("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("columnImports must not be null");
+    private static ImportProjectPayloadBuilder valid() {
+        return ImportProjectPayloadBuilder.builder(ModelCatalogFixtures.importProjectPayload());
     }
 
-    @Test
-    void constructor_shouldFail_whenNameIsNull() {
-        final ImportProjectPayloadBuilder builder = ImportProjectPayloadBuilder.builder()
-                .columnImports(List.of(ProjectColumnImportBuilder.builder()
-                        .columnName("x")
-                        .position(1)
-                        .build()))
-                .ownerName("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("name must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("columnImports", valid().columnImports(null)),
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("ownerName", valid().ownerName(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenOwnerNameIsNull() {
-        final ImportProjectPayloadBuilder builder = ImportProjectPayloadBuilder.builder()
-                .columnImports(List.of(ProjectColumnImportBuilder.builder()
-                        .columnName("x")
-                        .position(1)
-                        .build()))
-                .name("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final ImportProjectPayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("ownerName must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -61,7 +48,7 @@ class ImportProjectPayloadTest {
                 .ownerName("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -84,7 +71,7 @@ class ImportProjectPayloadTest {
                 .publicValue(true)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

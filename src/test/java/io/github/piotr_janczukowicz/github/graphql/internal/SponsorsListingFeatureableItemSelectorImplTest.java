@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class SponsorsListingFeatureableItemSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"allowUpdateBranch\":true" + "," + "\"__typename\":\"Repository\"" + "}";
@@ -25,10 +22,10 @@ class SponsorsListingFeatureableItemSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new SponsorsListingFeatureableItemSelectorImpl(new RecordingCursor(root)));
-        final SponsorsListingFeatureableItemSelectorImpl selector =
-                new SponsorsListingFeatureableItemSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final SponsorsListingFeatureableItemSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                SponsorsListingFeatureableItemSelectorImpl::new,
+                SponsorsListingFeatureableItemSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

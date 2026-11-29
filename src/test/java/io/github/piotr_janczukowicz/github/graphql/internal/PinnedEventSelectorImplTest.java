@@ -10,12 +10,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class PinnedEventSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"actor\":{\"avatarUrl\": \"x\"}" + "," + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + ","
@@ -32,10 +29,8 @@ class PinnedEventSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new PinnedEventSelectorImpl(new RecordingCursor(root)));
-        final PinnedEventSelectorImpl selector =
-                new PinnedEventSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final PinnedEventSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, PinnedEventSelectorImpl::new, PinnedEventSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

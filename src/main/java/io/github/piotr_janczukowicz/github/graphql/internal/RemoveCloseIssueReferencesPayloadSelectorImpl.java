@@ -5,9 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RemoveCloseIssueReferen
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code RemoveCloseIssueReferencesPayload}; used by the generated selection code only.
- */
 final class RemoveCloseIssueReferencesPayloadSelectorImpl implements RemoveCloseIssueReferencesPayloadSelector {
 
     private final Cursor cursor;

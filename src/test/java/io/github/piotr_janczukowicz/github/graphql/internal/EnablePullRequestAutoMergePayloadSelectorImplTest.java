@@ -9,12 +9,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class EnablePullRequestAutoMergePayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"actor\":{\"avatarUrl\": \"x\"}" + "," + "\"clientMutationId\":\"x\""
             + "," + "\"pullRequest\":{\"activeLockReason\": \"OFF_TOPIC\"}" + "}";
@@ -29,10 +26,10 @@ class EnablePullRequestAutoMergePayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new EnablePullRequestAutoMergePayloadSelectorImpl(new RecordingCursor(root)));
-        final EnablePullRequestAutoMergePayloadSelectorImpl selector =
-                new EnablePullRequestAutoMergePayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final EnablePullRequestAutoMergePayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                EnablePullRequestAutoMergePayloadSelectorImpl::new,
+                EnablePullRequestAutoMergePayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

@@ -4,7 +4,6 @@ import java.math.BigInteger;
 import java.time.Instant;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code IssueFieldText}. */
 public interface IssueFieldTextSelector {
 
     Instant createdAt();

@@ -7,7 +7,6 @@ import java.math.BigInteger;
 import java.time.Instant;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code IssueFieldText}; used by the generated selection code only. */
 final class IssueFieldTextSelectorImpl implements IssueFieldTextSelector {
 
     private final Cursor cursor;
@@ -23,8 +22,7 @@ final class IssueFieldTextSelectorImpl implements IssueFieldTextSelector {
 
     @Override
     public IssueFieldDataType dataType() {
-        return cursor.getRequired(
-                "dataType", ScalarType.enumeration(IssueFieldDataType::fromWire, IssueFieldDataType.DATE));
+        return cursor.getRequired("dataType", ScalarType.enumeration(IssueFieldDataType::of, IssueFieldDataType.DATE));
     }
 
     @Override
@@ -50,6 +48,6 @@ final class IssueFieldTextSelectorImpl implements IssueFieldTextSelector {
     @Override
     public IssueFieldVisibility visibility() {
         return cursor.getRequired(
-                "visibility", ScalarType.enumeration(IssueFieldVisibility::fromWire, IssueFieldVisibility.ALL));
+                "visibility", ScalarType.enumeration(IssueFieldVisibility::of, IssueFieldVisibility.ALL));
     }
 }

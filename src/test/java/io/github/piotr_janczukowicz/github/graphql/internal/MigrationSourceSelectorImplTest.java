@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class MigrationSourceSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"id\":\"x\"" + "," + "\"name\":\"x\"" + ","
             + "\"type\":\"AZURE_DEVOPS\"" + "," + "\"url\":\"x\"" + "}";
@@ -28,10 +25,8 @@ class MigrationSourceSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new MigrationSourceSelectorImpl(new RecordingCursor(root)));
-        final MigrationSourceSelectorImpl selector =
-                new MigrationSourceSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final MigrationSourceSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, MigrationSourceSelectorImpl::new, MigrationSourceSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

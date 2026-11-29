@@ -20,20 +20,14 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Gist}; used by the generated selection code only. */
 final class GistSelectorImpl implements GistSelector {
 
-    private static final String PAGING = "paging";
-
+    private static final String TYPE_INT_NON_NULL = "Int!";
+    private static final String TYPE_STRING = "String";
+    private static final String PARAM_PAGING = "paging";
     private static final String FIRST = "first";
-
-    private static final String INT = "Int!";
-
     private static final String AFTER = "after";
-
-    private static final String STRING = "String";
-
-    private static final String ARGUMENTS = "arguments";
+    private static final String PARAM_ARGUMENTS = "arguments";
 
     private final Cursor cursor;
 
@@ -43,12 +37,12 @@ final class GistSelectorImpl implements GistSelector {
 
     @Override
     public <R> Page<R> comments(final Paging paging, final Function<GistCommentSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "comments",
                 child -> selection.apply(new GistCommentSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -63,7 +57,7 @@ final class GistSelectorImpl implements GistSelector {
 
     @Override
     public <R> List<R> files(final GistFilesFilter arguments, final Function<GistFileSelector, R> selection) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.list(
                 "files",
                 child -> selection.apply(new GistFileSelectorImpl(child)),
@@ -79,13 +73,13 @@ final class GistSelectorImpl implements GistSelector {
     @Override
     public <R> Page<R> forks(
             final Paging paging, final GistForksFilter arguments, final Function<GistSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "forks",
                 child -> selection.apply(new GistSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         "orderBy",
                         "GistOrder",
@@ -140,13 +134,13 @@ final class GistSelectorImpl implements GistSelector {
     @Override
     public <R> Page<R> stargazers(
             final Paging paging, final GistStargazersFilter arguments, final Function<UserSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "stargazers",
                 child -> selection.apply(new UserSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         "orderBy",
                         "StarOrder",

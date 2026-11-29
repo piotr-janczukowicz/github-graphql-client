@@ -7,12 +7,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class DeployKeySelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"enabled\":true"
             + "," + "\"id\":\"x\"" + "," + "\"key\":\"x\"" + "," + "\"readOnly\":true" + "," + "\"title\":\"x\"" + ","
@@ -32,10 +29,8 @@ class DeployKeySelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new DeployKeySelectorImpl(new RecordingCursor(root)));
-        final DeployKeySelectorImpl selector =
-                new DeployKeySelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final DeployKeySelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, DeployKeySelectorImpl::new, DeployKeySelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

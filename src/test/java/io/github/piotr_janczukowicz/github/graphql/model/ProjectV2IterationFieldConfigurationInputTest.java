@@ -8,53 +8,35 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class ProjectV2IterationFieldConfigurationInputTest {
 
-    @Test
-    void constructor_shouldFail_whenDurationIsNull() {
-        final ProjectV2IterationFieldConfigurationInputBuilder builder =
-                ProjectV2IterationFieldConfigurationInputBuilder.builder()
-                        .iterations(List.of(ProjectV2IterationBuilder.builder()
-                                .duration(1)
-                                .startDate(LocalDate.of(2024, 5, 1))
-                                .title("x")
-                                .build()))
-                        .startDate(LocalDate.of(2024, 5, 1));
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("duration must not be null");
+    private static ProjectV2IterationFieldConfigurationInputBuilder valid() {
+        return ProjectV2IterationFieldConfigurationInputBuilder.builder(
+                ModelCatalogFixtures.projectV2IterationFieldConfigurationInput());
     }
 
-    @Test
-    void constructor_shouldFail_whenIterationsIsNull() {
-        final ProjectV2IterationFieldConfigurationInputBuilder builder =
-                ProjectV2IterationFieldConfigurationInputBuilder.builder()
-                        .duration(1)
-                        .startDate(LocalDate.of(2024, 5, 1));
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("iterations must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("duration", valid().duration(null)),
+                Arguments.of("iterations", valid().iterations(null)),
+                Arguments.of("startDate", valid().startDate(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenStartDateIsNull() {
-        final ProjectV2IterationFieldConfigurationInputBuilder builder =
-                ProjectV2IterationFieldConfigurationInputBuilder.builder()
-                        .duration(1)
-                        .iterations(List.of(ProjectV2IterationBuilder.builder()
-                                .duration(1)
-                                .startDate(LocalDate.of(2024, 5, 1))
-                                .title("x")
-                                .build()));
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final ProjectV2IterationFieldConfigurationInputBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("startDate must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -70,7 +52,7 @@ class ProjectV2IterationFieldConfigurationInputTest {
                         .startDate(LocalDate.of(2024, 5, 1))
                         .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

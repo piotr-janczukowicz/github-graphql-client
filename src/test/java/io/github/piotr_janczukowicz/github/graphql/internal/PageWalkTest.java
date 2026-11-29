@@ -6,8 +6,8 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
 import io.github.piotr_janczukowicz.github.graphql.Page;
 import io.github.piotr_janczukowicz.github.graphql.Paging;
-import io.github.piotr_janczukowicz.github.pagination.GitHubPaginationLimitExceededException;
-import io.github.piotr_janczukowicz.github.pagination.GitHubPaginationLoopException;
+import io.github.piotr_janczukowicz.pagination.PaginationLimitExceededException;
+import io.github.piotr_janczukowicz.pagination.PaginationLoopException;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -98,7 +98,7 @@ class PageWalkTest {
         final Throwable thrown =
                 catchThrowable(() -> PageWalk.stream(Paging.first(1), 1, script).toList());
 
-        assertThat(thrown).isInstanceOfSatisfying(GitHubPaginationLimitExceededException.class, exception -> {
+        assertThat(thrown).isInstanceOfSatisfying(PaginationLimitExceededException.class, exception -> {
             assertThat(exception.maxPages()).isEqualTo(1);
             assertThat(exception.pageCount()).isEqualTo(1);
         });
@@ -120,7 +120,7 @@ class PageWalkTest {
         final Throwable thrown = catchThrowable(
                 () -> PageWalk.stream(Paging.first(1), null, script).toList());
 
-        assertThat(thrown).isInstanceOf(GitHubPaginationLoopException.class).hasMessageContaining("c1");
+        assertThat(thrown).isInstanceOf(PaginationLoopException.class).hasMessageContaining("c1");
     }
 
     @Test
@@ -164,7 +164,7 @@ class PageWalkTest {
                 () -> PageWalk.stream(Paging.first(1).after("x"), null, script).toList());
 
         assertSoftly(softly -> {
-            softly.assertThat(thrown).isInstanceOf(GitHubPaginationLoopException.class);
+            softly.assertThat(thrown).isInstanceOf(PaginationLoopException.class);
             softly.assertThat(script.requested).hasSize(1);
         });
     }

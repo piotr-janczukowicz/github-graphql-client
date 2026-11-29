@@ -7,7 +7,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UserSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code RepositoryInvitation}; used by the generated selection code only. */
 final class RepositoryInvitationSelectorImpl implements RepositoryInvitationSelector {
 
     private final Cursor cursor;
@@ -44,7 +43,7 @@ final class RepositoryInvitationSelectorImpl implements RepositoryInvitationSele
     @Override
     public RepositoryPermission permission() {
         return cursor.getRequired(
-                "permission", ScalarType.enumeration(RepositoryPermission::fromWire, RepositoryPermission.ADMIN));
+                "permission", ScalarType.enumeration(RepositoryPermission::of, RepositoryPermission.ADMIN));
     }
 
     @Override

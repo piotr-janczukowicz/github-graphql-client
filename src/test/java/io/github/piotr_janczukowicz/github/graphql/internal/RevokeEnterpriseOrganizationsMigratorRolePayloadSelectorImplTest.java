@@ -9,12 +9,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class RevokeEnterpriseOrganizationsMigratorRolePayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"clientMutationId\":\"x\"" + ","
             + "\"organizations\":{\"nodes\": [{\"anyPinnableItems\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -30,11 +27,10 @@ class RevokeEnterpriseOrganizationsMigratorRolePayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new RevokeEnterpriseOrganizationsMigratorRolePayloadSelectorImpl(new RecordingCursor(root)));
-        final RevokeEnterpriseOrganizationsMigratorRolePayloadSelectorImpl selector =
-                new RevokeEnterpriseOrganizationsMigratorRolePayloadSelectorImpl(
-                        new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final RevokeEnterpriseOrganizationsMigratorRolePayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                RevokeEnterpriseOrganizationsMigratorRolePayloadSelectorImpl::new,
+                RevokeEnterpriseOrganizationsMigratorRolePayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

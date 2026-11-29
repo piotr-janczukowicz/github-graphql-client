@@ -9,12 +9,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class PullRequestCommitSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"commit\":{\"abbreviatedOid\": \"x\"}" + "," + "\"id\":\"x\"" + ","
             + "\"pullRequest\":{\"activeLockReason\": \"OFF_TOPIC\"}" + "," + "\"resourcePath\":\"x\"" + ","
@@ -32,10 +29,8 @@ class PullRequestCommitSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new PullRequestCommitSelectorImpl(new RecordingCursor(root)));
-        final PullRequestCommitSelectorImpl selector =
-                new PullRequestCommitSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final PullRequestCommitSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, PullRequestCommitSelectorImpl::new, PullRequestCommitSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

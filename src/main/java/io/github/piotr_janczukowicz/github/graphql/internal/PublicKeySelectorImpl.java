@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.PublicKeySelector;
 import java.time.Instant;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code PublicKey}; used by the generated selection code only. */
 final class PublicKeySelectorImpl implements PublicKeySelector {
 
     private final Cursor cursor;

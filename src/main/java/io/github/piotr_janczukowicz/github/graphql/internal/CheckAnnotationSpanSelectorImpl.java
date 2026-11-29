@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.CheckAnnotationPosition
 import io.github.piotr_janczukowicz.github.graphql.model.CheckAnnotationSpanSelector;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code CheckAnnotationSpan}; used by the generated selection code only. */
 final class CheckAnnotationSpanSelectorImpl implements CheckAnnotationSpanSelector {
 
     private final Cursor cursor;

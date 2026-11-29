@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2FieldConfigura
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code CreateProjectV2FieldPayload}; used by the generated selection code only. */
 final class CreateProjectV2FieldPayloadSelectorImpl implements CreateProjectV2FieldPayloadSelector {
 
     private final Cursor cursor;

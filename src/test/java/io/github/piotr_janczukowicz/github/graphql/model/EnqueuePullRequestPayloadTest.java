@@ -6,18 +6,21 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class EnqueuePullRequestPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenPullRequestIdIsNull() {
-        final EnqueuePullRequestPayloadBuilder builder = EnqueuePullRequestPayloadBuilder.builder();
+    void constructor_shouldRefuseNull_whenPullRequestIdIsNull() {
+        final EnqueuePullRequestPayloadBuilder builder = EnqueuePullRequestPayloadBuilder.builder(
+                        ModelCatalogFixtures.enqueuePullRequestPayload())
+                .pullRequestId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("pullRequestId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("pullRequestId");
     }
 
     @Test
@@ -25,7 +28,7 @@ class EnqueuePullRequestPayloadTest {
         final EnqueuePullRequestPayload input =
                 EnqueuePullRequestPayloadBuilder.builder().pullRequestId("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("pullRequestId", "x"));
     }
@@ -39,7 +42,7 @@ class EnqueuePullRequestPayloadTest {
                 .pullRequestId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

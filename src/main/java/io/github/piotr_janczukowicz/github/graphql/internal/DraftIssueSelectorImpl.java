@@ -13,18 +13,13 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code DraftIssue}; used by the generated selection code only. */
 final class DraftIssueSelectorImpl implements DraftIssueSelector {
 
-    private static final String PAGING = "paging";
-
+    private static final String TYPE_INT_NON_NULL = "Int!";
+    private static final String TYPE_STRING = "String";
+    private static final String PARAM_PAGING = "paging";
     private static final String FIRST = "first";
-
-    private static final String INT = "Int!";
-
     private static final String AFTER = "after";
-
-    private static final String STRING = "String";
 
     private final Cursor cursor;
 
@@ -34,12 +29,12 @@ final class DraftIssueSelectorImpl implements DraftIssueSelector {
 
     @Override
     public <R> Page<R> assignees(final Paging paging, final Function<UserSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "assignees",
                 child -> selection.apply(new UserSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -74,22 +69,22 @@ final class DraftIssueSelectorImpl implements DraftIssueSelector {
 
     @Override
     public <R> Page<R> projectV2Items(final Paging paging, final Function<ProjectV2ItemSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "projectV2Items",
                 child -> selection.apply(new ProjectV2ItemSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
     public <R> Page<R> projectsV2(final Paging paging, final Function<ProjectV2Selector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "projectsV2",
                 child -> selection.apply(new ProjectV2SelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override

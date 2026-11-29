@@ -11,7 +11,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UserSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code DeploymentReview}; used by the generated selection code only. */
 final class DeploymentReviewSelectorImpl implements DeploymentReviewSelector {
 
     private final Cursor cursor;
@@ -48,7 +47,7 @@ final class DeploymentReviewSelectorImpl implements DeploymentReviewSelector {
     @Override
     public DeploymentReviewState state() {
         return cursor.getRequired(
-                "state", ScalarType.enumeration(DeploymentReviewState::fromWire, DeploymentReviewState.APPROVED));
+                "state", ScalarType.enumeration(DeploymentReviewState::of, DeploymentReviewState.APPROVED));
     }
 
     @Override

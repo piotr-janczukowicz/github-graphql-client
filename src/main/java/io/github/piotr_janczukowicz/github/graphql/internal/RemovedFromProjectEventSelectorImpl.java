@@ -7,10 +7,7 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code RemovedFromProjectEvent}; used by the generated selection code only. */
 final class RemovedFromProjectEventSelectorImpl implements RemovedFromProjectEventSelector {
-
-    private static final String REMOVAL = "removal";
 
     private final Cursor cursor;
 
@@ -28,13 +25,8 @@ final class RemovedFromProjectEventSelectorImpl implements RemovedFromProjectEve
         return cursor.getRequired("createdAt", ScalarType.INSTANT);
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public @Nullable Integer databaseId() {
         return cursor.get("databaseId", ScalarType.INT);
     }
@@ -44,24 +36,14 @@ final class RemovedFromProjectEventSelectorImpl implements RemovedFromProjectEve
         return cursor.getRequired("id", ScalarType.STRING);
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> @Nullable R project(final Function<ProjectSelector, R> selection) {
         return cursor.object("project", child -> selection.apply(new ProjectSelectorImpl(child)));
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public String projectColumnName() {
         return cursor.getRequired("projectColumnName", ScalarType.STRING);
     }

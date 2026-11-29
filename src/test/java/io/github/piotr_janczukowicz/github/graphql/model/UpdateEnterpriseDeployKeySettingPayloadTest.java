@@ -6,30 +6,34 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UpdateEnterpriseDeployKeySettingPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenEnterpriseIdIsNull() {
+    void constructor_shouldRefuseNull_whenEnterpriseIdIsNull() {
         final UpdateEnterpriseDeployKeySettingPayloadBuilder builder =
-                UpdateEnterpriseDeployKeySettingPayloadBuilder.builder()
-                        .settingValue(EnterpriseEnabledDisabledSettingValue.DISABLED);
+                UpdateEnterpriseDeployKeySettingPayloadBuilder.builder(
+                                ModelCatalogFixtures.updateEnterpriseDeployKeySettingPayload())
+                        .enterpriseId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("enterpriseId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("enterpriseId");
     }
 
     @Test
-    void constructor_shouldFail_whenSettingValueIsNull() {
+    void constructor_shouldRefuseNull_whenSettingValueIsNull() {
         final UpdateEnterpriseDeployKeySettingPayloadBuilder builder =
-                UpdateEnterpriseDeployKeySettingPayloadBuilder.builder().enterpriseId("x");
+                UpdateEnterpriseDeployKeySettingPayloadBuilder.builder(
+                                ModelCatalogFixtures.updateEnterpriseDeployKeySettingPayload())
+                        .settingValue(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("settingValue must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("settingValue");
     }
 
     @Test
@@ -39,7 +43,7 @@ class UpdateEnterpriseDeployKeySettingPayloadTest {
                 .settingValue(EnterpriseEnabledDisabledSettingValue.DISABLED)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("enterpriseId", "x"), entry("settingValue", "DISABLED"));
     }
@@ -52,7 +56,7 @@ class UpdateEnterpriseDeployKeySettingPayloadTest {
                 .settingValue(EnterpriseEnabledDisabledSettingValue.DISABLED)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

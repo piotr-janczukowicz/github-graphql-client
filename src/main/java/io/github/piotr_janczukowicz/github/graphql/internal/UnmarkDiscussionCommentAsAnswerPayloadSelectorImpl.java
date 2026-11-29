@@ -5,10 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UnmarkDiscussionComment
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code UnmarkDiscussionCommentAsAnswerPayload}; used by the generated selection code
- * only.
- */
 final class UnmarkDiscussionCommentAsAnswerPayloadSelectorImpl
         implements UnmarkDiscussionCommentAsAnswerPayloadSelector {
 

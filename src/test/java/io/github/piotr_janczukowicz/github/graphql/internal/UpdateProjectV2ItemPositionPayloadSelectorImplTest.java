@@ -10,12 +10,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class UpdateProjectV2ItemPositionPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"clientMutationId\":\"x\"" + ","
             + "\"items\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -30,10 +27,10 @@ class UpdateProjectV2ItemPositionPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new UpdateProjectV2ItemPositionPayloadSelectorImpl(new RecordingCursor(root)));
-        final UpdateProjectV2ItemPositionPayloadSelectorImpl selector =
-                new UpdateProjectV2ItemPositionPayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final UpdateProjectV2ItemPositionPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                UpdateProjectV2ItemPositionPayloadSelectorImpl::new,
+                UpdateProjectV2ItemPositionPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

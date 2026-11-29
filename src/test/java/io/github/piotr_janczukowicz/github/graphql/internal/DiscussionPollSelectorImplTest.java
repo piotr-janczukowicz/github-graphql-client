@@ -15,12 +15,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class DiscussionPollSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"discussion\":{\"activeLockReason\": \"OFF_TOPIC\"}" + "," + "\"id\":\"x\"" + ","
@@ -56,10 +53,8 @@ class DiscussionPollSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new DiscussionPollSelectorImpl(new RecordingCursor(root)));
-        final DiscussionPollSelectorImpl selector =
-                new DiscussionPollSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final DiscussionPollSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, DiscussionPollSelectorImpl::new, DiscussionPollSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -69,10 +64,8 @@ class DiscussionPollSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new DiscussionPollSelectorImpl(new RecordingCursor(root)));
-        final DiscussionPollSelectorImpl selector =
-                new DiscussionPollSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final DiscussionPollSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, DiscussionPollSelectorImpl::new, DiscussionPollSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

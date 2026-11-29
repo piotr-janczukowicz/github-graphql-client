@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class ProjectCardImportTest {
 
     @Test
-    void constructor_shouldFail_whenNumberIsNull() {
-        final ProjectCardImportBuilder builder =
-                ProjectCardImportBuilder.builder().repository("x");
+    void constructor_shouldRefuseNull_whenNumberIsNull() {
+        final ProjectCardImportBuilder builder = ProjectCardImportBuilder.builder(
+                        ModelCatalogFixtures.projectCardImport())
+                .number(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("number must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("number");
     }
 
     @Test
-    void constructor_shouldFail_whenRepositoryIsNull() {
-        final ProjectCardImportBuilder builder =
-                ProjectCardImportBuilder.builder().number(1);
+    void constructor_shouldRefuseNull_whenRepositoryIsNull() {
+        final ProjectCardImportBuilder builder = ProjectCardImportBuilder.builder(
+                        ModelCatalogFixtures.projectCardImport())
+                .repository(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("repository must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repository");
     }
 
     @Test
@@ -36,7 +39,7 @@ class ProjectCardImportTest {
         final ProjectCardImport input =
                 ProjectCardImportBuilder.builder().number(1).repository("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("number", 1), entry("repository", "x"));
     }

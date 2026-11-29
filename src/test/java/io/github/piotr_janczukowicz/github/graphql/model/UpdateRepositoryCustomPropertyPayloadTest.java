@@ -7,21 +7,22 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UpdateRepositoryCustomPropertyPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenRepositoryCustomPropertyIdIsNull() {
+    void constructor_shouldRefuseNull_whenRepositoryCustomPropertyIdIsNull() {
         final UpdateRepositoryCustomPropertyPayloadBuilder builder =
-                UpdateRepositoryCustomPropertyPayloadBuilder.builder();
+                UpdateRepositoryCustomPropertyPayloadBuilder.builder(
+                                ModelCatalogFixtures.updateRepositoryCustomPropertyPayload())
+                        .repositoryCustomPropertyId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown)
-                .isInstanceOf(NullPointerException.class)
-                .hasMessage("repositoryCustomPropertyId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repositoryCustomPropertyId");
     }
 
     @Test
@@ -30,7 +31,7 @@ class UpdateRepositoryCustomPropertyPayloadTest {
                 .repositoryCustomPropertyId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("repositoryCustomPropertyId", "x"));
     }
@@ -49,7 +50,7 @@ class UpdateRepositoryCustomPropertyPayloadTest {
                 .valuesEditableBy(RepositoryCustomPropertyValuesEditableBy.ORG_ACTORS)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

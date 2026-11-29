@@ -18,14 +18,11 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class EnterpriseServerInstallationSelectorImplTest {
 
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + ","
             + "\"customerName\":\"x\"" + "," + "\"hostName\":\"x\"" + "," + "\"id\":\"x\"" + ","
@@ -74,10 +71,10 @@ class EnterpriseServerInstallationSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new EnterpriseServerInstallationSelectorImpl(new RecordingCursor(root)));
-        final EnterpriseServerInstallationSelectorImpl selector =
-                new EnterpriseServerInstallationSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final EnterpriseServerInstallationSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                EnterpriseServerInstallationSelectorImpl::new,
+                EnterpriseServerInstallationSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -95,10 +92,10 @@ class EnterpriseServerInstallationSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new EnterpriseServerInstallationSelectorImpl(new RecordingCursor(root)));
-        final EnterpriseServerInstallationSelectorImpl selector =
-                new EnterpriseServerInstallationSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final EnterpriseServerInstallationSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                EnterpriseServerInstallationSelectorImpl::new,
+                EnterpriseServerInstallationSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

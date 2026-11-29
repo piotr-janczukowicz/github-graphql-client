@@ -8,12 +8,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class UpdateDiscussionCommentPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"clientMutationId\":\"x\"" + "," + "\"comment\":{\"authorAssociation\": \"COLLABORATOR\"}" + "}";
@@ -27,10 +24,10 @@ class UpdateDiscussionCommentPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new UpdateDiscussionCommentPayloadSelectorImpl(new RecordingCursor(root)));
-        final UpdateDiscussionCommentPayloadSelectorImpl selector =
-                new UpdateDiscussionCommentPayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final UpdateDiscussionCommentPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                UpdateDiscussionCommentPayloadSelectorImpl::new,
+                UpdateDiscussionCommentPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

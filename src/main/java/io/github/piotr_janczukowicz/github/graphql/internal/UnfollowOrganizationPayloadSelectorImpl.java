@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UnfollowOrganizationPay
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code UnfollowOrganizationPayload}; used by the generated selection code only. */
 final class UnfollowOrganizationPayloadSelectorImpl implements UnfollowOrganizationPayloadSelector {
 
     private final Cursor cursor;

@@ -6,20 +6,21 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UpdatePatreonSponsorabilityPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenEnablePatreonSponsorshipsIsNull() {
-        final UpdatePatreonSponsorabilityPayloadBuilder builder = UpdatePatreonSponsorabilityPayloadBuilder.builder();
+    void constructor_shouldRefuseNull_whenEnablePatreonSponsorshipsIsNull() {
+        final UpdatePatreonSponsorabilityPayloadBuilder builder = UpdatePatreonSponsorabilityPayloadBuilder.builder(
+                        ModelCatalogFixtures.updatePatreonSponsorabilityPayload())
+                .enablePatreonSponsorships(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown)
-                .isInstanceOf(NullPointerException.class)
-                .hasMessage("enablePatreonSponsorships must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("enablePatreonSponsorships");
     }
 
     @Test
@@ -28,7 +29,7 @@ class UpdatePatreonSponsorabilityPayloadTest {
                 .enablePatreonSponsorships(true)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("enablePatreonSponsorships", true));
     }
@@ -41,7 +42,7 @@ class UpdatePatreonSponsorabilityPayloadTest {
                 .sponsorableLogin("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

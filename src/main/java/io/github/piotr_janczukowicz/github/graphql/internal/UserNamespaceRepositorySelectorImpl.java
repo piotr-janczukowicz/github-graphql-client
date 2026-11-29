@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RepositoryOwnerSelector
 import io.github.piotr_janczukowicz.github.graphql.model.UserNamespaceRepositorySelector;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code UserNamespaceRepository}; used by the generated selection code only. */
 final class UserNamespaceRepositorySelectorImpl implements UserNamespaceRepositorySelector {
 
     private final Cursor cursor;

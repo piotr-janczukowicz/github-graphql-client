@@ -15,12 +15,10 @@ import io.github.piotr_janczukowicz.github.graphql.model.RepositorySelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code RepositoryOwner}; used by the generated selection code only. */
 final class RepositoryOwnerSelectorImpl implements RepositoryOwnerSelector {
 
-    private static final String ARGUMENTS = "arguments";
-
-    private static final String BOOLEAN = "Boolean";
+    private static final String TYPE_BOOLEAN = "Boolean";
+    private static final String PARAM_ARGUMENTS = "arguments";
 
     private final Cursor cursor;
 
@@ -30,7 +28,7 @@ final class RepositoryOwnerSelectorImpl implements RepositoryOwnerSelector {
 
     @Override
     public String avatarUrl(final RepositoryOwnerAvatarUrlFilter arguments) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.getRequired("avatarUrl", ScalarType.STRING, Argument.of("size", "Int", arguments.size()));
     }
 
@@ -55,17 +53,17 @@ final class RepositoryOwnerSelectorImpl implements RepositoryOwnerSelector {
             final RepositoryOwnerRepositoriesFilter arguments,
             final Function<RepositorySelector, R> selection) {
         requireNonNull(paging, "paging");
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "repositories",
                 child -> selection.apply(new RepositorySelectorImpl(child)),
                 Argument.of("first", "Int!", paging.first()),
                 Argument.of("after", "String", paging.after()),
                 Argument.of("affiliations", "[RepositoryAffiliation]", arguments.affiliations()),
-                Argument.of("hasIssuesEnabled", BOOLEAN, arguments.hasIssuesEnabled()),
-                Argument.of("isArchived", BOOLEAN, arguments.isArchived()),
-                Argument.of("isFork", BOOLEAN, arguments.isFork()),
-                Argument.of("isLocked", BOOLEAN, arguments.isLocked()),
+                Argument.of("hasIssuesEnabled", TYPE_BOOLEAN, arguments.hasIssuesEnabled()),
+                Argument.of("isArchived", TYPE_BOOLEAN, arguments.isArchived()),
+                Argument.of("isFork", TYPE_BOOLEAN, arguments.isFork()),
+                Argument.of("isLocked", TYPE_BOOLEAN, arguments.isLocked()),
                 Argument.of(
                         "orderBy",
                         "RepositoryOrder",
@@ -87,11 +85,11 @@ final class RepositoryOwnerSelectorImpl implements RepositoryOwnerSelector {
             final RepositoryOwnerRepositoryFilter arguments,
             final Function<RepositorySelector, R> selection) {
         requireNonNull(name, "name");
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.object(
                 "repository",
                 child -> selection.apply(new RepositorySelectorImpl(child)),
-                Argument.of("followRenames", BOOLEAN, arguments.followRenames()),
+                Argument.of("followRenames", TYPE_BOOLEAN, arguments.followRenames()),
                 Argument.of("name", "String!", name));
     }
 

@@ -7,12 +7,10 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings("deprecation")
 @UnitTest
 class MoveProjectColumnPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"clientMutationId\":\"x\"" + "," + "\"columnEdge\":{\"cursor\": \"x\"}" + "}";
@@ -26,10 +24,10 @@ class MoveProjectColumnPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new MoveProjectColumnPayloadSelectorImpl(new RecordingCursor(root)));
-        final MoveProjectColumnPayloadSelectorImpl selector =
-                new MoveProjectColumnPayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final MoveProjectColumnPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                MoveProjectColumnPayloadSelectorImpl::new,
+                MoveProjectColumnPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

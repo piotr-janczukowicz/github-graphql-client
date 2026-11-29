@@ -7,10 +7,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.EnterpriseServerUserAcc
 import java.time.Instant;
 import java.util.function.Function;
 
-/**
- * Reads and records the fields of {@code EnterpriseServerUserAccountsUpload}; used by the generated selection code
- * only.
- */
 final class EnterpriseServerUserAccountsUploadSelectorImpl implements EnterpriseServerUserAccountsUploadSelector {
 
     private final Cursor cursor;
@@ -51,7 +47,7 @@ final class EnterpriseServerUserAccountsUploadSelectorImpl implements Enterprise
         return cursor.getRequired(
                 "syncState",
                 ScalarType.enumeration(
-                        EnterpriseServerUserAccountsUploadSyncState::fromWire,
+                        EnterpriseServerUserAccountsUploadSyncState::of,
                         EnterpriseServerUserAccountsUploadSyncState.FAILURE));
     }
 

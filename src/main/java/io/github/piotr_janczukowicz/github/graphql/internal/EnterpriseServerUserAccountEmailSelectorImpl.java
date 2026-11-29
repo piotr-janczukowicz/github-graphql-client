@@ -5,9 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.EnterpriseServerUserAcc
 import java.time.Instant;
 import java.util.function.Function;
 
-/**
- * Reads and records the fields of {@code EnterpriseServerUserAccountEmail}; used by the generated selection code only.
- */
 final class EnterpriseServerUserAccountEmailSelectorImpl implements EnterpriseServerUserAccountEmailSelector {
 
     private final Cursor cursor;

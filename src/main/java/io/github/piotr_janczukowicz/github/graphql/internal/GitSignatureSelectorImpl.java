@@ -7,7 +7,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code GitSignature}; used by the generated selection code only. */
 final class GitSignatureSelectorImpl implements GitSignatureSelector {
 
     private final Cursor cursor;
@@ -43,8 +42,7 @@ final class GitSignatureSelectorImpl implements GitSignatureSelector {
 
     @Override
     public GitSignatureState state() {
-        return cursor.getRequired(
-                "state", ScalarType.enumeration(GitSignatureState::fromWire, GitSignatureState.BAD_CERT));
+        return cursor.getRequired("state", ScalarType.enumeration(GitSignatureState::of, GitSignatureState.BAD_CERT));
     }
 
     @Override

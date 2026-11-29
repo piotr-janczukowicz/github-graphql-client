@@ -7,12 +7,10 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings("deprecation")
 @UnitTest
 class UpdateProjectPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"clientMutationId\":\"x\"" + "," + "\"project\":{\"closed\": true}" + "}";
@@ -26,10 +24,10 @@ class UpdateProjectPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new UpdateProjectPayloadSelectorImpl(new RecordingCursor(root)));
-        final UpdateProjectPayloadSelectorImpl selector =
-                new UpdateProjectPayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final UpdateProjectPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                UpdateProjectPayloadSelectorImpl::new,
+                UpdateProjectPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

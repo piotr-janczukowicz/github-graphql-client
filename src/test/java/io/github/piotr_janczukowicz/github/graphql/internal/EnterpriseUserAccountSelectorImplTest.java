@@ -22,14 +22,11 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class EnterpriseUserAccountSelectorImplTest {
 
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"avatarUrl\":\"x\"" + "," + "\"createdAt\":\"2024-05-01T10:15:30Z\""
             + "," + "\"enterprise\":{\"avatarUrl\": \"x\"}" + ","
@@ -87,10 +84,10 @@ class EnterpriseUserAccountSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new EnterpriseUserAccountSelectorImpl(new RecordingCursor(root)));
-        final EnterpriseUserAccountSelectorImpl selector =
-                new EnterpriseUserAccountSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final EnterpriseUserAccountSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                EnterpriseUserAccountSelectorImpl::new,
+                EnterpriseUserAccountSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -112,10 +109,10 @@ class EnterpriseUserAccountSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new EnterpriseUserAccountSelectorImpl(new RecordingCursor(root)));
-        final EnterpriseUserAccountSelectorImpl selector =
-                new EnterpriseUserAccountSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final EnterpriseUserAccountSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                EnterpriseUserAccountSelectorImpl::new,
+                EnterpriseUserAccountSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

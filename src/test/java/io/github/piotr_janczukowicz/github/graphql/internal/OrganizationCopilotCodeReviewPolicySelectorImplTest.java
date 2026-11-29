@@ -8,12 +8,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class OrganizationCopilotCodeReviewPolicySelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"configuredState\":\"DISABLED\"" + "," + "\"editable\":true" + ","
             + "\"effectiveState\":\"DISABLED\"" + "," + "\"managedBy\":\"ENTERPRISE\"" + "}";
@@ -29,10 +26,10 @@ class OrganizationCopilotCodeReviewPolicySelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new OrganizationCopilotCodeReviewPolicySelectorImpl(new RecordingCursor(root)));
-        final OrganizationCopilotCodeReviewPolicySelectorImpl selector =
-                new OrganizationCopilotCodeReviewPolicySelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final OrganizationCopilotCodeReviewPolicySelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                OrganizationCopilotCodeReviewPolicySelectorImpl::new,
+                OrganizationCopilotCodeReviewPolicySelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

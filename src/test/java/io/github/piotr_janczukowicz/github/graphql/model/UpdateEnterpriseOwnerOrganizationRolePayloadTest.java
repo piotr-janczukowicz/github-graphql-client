@@ -6,45 +6,35 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class UpdateEnterpriseOwnerOrganizationRolePayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenEnterpriseIdIsNull() {
-        final UpdateEnterpriseOwnerOrganizationRolePayloadBuilder builder =
-                UpdateEnterpriseOwnerOrganizationRolePayloadBuilder.builder()
-                        .organizationId("x")
-                        .organizationRole(RoleInOrganization.DIRECT_MEMBER);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("enterpriseId must not be null");
+    private static UpdateEnterpriseOwnerOrganizationRolePayloadBuilder valid() {
+        return UpdateEnterpriseOwnerOrganizationRolePayloadBuilder.builder(
+                ModelCatalogFixtures.updateEnterpriseOwnerOrganizationRolePayload());
     }
 
-    @Test
-    void constructor_shouldFail_whenOrganizationIdIsNull() {
-        final UpdateEnterpriseOwnerOrganizationRolePayloadBuilder builder =
-                UpdateEnterpriseOwnerOrganizationRolePayloadBuilder.builder()
-                        .enterpriseId("x")
-                        .organizationRole(RoleInOrganization.DIRECT_MEMBER);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("organizationId must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("enterpriseId", valid().enterpriseId(null)),
+                Arguments.of("organizationId", valid().organizationId(null)),
+                Arguments.of("organizationRole", valid().organizationRole(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenOrganizationRoleIsNull() {
-        final UpdateEnterpriseOwnerOrganizationRolePayloadBuilder builder =
-                UpdateEnterpriseOwnerOrganizationRolePayloadBuilder.builder()
-                        .enterpriseId("x")
-                        .organizationId("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final UpdateEnterpriseOwnerOrganizationRolePayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("organizationRole must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -56,7 +46,7 @@ class UpdateEnterpriseOwnerOrganizationRolePayloadTest {
                         .organizationRole(RoleInOrganization.DIRECT_MEMBER)
                         .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -75,7 +65,7 @@ class UpdateEnterpriseOwnerOrganizationRolePayloadTest {
                         .organizationRole(RoleInOrganization.DIRECT_MEMBER)
                         .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

@@ -23,20 +23,14 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Release}; used by the generated selection code only. */
 final class ReleaseSelectorImpl implements ReleaseSelector {
 
-    private static final String PAGING = "paging";
-
+    private static final String TYPE_INT_NON_NULL = "Int!";
+    private static final String TYPE_STRING = "String";
+    private static final String PARAM_PAGING = "paging";
     private static final String FIRST = "first";
-
-    private static final String INT = "Int!";
-
     private static final String AFTER = "after";
-
-    private static final String STRING = "String";
-
-    private static final String ARGUMENTS = "arguments";
+    private static final String PARAM_ARGUMENTS = "arguments";
 
     private final Cursor cursor;
 
@@ -96,12 +90,12 @@ final class ReleaseSelectorImpl implements ReleaseSelector {
 
     @Override
     public <R> Page<R> mentions(final Paging paging, final Function<UserSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.page(
                 "mentions",
                 child -> selection.apply(new UserSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -124,13 +118,13 @@ final class ReleaseSelectorImpl implements ReleaseSelector {
             final Paging paging,
             final ReleaseReactionsFilter arguments,
             final Function<ReactionSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "reactions",
                 child -> selection.apply(new ReactionSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("content", "ReactionContent", arguments.content()),
                 Argument.of(
                         "orderBy",
@@ -148,14 +142,14 @@ final class ReleaseSelectorImpl implements ReleaseSelector {
             final Paging paging,
             final ReleaseReleaseAssetsFilter arguments,
             final Function<ReleaseAssetSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "releaseAssets",
                 child -> selection.apply(new ReleaseAssetSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("name", STRING, arguments.name()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("name", TYPE_STRING, arguments.name()));
     }
 
     @Override
@@ -175,7 +169,7 @@ final class ReleaseSelectorImpl implements ReleaseSelector {
 
     @Override
     public @Nullable String shortDescriptionHTML(final ReleaseShortDescriptionHTMLFilter arguments) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.get("shortDescriptionHTML", ScalarType.STRING, Argument.of("limit", "Int", arguments.limit()));
     }
 

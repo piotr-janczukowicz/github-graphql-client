@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class BlobSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"abbreviatedOid\":\"x\"" + "," + "\"byteSize\":1" + ","
             + "\"commitResourcePath\":\"x\"" + "," + "\"commitUrl\":\"x\"" + "," + "\"id\":\"x\"" + ","
@@ -36,9 +33,8 @@ class BlobSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new BlobSelectorImpl(new RecordingCursor(root)));
-        final BlobSelectorImpl selector = new BlobSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final BlobSelectorImpl selector =
+                SelectorReads.mapped(RESPONSE, BlobSelectorImpl::new, BlobSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

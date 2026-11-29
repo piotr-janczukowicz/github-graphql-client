@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class RemoveSubIssuePayloadTest {
 
     @Test
-    void constructor_shouldFail_whenIssueIdIsNull() {
-        final RemoveSubIssuePayloadBuilder builder =
-                RemoveSubIssuePayloadBuilder.builder().subIssueId("x");
+    void constructor_shouldRefuseNull_whenIssueIdIsNull() {
+        final RemoveSubIssuePayloadBuilder builder = RemoveSubIssuePayloadBuilder.builder(
+                        ModelCatalogFixtures.removeSubIssuePayload())
+                .issueId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("issueId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("issueId");
     }
 
     @Test
-    void constructor_shouldFail_whenSubIssueIdIsNull() {
-        final RemoveSubIssuePayloadBuilder builder =
-                RemoveSubIssuePayloadBuilder.builder().issueId("x");
+    void constructor_shouldRefuseNull_whenSubIssueIdIsNull() {
+        final RemoveSubIssuePayloadBuilder builder = RemoveSubIssuePayloadBuilder.builder(
+                        ModelCatalogFixtures.removeSubIssuePayload())
+                .subIssueId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("subIssueId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("subIssueId");
     }
 
     @Test
@@ -38,7 +41,7 @@ class RemoveSubIssuePayloadTest {
                 .subIssueId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("issueId", "x"), entry("subIssueId", "x"));
     }
@@ -51,7 +54,7 @@ class RemoveSubIssuePayloadTest {
                 .subIssueId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(entry("clientMutationId", "x"), entry("issueId", "x"), entry("subIssueId", "x"));

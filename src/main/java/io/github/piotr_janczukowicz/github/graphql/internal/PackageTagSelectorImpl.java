@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.PackageVersionSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code PackageTag}; used by the generated selection code only. */
 final class PackageTagSelectorImpl implements PackageTagSelector {
 
     private final Cursor cursor;

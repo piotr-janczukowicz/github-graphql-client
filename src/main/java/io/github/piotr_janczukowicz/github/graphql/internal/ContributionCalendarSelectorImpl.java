@@ -6,7 +6,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ContributionCalendarWee
 import java.util.List;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code ContributionCalendar}; used by the generated selection code only. */
 final class ContributionCalendarSelectorImpl implements ContributionCalendarSelector {
 
     private final Cursor cursor;

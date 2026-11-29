@@ -34,27 +34,17 @@ import io.github.piotr_janczukowicz.github.graphql.model.SponsorshipSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Sponsorable}; used by the generated selection code only. */
 final class SponsorableSelectorImpl implements SponsorableSelector {
 
-    private static final String PAGING = "paging";
-
-    private static final String ARGUMENTS = "arguments";
-
+    private static final String TYPE_INT_NON_NULL = "Int!";
+    private static final String TYPE_STRING = "String";
+    private static final String TYPE_BOOLEAN = "Boolean";
+    private static final String TYPE_DATE_TIME = "DateTime";
+    private static final String PARAM_PAGING = "paging";
+    private static final String PARAM_ARGUMENTS = "arguments";
     private static final String FIRST = "first";
-
-    private static final String INT = "Int!";
-
     private static final String AFTER = "after";
-
-    private static final String STRING = "String";
-
     private static final String ORDER_BY = "orderBy";
-
-    private static final String BOOLEAN = "Boolean";
-
-    private static final String DATE_TIME = "DateTime";
-
     private static final String ACTIVE_ONLY = "activeOnly";
 
     private final Cursor cursor;
@@ -90,13 +80,13 @@ final class SponsorableSelectorImpl implements SponsorableSelector {
             final Paging paging,
             final SponsorableLifetimeReceivedSponsorshipValuesFilter arguments,
             final Function<SponsorAndLifetimeValueSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "lifetimeReceivedSponsorshipValues",
                 child -> selection.apply(new SponsorAndLifetimeValueSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "SponsorAndLifetimeValueOrder",
@@ -123,13 +113,13 @@ final class SponsorableSelectorImpl implements SponsorableSelector {
             final Paging paging,
             final SponsorableSponsoringFilter arguments,
             final Function<SponsorSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "sponsoring",
                 child -> selection.apply(new SponsorSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "SponsorOrder",
@@ -146,13 +136,13 @@ final class SponsorableSelectorImpl implements SponsorableSelector {
             final Paging paging,
             final SponsorableSponsorsFilter arguments,
             final Function<SponsorSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "sponsors",
                 child -> selection.apply(new SponsorSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "SponsorOrder",
@@ -170,23 +160,23 @@ final class SponsorableSelectorImpl implements SponsorableSelector {
             final Paging paging,
             final SponsorableSponsorsActivitiesFilter arguments,
             final Function<SponsorsActivitySelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "sponsorsActivities",
                 child -> selection.apply(new SponsorsActivitySelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("actions", "[SponsorsActivityAction!]", arguments.actions()),
-                Argument.of("includeAsSponsor", BOOLEAN, arguments.includeAsSponsor()),
-                Argument.of("includePrivate", BOOLEAN, arguments.includePrivate()),
+                Argument.of("includeAsSponsor", TYPE_BOOLEAN, arguments.includeAsSponsor()),
+                Argument.of("includePrivate", TYPE_BOOLEAN, arguments.includePrivate()),
                 Argument.of(
                         ORDER_BY,
                         "SponsorsActivityOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
                 Argument.of("period", "SponsorsActivityPeriod", arguments.period()),
-                Argument.of("since", DATE_TIME, arguments.since()),
-                Argument.of("until", DATE_TIME, arguments.until()));
+                Argument.of("since", TYPE_DATE_TIME, arguments.since()),
+                Argument.of("until", TYPE_DATE_TIME, arguments.until()));
     }
 
     @Override
@@ -204,11 +194,11 @@ final class SponsorableSelectorImpl implements SponsorableSelector {
     public <R> @Nullable R sponsorshipForViewerAsSponsor(
             final SponsorableSponsorshipForViewerAsSponsorFilter arguments,
             final Function<SponsorshipSelector, R> selection) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.object(
                 "sponsorshipForViewerAsSponsor",
                 child -> selection.apply(new SponsorshipSelectorImpl(child)),
-                Argument.of(ACTIVE_ONLY, BOOLEAN, arguments.activeOnly()));
+                Argument.of(ACTIVE_ONLY, TYPE_BOOLEAN, arguments.activeOnly()));
     }
 
     @Override
@@ -221,11 +211,11 @@ final class SponsorableSelectorImpl implements SponsorableSelector {
     public <R> @Nullable R sponsorshipForViewerAsSponsorable(
             final SponsorableSponsorshipForViewerAsSponsorableFilter arguments,
             final Function<SponsorshipSelector, R> selection) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.object(
                 "sponsorshipForViewerAsSponsorable",
                 child -> selection.apply(new SponsorshipSelectorImpl(child)),
-                Argument.of(ACTIVE_ONLY, BOOLEAN, arguments.activeOnly()));
+                Argument.of(ACTIVE_ONLY, TYPE_BOOLEAN, arguments.activeOnly()));
     }
 
     @Override
@@ -241,13 +231,13 @@ final class SponsorableSelectorImpl implements SponsorableSelector {
             final Paging paging,
             final SponsorableSponsorshipNewslettersFilter arguments,
             final Function<SponsorshipNewsletterSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "sponsorshipNewsletters",
                 child -> selection.apply(new SponsorshipNewsletterSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "SponsorshipNewsletterOrder",
@@ -266,15 +256,15 @@ final class SponsorableSelectorImpl implements SponsorableSelector {
             final Paging paging,
             final SponsorableSponsorshipsAsMaintainerFilter arguments,
             final Function<SponsorshipSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "sponsorshipsAsMaintainer",
                 child -> selection.apply(new SponsorshipSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of(ACTIVE_ONLY, BOOLEAN, arguments.activeOnly()),
-                Argument.of("includePrivate", BOOLEAN, arguments.includePrivate()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of(ACTIVE_ONLY, TYPE_BOOLEAN, arguments.activeOnly()),
+                Argument.of("includePrivate", TYPE_BOOLEAN, arguments.includePrivate()),
                 Argument.of(
                         ORDER_BY,
                         "SponsorshipOrder",
@@ -294,14 +284,14 @@ final class SponsorableSelectorImpl implements SponsorableSelector {
             final Paging paging,
             final SponsorableSponsorshipsAsSponsorFilter arguments,
             final Function<SponsorshipSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "sponsorshipsAsSponsor",
                 child -> selection.apply(new SponsorshipSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of(ACTIVE_ONLY, BOOLEAN, arguments.activeOnly()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of(ACTIVE_ONLY, TYPE_BOOLEAN, arguments.activeOnly()),
                 Argument.of("maintainerLogins", "[String!]", arguments.maintainerLogins()),
                 Argument.of(
                         ORDER_BY,
@@ -318,13 +308,13 @@ final class SponsorableSelectorImpl implements SponsorableSelector {
     @Override
     public @Nullable Integer totalSponsorshipAmountAsSponsorInCents(
             final SponsorableTotalSponsorshipAmountAsSponsorInCentsFilter arguments) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.get(
                 "totalSponsorshipAmountAsSponsorInCents",
                 ScalarType.INT,
-                Argument.of("since", DATE_TIME, arguments.since()),
+                Argument.of("since", TYPE_DATE_TIME, arguments.since()),
                 Argument.of("sponsorableLogins", "[String!]", arguments.sponsorableLogins()),
-                Argument.of("until", DATE_TIME, arguments.until()));
+                Argument.of("until", TYPE_DATE_TIME, arguments.until()));
     }
 
     @Override

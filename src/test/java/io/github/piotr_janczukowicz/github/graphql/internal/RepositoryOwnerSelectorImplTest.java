@@ -19,12 +19,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class RepositoryOwnerSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"avatarUrl\":\"x\"" + "," + "\"id\":\"x\"" + "," + "\"login\":\"x\""
             + ","
@@ -77,10 +74,8 @@ class RepositoryOwnerSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new RepositoryOwnerSelectorImpl(new RecordingCursor(root)));
-        final RepositoryOwnerSelectorImpl selector =
-                new RepositoryOwnerSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final RepositoryOwnerSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, RepositoryOwnerSelectorImpl::new, RepositoryOwnerSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -89,10 +84,8 @@ class RepositoryOwnerSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new RepositoryOwnerSelectorImpl(new RecordingCursor(root)));
-        final RepositoryOwnerSelectorImpl selector =
-                new RepositoryOwnerSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final RepositoryOwnerSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, RepositoryOwnerSelectorImpl::new, RepositoryOwnerSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

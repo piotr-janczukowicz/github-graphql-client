@@ -1,31 +1,36 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/**
- * The GraphQL enum {@code UserBlockDuration}. {@link #UNRECOGNIZED} stands for a value GitHub added after this version.
- */
 public enum UserBlockDuration {
-    ONE_DAY,
-    ONE_MONTH,
-    ONE_WEEK,
-    PERMANENT,
-    THREE_DAYS,
-    UNRECOGNIZED;
+    ONE_DAY("ONE_DAY"),
+    ONE_MONTH("ONE_MONTH"),
+    ONE_WEEK("ONE_WEEK"),
+    PERMANENT("PERMANENT"),
+    THREE_DAYS("THREE_DAYS"),
+    UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<UserBlockDuration> WIRE_INDEX =
-            EnumUtils.index(UserBlockDuration.class, UserBlockDuration::name);
+    private static final EnumUtils.ValueIndex<UserBlockDuration> VALUE_INDEX =
+            EnumUtils.index(UserBlockDuration.class, UserBlockDuration::value);
+
+    private final String value;
+
+    UserBlockDuration(final String value) {
+        this.value = value;
+    }
+
+    public String value() {
+        return value;
+    }
 
     /**
-     * Returns the constant for a value GitHub sent.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value the GraphQL value name
-     * @return the constant, or {@link #UNRECOGNIZED} when this version does not know the value
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
+     * @throws NullPointerException if {@code value} is {@code null}
      */
-    public static UserBlockDuration fromWire(final String value) {
-        requireNonNull(value, "value");
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static UserBlockDuration of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

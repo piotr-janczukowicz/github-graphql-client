@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code Status}. */
 public interface StatusSelector {
 
     <R> Page<R> combinedContexts(Paging paging, Function<StatusCheckRollupContextSelector, R> selection);

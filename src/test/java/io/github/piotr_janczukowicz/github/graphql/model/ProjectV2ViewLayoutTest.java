@@ -4,43 +4,25 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import io.github.piotr_janczukowicz.testsupport.enums.AbstractOpenStringEnumTest;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
-class ProjectV2ViewLayoutTest {
+class ProjectV2ViewLayoutTest extends AbstractOpenStringEnumTest<ProjectV2ViewLayout> {
 
-    @Test
-    void fromWire_shouldReturnTheConstant_whenTheValueIsKnown() {
-        final ProjectV2ViewLayout projectV2ViewLayout = ProjectV2ViewLayout.fromWire("BOARD_LAYOUT");
-
-        assertThat(projectV2ViewLayout).isEqualTo(ProjectV2ViewLayout.BOARD_LAYOUT);
+    ProjectV2ViewLayoutTest() {
+        super(
+                ProjectV2ViewLayout.class,
+                ProjectV2ViewLayout::of,
+                ProjectV2ViewLayout::value,
+                "unknown-value",
+                ProjectV2ViewLayout.UNRECOGNIZED);
     }
 
     @Test
-    void fromWire_shouldReturnUnrecognized_whenTheValueIsUnknown() {
-        final ProjectV2ViewLayout projectV2ViewLayout = ProjectV2ViewLayout.fromWire("NOT_A_VALUE");
+    void value_shouldRefuse_whenTheConstantIsUnrecognized() {
+        final Throwable thrown = catchThrowable(ProjectV2ViewLayout.UNRECOGNIZED::value);
 
-        assertThat(projectV2ViewLayout).isEqualTo(ProjectV2ViewLayout.UNRECOGNIZED);
-    }
-
-    @Test
-    void fromWire_shouldFail_whenTheValueIsNull() {
-        final Throwable thrown = catchThrowable(() -> ProjectV2ViewLayout.fromWire(null));
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("value must not be null");
-    }
-
-    @Test
-    void wireValue_shouldReturnTheName_whenTheConstantIsKnown() {
-        final String value = ProjectV2ViewLayout.BOARD_LAYOUT.wireValue();
-
-        assertThat(value).isEqualTo("BOARD_LAYOUT");
-    }
-
-    @Test
-    void wireValue_shouldFail_whenTheConstantIsUnrecognized() {
-        final Throwable thrown = catchThrowable(ProjectV2ViewLayout.UNRECOGNIZED::wireValue);
-
-        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("UNRECOGNIZED");
+        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessage("UNRECOGNIZED cannot be sent");
     }
 }

@@ -7,27 +7,30 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class CheckRunOutputTest {
 
     @Test
-    void constructor_shouldFail_whenSummaryIsNull() {
-        final CheckRunOutputBuilder builder = CheckRunOutputBuilder.builder().title("x");
+    void constructor_shouldRefuseNull_whenSummaryIsNull() {
+        final CheckRunOutputBuilder builder = CheckRunOutputBuilder.builder(ModelCatalogFixtures.checkRunOutput())
+                .summary(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("summary must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("summary");
     }
 
     @Test
-    void constructor_shouldFail_whenTitleIsNull() {
-        final CheckRunOutputBuilder builder = CheckRunOutputBuilder.builder().summary("x");
+    void constructor_shouldRefuseNull_whenTitleIsNull() {
+        final CheckRunOutputBuilder builder = CheckRunOutputBuilder.builder(ModelCatalogFixtures.checkRunOutput())
+                .title(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("title must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("title");
     }
 
     @Test
@@ -35,7 +38,7 @@ class CheckRunOutputTest {
         final CheckRunOutput input =
                 CheckRunOutputBuilder.builder().summary("x").title("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("summary", "x"), entry("title", "x"));
     }
@@ -61,7 +64,7 @@ class CheckRunOutputTest {
                 .title("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

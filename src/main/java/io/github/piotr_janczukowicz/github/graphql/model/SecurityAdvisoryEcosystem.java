@@ -1,39 +1,52 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/**
- * The GraphQL enum {@code SecurityAdvisoryEcosystem}. {@link #UNRECOGNIZED} stands for a value GitHub added after this
- * version.
- */
 public enum SecurityAdvisoryEcosystem {
-    ACTIONS,
-    COMPOSER,
-    ERLANG,
-    GO,
-    MAVEN,
-    NPM,
-    NUGET,
-    PIP,
-    PUB,
-    RUBYGEMS,
-    RUST,
-    SWIFT,
-    UNRECOGNIZED;
+    ACTIONS("ACTIONS"),
+    COMPOSER("COMPOSER"),
+    ERLANG("ERLANG"),
+    GO("GO"),
+    MAVEN("MAVEN"),
+    NPM("NPM"),
+    NUGET("NUGET"),
+    PIP("PIP"),
+    PUB("PUB"),
+    RUBYGEMS("RUBYGEMS"),
+    RUST("RUST"),
+    SWIFT("SWIFT"),
+    UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<SecurityAdvisoryEcosystem> WIRE_INDEX =
-            EnumUtils.index(SecurityAdvisoryEcosystem.class, SecurityAdvisoryEcosystem::name);
+    private static final EnumUtils.ValueIndex<SecurityAdvisoryEcosystem> VALUE_INDEX =
+            EnumUtils.index(SecurityAdvisoryEcosystem.class, constant -> constant.value);
+
+    private final String value;
+
+    SecurityAdvisoryEcosystem(final String value) {
+        this.value = value;
+    }
 
     /**
-     * Returns the constant for a value GitHub sent.
+     * Returns the value sent and expected in JSON.
      *
-     * @param value the GraphQL value name
-     * @return the constant, or {@link #UNRECOGNIZED} when this version does not know the value
+     * @return the value
+     * @throws IllegalArgumentException if this is {@link #UNRECOGNIZED}
      */
-    public static SecurityAdvisoryEcosystem fromWire(final String value) {
-        requireNonNull(value, "value");
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public String value() {
+        if (this == UNRECOGNIZED) {
+            throw new IllegalArgumentException("UNRECOGNIZED cannot be sent");
+        }
+        return value;
+    }
+
+    /**
+     * Resolves the constant that has {@code value}.
+     *
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
+     * @throws NullPointerException if {@code value} is {@code null}
+     */
+    public static SecurityAdvisoryEcosystem of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

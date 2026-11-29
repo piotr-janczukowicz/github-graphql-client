@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.SponsorAndLifetimeValue
 import io.github.piotr_janczukowicz.github.graphql.model.SponsorableSelector;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code SponsorAndLifetimeValue}; used by the generated selection code only. */
 final class SponsorAndLifetimeValueSelectorImpl implements SponsorAndLifetimeValueSelector {
 
     private final Cursor cursor;

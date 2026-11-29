@@ -5,7 +5,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.ProjectSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code CloneProjectPayload}; used by the generated selection code only. */
+@Deprecated
 final class CloneProjectPayloadSelectorImpl implements CloneProjectPayloadSelector {
 
     private final Cursor cursor;

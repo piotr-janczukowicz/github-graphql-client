@@ -10,7 +10,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ComparisonStatus;
 import io.github.piotr_janczukowicz.github.graphql.model.GitObjectSelector;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code Comparison}; used by the generated selection code only. */
 final class ComparisonSelectorImpl implements ComparisonSelector {
 
     private final Cursor cursor;
@@ -56,6 +55,6 @@ final class ComparisonSelectorImpl implements ComparisonSelector {
 
     @Override
     public ComparisonStatus status() {
-        return cursor.getRequired("status", ScalarType.enumeration(ComparisonStatus::fromWire, ComparisonStatus.AHEAD));
+        return cursor.getRequired("status", ScalarType.enumeration(ComparisonStatus::of, ComparisonStatus.AHEAD));
     }
 }

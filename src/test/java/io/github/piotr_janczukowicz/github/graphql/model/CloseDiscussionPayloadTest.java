@@ -6,18 +6,21 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class CloseDiscussionPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenDiscussionIdIsNull() {
-        final CloseDiscussionPayloadBuilder builder = CloseDiscussionPayloadBuilder.builder();
+    void constructor_shouldRefuseNull_whenDiscussionIdIsNull() {
+        final CloseDiscussionPayloadBuilder builder = CloseDiscussionPayloadBuilder.builder(
+                        ModelCatalogFixtures.closeDiscussionPayload())
+                .discussionId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("discussionId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("discussionId");
     }
 
     @Test
@@ -25,7 +28,7 @@ class CloseDiscussionPayloadTest {
         final CloseDiscussionPayload input =
                 CloseDiscussionPayloadBuilder.builder().discussionId("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("discussionId", "x"));
     }
@@ -38,7 +41,7 @@ class CloseDiscussionPayloadTest {
                 .reason(DiscussionCloseReason.DUPLICATE)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

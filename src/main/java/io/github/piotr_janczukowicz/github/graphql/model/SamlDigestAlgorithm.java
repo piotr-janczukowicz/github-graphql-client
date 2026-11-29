@@ -1,44 +1,44 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/**
- * The GraphQL enum {@code SamlDigestAlgorithm}. {@link #UNRECOGNIZED} stands for a value GitHub added after this
- * version.
- */
 public enum SamlDigestAlgorithm {
-    SHA1,
-    SHA256,
-    SHA384,
-    SHA512,
-    UNRECOGNIZED;
+    SHA1("SHA1"),
+    SHA256("SHA256"),
+    SHA384("SHA384"),
+    SHA512("SHA512"),
+    UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<SamlDigestAlgorithm> WIRE_INDEX =
-            EnumUtils.index(SamlDigestAlgorithm.class, SamlDigestAlgorithm::name);
+    private static final EnumUtils.ValueIndex<SamlDigestAlgorithm> VALUE_INDEX =
+            EnumUtils.index(SamlDigestAlgorithm.class, constant -> constant.value);
 
-    /**
-     * Returns the constant for a value GitHub sent.
-     *
-     * @param value the GraphQL value name
-     * @return the constant, or {@link #UNRECOGNIZED} when this version does not know the value
-     */
-    public static SamlDigestAlgorithm fromWire(final String value) {
-        requireNonNull(value, "value");
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    private final String value;
+
+    SamlDigestAlgorithm(final String value) {
+        this.value = value;
     }
 
     /**
-     * Returns the value name GraphQL expects when this constant is sent.
+     * Returns the value sent and expected in JSON.
      *
-     * @return the GraphQL value name
-     * @throws IllegalArgumentException when this is {@link #UNRECOGNIZED}, which cannot be sent
+     * @return the value
+     * @throws IllegalArgumentException if this is {@link #UNRECOGNIZED}
      */
-    public String wireValue() {
+    public String value() {
         if (this == UNRECOGNIZED) {
-            throw new IllegalArgumentException("UNRECOGNIZED cannot be sent to GitHub");
+            throw new IllegalArgumentException("UNRECOGNIZED cannot be sent");
         }
-        return name();
+        return value;
+    }
+
+    /**
+     * Resolves the constant that has {@code value}.
+     *
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
+     * @throws NullPointerException if {@code value} is {@code null}
+     */
+    public static SamlDigestAlgorithm of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

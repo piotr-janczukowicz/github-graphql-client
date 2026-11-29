@@ -6,7 +6,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.LinkedBranchSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code CreateLinkedBranchPayload}; used by the generated selection code only. */
 final class CreateLinkedBranchPayloadSelectorImpl implements CreateLinkedBranchPayloadSelector {
 
     private final Cursor cursor;

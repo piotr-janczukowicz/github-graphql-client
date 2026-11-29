@@ -6,12 +6,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class CheckAnnotationPositionSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"column\":1" + "," + "\"line\":1" + "}";
 
@@ -24,10 +21,10 @@ class CheckAnnotationPositionSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new CheckAnnotationPositionSelectorImpl(new RecordingCursor(root)));
-        final CheckAnnotationPositionSelectorImpl selector =
-                new CheckAnnotationPositionSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final CheckAnnotationPositionSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                CheckAnnotationPositionSelectorImpl::new,
+                CheckAnnotationPositionSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

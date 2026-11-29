@@ -8,7 +8,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ProjectV2ItemFieldTextValue}; used by the generated selection code only. */
 final class ProjectV2ItemFieldTextValueSelectorImpl implements ProjectV2ItemFieldTextValueSelector {
 
     private final Cursor cursor;

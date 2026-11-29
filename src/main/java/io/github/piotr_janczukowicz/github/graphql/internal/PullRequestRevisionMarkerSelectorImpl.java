@@ -6,7 +6,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.PullRequestSelector;
 import java.time.Instant;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code PullRequestRevisionMarker}; used by the generated selection code only. */
 final class PullRequestRevisionMarkerSelectorImpl implements PullRequestRevisionMarkerSelector {
 
     private final Cursor cursor;

@@ -4,7 +4,6 @@ import java.math.BigInteger;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code RepositoryRulesetBypassActor}. */
 public interface RepositoryRulesetBypassActorSelector {
 
     <R> @Nullable R actor(Function<BypassActorSelector, R> selection);

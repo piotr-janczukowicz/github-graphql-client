@@ -8,12 +8,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class PullRequestTimelineItemSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"__typename\":\"AssignedEvent\"" + "}";
@@ -26,10 +23,10 @@ class PullRequestTimelineItemSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new PullRequestTimelineItemSelectorImpl(new RecordingCursor(root)));
-        final PullRequestTimelineItemSelectorImpl selector =
-                new PullRequestTimelineItemSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final PullRequestTimelineItemSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                PullRequestTimelineItemSelectorImpl::new,
+                PullRequestTimelineItemSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

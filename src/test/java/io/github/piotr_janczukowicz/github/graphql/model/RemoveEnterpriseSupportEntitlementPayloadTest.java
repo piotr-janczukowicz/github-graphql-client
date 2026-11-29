@@ -6,29 +6,34 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class RemoveEnterpriseSupportEntitlementPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenEnterpriseIdIsNull() {
+    void constructor_shouldRefuseNull_whenEnterpriseIdIsNull() {
         final RemoveEnterpriseSupportEntitlementPayloadBuilder builder =
-                RemoveEnterpriseSupportEntitlementPayloadBuilder.builder().login("x");
+                RemoveEnterpriseSupportEntitlementPayloadBuilder.builder(
+                                ModelCatalogFixtures.removeEnterpriseSupportEntitlementPayload())
+                        .enterpriseId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("enterpriseId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("enterpriseId");
     }
 
     @Test
-    void constructor_shouldFail_whenLoginIsNull() {
+    void constructor_shouldRefuseNull_whenLoginIsNull() {
         final RemoveEnterpriseSupportEntitlementPayloadBuilder builder =
-                RemoveEnterpriseSupportEntitlementPayloadBuilder.builder().enterpriseId("x");
+                RemoveEnterpriseSupportEntitlementPayloadBuilder.builder(
+                                ModelCatalogFixtures.removeEnterpriseSupportEntitlementPayload())
+                        .login(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("login must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("login");
     }
 
     @Test
@@ -39,7 +44,7 @@ class RemoveEnterpriseSupportEntitlementPayloadTest {
                         .login("x")
                         .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("enterpriseId", "x"), entry("login", "x"));
     }
@@ -53,7 +58,7 @@ class RemoveEnterpriseSupportEntitlementPayloadTest {
                         .login("x")
                         .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(entry("clientMutationId", "x"), entry("enterpriseId", "x"), entry("login", "x"));

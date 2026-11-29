@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class RemovePullRequestCreationCapBypassUsersPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"clientMutationId\":\"x\"" + "," + "\"repository\":{\"allowUpdateBranch\": true}" + "}";
@@ -27,11 +24,10 @@ class RemovePullRequestCreationCapBypassUsersPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new RemovePullRequestCreationCapBypassUsersPayloadSelectorImpl(new RecordingCursor(root)));
-        final RemovePullRequestCreationCapBypassUsersPayloadSelectorImpl selector =
-                new RemovePullRequestCreationCapBypassUsersPayloadSelectorImpl(
-                        new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final RemovePullRequestCreationCapBypassUsersPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                RemovePullRequestCreationCapBypassUsersPayloadSelectorImpl::new,
+                RemovePullRequestCreationCapBypassUsersPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

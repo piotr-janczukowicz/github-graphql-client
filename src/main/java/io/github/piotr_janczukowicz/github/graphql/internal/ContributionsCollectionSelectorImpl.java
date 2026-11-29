@@ -51,34 +51,21 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ContributionsCollection}; used by the generated selection code only. */
 final class ContributionsCollectionSelectorImpl implements ContributionsCollectionSelector {
 
-    private static final String ARGUMENTS = "arguments";
-
+    private static final String TYPE_INT = "Int";
+    private static final String TYPE_INT_NON_NULL = "Int!";
+    private static final String TYPE_STRING = "String";
+    private static final String TYPE_BOOLEAN = "Boolean";
+    private static final String TYPE_CONTRIBUTION_ORDER = "ContributionOrder";
+    private static final String PARAM_ARGUMENTS = "arguments";
     private static final String MAX_REPOSITORIES = "maxRepositories";
-
-    private static final String INT = "Int";
-
-    private static final String PAGING = "paging";
-
+    private static final String PARAM_PAGING = "paging";
     private static final String FIRST = "first";
-
-    private static final String INT_2 = "Int!";
-
     private static final String AFTER = "after";
-
-    private static final String STRING = "String";
-
     private static final String EXCLUDE_FIRST = "excludeFirst";
-
-    private static final String BOOLEAN = "Boolean";
-
     private static final String EXCLUDE_POPULAR = "excludePopular";
-
     private static final String ORDER_BY = "orderBy";
-
-    private static final String CONTRIBUTION_ORDER = "ContributionOrder";
 
     private final Cursor cursor;
 
@@ -90,11 +77,11 @@ final class ContributionsCollectionSelectorImpl implements ContributionsCollecti
     public <R> List<R> commitContributionsByRepository(
             final ContributionsCollectionCommitContributionsByRepositoryFilter arguments,
             final Function<CommitContributionsByRepositorySelector, R> selection) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.listRequired(
                 "commitContributionsByRepository",
                 child -> selection.apply(new CommitContributionsByRepositorySelectorImpl(child)),
-                Argument.of(MAX_REPOSITORIES, INT, arguments.maxRepositories()));
+                Argument.of(MAX_REPOSITORIES, TYPE_INT, arguments.maxRepositories()));
     }
 
     @Override
@@ -181,18 +168,18 @@ final class ContributionsCollectionSelectorImpl implements ContributionsCollecti
             final Paging paging,
             final ContributionsCollectionIssueContributionsFilter arguments,
             final Function<CreatedIssueContributionSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "issueContributions",
                 child -> selection.apply(new CreatedIssueContributionSelectorImpl(child)),
-                Argument.of(FIRST, INT_2, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of(EXCLUDE_FIRST, BOOLEAN, arguments.excludeFirst()),
-                Argument.of(EXCLUDE_POPULAR, BOOLEAN, arguments.excludePopular()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of(EXCLUDE_FIRST, TYPE_BOOLEAN, arguments.excludeFirst()),
+                Argument.of(EXCLUDE_POPULAR, TYPE_BOOLEAN, arguments.excludePopular()),
                 Argument.of(
                         ORDER_BY,
-                        CONTRIBUTION_ORDER,
+                        TYPE_CONTRIBUTION_ORDER,
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()));
     }
 
@@ -209,13 +196,13 @@ final class ContributionsCollectionSelectorImpl implements ContributionsCollecti
     public <R> List<R> issueContributionsByRepository(
             final ContributionsCollectionIssueContributionsByRepositoryFilter arguments,
             final Function<IssueContributionsByRepositorySelector, R> selection) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.listRequired(
                 "issueContributionsByRepository",
                 child -> selection.apply(new IssueContributionsByRepositorySelectorImpl(child)),
-                Argument.of(EXCLUDE_FIRST, BOOLEAN, arguments.excludeFirst()),
-                Argument.of(EXCLUDE_POPULAR, BOOLEAN, arguments.excludePopular()),
-                Argument.of(MAX_REPOSITORIES, INT, arguments.maxRepositories()));
+                Argument.of(EXCLUDE_FIRST, TYPE_BOOLEAN, arguments.excludeFirst()),
+                Argument.of(EXCLUDE_POPULAR, TYPE_BOOLEAN, arguments.excludePopular()),
+                Argument.of(MAX_REPOSITORIES, TYPE_INT, arguments.maxRepositories()));
     }
 
     @Override
@@ -273,18 +260,18 @@ final class ContributionsCollectionSelectorImpl implements ContributionsCollecti
             final Paging paging,
             final ContributionsCollectionPullRequestContributionsFilter arguments,
             final Function<CreatedPullRequestContributionSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "pullRequestContributions",
                 child -> selection.apply(new CreatedPullRequestContributionSelectorImpl(child)),
-                Argument.of(FIRST, INT_2, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of(EXCLUDE_FIRST, BOOLEAN, arguments.excludeFirst()),
-                Argument.of(EXCLUDE_POPULAR, BOOLEAN, arguments.excludePopular()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of(EXCLUDE_FIRST, TYPE_BOOLEAN, arguments.excludeFirst()),
+                Argument.of(EXCLUDE_POPULAR, TYPE_BOOLEAN, arguments.excludePopular()),
                 Argument.of(
                         ORDER_BY,
-                        CONTRIBUTION_ORDER,
+                        TYPE_CONTRIBUTION_ORDER,
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()));
     }
 
@@ -302,13 +289,13 @@ final class ContributionsCollectionSelectorImpl implements ContributionsCollecti
     public <R> List<R> pullRequestContributionsByRepository(
             final ContributionsCollectionPullRequestContributionsByRepositoryFilter arguments,
             final Function<PullRequestContributionsByRepositorySelector, R> selection) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.listRequired(
                 "pullRequestContributionsByRepository",
                 child -> selection.apply(new PullRequestContributionsByRepositorySelectorImpl(child)),
-                Argument.of(EXCLUDE_FIRST, BOOLEAN, arguments.excludeFirst()),
-                Argument.of(EXCLUDE_POPULAR, BOOLEAN, arguments.excludePopular()),
-                Argument.of(MAX_REPOSITORIES, INT, arguments.maxRepositories()));
+                Argument.of(EXCLUDE_FIRST, TYPE_BOOLEAN, arguments.excludeFirst()),
+                Argument.of(EXCLUDE_POPULAR, TYPE_BOOLEAN, arguments.excludePopular()),
+                Argument.of(MAX_REPOSITORIES, TYPE_INT, arguments.maxRepositories()));
     }
 
     @Override
@@ -325,16 +312,16 @@ final class ContributionsCollectionSelectorImpl implements ContributionsCollecti
             final Paging paging,
             final ContributionsCollectionPullRequestReviewContributionsFilter arguments,
             final Function<CreatedPullRequestReviewContributionSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "pullRequestReviewContributions",
                 child -> selection.apply(new CreatedPullRequestReviewContributionSelectorImpl(child)),
-                Argument.of(FIRST, INT_2, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
-                        CONTRIBUTION_ORDER,
+                        TYPE_CONTRIBUTION_ORDER,
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()));
     }
 
@@ -352,11 +339,11 @@ final class ContributionsCollectionSelectorImpl implements ContributionsCollecti
     public <R> List<R> pullRequestReviewContributionsByRepository(
             final ContributionsCollectionPullRequestReviewContributionsByRepositoryFilter arguments,
             final Function<PullRequestReviewContributionsByRepositorySelector, R> selection) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.listRequired(
                 "pullRequestReviewContributionsByRepository",
                 child -> selection.apply(new PullRequestReviewContributionsByRepositorySelectorImpl(child)),
-                Argument.of(MAX_REPOSITORIES, INT, arguments.maxRepositories()));
+                Argument.of(MAX_REPOSITORIES, TYPE_INT, arguments.maxRepositories()));
     }
 
     @Override
@@ -373,17 +360,17 @@ final class ContributionsCollectionSelectorImpl implements ContributionsCollecti
             final Paging paging,
             final ContributionsCollectionRepositoryContributionsFilter arguments,
             final Function<CreatedRepositoryContributionSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "repositoryContributions",
                 child -> selection.apply(new CreatedRepositoryContributionSelectorImpl(child)),
-                Argument.of(FIRST, INT_2, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of(EXCLUDE_FIRST, BOOLEAN, arguments.excludeFirst()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of(EXCLUDE_FIRST, TYPE_BOOLEAN, arguments.excludeFirst()),
                 Argument.of(
                         ORDER_BY,
-                        CONTRIBUTION_ORDER,
+                        TYPE_CONTRIBUTION_ORDER,
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()));
     }
 
@@ -414,12 +401,12 @@ final class ContributionsCollectionSelectorImpl implements ContributionsCollecti
 
     @Override
     public int totalIssueContributions(final ContributionsCollectionTotalIssueContributionsFilter arguments) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.getRequired(
                 "totalIssueContributions",
                 ScalarType.INT,
-                Argument.of(EXCLUDE_FIRST, BOOLEAN, arguments.excludeFirst()),
-                Argument.of(EXCLUDE_POPULAR, BOOLEAN, arguments.excludePopular()));
+                Argument.of(EXCLUDE_FIRST, TYPE_BOOLEAN, arguments.excludeFirst()),
+                Argument.of(EXCLUDE_POPULAR, TYPE_BOOLEAN, arguments.excludePopular()));
     }
 
     @Override
@@ -431,12 +418,12 @@ final class ContributionsCollectionSelectorImpl implements ContributionsCollecti
     @Override
     public int totalPullRequestContributions(
             final ContributionsCollectionTotalPullRequestContributionsFilter arguments) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.getRequired(
                 "totalPullRequestContributions",
                 ScalarType.INT,
-                Argument.of(EXCLUDE_FIRST, BOOLEAN, arguments.excludeFirst()),
-                Argument.of(EXCLUDE_POPULAR, BOOLEAN, arguments.excludePopular()));
+                Argument.of(EXCLUDE_FIRST, TYPE_BOOLEAN, arguments.excludeFirst()),
+                Argument.of(EXCLUDE_POPULAR, TYPE_BOOLEAN, arguments.excludePopular()));
     }
 
     @Override
@@ -458,12 +445,12 @@ final class ContributionsCollectionSelectorImpl implements ContributionsCollecti
     @Override
     public int totalRepositoriesWithContributedIssues(
             final ContributionsCollectionTotalRepositoriesWithContributedIssuesFilter arguments) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.getRequired(
                 "totalRepositoriesWithContributedIssues",
                 ScalarType.INT,
-                Argument.of(EXCLUDE_FIRST, BOOLEAN, arguments.excludeFirst()),
-                Argument.of(EXCLUDE_POPULAR, BOOLEAN, arguments.excludePopular()));
+                Argument.of(EXCLUDE_FIRST, TYPE_BOOLEAN, arguments.excludeFirst()),
+                Argument.of(EXCLUDE_POPULAR, TYPE_BOOLEAN, arguments.excludePopular()));
     }
 
     @Override
@@ -481,12 +468,12 @@ final class ContributionsCollectionSelectorImpl implements ContributionsCollecti
     @Override
     public int totalRepositoriesWithContributedPullRequests(
             final ContributionsCollectionTotalRepositoriesWithContributedPullRequestsFilter arguments) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.getRequired(
                 "totalRepositoriesWithContributedPullRequests",
                 ScalarType.INT,
-                Argument.of(EXCLUDE_FIRST, BOOLEAN, arguments.excludeFirst()),
-                Argument.of(EXCLUDE_POPULAR, BOOLEAN, arguments.excludePopular()));
+                Argument.of(EXCLUDE_FIRST, TYPE_BOOLEAN, arguments.excludeFirst()),
+                Argument.of(EXCLUDE_POPULAR, TYPE_BOOLEAN, arguments.excludePopular()));
     }
 
     @Override
@@ -498,11 +485,11 @@ final class ContributionsCollectionSelectorImpl implements ContributionsCollecti
 
     @Override
     public int totalRepositoryContributions(final ContributionsCollectionTotalRepositoryContributionsFilter arguments) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.getRequired(
                 "totalRepositoryContributions",
                 ScalarType.INT,
-                Argument.of(EXCLUDE_FIRST, BOOLEAN, arguments.excludeFirst()));
+                Argument.of(EXCLUDE_FIRST, TYPE_BOOLEAN, arguments.excludeFirst()));
     }
 
     @Override

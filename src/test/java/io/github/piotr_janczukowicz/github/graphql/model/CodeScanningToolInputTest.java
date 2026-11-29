@@ -6,42 +6,34 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class CodeScanningToolInputTest {
 
-    @Test
-    void constructor_shouldFail_whenAlertsThresholdIsNull() {
-        final CodeScanningToolInputBuilder builder = CodeScanningToolInputBuilder.builder()
-                .securityAlertsThreshold("x")
-                .tool("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("alertsThreshold must not be null");
+    private static CodeScanningToolInputBuilder valid() {
+        return CodeScanningToolInputBuilder.builder(ModelCatalogFixtures.codeScanningToolInput());
     }
 
-    @Test
-    void constructor_shouldFail_whenSecurityAlertsThresholdIsNull() {
-        final CodeScanningToolInputBuilder builder =
-                CodeScanningToolInputBuilder.builder().alertsThreshold("x").tool("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown)
-                .isInstanceOf(NullPointerException.class)
-                .hasMessage("securityAlertsThreshold must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("alertsThreshold", valid().alertsThreshold(null)),
+                Arguments.of("securityAlertsThreshold", valid().securityAlertsThreshold(null)),
+                Arguments.of("tool", valid().tool(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenToolIsNull() {
-        final CodeScanningToolInputBuilder builder =
-                CodeScanningToolInputBuilder.builder().alertsThreshold("x").securityAlertsThreshold("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final CodeScanningToolInputBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("tool must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -52,7 +44,7 @@ class CodeScanningToolInputTest {
                 .tool("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

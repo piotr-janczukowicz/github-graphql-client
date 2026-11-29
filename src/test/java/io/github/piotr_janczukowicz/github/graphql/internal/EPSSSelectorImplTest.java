@@ -6,12 +6,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class EPSSSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"percentage\":1.5" + "," + "\"percentile\":1.5" + "}";
 
@@ -24,9 +21,8 @@ class EPSSSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new EPSSSelectorImpl(new RecordingCursor(root)));
-        final EPSSSelectorImpl selector = new EPSSSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final EPSSSelectorImpl selector =
+                SelectorReads.mapped(RESPONSE, EPSSSelectorImpl::new, EPSSSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

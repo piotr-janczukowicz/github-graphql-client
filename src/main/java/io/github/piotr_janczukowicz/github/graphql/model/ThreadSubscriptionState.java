@@ -1,36 +1,40 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/**
- * The GraphQL enum {@code ThreadSubscriptionState}. {@link #UNRECOGNIZED} stands for a value GitHub added after this
- * version.
- */
 public enum ThreadSubscriptionState {
-    DISABLED,
-    IGNORING_LIST,
-    IGNORING_THREAD,
-    NONE,
-    SUBSCRIBED_TO_LIST,
-    SUBSCRIBED_TO_THREAD,
-    SUBSCRIBED_TO_THREAD_EVENTS,
-    SUBSCRIBED_TO_THREAD_TYPE,
-    UNAVAILABLE,
-    UNRECOGNIZED;
+    DISABLED("DISABLED"),
+    IGNORING_LIST("IGNORING_LIST"),
+    IGNORING_THREAD("IGNORING_THREAD"),
+    NONE("NONE"),
+    SUBSCRIBED_TO_LIST("SUBSCRIBED_TO_LIST"),
+    SUBSCRIBED_TO_THREAD("SUBSCRIBED_TO_THREAD"),
+    SUBSCRIBED_TO_THREAD_EVENTS("SUBSCRIBED_TO_THREAD_EVENTS"),
+    SUBSCRIBED_TO_THREAD_TYPE("SUBSCRIBED_TO_THREAD_TYPE"),
+    UNAVAILABLE("UNAVAILABLE"),
+    UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<ThreadSubscriptionState> WIRE_INDEX =
-            EnumUtils.index(ThreadSubscriptionState.class, ThreadSubscriptionState::name);
+    private static final EnumUtils.ValueIndex<ThreadSubscriptionState> VALUE_INDEX =
+            EnumUtils.index(ThreadSubscriptionState.class, ThreadSubscriptionState::value);
+
+    private final String value;
+
+    ThreadSubscriptionState(final String value) {
+        this.value = value;
+    }
+
+    public String value() {
+        return value;
+    }
 
     /**
-     * Returns the constant for a value GitHub sent.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value the GraphQL value name
-     * @return the constant, or {@link #UNRECOGNIZED} when this version does not know the value
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
+     * @throws NullPointerException if {@code value} is {@code null}
      */
-    public static ThreadSubscriptionState fromWire(final String value) {
-        requireNonNull(value, "value");
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static ThreadSubscriptionState of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

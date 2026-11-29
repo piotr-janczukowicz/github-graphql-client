@@ -12,18 +12,13 @@ import io.github.piotr_janczukowicz.github.graphql.model.UserSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Assignable}; used by the generated selection code only. */
 final class AssignableSelectorImpl implements AssignableSelector {
 
-    private static final String PAGING = "paging";
-
+    private static final String TYPE_INT_NON_NULL = "Int!";
+    private static final String TYPE_STRING = "String";
+    private static final String PARAM_PAGING = "paging";
     private static final String FIRST = "first";
-
-    private static final String INT = "Int!";
-
     private static final String AFTER = "after";
-
-    private static final String STRING = "String";
 
     private final Cursor cursor;
 
@@ -33,22 +28,22 @@ final class AssignableSelectorImpl implements AssignableSelector {
 
     @Override
     public <R> Page<R> assignedActors(final Paging paging, final Function<AssigneeSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "assignedActors",
                 child -> selection.apply(new AssigneeSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
     public <R> Page<R> assignees(final Paging paging, final Function<UserSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "assignees",
                 child -> selection.apply(new UserSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -56,14 +51,14 @@ final class AssignableSelectorImpl implements AssignableSelector {
             final Paging paging,
             final AssignableSuggestedActorsFilter arguments,
             final Function<AssigneeSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         requireNonNull(arguments, "arguments");
         return cursor.pageRequired(
                 "suggestedActors",
                 child -> selection.apply(new AssigneeSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("query", STRING, arguments.query()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("query", TYPE_STRING, arguments.query()));
     }
 
     @Override

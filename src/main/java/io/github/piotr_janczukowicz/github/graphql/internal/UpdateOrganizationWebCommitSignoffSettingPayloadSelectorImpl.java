@@ -5,10 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UpdateOrganizationWebCo
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code UpdateOrganizationWebCommitSignoffSettingPayload}; used by the generated
- * selection code only.
- */
 final class UpdateOrganizationWebCommitSignoffSettingPayloadSelectorImpl
         implements UpdateOrganizationWebCommitSignoffSettingPayloadSelector {
 

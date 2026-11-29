@@ -6,42 +6,34 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class CreateCommitOnBranchPayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenBranchIsNull() {
-        final CreateCommitOnBranchPayloadBuilder builder = CreateCommitOnBranchPayloadBuilder.builder()
-                .expectedHeadOid("x")
-                .message(CommitMessageBuilder.builder().headline("x").build());
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("branch must not be null");
+    private static CreateCommitOnBranchPayloadBuilder valid() {
+        return CreateCommitOnBranchPayloadBuilder.builder(ModelCatalogFixtures.createCommitOnBranchPayload());
     }
 
-    @Test
-    void constructor_shouldFail_whenExpectedHeadOidIsNull() {
-        final CreateCommitOnBranchPayloadBuilder builder = CreateCommitOnBranchPayloadBuilder.builder()
-                .branch(CommittableBranchBuilder.builder().build())
-                .message(CommitMessageBuilder.builder().headline("x").build());
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("expectedHeadOid must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("branch", valid().branch(null)),
+                Arguments.of("expectedHeadOid", valid().expectedHeadOid(null)),
+                Arguments.of("message", valid().message(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenMessageIsNull() {
-        final CreateCommitOnBranchPayloadBuilder builder = CreateCommitOnBranchPayloadBuilder.builder()
-                .branch(CommittableBranchBuilder.builder().build())
-                .expectedHeadOid("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final CreateCommitOnBranchPayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("message must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -52,7 +44,7 @@ class CreateCommitOnBranchPayloadTest {
                 .message(CommitMessageBuilder.builder().headline("x").build())
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -71,7 +63,7 @@ class CreateCommitOnBranchPayloadTest {
                 .message(CommitMessageBuilder.builder().headline("x").build())
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

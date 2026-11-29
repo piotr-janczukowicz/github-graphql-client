@@ -1,48 +1,52 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/**
- * The GraphQL enum {@code ProjectV2FieldType}. {@link #UNRECOGNIZED} stands for a value GitHub added after this
- * version.
- */
 public enum ProjectV2FieldType {
-    ASSIGNEES,
-    CLOSED,
-    CREATED,
-    DATE,
-    ISSUE_TYPE,
-    ITERATION,
-    LABELS,
-    LINKED_PULL_REQUESTS,
-    MILESTONE,
-    MULTI_SELECT,
-    NUMBER,
-    PARENT_ISSUE,
-    REPOSITORY,
-    REVIEWERS,
-    SINGLE_SELECT,
-    SUB_ISSUES_PROGRESS,
-    TEXT,
-    TITLE,
-    TRACKED_BY,
-    TRACKS,
-    UPDATED,
-    UNRECOGNIZED;
+    ASSIGNEES("ASSIGNEES"),
+    CLOSED("CLOSED"),
+    CREATED("CREATED"),
+    DATE("DATE"),
+    ISSUE_TYPE("ISSUE_TYPE"),
+    ITERATION("ITERATION"),
+    LABELS("LABELS"),
+    LINKED_PULL_REQUESTS("LINKED_PULL_REQUESTS"),
+    MILESTONE("MILESTONE"),
+    MULTI_SELECT("MULTI_SELECT"),
+    NUMBER("NUMBER"),
+    PARENT_ISSUE("PARENT_ISSUE"),
+    REPOSITORY("REPOSITORY"),
+    REVIEWERS("REVIEWERS"),
+    SINGLE_SELECT("SINGLE_SELECT"),
+    SUB_ISSUES_PROGRESS("SUB_ISSUES_PROGRESS"),
+    TEXT("TEXT"),
+    TITLE("TITLE"),
+    TRACKED_BY("TRACKED_BY"),
+    TRACKS("TRACKS"),
+    UPDATED("UPDATED"),
+    UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<ProjectV2FieldType> WIRE_INDEX =
-            EnumUtils.index(ProjectV2FieldType.class, ProjectV2FieldType::name);
+    private static final EnumUtils.ValueIndex<ProjectV2FieldType> VALUE_INDEX =
+            EnumUtils.index(ProjectV2FieldType.class, ProjectV2FieldType::value);
+
+    private final String value;
+
+    ProjectV2FieldType(final String value) {
+        this.value = value;
+    }
+
+    public String value() {
+        return value;
+    }
 
     /**
-     * Returns the constant for a value GitHub sent.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value the GraphQL value name
-     * @return the constant, or {@link #UNRECOGNIZED} when this version does not know the value
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
+     * @throws NullPointerException if {@code value} is {@code null}
      */
-    public static ProjectV2FieldType fromWire(final String value) {
-        requireNonNull(value, "value");
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static ProjectV2FieldType of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

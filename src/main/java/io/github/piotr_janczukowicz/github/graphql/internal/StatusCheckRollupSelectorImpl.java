@@ -11,7 +11,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.StatusState;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code StatusCheckRollup}; used by the generated selection code only. */
 final class StatusCheckRollupSelectorImpl implements StatusCheckRollupSelector {
 
     private final Cursor cursor;
@@ -42,6 +41,6 @@ final class StatusCheckRollupSelectorImpl implements StatusCheckRollupSelector {
 
     @Override
     public StatusState state() {
-        return cursor.getRequired("state", ScalarType.enumeration(StatusState::fromWire, StatusState.ERROR));
+        return cursor.getRequired("state", ScalarType.enumeration(StatusState::of, StatusState.ERROR));
     }
 }

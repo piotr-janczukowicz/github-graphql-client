@@ -2,7 +2,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 
 import io.github.piotr_janczukowicz.github.graphql.model.LicenseRuleSelector;
 
-/** Reads and records the fields of {@code LicenseRule}; used by the generated selection code only. */
 final class LicenseRuleSelectorImpl implements LicenseRuleSelector {
 
     private final Cursor cursor;

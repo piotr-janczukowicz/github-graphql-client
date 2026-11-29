@@ -10,7 +10,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code AssignedEvent}; used by the generated selection code only. */
 final class AssignedEventSelectorImpl implements AssignedEventSelector {
 
     private final Cursor cursor;
@@ -49,10 +48,8 @@ final class AssignedEventSelectorImpl implements AssignedEventSelector {
         return cursor.object("intent", child -> selection.apply(new IssueUpdateIntentSelectorImpl(child)));
     }
 
-    /** @deprecated Assignees can now be mannequins. Use the `assignee` field instead. Removal on 2020-01-01 UTC. */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings("removal")
     public <R> @Nullable R user(final Function<UserSelector, R> selection) {
         return cursor.object("user", child -> selection.apply(new UserSelectorImpl(child)));
     }

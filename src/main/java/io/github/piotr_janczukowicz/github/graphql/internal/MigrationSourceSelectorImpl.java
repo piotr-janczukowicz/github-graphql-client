@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.MigrationSourceSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.MigrationSourceType;
 
-/** Reads and records the fields of {@code MigrationSource}; used by the generated selection code only. */
 final class MigrationSourceSelectorImpl implements MigrationSourceSelector {
 
     private final Cursor cursor;
@@ -25,7 +24,7 @@ final class MigrationSourceSelectorImpl implements MigrationSourceSelector {
     @Override
     public MigrationSourceType type() {
         return cursor.getRequired(
-                "type", ScalarType.enumeration(MigrationSourceType::fromWire, MigrationSourceType.AZURE_DEVOPS));
+                "type", ScalarType.enumeration(MigrationSourceType::of, MigrationSourceType.AZURE_DEVOPS));
     }
 
     @Override

@@ -6,7 +6,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code Commit}. */
 public interface CommitSelector {
 
     String abbreviatedOid();
@@ -28,8 +27,8 @@ public interface CommitSelector {
 
     <R> R blame(String path, Function<BlameSelector, R> selection);
 
-    /** @deprecated `changedFiles` will be removed. Use `changedFilesIfAvailable` instead. Removal on 2023-01-01 UTC. */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     int changedFiles();
 
     @Nullable Integer changedFilesIfAvailable();
@@ -82,8 +81,8 @@ public interface CommitSelector {
 
     <R> Page<R> parents(Paging paging, Function<CommitSelector, R> selection);
 
-    /** @deprecated `pushedDate` is no longer supported. Removal on 2023-07-01 UTC. */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     @Nullable Instant pushedDate();
 
     <R> R repository(Function<RepositorySelector, R> selection);

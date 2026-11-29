@@ -5,15 +5,10 @@ import io.github.piotr_janczukowicz.util.ListUtils;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
-/**
- * The optional arguments of {@code ProjectV2MultiSelectField.multiSelectOptions}; an argument left {@code null} is not
- * sent.
- */
 @RecordBuilder
 public record ProjectV2MultiSelectFieldMultiSelectOptionsFilter(
         @Nullable List<String> names) {
-
     public ProjectV2MultiSelectFieldMultiSelectOptionsFilter {
-        names = ListUtils.copyOrNull(names);
+        names = ListUtils.copy(names);
     }
 }

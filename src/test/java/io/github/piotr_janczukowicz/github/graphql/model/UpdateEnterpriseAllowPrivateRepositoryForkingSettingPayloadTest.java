@@ -6,31 +6,34 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UpdateEnterpriseAllowPrivateRepositoryForkingSettingPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenEnterpriseIdIsNull() {
+    void constructor_shouldRefuseNull_whenEnterpriseIdIsNull() {
         final UpdateEnterpriseAllowPrivateRepositoryForkingSettingPayloadBuilder builder =
-                UpdateEnterpriseAllowPrivateRepositoryForkingSettingPayloadBuilder.builder()
-                        .settingValue(EnterpriseEnabledDisabledSettingValue.DISABLED);
+                UpdateEnterpriseAllowPrivateRepositoryForkingSettingPayloadBuilder.builder(
+                                ModelCatalogFixtures.updateEnterpriseAllowPrivateRepositoryForkingSettingPayload())
+                        .enterpriseId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("enterpriseId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("enterpriseId");
     }
 
     @Test
-    void constructor_shouldFail_whenSettingValueIsNull() {
+    void constructor_shouldRefuseNull_whenSettingValueIsNull() {
         final UpdateEnterpriseAllowPrivateRepositoryForkingSettingPayloadBuilder builder =
-                UpdateEnterpriseAllowPrivateRepositoryForkingSettingPayloadBuilder.builder()
-                        .enterpriseId("x");
+                UpdateEnterpriseAllowPrivateRepositoryForkingSettingPayloadBuilder.builder(
+                                ModelCatalogFixtures.updateEnterpriseAllowPrivateRepositoryForkingSettingPayload())
+                        .settingValue(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("settingValue must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("settingValue");
     }
 
     @Test
@@ -41,7 +44,7 @@ class UpdateEnterpriseAllowPrivateRepositoryForkingSettingPayloadTest {
                         .settingValue(EnterpriseEnabledDisabledSettingValue.DISABLED)
                         .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("enterpriseId", "x"), entry("settingValue", "DISABLED"));
     }
@@ -56,7 +59,7 @@ class UpdateEnterpriseAllowPrivateRepositoryForkingSettingPayloadTest {
                         .settingValue(EnterpriseEnabledDisabledSettingValue.DISABLED)
                         .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

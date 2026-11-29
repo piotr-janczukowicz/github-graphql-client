@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class BranchNamePatternParametersInputTest {
 
     @Test
-    void constructor_shouldFail_whenOperatorIsNull() {
-        final BranchNamePatternParametersInputBuilder builder =
-                BranchNamePatternParametersInputBuilder.builder().pattern("x");
+    void constructor_shouldRefuseNull_whenOperatorIsNull() {
+        final BranchNamePatternParametersInputBuilder builder = BranchNamePatternParametersInputBuilder.builder(
+                        ModelCatalogFixtures.branchNamePatternParametersInput())
+                .operator(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("operator must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("operator");
     }
 
     @Test
-    void constructor_shouldFail_whenPatternIsNull() {
-        final BranchNamePatternParametersInputBuilder builder =
-                BranchNamePatternParametersInputBuilder.builder().operator("x");
+    void constructor_shouldRefuseNull_whenPatternIsNull() {
+        final BranchNamePatternParametersInputBuilder builder = BranchNamePatternParametersInputBuilder.builder(
+                        ModelCatalogFixtures.branchNamePatternParametersInput())
+                .pattern(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("pattern must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("pattern");
     }
 
     @Test
@@ -38,7 +41,7 @@ class BranchNamePatternParametersInputTest {
                 .pattern("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("operator", "x"), entry("pattern", "x"));
     }
@@ -52,7 +55,7 @@ class BranchNamePatternParametersInputTest {
                 .pattern("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

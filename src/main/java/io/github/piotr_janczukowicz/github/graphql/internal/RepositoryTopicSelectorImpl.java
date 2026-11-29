@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RepositoryTopicSelector
 import io.github.piotr_janczukowicz.github.graphql.model.TopicSelector;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code RepositoryTopic}; used by the generated selection code only. */
 final class RepositoryTopicSelectorImpl implements RepositoryTopicSelector {
 
     private final Cursor cursor;

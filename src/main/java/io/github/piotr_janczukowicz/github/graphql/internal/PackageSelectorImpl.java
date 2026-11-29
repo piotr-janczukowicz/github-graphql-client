@@ -14,10 +14,8 @@ import io.github.piotr_janczukowicz.github.graphql.model.RepositorySelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Package}; used by the generated selection code only. */
 final class PackageSelectorImpl implements PackageSelector {
-
-    private static final String VERSION = "version";
+    private static final String PARAM_VERSION = "version";
 
     private final Cursor cursor;
 
@@ -42,7 +40,7 @@ final class PackageSelectorImpl implements PackageSelector {
 
     @Override
     public PackageType packageType() {
-        return cursor.getRequired("packageType", ScalarType.enumeration(PackageType::fromWire, PackageType.DEBIAN));
+        return cursor.getRequired("packageType", ScalarType.enumeration(PackageType::of, PackageType.DEBIAN));
     }
 
     @Override
@@ -57,11 +55,11 @@ final class PackageSelectorImpl implements PackageSelector {
 
     @Override
     public <R> @Nullable R version(final String version, final Function<PackageVersionSelector, R> selection) {
-        requireNonNull(version, VERSION);
+        requireNonNull(version, PARAM_VERSION);
         return cursor.object(
-                VERSION,
+                PARAM_VERSION,
                 child -> selection.apply(new PackageVersionSelectorImpl(child)),
-                Argument.of(VERSION, "String!", version));
+                Argument.of(PARAM_VERSION, "String!", version));
     }
 
     @Override

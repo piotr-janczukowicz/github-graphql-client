@@ -23,7 +23,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code IssueComment}; used by the generated selection code only. */
 final class IssueCommentSelectorImpl implements IssueCommentSelector {
 
     private final Cursor cursor;
@@ -41,7 +40,7 @@ final class IssueCommentSelectorImpl implements IssueCommentSelector {
     public CommentAuthorAssociation authorAssociation() {
         return cursor.getRequired(
                 "authorAssociation",
-                ScalarType.enumeration(CommentAuthorAssociation::fromWire, CommentAuthorAssociation.COLLABORATOR));
+                ScalarType.enumeration(CommentAuthorAssociation::of, CommentAuthorAssociation.COLLABORATOR));
     }
 
     @Override
@@ -237,7 +236,7 @@ final class IssueCommentSelectorImpl implements IssueCommentSelector {
     public List<CommentCannotUpdateReason> viewerCannotUpdateReasons() {
         return cursor.scalarListRequired(
                 "viewerCannotUpdateReasons",
-                ScalarType.enumeration(CommentCannotUpdateReason::fromWire, CommentCannotUpdateReason.ARCHIVED));
+                ScalarType.enumeration(CommentCannotUpdateReason::of, CommentCannotUpdateReason.ARCHIVED));
     }
 
     @Override

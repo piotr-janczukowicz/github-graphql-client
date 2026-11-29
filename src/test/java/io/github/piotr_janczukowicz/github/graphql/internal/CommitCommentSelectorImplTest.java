@@ -22,14 +22,11 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class CommitCommentSelectorImplTest {
 
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"author\":{\"avatarUrl\": \"x\"}" + ","
             + "\"authorAssociation\":\"COLLABORATOR\"" + "," + "\"body\":\"x\"" + "," + "\"bodyHTML\":\"x\"" + ","
@@ -102,10 +99,8 @@ class CommitCommentSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new CommitCommentSelectorImpl(new RecordingCursor(root)));
-        final CommitCommentSelectorImpl selector =
-                new CommitCommentSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final CommitCommentSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, CommitCommentSelectorImpl::new, CommitCommentSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -147,10 +142,8 @@ class CommitCommentSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new CommitCommentSelectorImpl(new RecordingCursor(root)));
-        final CommitCommentSelectorImpl selector =
-                new CommitCommentSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final CommitCommentSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, CommitCommentSelectorImpl::new, CommitCommentSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

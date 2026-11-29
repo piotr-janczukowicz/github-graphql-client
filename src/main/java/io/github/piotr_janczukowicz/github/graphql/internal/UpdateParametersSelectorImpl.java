@@ -2,7 +2,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 
 import io.github.piotr_janczukowicz.github.graphql.model.UpdateParametersSelector;
 
-/** Reads and records the fields of {@code UpdateParameters}; used by the generated selection code only. */
 final class UpdateParametersSelectorImpl implements UpdateParametersSelector {
 
     private final Cursor cursor;

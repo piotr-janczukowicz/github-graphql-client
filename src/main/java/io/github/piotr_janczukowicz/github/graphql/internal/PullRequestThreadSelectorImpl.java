@@ -16,7 +16,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UserSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code PullRequestThread}; used by the generated selection code only. */
 final class PullRequestThreadSelectorImpl implements PullRequestThreadSelector {
 
     private final Cursor cursor;
@@ -47,7 +46,7 @@ final class PullRequestThreadSelectorImpl implements PullRequestThreadSelector {
 
     @Override
     public DiffSide diffSide() {
-        return cursor.getRequired("diffSide", ScalarType.enumeration(DiffSide::fromWire, DiffSide.LEFT));
+        return cursor.getRequired("diffSide", ScalarType.enumeration(DiffSide::of, DiffSide.LEFT));
     }
 
     @Override
@@ -97,7 +96,7 @@ final class PullRequestThreadSelectorImpl implements PullRequestThreadSelector {
 
     @Override
     public @Nullable DiffSide startDiffSide() {
-        return cursor.get("startDiffSide", ScalarType.enumeration(DiffSide::fromWire, DiffSide.LEFT));
+        return cursor.get("startDiffSide", ScalarType.enumeration(DiffSide::of, DiffSide.LEFT));
     }
 
     @Override
@@ -110,7 +109,7 @@ final class PullRequestThreadSelectorImpl implements PullRequestThreadSelector {
         return cursor.getRequired(
                 "subjectType",
                 ScalarType.enumeration(
-                        PullRequestReviewThreadSubjectType::fromWire, PullRequestReviewThreadSubjectType.FILE));
+                        PullRequestReviewThreadSubjectType::of, PullRequestReviewThreadSubjectType.FILE));
     }
 
     @Override

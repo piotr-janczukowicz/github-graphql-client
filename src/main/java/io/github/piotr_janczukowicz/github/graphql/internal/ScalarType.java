@@ -23,13 +23,13 @@ final class ScalarType<T> {
     static final ScalarType<String> STRING = new ScalarType<>("String", "", JsonNode::asString);
 
     /** {@code Int}. */
-    static final ScalarType<Integer> INT = new ScalarType<>("Integer", 0, JsonNode::asInt);
+    static final ScalarType<Integer> INT = new ScalarType<>("Integer", 0, ScalarType::readInt);
 
     /** {@code Boolean}. */
-    static final ScalarType<Boolean> BOOLEAN = new ScalarType<>("Boolean", false, JsonNode::asBoolean);
+    static final ScalarType<Boolean> BOOLEAN = new ScalarType<>("Boolean", false, ScalarType::readBoolean);
 
     /** {@code Float}. */
-    static final ScalarType<Double> FLOAT = new ScalarType<>("Double", 0.0, JsonNode::asDouble);
+    static final ScalarType<Double> FLOAT = new ScalarType<>("Double", 0.0, ScalarType::readDouble);
 
     /** {@code DateTime} and {@code PreciseDateTime}. */
     static final ScalarType<Instant> INSTANT =
@@ -61,9 +61,9 @@ final class ScalarType<T> {
         this.reader = reader;
     }
 
-    static <E extends Enum<E>> ScalarType<E> enumeration(final Function<String, E> fromWire, final E placeholder) {
+    static <E extends Enum<E>> ScalarType<E> enumeration(final Function<String, E> of, final E placeholder) {
         return new ScalarType<>(
-                placeholder.getDeclaringClass().getSimpleName(), placeholder, node -> fromWire.apply(node.asString()));
+                placeholder.getDeclaringClass().getSimpleName(), placeholder, node -> of.apply(node.asString()));
     }
 
     T placeholder() {
@@ -77,6 +77,27 @@ final class ScalarType<T> {
             final String text = node.isValueNode() ? node.asString() : node.toString();
             throw new IllegalArgumentException("invalid " + label + " value: " + text, failure);
         }
+    }
+
+    private static int readInt(final JsonNode node) {
+        if (!node.isIntegralNumber() || !node.canConvertToInt()) {
+            throw new IllegalArgumentException("not an Int");
+        }
+        return node.asInt();
+    }
+
+    private static boolean readBoolean(final JsonNode node) {
+        if (!node.isBoolean()) {
+            throw new IllegalArgumentException("not a Boolean");
+        }
+        return node.asBoolean();
+    }
+
+    private static double readDouble(final JsonNode node) {
+        if (!node.isNumber()) {
+            throw new IllegalArgumentException("not a Float");
+        }
+        return node.asDouble();
     }
 
     private static CustomPropertyValue readCustomPropertyValue(final JsonNode node) {

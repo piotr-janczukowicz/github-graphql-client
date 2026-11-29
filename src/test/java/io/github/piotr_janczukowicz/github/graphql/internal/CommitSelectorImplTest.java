@@ -40,15 +40,12 @@ import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings("deprecation")
 @UnitTest
-@SuppressWarnings({"deprecation", "removal"})
 class CommitSelectorImplTest {
 
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"abbreviatedOid\":\"x\"" + "," + "\"additions\":1" + ","
             + "\"associatedPullRequests\":{\"nodes\": [{\"activeLockReason\": \"OFF_TOPIC\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -170,9 +167,8 @@ class CommitSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new CommitSelectorImpl(new RecordingCursor(root)));
-        final CommitSelectorImpl selector = new CommitSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final CommitSelectorImpl selector =
+                SelectorReads.mapped(RESPONSE, CommitSelectorImpl::new, CommitSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -227,9 +223,8 @@ class CommitSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new CommitSelectorImpl(new RecordingCursor(root)));
-        final CommitSelectorImpl selector = new CommitSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final CommitSelectorImpl selector =
+                SelectorReads.mapped(RESPONSE, CommitSelectorImpl::new, CommitSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

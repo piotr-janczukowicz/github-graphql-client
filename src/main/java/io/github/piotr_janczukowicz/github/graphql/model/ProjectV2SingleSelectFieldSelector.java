@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code ProjectV2SingleSelectField}. */
 public interface ProjectV2SingleSelectFieldSelector {
 
     Instant createdAt();

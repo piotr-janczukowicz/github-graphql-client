@@ -5,10 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.OrganizationPropertyTar
 import java.util.List;
 import java.util.function.Function;
 
-/**
- * Reads and records the fields of {@code OrganizationPropertyConditionTarget}; used by the generated selection code
- * only.
- */
 final class OrganizationPropertyConditionTargetSelectorImpl implements OrganizationPropertyConditionTargetSelector {
 
     private final Cursor cursor;

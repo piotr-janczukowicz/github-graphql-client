@@ -12,13 +12,10 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings("deprecation")
 @UnitTest
-@SuppressWarnings({"deprecation", "removal"})
 class OrgEnableSamlAuditEntrySelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"action\":\"x\"" + ","
             + "\"actor\":{\"__typename\": \"Bot\", \"avatarUrl\": \"x\"}" + "," + "\"actorIp\":\"x\"" + ","
@@ -60,10 +57,10 @@ class OrgEnableSamlAuditEntrySelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new OrgEnableSamlAuditEntrySelectorImpl(new RecordingCursor(root)));
-        final OrgEnableSamlAuditEntrySelectorImpl selector =
-                new OrgEnableSamlAuditEntrySelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final OrgEnableSamlAuditEntrySelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                OrgEnableSamlAuditEntrySelectorImpl::new,
+                OrgEnableSamlAuditEntrySelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

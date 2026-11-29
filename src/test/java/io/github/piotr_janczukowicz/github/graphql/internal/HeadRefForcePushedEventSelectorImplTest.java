@@ -12,12 +12,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class HeadRefForcePushedEventSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"actor\":{\"avatarUrl\": \"x\"}" + ","
             + "\"afterCommit\":{\"abbreviatedOid\": \"x\"}" + "," + "\"beforeCommit\":{\"abbreviatedOid\": \"x\"}" + ","
@@ -38,10 +35,10 @@ class HeadRefForcePushedEventSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new HeadRefForcePushedEventSelectorImpl(new RecordingCursor(root)));
-        final HeadRefForcePushedEventSelectorImpl selector =
-                new HeadRefForcePushedEventSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final HeadRefForcePushedEventSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                HeadRefForcePushedEventSelectorImpl::new,
+                HeadRefForcePushedEventSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

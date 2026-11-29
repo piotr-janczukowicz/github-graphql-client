@@ -7,7 +7,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code DemilestonedEvent}; used by the generated selection code only. */
 final class DemilestonedEventSelectorImpl implements DemilestonedEventSelector {
 
     private final Cursor cursor;

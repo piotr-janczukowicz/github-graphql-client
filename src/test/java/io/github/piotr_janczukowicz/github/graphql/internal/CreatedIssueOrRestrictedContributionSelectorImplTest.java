@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class CreatedIssueOrRestrictedContributionSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"isRestricted\":true" + "," + "\"__typename\":\"CreatedIssueContribution\"" + "}";
@@ -25,11 +22,10 @@ class CreatedIssueOrRestrictedContributionSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new CreatedIssueOrRestrictedContributionSelectorImpl(new RecordingCursor(root)));
-        final CreatedIssueOrRestrictedContributionSelectorImpl selector =
-                new CreatedIssueOrRestrictedContributionSelectorImpl(
-                        new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final CreatedIssueOrRestrictedContributionSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                CreatedIssueOrRestrictedContributionSelectorImpl::new,
+                CreatedIssueOrRestrictedContributionSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

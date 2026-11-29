@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2Selector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code DeleteProjectV2Payload}; used by the generated selection code only. */
 final class DeleteProjectV2PayloadSelectorImpl implements DeleteProjectV2PayloadSelector {
 
     private final Cursor cursor;

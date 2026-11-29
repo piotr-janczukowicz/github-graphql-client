@@ -19,10 +19,9 @@ import io.github.piotr_janczukowicz.github.graphql.model.RepositorySelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Ref}; used by the generated selection code only. */
 final class RefSelectorImpl implements RefSelector {
 
-    private static final String STRING = "String";
+    private static final String TYPE_STRING = "String";
 
     private final Cursor cursor;
 
@@ -41,9 +40,9 @@ final class RefSelectorImpl implements RefSelector {
                 "associatedPullRequests",
                 child -> selection.apply(new PullRequestSelectorImpl(child)),
                 Argument.of("first", "Int!", paging.first()),
-                Argument.of("after", STRING, paging.after()),
-                Argument.of("baseRefName", STRING, arguments.baseRefName()),
-                Argument.of("headRefName", STRING, arguments.headRefName()),
+                Argument.of("after", TYPE_STRING, paging.after()),
+                Argument.of("baseRefName", TYPE_STRING, arguments.baseRefName()),
+                Argument.of("headRefName", TYPE_STRING, arguments.headRefName()),
                 Argument.of("labels", "[String!]", arguments.labels()),
                 Argument.of(
                         "orderBy",
@@ -107,7 +106,7 @@ final class RefSelectorImpl implements RefSelector {
                 "rules",
                 child -> selection.apply(new RepositoryRuleSelectorImpl(child)),
                 Argument.of("first", "Int!", paging.first()),
-                Argument.of("after", STRING, paging.after()),
+                Argument.of("after", TYPE_STRING, paging.after()),
                 Argument.of(
                         "orderBy",
                         "RepositoryRuleOrder",

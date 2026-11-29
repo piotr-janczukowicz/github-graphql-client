@@ -7,29 +7,32 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class RemoveAssigneesFromAssignablePayloadTest {
 
     @Test
-    void constructor_shouldFail_whenAssignableIdIsNull() {
-        final RemoveAssigneesFromAssignablePayloadBuilder builder =
-                RemoveAssigneesFromAssignablePayloadBuilder.builder().assigneeIds(List.of("x"));
+    void constructor_shouldRefuseNull_whenAssignableIdIsNull() {
+        final RemoveAssigneesFromAssignablePayloadBuilder builder = RemoveAssigneesFromAssignablePayloadBuilder.builder(
+                        ModelCatalogFixtures.removeAssigneesFromAssignablePayload())
+                .assignableId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("assignableId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("assignableId");
     }
 
     @Test
-    void constructor_shouldFail_whenAssigneeIdsIsNull() {
-        final RemoveAssigneesFromAssignablePayloadBuilder builder =
-                RemoveAssigneesFromAssignablePayloadBuilder.builder().assignableId("x");
+    void constructor_shouldRefuseNull_whenAssigneeIdsIsNull() {
+        final RemoveAssigneesFromAssignablePayloadBuilder builder = RemoveAssigneesFromAssignablePayloadBuilder.builder(
+                        ModelCatalogFixtures.removeAssigneesFromAssignablePayload())
+                .assigneeIds(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("assigneeIds must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("assigneeIds");
     }
 
     @Test
@@ -39,7 +42,7 @@ class RemoveAssigneesFromAssignablePayloadTest {
                 .assigneeIds(List.of("x"))
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("assignableId", "x"), entry("assigneeIds", List.of("x")));
     }
@@ -52,7 +55,7 @@ class RemoveAssigneesFromAssignablePayloadTest {
                 .clientMutationId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

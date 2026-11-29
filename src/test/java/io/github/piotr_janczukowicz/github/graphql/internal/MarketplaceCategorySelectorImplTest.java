@@ -6,12 +6,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class MarketplaceCategorySelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"description\":\"x\"" + "," + "\"howItWorks\":\"x\"" + "," + "\"id\":\"x\"" + "," + "\"name\":\"x\""
@@ -34,10 +31,8 @@ class MarketplaceCategorySelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new MarketplaceCategorySelectorImpl(new RecordingCursor(root)));
-        final MarketplaceCategorySelectorImpl selector =
-                new MarketplaceCategorySelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final MarketplaceCategorySelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, MarketplaceCategorySelectorImpl::new, MarketplaceCategorySelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.PullRequestTimelineItem
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code PullRequestTimelineItems}; used by the generated selection code only. */
 final class PullRequestTimelineItemsSelectorImpl implements PullRequestTimelineItemsSelector {
 
     private final Cursor cursor;

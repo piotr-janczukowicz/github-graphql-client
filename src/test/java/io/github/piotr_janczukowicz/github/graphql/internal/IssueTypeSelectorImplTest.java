@@ -19,13 +19,10 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings("deprecation")
 @UnitTest
-@SuppressWarnings({"deprecation", "removal"})
 class IssueTypeSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"color\":\"BLUE\"" + "," + "\"description\":\"x\"" + ","
             + "\"id\":\"x\"" + "," + "\"isEnabled\":true" + "," + "\"isPrivate\":true" + ","
@@ -67,10 +64,8 @@ class IssueTypeSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new IssueTypeSelectorImpl(new RecordingCursor(root)));
-        final IssueTypeSelectorImpl selector =
-                new IssueTypeSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final IssueTypeSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, IssueTypeSelectorImpl::new, IssueTypeSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -88,10 +83,8 @@ class IssueTypeSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new IssueTypeSelectorImpl(new RecordingCursor(root)));
-        final IssueTypeSelectorImpl selector =
-                new IssueTypeSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final IssueTypeSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, IssueTypeSelectorImpl::new, IssueTypeSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

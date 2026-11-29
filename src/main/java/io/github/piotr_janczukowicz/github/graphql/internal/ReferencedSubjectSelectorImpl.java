@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ReferencedSubjectSelect
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ReferencedSubject}; used by the generated selection code only. */
 final class ReferencedSubjectSelectorImpl implements ReferencedSubjectSelector {
 
     private final Cursor cursor;

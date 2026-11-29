@@ -1,11 +1,37 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-/** The GraphQL enum {@code ProjectV2CustomFieldType}; it is only sent to GitHub, never read. */
+import io.github.piotr_janczukowicz.util.EnumUtils;
+
 public enum ProjectV2CustomFieldType {
-    DATE,
-    ITERATION,
-    MULTI_SELECT,
-    NUMBER,
-    SINGLE_SELECT,
-    TEXT
+    DATE("DATE"),
+    ITERATION("ITERATION"),
+    MULTI_SELECT("MULTI_SELECT"),
+    NUMBER("NUMBER"),
+    SINGLE_SELECT("SINGLE_SELECT"),
+    TEXT("TEXT");
+
+    private static final EnumUtils.ValueIndex<ProjectV2CustomFieldType> VALUE_INDEX =
+            EnumUtils.index(ProjectV2CustomFieldType.class, ProjectV2CustomFieldType::value);
+
+    private final String value;
+
+    ProjectV2CustomFieldType(final String value) {
+        this.value = value;
+    }
+
+    public String value() {
+        return value;
+    }
+
+    /**
+     * Resolves the constant that has {@code value}.
+     *
+     * @param value the value of a constant
+     * @return the matching constant
+     * @throws NullPointerException if {@code value} is {@code null}
+     * @throws IllegalArgumentException if no constant has {@code value}
+     */
+    public static ProjectV2CustomFieldType of(final String value) {
+        return VALUE_INDEX.require(value, "project v2 custom field type");
+    }
 }

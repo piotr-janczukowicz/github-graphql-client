@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.UserEmailMetadataSelector;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code UserEmailMetadata}; used by the generated selection code only. */
 final class UserEmailMetadataSelectorImpl implements UserEmailMetadataSelector {
 
     private final Cursor cursor;

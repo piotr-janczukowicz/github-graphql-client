@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code PullRequestReview}. */
 public interface PullRequestReviewSelector {
 
     <R> @Nullable R author(Function<ActorSelector, R> selection);
@@ -33,11 +32,8 @@ public interface PullRequestReviewSelector {
 
     boolean createdViaEmail();
 
-    /**
-     * @deprecated `databaseId` will be removed because it does not support 64-bit signed integer identifiers. Use
-     *     `fullDatabaseId` instead. Removal on 2024-07-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     @Nullable Integer databaseId();
 
     <R> @Nullable R editor(Function<ActorSelector, R> selection);

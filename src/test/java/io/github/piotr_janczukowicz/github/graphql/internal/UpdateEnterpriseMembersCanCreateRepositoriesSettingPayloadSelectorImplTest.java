@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class UpdateEnterpriseMembersCanCreateRepositoriesSettingPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"clientMutationId\":\"x\"" + ","
             + "\"enterprise\":{\"avatarUrl\": \"x\"}" + "," + "\"message\":\"x\"" + "}";
@@ -28,12 +25,10 @@ class UpdateEnterpriseMembersCanCreateRepositoriesSettingPayloadSelectorImplTest
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(
-                new UpdateEnterpriseMembersCanCreateRepositoriesSettingPayloadSelectorImpl(new RecordingCursor(root)));
-        final UpdateEnterpriseMembersCanCreateRepositoriesSettingPayloadSelectorImpl selector =
-                new UpdateEnterpriseMembersCanCreateRepositoriesSettingPayloadSelectorImpl(
-                        new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final UpdateEnterpriseMembersCanCreateRepositoriesSettingPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                UpdateEnterpriseMembersCanCreateRepositoriesSettingPayloadSelectorImpl::new,
+                UpdateEnterpriseMembersCanCreateRepositoriesSettingPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

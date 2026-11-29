@@ -11,7 +11,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2Selector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ProjectV2Owner}; used by the generated selection code only. */
 final class ProjectV2OwnerSelectorImpl implements ProjectV2OwnerSelector {
 
     private final Cursor cursor;

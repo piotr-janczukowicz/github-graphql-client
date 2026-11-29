@@ -13,12 +13,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class RemovedFromMergeQueueEventSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"actor\":{\"avatarUrl\": \"x\"}" + "," + "\"beforeCommit\":{\"abbreviatedOid\": \"x\"}" + ","
@@ -41,10 +38,10 @@ class RemovedFromMergeQueueEventSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new RemovedFromMergeQueueEventSelectorImpl(new RecordingCursor(root)));
-        final RemovedFromMergeQueueEventSelectorImpl selector =
-                new RemovedFromMergeQueueEventSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final RemovedFromMergeQueueEventSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                RemovedFromMergeQueueEventSelectorImpl::new,
+                RemovedFromMergeQueueEventSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

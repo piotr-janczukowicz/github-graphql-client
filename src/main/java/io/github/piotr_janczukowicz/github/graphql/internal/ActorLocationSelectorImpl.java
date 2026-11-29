@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.ActorLocationSelector;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ActorLocation}; used by the generated selection code only. */
 final class ActorLocationSelectorImpl implements ActorLocationSelector {
 
     private final Cursor cursor;

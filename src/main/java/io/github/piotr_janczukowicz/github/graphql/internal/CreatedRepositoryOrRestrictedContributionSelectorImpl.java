@@ -4,10 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.CreatedRepositoryOrRest
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code CreatedRepositoryOrRestrictedContribution}; used by the generated selection
- * code only.
- */
 final class CreatedRepositoryOrRestrictedContributionSelectorImpl
         implements CreatedRepositoryOrRestrictedContributionSelector {
 

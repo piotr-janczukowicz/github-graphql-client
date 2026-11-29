@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class CreateRepositoryPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenNameIsNull() {
-        final CreateRepositoryPayloadBuilder builder =
-                CreateRepositoryPayloadBuilder.builder().visibility(RepositoryVisibility.INTERNAL);
+    void constructor_shouldRefuseNull_whenNameIsNull() {
+        final CreateRepositoryPayloadBuilder builder = CreateRepositoryPayloadBuilder.builder(
+                        ModelCatalogFixtures.createRepositoryPayload())
+                .name(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("name must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
     }
 
     @Test
-    void constructor_shouldFail_whenVisibilityIsNull() {
-        final CreateRepositoryPayloadBuilder builder =
-                CreateRepositoryPayloadBuilder.builder().name("x");
+    void constructor_shouldRefuseNull_whenVisibilityIsNull() {
+        final CreateRepositoryPayloadBuilder builder = CreateRepositoryPayloadBuilder.builder(
+                        ModelCatalogFixtures.createRepositoryPayload())
+                .visibility(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("visibility must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("visibility");
     }
 
     @Test
@@ -38,7 +41,7 @@ class CreateRepositoryPayloadTest {
                 .visibility(RepositoryVisibility.INTERNAL)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("name", "x"), entry("visibility", "INTERNAL"));
     }
@@ -58,7 +61,7 @@ class CreateRepositoryPayloadTest {
                 .visibility(RepositoryVisibility.INTERNAL)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

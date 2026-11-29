@@ -6,57 +6,35 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class CreatePullRequestPayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenBaseRefNameIsNull() {
-        final CreatePullRequestPayloadBuilder builder = CreatePullRequestPayloadBuilder.builder()
-                .headRefName("x")
-                .repositoryId("x")
-                .title("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("baseRefName must not be null");
+    private static CreatePullRequestPayloadBuilder valid() {
+        return CreatePullRequestPayloadBuilder.builder(ModelCatalogFixtures.createPullRequestPayload());
     }
 
-    @Test
-    void constructor_shouldFail_whenHeadRefNameIsNull() {
-        final CreatePullRequestPayloadBuilder builder = CreatePullRequestPayloadBuilder.builder()
-                .baseRefName("x")
-                .repositoryId("x")
-                .title("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("headRefName must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("baseRefName", valid().baseRefName(null)),
+                Arguments.of("headRefName", valid().headRefName(null)),
+                Arguments.of("repositoryId", valid().repositoryId(null)),
+                Arguments.of("title", valid().title(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenRepositoryIdIsNull() {
-        final CreatePullRequestPayloadBuilder builder = CreatePullRequestPayloadBuilder.builder()
-                .baseRefName("x")
-                .headRefName("x")
-                .title("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final CreatePullRequestPayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("repositoryId must not be null");
-    }
-
-    @Test
-    void constructor_shouldFail_whenTitleIsNull() {
-        final CreatePullRequestPayloadBuilder builder = CreatePullRequestPayloadBuilder.builder()
-                .baseRefName("x")
-                .headRefName("x")
-                .repositoryId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("title must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -68,7 +46,7 @@ class CreatePullRequestPayloadTest {
                 .title("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -92,7 +70,7 @@ class CreatePullRequestPayloadTest {
                 .title("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

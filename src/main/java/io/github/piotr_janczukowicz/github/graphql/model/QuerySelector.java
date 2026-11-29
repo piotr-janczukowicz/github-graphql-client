@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code Query}. */
 public interface QuerySelector {
 
     <R> @Nullable R codeOfConduct(String key, Function<CodeOfConductSelector, R> selection);

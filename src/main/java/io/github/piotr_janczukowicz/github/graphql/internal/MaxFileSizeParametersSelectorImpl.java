@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.MaxFileSizeParametersSelector;
 import java.util.List;
 
-/** Reads and records the fields of {@code MaxFileSizeParameters}; used by the generated selection code only. */
 final class MaxFileSizeParametersSelectorImpl implements MaxFileSizeParametersSelector {
 
     private final Cursor cursor;

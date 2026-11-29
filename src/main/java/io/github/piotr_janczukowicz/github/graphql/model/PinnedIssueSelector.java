@@ -4,7 +4,6 @@ import java.math.BigInteger;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code PinnedIssue}. */
 public interface PinnedIssueSelector {
 
     @Nullable Integer databaseId();

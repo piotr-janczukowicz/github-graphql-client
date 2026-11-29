@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class AddProjectColumnPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenNameIsNull() {
-        final AddProjectColumnPayloadBuilder builder =
-                AddProjectColumnPayloadBuilder.builder().projectId("x");
+    void constructor_shouldRefuseNull_whenNameIsNull() {
+        final AddProjectColumnPayloadBuilder builder = AddProjectColumnPayloadBuilder.builder(
+                        ModelCatalogFixtures.addProjectColumnPayload())
+                .name(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("name must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
     }
 
     @Test
-    void constructor_shouldFail_whenProjectIdIsNull() {
-        final AddProjectColumnPayloadBuilder builder =
-                AddProjectColumnPayloadBuilder.builder().name("x");
+    void constructor_shouldRefuseNull_whenProjectIdIsNull() {
+        final AddProjectColumnPayloadBuilder builder = AddProjectColumnPayloadBuilder.builder(
+                        ModelCatalogFixtures.addProjectColumnPayload())
+                .projectId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("projectId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("projectId");
     }
 
     @Test
@@ -38,7 +41,7 @@ class AddProjectColumnPayloadTest {
                 .projectId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("name", "x"), entry("projectId", "x"));
     }
@@ -51,7 +54,7 @@ class AddProjectColumnPayloadTest {
                 .projectId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(entry("clientMutationId", "x"), entry("name", "x"), entry("projectId", "x"));

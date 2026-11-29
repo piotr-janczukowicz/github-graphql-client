@@ -7,7 +7,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RepositorySelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code DependabotUpdate}; used by the generated selection code only. */
 final class DependabotUpdateSelectorImpl implements DependabotUpdateSelector {
 
     private final Cursor cursor;

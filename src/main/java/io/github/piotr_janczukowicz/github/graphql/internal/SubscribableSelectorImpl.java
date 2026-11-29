@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.SubscriptionState;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Subscribable}; used by the generated selection code only. */
 final class SubscribableSelectorImpl implements SubscribableSelector {
 
     private final Cursor cursor;
@@ -27,7 +26,7 @@ final class SubscribableSelectorImpl implements SubscribableSelector {
     @Override
     public @Nullable SubscriptionState viewerSubscription() {
         return cursor.get(
-                "viewerSubscription", ScalarType.enumeration(SubscriptionState::fromWire, SubscriptionState.IGNORED));
+                "viewerSubscription", ScalarType.enumeration(SubscriptionState::of, SubscriptionState.IGNORED));
     }
 
     @Override

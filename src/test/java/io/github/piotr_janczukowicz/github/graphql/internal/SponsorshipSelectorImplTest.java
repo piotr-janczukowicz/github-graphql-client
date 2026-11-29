@@ -13,15 +13,12 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings("deprecation")
 @UnitTest
-@SuppressWarnings({"deprecation", "removal"})
 class SponsorshipSelectorImplTest {
 
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"id\":\"x\"" + ","
             + "\"isActive\":true" + "," + "\"isOneTimePayment\":true" + "," + "\"isSponsorOptedIntoEmail\":true" + ","
@@ -53,10 +50,8 @@ class SponsorshipSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new SponsorshipSelectorImpl(new RecordingCursor(root)));
-        final SponsorshipSelectorImpl selector =
-                new SponsorshipSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final SponsorshipSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, SponsorshipSelectorImpl::new, SponsorshipSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

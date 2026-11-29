@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ActorSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ProjectV2Actor}; used by the generated selection code only. */
 final class ProjectV2ActorSelectorImpl implements ProjectV2ActorSelector {
 
     private final Cursor cursor;

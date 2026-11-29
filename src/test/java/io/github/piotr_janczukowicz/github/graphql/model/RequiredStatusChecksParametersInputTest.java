@@ -7,33 +7,34 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class RequiredStatusChecksParametersInputTest {
 
     @Test
-    void constructor_shouldFail_whenRequiredStatusChecksIsNull() {
-        final RequiredStatusChecksParametersInputBuilder builder =
-                RequiredStatusChecksParametersInputBuilder.builder().strictRequiredStatusChecksPolicy(true);
+    void constructor_shouldRefuseNull_whenRequiredStatusChecksIsNull() {
+        final RequiredStatusChecksParametersInputBuilder builder = RequiredStatusChecksParametersInputBuilder.builder(
+                        ModelCatalogFixtures.requiredStatusChecksParametersInput())
+                .requiredStatusChecks(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("requiredStatusChecks must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("requiredStatusChecks");
     }
 
     @Test
-    void constructor_shouldFail_whenStrictRequiredStatusChecksPolicyIsNull() {
-        final RequiredStatusChecksParametersInputBuilder builder = RequiredStatusChecksParametersInputBuilder.builder()
-                .requiredStatusChecks(List.of(StatusCheckConfigurationInputBuilder.builder()
-                        .context("x")
-                        .build()));
+    void constructor_shouldRefuseNull_whenStrictRequiredStatusChecksPolicyIsNull() {
+        final RequiredStatusChecksParametersInputBuilder builder = RequiredStatusChecksParametersInputBuilder.builder(
+                        ModelCatalogFixtures.requiredStatusChecksParametersInput())
+                .strictRequiredStatusChecksPolicy(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
         assertThat(thrown)
                 .isInstanceOf(NullPointerException.class)
-                .hasMessage("strictRequiredStatusChecksPolicy must not be null");
+                .hasMessageContaining("strictRequiredStatusChecksPolicy");
     }
 
     @Test
@@ -45,7 +46,7 @@ class RequiredStatusChecksParametersInputTest {
                 .strictRequiredStatusChecksPolicy(true)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -63,7 +64,7 @@ class RequiredStatusChecksParametersInputTest {
                 .strictRequiredStatusChecksPolicy(true)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

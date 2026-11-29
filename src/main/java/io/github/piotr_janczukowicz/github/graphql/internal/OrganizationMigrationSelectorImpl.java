@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.OrganizationMigrationSt
 import java.time.Instant;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code OrganizationMigration}; used by the generated selection code only. */
 final class OrganizationMigrationSelectorImpl implements OrganizationMigrationSelector {
 
     private final Cursor cursor;
@@ -52,8 +51,7 @@ final class OrganizationMigrationSelectorImpl implements OrganizationMigrationSe
     @Override
     public OrganizationMigrationState state() {
         return cursor.getRequired(
-                "state",
-                ScalarType.enumeration(OrganizationMigrationState::fromWire, OrganizationMigrationState.FAILED));
+                "state", ScalarType.enumeration(OrganizationMigrationState::of, OrganizationMigrationState.FAILED));
     }
 
     @Override

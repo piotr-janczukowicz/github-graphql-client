@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.BranchActorAllowanceAct
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code BranchActorAllowanceActor}; used by the generated selection code only. */
 final class BranchActorAllowanceActorSelectorImpl implements BranchActorAllowanceActorSelector {
 
     private final Cursor cursor;

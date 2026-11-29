@@ -5,10 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UnlinkProjectV2FromRepo
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code UnlinkProjectV2FromRepositoryPayload}; used by the generated selection code
- * only.
- */
 final class UnlinkProjectV2FromRepositoryPayloadSelectorImpl implements UnlinkProjectV2FromRepositoryPayloadSelector {
 
     private final Cursor cursor;

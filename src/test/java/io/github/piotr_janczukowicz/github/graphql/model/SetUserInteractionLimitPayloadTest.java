@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class SetUserInteractionLimitPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenLimitIsNull() {
-        final SetUserInteractionLimitPayloadBuilder builder =
-                SetUserInteractionLimitPayloadBuilder.builder().userId("x");
+    void constructor_shouldRefuseNull_whenLimitIsNull() {
+        final SetUserInteractionLimitPayloadBuilder builder = SetUserInteractionLimitPayloadBuilder.builder(
+                        ModelCatalogFixtures.setUserInteractionLimitPayload())
+                .limit(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("limit must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("limit");
     }
 
     @Test
-    void constructor_shouldFail_whenUserIdIsNull() {
-        final SetUserInteractionLimitPayloadBuilder builder =
-                SetUserInteractionLimitPayloadBuilder.builder().limit(RepositoryInteractionLimit.COLLABORATORS_ONLY);
+    void constructor_shouldRefuseNull_whenUserIdIsNull() {
+        final SetUserInteractionLimitPayloadBuilder builder = SetUserInteractionLimitPayloadBuilder.builder(
+                        ModelCatalogFixtures.setUserInteractionLimitPayload())
+                .userId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("userId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("userId");
     }
 
     @Test
@@ -38,7 +41,7 @@ class SetUserInteractionLimitPayloadTest {
                 .userId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("limit", "COLLABORATORS_ONLY"), entry("userId", "x"));
     }
@@ -52,7 +55,7 @@ class SetUserInteractionLimitPayloadTest {
                 .userId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

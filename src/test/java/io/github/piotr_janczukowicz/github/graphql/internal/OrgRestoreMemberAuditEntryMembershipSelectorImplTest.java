@@ -7,13 +7,10 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings("deprecation")
 @UnitTest
-@SuppressWarnings({"deprecation", "removal"})
 class OrgRestoreMemberAuditEntryMembershipSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"organizationName\":\"x\"" + ","
             + "\"__typename\":\"OrgRestoreMemberMembershipOrganizationAuditEntryData\"" + "}";
@@ -28,11 +25,10 @@ class OrgRestoreMemberAuditEntryMembershipSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new OrgRestoreMemberAuditEntryMembershipSelectorImpl(new RecordingCursor(root)));
-        final OrgRestoreMemberAuditEntryMembershipSelectorImpl selector =
-                new OrgRestoreMemberAuditEntryMembershipSelectorImpl(
-                        new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final OrgRestoreMemberAuditEntryMembershipSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                OrgRestoreMemberAuditEntryMembershipSelectorImpl::new,
+                OrgRestoreMemberAuditEntryMembershipSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

@@ -6,12 +6,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class IssueDependenciesSummarySelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"blockedBy\":1" + "," + "\"blocking\":1" + ","
             + "\"totalBlockedBy\":1" + "," + "\"totalBlocking\":1" + "}";
@@ -27,10 +24,10 @@ class IssueDependenciesSummarySelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new IssueDependenciesSummarySelectorImpl(new RecordingCursor(root)));
-        final IssueDependenciesSummarySelectorImpl selector =
-                new IssueDependenciesSummarySelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final IssueDependenciesSummarySelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                IssueDependenciesSummarySelectorImpl::new,
+                IssueDependenciesSummarySelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

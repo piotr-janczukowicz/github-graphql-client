@@ -7,37 +7,34 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class RepositoryPropertyConditionTargetInputTest {
 
     @Test
-    void constructor_shouldFail_whenExcludeIsNull() {
+    void constructor_shouldRefuseNull_whenExcludeIsNull() {
         final RepositoryPropertyConditionTargetInputBuilder builder =
-                RepositoryPropertyConditionTargetInputBuilder.builder()
-                        .include(List.of(PropertyTargetDefinitionInputBuilder.builder()
-                                .name("x")
-                                .propertyValues(List.of("x"))
-                                .build()));
+                RepositoryPropertyConditionTargetInputBuilder.builder(
+                                ModelCatalogFixtures.repositoryPropertyConditionTargetInput())
+                        .exclude(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("exclude must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("exclude");
     }
 
     @Test
-    void constructor_shouldFail_whenIncludeIsNull() {
+    void constructor_shouldRefuseNull_whenIncludeIsNull() {
         final RepositoryPropertyConditionTargetInputBuilder builder =
-                RepositoryPropertyConditionTargetInputBuilder.builder()
-                        .exclude(List.of(PropertyTargetDefinitionInputBuilder.builder()
-                                .name("x")
-                                .propertyValues(List.of("x"))
-                                .build()));
+                RepositoryPropertyConditionTargetInputBuilder.builder(
+                                ModelCatalogFixtures.repositoryPropertyConditionTargetInput())
+                        .include(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("include must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("include");
     }
 
     @Test
@@ -53,7 +50,7 @@ class RepositoryPropertyConditionTargetInputTest {
                         .build()))
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

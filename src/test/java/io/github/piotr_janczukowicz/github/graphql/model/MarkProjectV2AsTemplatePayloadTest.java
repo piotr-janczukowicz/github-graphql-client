@@ -6,18 +6,21 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class MarkProjectV2AsTemplatePayloadTest {
 
     @Test
-    void constructor_shouldFail_whenProjectIdIsNull() {
-        final MarkProjectV2AsTemplatePayloadBuilder builder = MarkProjectV2AsTemplatePayloadBuilder.builder();
+    void constructor_shouldRefuseNull_whenProjectIdIsNull() {
+        final MarkProjectV2AsTemplatePayloadBuilder builder = MarkProjectV2AsTemplatePayloadBuilder.builder(
+                        ModelCatalogFixtures.markProjectV2AsTemplatePayload())
+                .projectId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("projectId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("projectId");
     }
 
     @Test
@@ -25,7 +28,7 @@ class MarkProjectV2AsTemplatePayloadTest {
         final MarkProjectV2AsTemplatePayload input =
                 MarkProjectV2AsTemplatePayloadBuilder.builder().projectId("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("projectId", "x"));
     }
@@ -37,7 +40,7 @@ class MarkProjectV2AsTemplatePayloadTest {
                 .projectId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("clientMutationId", "x"), entry("projectId", "x"));
     }

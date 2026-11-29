@@ -9,7 +9,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2FieldConfigura
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemFieldLabelValueSelector;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code ProjectV2ItemFieldLabelValue}; used by the generated selection code only. */
 final class ProjectV2ItemFieldLabelValueSelectorImpl implements ProjectV2ItemFieldLabelValueSelector {
 
     private final Cursor cursor;

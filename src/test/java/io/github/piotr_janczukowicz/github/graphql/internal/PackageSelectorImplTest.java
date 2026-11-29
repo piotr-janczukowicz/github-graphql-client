@@ -14,12 +14,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class PackageSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"id\":\"x\"" + "," + "\"latestVersion\":{\"id\": \"x\"}" + "," + "\"name\":\"x\"" + ","
@@ -54,10 +51,8 @@ class PackageSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new PackageSelectorImpl(new RecordingCursor(root)));
         final PackageSelectorImpl selector =
-                new PackageSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+                SelectorReads.mapped(RESPONSE, PackageSelectorImpl::new, PackageSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -68,10 +63,8 @@ class PackageSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new PackageSelectorImpl(new RecordingCursor(root)));
         final PackageSelectorImpl selector =
-                new PackageSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+                SelectorReads.mapped(RESPONSE, PackageSelectorImpl::new, PackageSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

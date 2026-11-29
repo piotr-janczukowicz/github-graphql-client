@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code RejectDeploymentsPayload}; used by the generated selection code only. */
 final class RejectDeploymentsPayloadSelectorImpl implements RejectDeploymentsPayloadSelector {
 
     private final Cursor cursor;

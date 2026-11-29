@@ -13,13 +13,10 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings("deprecation")
 @UnitTest
-@SuppressWarnings({"deprecation", "removal"})
 class OrgUpdateDefaultRepositoryPermissionAuditEntrySelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"action\":\"x\"" + ","
             + "\"actor\":{\"__typename\": \"Bot\", \"avatarUrl\": \"x\"}" + "," + "\"actorIp\":\"x\"" + ","
@@ -59,11 +56,10 @@ class OrgUpdateDefaultRepositoryPermissionAuditEntrySelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new OrgUpdateDefaultRepositoryPermissionAuditEntrySelectorImpl(new RecordingCursor(root)));
-        final OrgUpdateDefaultRepositoryPermissionAuditEntrySelectorImpl selector =
-                new OrgUpdateDefaultRepositoryPermissionAuditEntrySelectorImpl(
-                        new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final OrgUpdateDefaultRepositoryPermissionAuditEntrySelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                OrgUpdateDefaultRepositoryPermissionAuditEntrySelectorImpl::new,
+                OrgUpdateDefaultRepositoryPermissionAuditEntrySelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

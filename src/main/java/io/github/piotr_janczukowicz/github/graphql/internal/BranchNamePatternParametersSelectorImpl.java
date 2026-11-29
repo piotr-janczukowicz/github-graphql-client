@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.BranchNamePatternParametersSelector;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code BranchNamePatternParameters}; used by the generated selection code only. */
 final class BranchNamePatternParametersSelectorImpl implements BranchNamePatternParametersSelector {
 
     private final Cursor cursor;

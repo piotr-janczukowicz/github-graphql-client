@@ -35,7 +35,7 @@ import tools.jackson.databind.json.JsonMapper;
 public final class GitHubGraphQL {
 
     private static final String PATH = "/graphql";
-    private static final String SELECTION = "selection";
+    private static final String PARAM_SELECTION = "selection";
     private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private final GitHubCaller caller;
@@ -94,7 +94,7 @@ public final class GitHubGraphQL {
      * @throws GitHubGraphQLException when the response has errors, even with partial data
      */
     public <R> R query(final Function<QuerySelector, R> selection) throws IOException {
-        return send(SelectionPlanner.plan(requireNonNull(selection, SELECTION)));
+        return send(SelectionPlanner.plan(requireNonNull(selection, PARAM_SELECTION)));
     }
 
     /**
@@ -114,7 +114,7 @@ public final class GitHubGraphQL {
      * @throws GitHubGraphQLException when the response has errors, even with partial data
      */
     public <R> R mutate(final Function<MutationSelector, R> selection) throws IOException {
-        return send(SelectionPlanner.planMutation(requireNonNull(selection, SELECTION)));
+        return send(SelectionPlanner.planMutation(requireNonNull(selection, PARAM_SELECTION)));
     }
 
     /**
@@ -128,13 +128,12 @@ public final class GitHubGraphQL {
      * it must have no side effects. One query pages one connection; a connection inside a paged item is not followed.
      *
      * <p>Reading more pages than the client's {@code maxPages} fails with
-     * {@link io.github.piotr_janczukowicz.github.pagination.GitHubPaginationLimitExceededException}; a repeating cursor
-     * fails with {@link io.github.piotr_janczukowicz.github.pagination.GitHubPaginationLoopException}; a page that says
-     * more follows but has no end cursor fails with {@link IllegalStateException}. These checks run when the next page
-     * is requested, so they never hide the items already read. A failed request surfaces as
-     * {@link UncheckedIOException}, and a response with errors as {@link GitHubGraphQLException}, both while the stream
-     * is consumed. The stream is sequential, also after {@code parallel()}. Pages are POST requests, which the client
-     * paces at least one second apart.
+     * {@link io.github.piotr_janczukowicz.pagination.PaginationLimitExceededException}; a repeating cursor fails with
+     * {@link io.github.piotr_janczukowicz.pagination.PaginationLoopException}; a page that says more follows but has no
+     * end cursor fails with {@link IllegalStateException}. These checks run when the next page is requested, so they
+     * never hide the items already read. A failed request surfaces as {@link UncheckedIOException}, and a response with
+     * errors as {@link GitHubGraphQLException}, both while the stream is consumed. The stream is sequential, also after
+     * {@code parallel()}. Pages are POST requests, which the client paces at least one second apart.
      *
      * @param selection builds the page from the selector and the paging to use
      * @param <R> the item type
@@ -156,7 +155,7 @@ public final class GitHubGraphQL {
      */
     public <R> Stream<R> paginate(final Paging paging, final BiFunction<QuerySelector, Paging, Page<R>> selection) {
         requireNonNull(paging, "paging");
-        requireNonNull(selection, SELECTION);
+        requireNonNull(selection, PARAM_SELECTION);
         return PageWalk.stream(
                 paging, pagination.maxPages(), current -> query(query -> selection.apply(query, current)));
     }

@@ -6,18 +6,21 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class DeleteIpAllowListEntryPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenIpAllowListEntryIdIsNull() {
-        final DeleteIpAllowListEntryPayloadBuilder builder = DeleteIpAllowListEntryPayloadBuilder.builder();
+    void constructor_shouldRefuseNull_whenIpAllowListEntryIdIsNull() {
+        final DeleteIpAllowListEntryPayloadBuilder builder = DeleteIpAllowListEntryPayloadBuilder.builder(
+                        ModelCatalogFixtures.deleteIpAllowListEntryPayload())
+                .ipAllowListEntryId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("ipAllowListEntryId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("ipAllowListEntryId");
     }
 
     @Test
@@ -26,7 +29,7 @@ class DeleteIpAllowListEntryPayloadTest {
                 .ipAllowListEntryId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("ipAllowListEntryId", "x"));
     }
@@ -38,7 +41,7 @@ class DeleteIpAllowListEntryPayloadTest {
                 .ipAllowListEntryId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("clientMutationId", "x"), entry("ipAllowListEntryId", "x"));
     }

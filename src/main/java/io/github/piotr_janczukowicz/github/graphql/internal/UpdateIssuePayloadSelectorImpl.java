@@ -6,7 +6,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UpdateIssuePayloadSelec
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code UpdateIssuePayload}; used by the generated selection code only. */
 final class UpdateIssuePayloadSelectorImpl implements UpdateIssuePayloadSelector {
 
     private final Cursor cursor;

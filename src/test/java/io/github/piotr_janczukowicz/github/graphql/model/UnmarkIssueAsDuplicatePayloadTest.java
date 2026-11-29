@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UnmarkIssueAsDuplicatePayloadTest {
 
     @Test
-    void constructor_shouldFail_whenCanonicalIdIsNull() {
-        final UnmarkIssueAsDuplicatePayloadBuilder builder =
-                UnmarkIssueAsDuplicatePayloadBuilder.builder().duplicateId("x");
+    void constructor_shouldRefuseNull_whenCanonicalIdIsNull() {
+        final UnmarkIssueAsDuplicatePayloadBuilder builder = UnmarkIssueAsDuplicatePayloadBuilder.builder(
+                        ModelCatalogFixtures.unmarkIssueAsDuplicatePayload())
+                .canonicalId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("canonicalId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("canonicalId");
     }
 
     @Test
-    void constructor_shouldFail_whenDuplicateIdIsNull() {
-        final UnmarkIssueAsDuplicatePayloadBuilder builder =
-                UnmarkIssueAsDuplicatePayloadBuilder.builder().canonicalId("x");
+    void constructor_shouldRefuseNull_whenDuplicateIdIsNull() {
+        final UnmarkIssueAsDuplicatePayloadBuilder builder = UnmarkIssueAsDuplicatePayloadBuilder.builder(
+                        ModelCatalogFixtures.unmarkIssueAsDuplicatePayload())
+                .duplicateId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("duplicateId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("duplicateId");
     }
 
     @Test
@@ -38,7 +41,7 @@ class UnmarkIssueAsDuplicatePayloadTest {
                 .duplicateId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("canonicalId", "x"), entry("duplicateId", "x"));
     }
@@ -51,7 +54,7 @@ class UnmarkIssueAsDuplicatePayloadTest {
                 .duplicateId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(entry("canonicalId", "x"), entry("clientMutationId", "x"), entry("duplicateId", "x"));

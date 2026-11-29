@@ -8,12 +8,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class PushSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"id\":\"x\"" + "," + "\"nextSha\":\"x\"" + ","
             + "\"permalink\":\"x\"" + "," + "\"previousSha\":\"x\"" + "," + "\"pusher\":{\"avatarUrl\": \"x\"}" + ","
@@ -32,9 +29,8 @@ class PushSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new PushSelectorImpl(new RecordingCursor(root)));
-        final PushSelectorImpl selector = new PushSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final PushSelectorImpl selector =
+                SelectorReads.mapped(RESPONSE, PushSelectorImpl::new, PushSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

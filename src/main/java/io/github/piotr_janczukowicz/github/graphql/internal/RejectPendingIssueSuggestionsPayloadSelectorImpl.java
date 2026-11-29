@@ -5,10 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RejectPendingIssueSugge
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code RejectPendingIssueSuggestionsPayload}; used by the generated selection code
- * only.
- */
 final class RejectPendingIssueSuggestionsPayloadSelectorImpl implements RejectPendingIssueSuggestionsPayloadSelector {
 
     private final Cursor cursor;

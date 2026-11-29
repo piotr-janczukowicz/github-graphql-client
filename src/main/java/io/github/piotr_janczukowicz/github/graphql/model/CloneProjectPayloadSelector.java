@@ -3,7 +3,7 @@ package io.github.piotr_janczukowicz.github.graphql.model;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code CloneProjectPayload}. */
+@Deprecated
 public interface CloneProjectPayloadSelector {
 
     @Nullable String clientMutationId();

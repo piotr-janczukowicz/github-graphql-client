@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.Paging;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code EnterpriseOwnerInfo}. */
 public interface EnterpriseOwnerInfoSelector {
 
     <R> Page<R> admins(Paging paging, EnterpriseOwnerInfoAdminsFilter arguments, Function<UserSelector, R> selection);
@@ -256,12 +255,8 @@ public interface EnterpriseOwnerInfoSelector {
 
     <R> Page<R> supportEntitlements(Paging paging, Function<EnterpriseMemberSelector, R> selection);
 
-    /**
-     * @deprecated The Team Discussions feature is deprecated in favor of Organization Discussions. Follow the guide at
-     *     https://github.blog/changelog/2023-02-08-sunset-notice-team-discussions/ to find a suitable replacement.
-     *     Removal on 2024-07-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     EnterpriseEnabledDisabledSettingValue teamDiscussionsSetting();
 
     EnterpriseDisallowedMethodsSettingValue twoFactorDisallowedMethodsSetting();

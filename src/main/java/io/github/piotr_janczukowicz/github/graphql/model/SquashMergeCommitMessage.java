@@ -1,30 +1,34 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/**
- * The GraphQL enum {@code SquashMergeCommitMessage}. {@link #UNRECOGNIZED} stands for a value GitHub added after this
- * version.
- */
 public enum SquashMergeCommitMessage {
-    BLANK,
-    COMMIT_MESSAGES,
-    PR_BODY,
-    UNRECOGNIZED;
+    BLANK("BLANK"),
+    COMMIT_MESSAGES("COMMIT_MESSAGES"),
+    PR_BODY("PR_BODY"),
+    UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<SquashMergeCommitMessage> WIRE_INDEX =
-            EnumUtils.index(SquashMergeCommitMessage.class, SquashMergeCommitMessage::name);
+    private static final EnumUtils.ValueIndex<SquashMergeCommitMessage> VALUE_INDEX =
+            EnumUtils.index(SquashMergeCommitMessage.class, SquashMergeCommitMessage::value);
+
+    private final String value;
+
+    SquashMergeCommitMessage(final String value) {
+        this.value = value;
+    }
+
+    public String value() {
+        return value;
+    }
 
     /**
-     * Returns the constant for a value GitHub sent.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value the GraphQL value name
-     * @return the constant, or {@link #UNRECOGNIZED} when this version does not know the value
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
+     * @throws NullPointerException if {@code value} is {@code null}
      */
-    public static SquashMergeCommitMessage fromWire(final String value) {
-        requireNonNull(value, "value");
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static SquashMergeCommitMessage of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

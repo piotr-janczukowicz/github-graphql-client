@@ -26,10 +26,7 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code PullRequestReviewComment}; used by the generated selection code only. */
 final class PullRequestReviewCommentSelectorImpl implements PullRequestReviewCommentSelector {
-
-    private static final String REMOVAL = "removal";
 
     private final Cursor cursor;
 
@@ -46,7 +43,7 @@ final class PullRequestReviewCommentSelectorImpl implements PullRequestReviewCom
     public CommentAuthorAssociation authorAssociation() {
         return cursor.getRequired(
                 "authorAssociation",
-                ScalarType.enumeration(CommentAuthorAssociation::fromWire, CommentAuthorAssociation.COLLABORATOR));
+                ScalarType.enumeration(CommentAuthorAssociation::of, CommentAuthorAssociation.COLLABORATOR));
     }
 
     @Override
@@ -85,13 +82,8 @@ final class PullRequestReviewCommentSelectorImpl implements PullRequestReviewCom
         return cursor.getRequired("createdViaEmail", ScalarType.BOOLEAN);
     }
 
-    /**
-     * @deprecated `databaseId` will be removed because it does not support 64-bit signed integer identifiers. Use
-     *     `fullDatabaseId` instead. Removal on 2024-07-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public @Nullable Integer databaseId() {
         return cursor.get("databaseId", ScalarType.INT);
     }
@@ -161,10 +153,8 @@ final class PullRequestReviewCommentSelectorImpl implements PullRequestReviewCom
         return cursor.get("originalLine", ScalarType.INT);
     }
 
-    /** @deprecated We are phasing out diff-relative positioning for PR comments Removal on 2023-10-01 UTC. */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public int originalPosition() {
         return cursor.getRequired("originalPosition", ScalarType.INT);
     }
@@ -184,13 +174,8 @@ final class PullRequestReviewCommentSelectorImpl implements PullRequestReviewCom
         return cursor.getRequired("path", ScalarType.STRING);
     }
 
-    /**
-     * @deprecated We are phasing out diff-relative positioning for PR comments Use the `line` and `startLine` fields
-     *     instead, which are file line numbers instead of diff line numbers Removal on 2023-10-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public @Nullable Integer position() {
         return cursor.get("position", ScalarType.INT);
     }
@@ -264,7 +249,7 @@ final class PullRequestReviewCommentSelectorImpl implements PullRequestReviewCom
     public PullRequestReviewCommentState state() {
         return cursor.getRequired(
                 "state",
-                ScalarType.enumeration(PullRequestReviewCommentState::fromWire, PullRequestReviewCommentState.PENDING));
+                ScalarType.enumeration(PullRequestReviewCommentState::of, PullRequestReviewCommentState.PENDING));
     }
 
     @Override
@@ -272,7 +257,7 @@ final class PullRequestReviewCommentSelectorImpl implements PullRequestReviewCom
         return cursor.getRequired(
                 "subjectType",
                 ScalarType.enumeration(
-                        PullRequestReviewThreadSubjectType::fromWire, PullRequestReviewThreadSubjectType.FILE));
+                        PullRequestReviewThreadSubjectType::of, PullRequestReviewThreadSubjectType.FILE));
     }
 
     @Override
@@ -324,7 +309,7 @@ final class PullRequestReviewCommentSelectorImpl implements PullRequestReviewCom
     public List<CommentCannotUpdateReason> viewerCannotUpdateReasons() {
         return cursor.scalarListRequired(
                 "viewerCannotUpdateReasons",
-                ScalarType.enumeration(CommentCannotUpdateReason::fromWire, CommentCannotUpdateReason.ARCHIVED));
+                ScalarType.enumeration(CommentCannotUpdateReason::of, CommentCannotUpdateReason.ARCHIVED));
     }
 
     @Override

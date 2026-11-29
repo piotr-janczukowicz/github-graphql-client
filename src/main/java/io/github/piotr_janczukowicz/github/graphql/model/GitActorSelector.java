@@ -4,7 +4,6 @@ import java.time.OffsetDateTime;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code GitActor}. */
 public interface GitActorSelector {
 
     String avatarUrl(GitActorAvatarUrlFilter arguments);

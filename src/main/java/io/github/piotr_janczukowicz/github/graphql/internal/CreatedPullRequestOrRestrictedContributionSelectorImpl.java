@@ -4,10 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.CreatedPullRequestOrRes
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code CreatedPullRequestOrRestrictedContribution}; used by the generated selection
- * code only.
- */
 final class CreatedPullRequestOrRestrictedContributionSelectorImpl
         implements CreatedPullRequestOrRestrictedContributionSelector {
 

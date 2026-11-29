@@ -7,7 +7,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code MilestonedEvent}; used by the generated selection code only. */
 final class MilestonedEventSelectorImpl implements MilestonedEventSelector {
 
     private final Cursor cursor;

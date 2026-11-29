@@ -8,12 +8,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class NodeSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"id\":\"x\"" + "," + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + ","
             + "\"__typename\":\"AddedToMergeQueueEvent\"" + "}";
@@ -27,9 +24,8 @@ class NodeSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new NodeSelectorImpl(new RecordingCursor(root)));
-        final NodeSelectorImpl selector = new NodeSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final NodeSelectorImpl selector =
+                SelectorReads.mapped(RESPONSE, NodeSelectorImpl::new, NodeSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

@@ -4,10 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.OrgRestoreMemberAuditEn
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code OrgRestoreMemberAuditEntryMembership}; used by the generated selection code
- * only.
- */
 final class OrgRestoreMemberAuditEntryMembershipSelectorImpl implements OrgRestoreMemberAuditEntryMembershipSelector {
 
     private final Cursor cursor;

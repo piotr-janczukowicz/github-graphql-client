@@ -2,7 +2,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 
 import io.github.piotr_janczukowicz.github.graphql.model.SubIssuesSummarySelector;
 
-/** Reads and records the fields of {@code SubIssuesSummary}; used by the generated selection code only. */
 final class SubIssuesSummarySelectorImpl implements SubIssuesSummarySelector {
 
     private final Cursor cursor;

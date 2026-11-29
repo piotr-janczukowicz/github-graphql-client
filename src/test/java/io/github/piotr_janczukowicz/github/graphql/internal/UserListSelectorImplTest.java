@@ -11,14 +11,11 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class UserListSelectorImplTest {
 
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + ","
             + "\"description\":\"x\"" + "," + "\"id\":\"x\"" + "," + "\"isPrivate\":true" + ","
@@ -44,10 +41,8 @@ class UserListSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new UserListSelectorImpl(new RecordingCursor(root)));
         final UserListSelectorImpl selector =
-                new UserListSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+                SelectorReads.mapped(RESPONSE, UserListSelectorImpl::new, UserListSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

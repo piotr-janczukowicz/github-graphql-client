@@ -6,27 +6,30 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class GistOrderTest {
 
     @Test
-    void constructor_shouldFail_whenDirectionIsNull() {
-        final GistOrderBuilder builder = GistOrderBuilder.builder().field(GistOrderField.CREATED_AT);
+    void constructor_shouldRefuseNull_whenDirectionIsNull() {
+        final GistOrderBuilder builder =
+                GistOrderBuilder.builder(ModelCatalogFixtures.gistOrder()).direction(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("direction must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("direction");
     }
 
     @Test
-    void constructor_shouldFail_whenFieldIsNull() {
-        final GistOrderBuilder builder = GistOrderBuilder.builder().direction(OrderDirection.ASC);
+    void constructor_shouldRefuseNull_whenFieldIsNull() {
+        final GistOrderBuilder builder =
+                GistOrderBuilder.builder(ModelCatalogFixtures.gistOrder()).field(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("field must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("field");
     }
 
     @Test
@@ -36,7 +39,7 @@ class GistOrderTest {
                 .field(GistOrderField.CREATED_AT)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("direction", "ASC"), entry("field", "CREATED_AT"));
     }

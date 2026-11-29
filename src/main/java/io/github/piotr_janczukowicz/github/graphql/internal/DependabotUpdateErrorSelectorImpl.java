@@ -2,7 +2,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 
 import io.github.piotr_janczukowicz.github.graphql.model.DependabotUpdateErrorSelector;
 
-/** Reads and records the fields of {@code DependabotUpdateError}; used by the generated selection code only. */
 final class DependabotUpdateErrorSelectorImpl implements DependabotUpdateErrorSelector {
 
     private final Cursor cursor;

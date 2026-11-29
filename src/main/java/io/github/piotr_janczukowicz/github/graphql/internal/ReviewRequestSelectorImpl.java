@@ -6,7 +6,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ReviewRequestSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ReviewRequest}; used by the generated selection code only. */
 final class ReviewRequestSelectorImpl implements ReviewRequestSelector {
 
     private final Cursor cursor;

@@ -6,55 +6,35 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class CloneProjectPayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenIncludeWorkflowsIsNull() {
-        final CloneProjectPayloadBuilder builder =
-                CloneProjectPayloadBuilder.builder().name("x").sourceId("x").targetOwnerId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("includeWorkflows must not be null");
+    private static CloneProjectPayloadBuilder valid() {
+        return CloneProjectPayloadBuilder.builder(ModelCatalogFixtures.cloneProjectPayload());
     }
 
-    @Test
-    void constructor_shouldFail_whenNameIsNull() {
-        final CloneProjectPayloadBuilder builder = CloneProjectPayloadBuilder.builder()
-                .includeWorkflows(true)
-                .sourceId("x")
-                .targetOwnerId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("name must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("includeWorkflows", valid().includeWorkflows(null)),
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("sourceId", valid().sourceId(null)),
+                Arguments.of("targetOwnerId", valid().targetOwnerId(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenSourceIdIsNull() {
-        final CloneProjectPayloadBuilder builder = CloneProjectPayloadBuilder.builder()
-                .includeWorkflows(true)
-                .name("x")
-                .targetOwnerId("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final CloneProjectPayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("sourceId must not be null");
-    }
-
-    @Test
-    void constructor_shouldFail_whenTargetOwnerIdIsNull() {
-        final CloneProjectPayloadBuilder builder = CloneProjectPayloadBuilder.builder()
-                .includeWorkflows(true)
-                .name("x")
-                .sourceId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("targetOwnerId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -66,7 +46,7 @@ class CloneProjectPayloadTest {
                 .targetOwnerId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -88,7 +68,7 @@ class CloneProjectPayloadTest {
                 .targetOwnerId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

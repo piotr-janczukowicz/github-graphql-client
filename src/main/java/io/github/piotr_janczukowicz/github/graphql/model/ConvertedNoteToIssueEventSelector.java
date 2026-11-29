@@ -4,7 +4,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code ConvertedNoteToIssueEvent}. */
 public interface ConvertedNoteToIssueEventSelector {
 
     <R> @Nullable R actor(Function<ActorSelector, R> selection);
@@ -15,18 +14,12 @@ public interface ConvertedNoteToIssueEventSelector {
 
     String id();
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> @Nullable R project(Function<ProjectSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> @Nullable R projectCard(Function<ProjectCardSelector, R> selection);
 
     String projectColumnName();

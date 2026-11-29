@@ -4,29 +4,25 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import io.github.piotr_janczukowicz.testsupport.enums.AbstractOpenStringEnumTest;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
-class PullRequestStateTest {
+class PullRequestStateTest extends AbstractOpenStringEnumTest<PullRequestState> {
 
-    @Test
-    void fromWire_shouldReturnTheConstant_whenTheValueIsKnown() {
-        final PullRequestState pullRequestState = PullRequestState.fromWire("CLOSED");
-
-        assertThat(pullRequestState).isEqualTo(PullRequestState.CLOSED);
+    PullRequestStateTest() {
+        super(
+                PullRequestState.class,
+                PullRequestState::of,
+                PullRequestState::value,
+                "unknown-value",
+                PullRequestState.UNRECOGNIZED);
     }
 
     @Test
-    void fromWire_shouldReturnUnrecognized_whenTheValueIsUnknown() {
-        final PullRequestState pullRequestState = PullRequestState.fromWire("NOT_A_VALUE");
+    void value_shouldRefuse_whenTheConstantIsUnrecognized() {
+        final Throwable thrown = catchThrowable(PullRequestState.UNRECOGNIZED::value);
 
-        assertThat(pullRequestState).isEqualTo(PullRequestState.UNRECOGNIZED);
-    }
-
-    @Test
-    void fromWire_shouldFail_whenTheValueIsNull() {
-        final Throwable thrown = catchThrowable(() -> PullRequestState.fromWire(null));
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("value must not be null");
+        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessage("UNRECOGNIZED cannot be sent");
     }
 }

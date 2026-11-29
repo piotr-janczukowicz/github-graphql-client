@@ -6,61 +6,36 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class UpdateProjectV2ItemFieldValuePayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenFieldIdIsNull() {
-        final UpdateProjectV2ItemFieldValuePayloadBuilder builder =
-                UpdateProjectV2ItemFieldValuePayloadBuilder.builder()
-                        .itemId("x")
-                        .projectId("x")
-                        .value(ProjectV2FieldValueBuilder.builder().build());
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("fieldId must not be null");
+    private static UpdateProjectV2ItemFieldValuePayloadBuilder valid() {
+        return UpdateProjectV2ItemFieldValuePayloadBuilder.builder(
+                ModelCatalogFixtures.updateProjectV2ItemFieldValuePayload());
     }
 
-    @Test
-    void constructor_shouldFail_whenItemIdIsNull() {
-        final UpdateProjectV2ItemFieldValuePayloadBuilder builder =
-                UpdateProjectV2ItemFieldValuePayloadBuilder.builder()
-                        .fieldId("x")
-                        .projectId("x")
-                        .value(ProjectV2FieldValueBuilder.builder().build());
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("itemId must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("fieldId", valid().fieldId(null)),
+                Arguments.of("itemId", valid().itemId(null)),
+                Arguments.of("projectId", valid().projectId(null)),
+                Arguments.of("value", valid().value(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenProjectIdIsNull() {
-        final UpdateProjectV2ItemFieldValuePayloadBuilder builder =
-                UpdateProjectV2ItemFieldValuePayloadBuilder.builder()
-                        .fieldId("x")
-                        .itemId("x")
-                        .value(ProjectV2FieldValueBuilder.builder().build());
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final UpdateProjectV2ItemFieldValuePayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("projectId must not be null");
-    }
-
-    @Test
-    void constructor_shouldFail_whenValueIsNull() {
-        final UpdateProjectV2ItemFieldValuePayloadBuilder builder =
-                UpdateProjectV2ItemFieldValuePayloadBuilder.builder()
-                        .fieldId("x")
-                        .itemId("x")
-                        .projectId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("value must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -72,7 +47,7 @@ class UpdateProjectV2ItemFieldValuePayloadTest {
                 .value(ProjectV2FieldValueBuilder.builder().build())
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -92,7 +67,7 @@ class UpdateProjectV2ItemFieldValuePayloadTest {
                 .value(ProjectV2FieldValueBuilder.builder().build())
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

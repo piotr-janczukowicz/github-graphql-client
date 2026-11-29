@@ -6,9 +6,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.RepositorySelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code LinkRepositoryToProjectPayload}; used by the generated selection code only.
- */
+@Deprecated
 final class LinkRepositoryToProjectPayloadSelectorImpl implements LinkRepositoryToProjectPayloadSelector {
 
     private final Cursor cursor;

@@ -5,7 +5,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.ProjectColumnSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ProjectColumnEdge}; used by the generated selection code only. */
+@Deprecated
 final class ProjectColumnEdgeSelectorImpl implements ProjectColumnEdgeSelector {
 
     private final Cursor cursor;

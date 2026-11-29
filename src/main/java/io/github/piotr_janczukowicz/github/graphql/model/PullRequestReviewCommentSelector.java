@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code PullRequestReviewComment}. */
 public interface PullRequestReviewCommentSelector {
 
     <R> @Nullable R author(Function<ActorSelector, R> selection);
@@ -29,11 +28,8 @@ public interface PullRequestReviewCommentSelector {
 
     boolean createdViaEmail();
 
-    /**
-     * @deprecated `databaseId` will be removed because it does not support 64-bit signed integer identifiers. Use
-     *     `fullDatabaseId` instead. Removal on 2024-07-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     @Nullable Integer databaseId();
 
     String diffHunk();
@@ -62,8 +58,8 @@ public interface PullRequestReviewCommentSelector {
 
     @Nullable Integer originalLine();
 
-    /** @deprecated We are phasing out diff-relative positioning for PR comments Removal on 2023-10-01 UTC. */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     int originalPosition();
 
     @Nullable Integer originalStartLine();
@@ -72,11 +68,8 @@ public interface PullRequestReviewCommentSelector {
 
     String path();
 
-    /**
-     * @deprecated We are phasing out diff-relative positioning for PR comments Use the `line` and `startLine` fields
-     *     instead, which are file line numbers instead of diff line numbers Removal on 2023-10-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     @Nullable Integer position();
 
     @Nullable Instant publishedAt();

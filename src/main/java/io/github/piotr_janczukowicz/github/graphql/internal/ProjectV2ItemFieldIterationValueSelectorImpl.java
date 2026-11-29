@@ -9,9 +9,6 @@ import java.time.LocalDate;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code ProjectV2ItemFieldIterationValue}; used by the generated selection code only.
- */
 final class ProjectV2ItemFieldIterationValueSelectorImpl implements ProjectV2ItemFieldIterationValueSelector {
 
     private final Cursor cursor;

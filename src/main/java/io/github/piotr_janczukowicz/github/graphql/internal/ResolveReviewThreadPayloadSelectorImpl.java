@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ResolveReviewThreadPayl
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ResolveReviewThreadPayload}; used by the generated selection code only. */
 final class ResolveReviewThreadPayloadSelectorImpl implements ResolveReviewThreadPayloadSelector {
 
     private final Cursor cursor;

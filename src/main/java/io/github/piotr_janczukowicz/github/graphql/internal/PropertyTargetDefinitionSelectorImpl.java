@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.PropertyTargetDefinitio
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code PropertyTargetDefinition}; used by the generated selection code only. */
 final class PropertyTargetDefinitionSelectorImpl implements PropertyTargetDefinitionSelector {
 
     private final Cursor cursor;

@@ -10,12 +10,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class UnmarkedAsDuplicateEventSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"actor\":{\"avatarUrl\": \"x\"}" + ","
             + "\"canonical\":{\"__typename\": \"Issue\", \"activeLockReason\": \"OFF_TOPIC\"}" + ","
@@ -36,10 +33,10 @@ class UnmarkedAsDuplicateEventSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new UnmarkedAsDuplicateEventSelectorImpl(new RecordingCursor(root)));
-        final UnmarkedAsDuplicateEventSelectorImpl selector =
-                new UnmarkedAsDuplicateEventSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final UnmarkedAsDuplicateEventSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                UnmarkedAsDuplicateEventSelectorImpl::new,
+                UnmarkedAsDuplicateEventSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

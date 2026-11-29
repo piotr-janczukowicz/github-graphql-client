@@ -6,40 +6,35 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class CreateAttributionInvitationPayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenOwnerIdIsNull() {
-        final CreateAttributionInvitationPayloadBuilder builder = CreateAttributionInvitationPayloadBuilder.builder()
-                .sourceId("x")
-                .targetId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("ownerId must not be null");
+    private static CreateAttributionInvitationPayloadBuilder valid() {
+        return CreateAttributionInvitationPayloadBuilder.builder(
+                ModelCatalogFixtures.createAttributionInvitationPayload());
     }
 
-    @Test
-    void constructor_shouldFail_whenSourceIdIsNull() {
-        final CreateAttributionInvitationPayloadBuilder builder =
-                CreateAttributionInvitationPayloadBuilder.builder().ownerId("x").targetId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("sourceId must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("ownerId", valid().ownerId(null)),
+                Arguments.of("sourceId", valid().sourceId(null)),
+                Arguments.of("targetId", valid().targetId(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenTargetIdIsNull() {
-        final CreateAttributionInvitationPayloadBuilder builder =
-                CreateAttributionInvitationPayloadBuilder.builder().ownerId("x").sourceId("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final CreateAttributionInvitationPayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("targetId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -50,7 +45,7 @@ class CreateAttributionInvitationPayloadTest {
                 .targetId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("ownerId", "x"), entry("sourceId", "x"), entry("targetId", "x"));
     }
@@ -64,7 +59,7 @@ class CreateAttributionInvitationPayloadTest {
                 .targetId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

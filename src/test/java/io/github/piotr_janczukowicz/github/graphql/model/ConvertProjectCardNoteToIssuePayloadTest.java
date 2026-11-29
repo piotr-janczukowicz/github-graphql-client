@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class ConvertProjectCardNoteToIssuePayloadTest {
 
     @Test
-    void constructor_shouldFail_whenProjectCardIdIsNull() {
-        final ConvertProjectCardNoteToIssuePayloadBuilder builder =
-                ConvertProjectCardNoteToIssuePayloadBuilder.builder().repositoryId("x");
+    void constructor_shouldRefuseNull_whenProjectCardIdIsNull() {
+        final ConvertProjectCardNoteToIssuePayloadBuilder builder = ConvertProjectCardNoteToIssuePayloadBuilder.builder(
+                        ModelCatalogFixtures.convertProjectCardNoteToIssuePayload())
+                .projectCardId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("projectCardId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("projectCardId");
     }
 
     @Test
-    void constructor_shouldFail_whenRepositoryIdIsNull() {
-        final ConvertProjectCardNoteToIssuePayloadBuilder builder =
-                ConvertProjectCardNoteToIssuePayloadBuilder.builder().projectCardId("x");
+    void constructor_shouldRefuseNull_whenRepositoryIdIsNull() {
+        final ConvertProjectCardNoteToIssuePayloadBuilder builder = ConvertProjectCardNoteToIssuePayloadBuilder.builder(
+                        ModelCatalogFixtures.convertProjectCardNoteToIssuePayload())
+                .repositoryId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("repositoryId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repositoryId");
     }
 
     @Test
@@ -38,7 +41,7 @@ class ConvertProjectCardNoteToIssuePayloadTest {
                 .repositoryId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("projectCardId", "x"), entry("repositoryId", "x"));
     }
@@ -53,7 +56,7 @@ class ConvertProjectCardNoteToIssuePayloadTest {
                 .title("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RerequestCheckSuitePayl
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code RerequestCheckSuitePayload}; used by the generated selection code only. */
 final class RerequestCheckSuitePayloadSelectorImpl implements RerequestCheckSuitePayloadSelector {
 
     private final Cursor cursor;

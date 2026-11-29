@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class UpdateNotificationRestrictionSettingPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"clientMutationId\":\"x\"" + ","
             + "\"owner\":{\"__typename\": \"Enterprise\", \"avatarUrl\": \"x\"}" + "}";
@@ -27,11 +24,10 @@ class UpdateNotificationRestrictionSettingPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new UpdateNotificationRestrictionSettingPayloadSelectorImpl(new RecordingCursor(root)));
-        final UpdateNotificationRestrictionSettingPayloadSelectorImpl selector =
-                new UpdateNotificationRestrictionSettingPayloadSelectorImpl(
-                        new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final UpdateNotificationRestrictionSettingPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                UpdateNotificationRestrictionSettingPayloadSelectorImpl::new,
+                UpdateNotificationRestrictionSettingPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

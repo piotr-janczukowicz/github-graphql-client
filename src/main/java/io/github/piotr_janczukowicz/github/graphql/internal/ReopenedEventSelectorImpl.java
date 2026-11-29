@@ -8,7 +8,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ReopenedEvent}; used by the generated selection code only. */
 final class ReopenedEventSelectorImpl implements ReopenedEventSelector {
 
     private final Cursor cursor;
@@ -39,7 +38,6 @@ final class ReopenedEventSelectorImpl implements ReopenedEventSelector {
 
     @Override
     public @Nullable IssueStateReason stateReason() {
-        return cursor.get(
-                "stateReason", ScalarType.enumeration(IssueStateReason::fromWire, IssueStateReason.COMPLETED));
+        return cursor.get("stateReason", ScalarType.enumeration(IssueStateReason::of, IssueStateReason.COMPLETED));
     }
 }

@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.HovercardContextSelecto
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code HovercardContext}; used by the generated selection code only. */
 final class HovercardContextSelectorImpl implements HovercardContextSelector {
 
     private final Cursor cursor;

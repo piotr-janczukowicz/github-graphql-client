@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code IssueType}. */
 public interface IssueTypeSelector {
 
     IssueTypeColor color();
@@ -17,8 +16,8 @@ public interface IssueTypeSelector {
 
     boolean isEnabled();
 
-    /** @deprecated Private issue types are being deprecated and can no longer be created. Removal on 2025-04-01 UTC. */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     boolean isPrivate();
 
     <R> Page<R> issues(

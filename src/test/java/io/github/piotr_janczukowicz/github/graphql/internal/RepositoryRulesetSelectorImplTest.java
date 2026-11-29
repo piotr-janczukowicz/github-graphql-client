@@ -18,12 +18,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class RepositoryRulesetSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{"
             + "\"bypassActors\":{\"nodes\": [{\"bypassMode\": \"ALWAYS\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -64,10 +61,8 @@ class RepositoryRulesetSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new RepositoryRulesetSelectorImpl(new RecordingCursor(root)));
-        final RepositoryRulesetSelectorImpl selector =
-                new RepositoryRulesetSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final RepositoryRulesetSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, RepositoryRulesetSelectorImpl::new, RepositoryRulesetSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -88,10 +83,8 @@ class RepositoryRulesetSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new RepositoryRulesetSelectorImpl(new RecordingCursor(root)));
-        final RepositoryRulesetSelectorImpl selector =
-                new RepositoryRulesetSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final RepositoryRulesetSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, RepositoryRulesetSelectorImpl::new, RepositoryRulesetSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

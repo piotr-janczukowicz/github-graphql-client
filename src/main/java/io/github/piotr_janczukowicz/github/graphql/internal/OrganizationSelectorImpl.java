@@ -113,40 +113,24 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Organization}; used by the generated selection code only. */
 final class OrganizationSelectorImpl implements OrganizationSelector {
 
-    private static final String ARGUMENTS = "arguments";
-
-    private static final String REMOVAL = "removal";
-
-    private static final String PAGING = "paging";
-
+    private static final String TYPE_INT_NON_NULL = "Int!";
+    private static final String TYPE_STRING = "String";
+    private static final String TYPE_BOOLEAN = "Boolean";
+    private static final String TYPE_STRING_NON_NULL = "String!";
+    private static final String TYPE_ID = "ID";
+    private static final String TYPE_DATE_TIME = "DateTime";
+    private static final String TYPE_STRING_NON_NULL_LIST = "[String!]";
+    private static final String PARAM_ARGUMENTS = "arguments";
+    private static final String PARAM_PAGING = "paging";
     private static final String FIRST = "first";
-
-    private static final String INT = "Int!";
-
     private static final String AFTER = "after";
-
-    private static final String STRING = "String";
-
     private static final String ORDER_BY = "orderBy";
-
     private static final String QUERY = "query";
-
-    private static final String BOOLEAN = "Boolean";
-
-    private static final String STRING_2 = "String!";
-
-    private static final String NAME = "name";
-
+    private static final String PARAM_NAME = "name";
     private static final String REPOSITORY_ID = "repositoryId";
-
-    private static final String DATE_TIME = "DateTime";
-
     private static final String ACTIVE_ONLY = "activeOnly";
-
-    private static final String STRING_3 = "[String!]";
 
     private final Cursor cursor;
 
@@ -161,7 +145,7 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
 
     @Override
     public boolean anyPinnableItems(final OrganizationAnyPinnableItemsFilter arguments) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.getRequired(
                 "anyPinnableItems", ScalarType.BOOLEAN, Argument.of("type", "PinnableItemType", arguments.type()));
     }
@@ -177,39 +161,35 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
         return cursor.get("archivedAt", ScalarType.INSTANT);
     }
 
-    /** @deprecated The GraphQL audit-log is deprecated. Please use the REST API instead. Removal on 2026-04-01 UTC. */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> Page<R> auditLog(
             final Paging paging,
             final OrganizationAuditLogFilter arguments,
             final Function<OrganizationAuditEntrySelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "auditLog",
                 child -> selection.apply(new OrganizationAuditEntrySelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "AuditLogOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(QUERY, STRING, arguments.query()));
+                Argument.of(QUERY, TYPE_STRING, arguments.query()));
     }
 
-    /** @deprecated The GraphQL audit-log is deprecated. Please use the REST API instead. Removal on 2026-04-01 UTC. */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> Page<R> auditLog(final Paging paging, final Function<OrganizationAuditEntrySelector, R> selection) {
         return auditLog(paging, OrganizationAuditLogFilterBuilder.builder().build(), selection);
     }
 
     @Override
     public String avatarUrl(final OrganizationAvatarUrlFilter arguments) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.getRequired("avatarUrl", ScalarType.STRING, Argument.of("size", "Int", arguments.size()));
     }
 
@@ -259,15 +239,15 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationDomainsFilter arguments,
             final Function<VerifiableDomainSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "domains",
                 child -> selection.apply(new VerifiableDomainSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("isApproved", BOOLEAN, arguments.isApproved()),
-                Argument.of("isVerified", BOOLEAN, arguments.isVerified()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("isApproved", TYPE_BOOLEAN, arguments.isApproved()),
+                Argument.of("isVerified", TYPE_BOOLEAN, arguments.isVerified()),
                 Argument.of(
                         ORDER_BY,
                         "VerifiableDomainOrder",
@@ -289,19 +269,19 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationEnterpriseOwnersFilter arguments,
             final Function<UserSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "enterpriseOwners",
                 child -> selection.apply(new UserSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "OrgEnterpriseOwnerOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
                 Argument.of("organizationRole", "RoleInOrganization", arguments.organizationRole()),
-                Argument.of(QUERY, STRING, arguments.query()));
+                Argument.of(QUERY, TYPE_STRING, arguments.query()));
     }
 
     @Override
@@ -330,19 +310,19 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationInnersourceVulnerabilitiesFilter arguments,
             final Function<SecurityVulnerabilitySelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "innersourceVulnerabilities",
                 child -> selection.apply(new SecurityVulnerabilitySelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("ecosystem", "SecurityAdvisoryEcosystem", arguments.ecosystem()),
                 Argument.of(
                         ORDER_BY,
                         "SecurityVulnerabilityOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of("package", STRING, arguments.packageValue()),
+                Argument.of("package", TYPE_STRING, arguments.packageValue()),
                 Argument.of("severities", "[SecurityAdvisorySeverity!]", arguments.severities()));
     }
 
@@ -365,8 +345,7 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
     public IpAllowListEnabledSettingValue ipAllowListEnabledSetting() {
         return cursor.getRequired(
                 "ipAllowListEnabledSetting",
-                ScalarType.enumeration(
-                        IpAllowListEnabledSettingValue::fromWire, IpAllowListEnabledSettingValue.DISABLED));
+                ScalarType.enumeration(IpAllowListEnabledSettingValue::of, IpAllowListEnabledSettingValue.DISABLED));
     }
 
     @Override
@@ -374,13 +353,13 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationIpAllowListEntriesFilter arguments,
             final Function<IpAllowListEntrySelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "ipAllowListEntries",
                 child -> selection.apply(new IpAllowListEntrySelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "IpAllowListEntryOrder",
@@ -398,7 +377,7 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
         return cursor.getRequired(
                 "ipAllowListForInstalledAppsEnabledSetting",
                 ScalarType.enumeration(
-                        IpAllowListForInstalledAppsEnabledSettingValue::fromWire,
+                        IpAllowListForInstalledAppsEnabledSettingValue::of,
                         IpAllowListForInstalledAppsEnabledSettingValue.DISABLED));
     }
 
@@ -406,7 +385,7 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
     public boolean isSponsoredBy(final String accountLogin) {
         requireNonNull(accountLogin, "accountLogin");
         return cursor.getRequired(
-                "isSponsoredBy", ScalarType.BOOLEAN, Argument.of("accountLogin", STRING_2, accountLogin));
+                "isSponsoredBy", ScalarType.BOOLEAN, Argument.of("accountLogin", TYPE_STRING_NON_NULL, accountLogin));
     }
 
     @Override
@@ -424,13 +403,13 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationIssueFieldsFilter arguments,
             final Function<IssueFieldsSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "issueFields",
                 child -> selection.apply(new IssueFieldsSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "IssueFieldOrder",
@@ -448,13 +427,13 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationIssueTypesFilter arguments,
             final Function<IssueTypeSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "issueTypes",
                 child -> selection.apply(new IssueTypeSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "IssueTypeOrder",
@@ -477,13 +456,13 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationLifetimeReceivedSponsorshipValuesFilter arguments,
             final Function<SponsorAndLifetimeValueSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "lifetimeReceivedSponsorshipValues",
                 child -> selection.apply(new SponsorAndLifetimeValueSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "SponsorAndLifetimeValueOrder",
@@ -515,14 +494,14 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationMannequinsFilter arguments,
             final Function<MannequinSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "mannequins",
                 child -> selection.apply(new MannequinSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("login", STRING, arguments.login()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("login", TYPE_STRING, arguments.login()),
                 Argument.of(
                         ORDER_BY,
                         "MannequinOrder",
@@ -539,13 +518,13 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationMemberStatusesFilter arguments,
             final Function<UserStatusSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "memberStatuses",
                 child -> selection.apply(new UserStatusSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "UserStatusOrder",
@@ -565,12 +544,12 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
 
     @Override
     public <R> Page<R> membersWithRole(final Paging paging, final Function<UserSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "membersWithRole",
                 child -> selection.apply(new UserSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -580,7 +559,7 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
 
     @Override
     public @Nullable String name() {
-        return cursor.get(NAME, ScalarType.STRING);
+        return cursor.get(PARAM_NAME, ScalarType.STRING);
     }
 
     @Override
@@ -598,7 +577,7 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
         return cursor.getRequired(
                 "notificationDeliveryRestrictionEnabledSetting",
                 ScalarType.enumeration(
-                        NotificationRestrictionSettingValue::fromWire, NotificationRestrictionSettingValue.DISABLED));
+                        NotificationRestrictionSettingValue::of, NotificationRestrictionSettingValue.DISABLED));
     }
 
     @Override
@@ -619,20 +598,20 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationPackagesFilter arguments,
             final Function<PackageSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "packages",
                 child -> selection.apply(new PackageSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("names", "[String]", arguments.names()),
                 Argument.of(
                         ORDER_BY,
                         "PackageOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
                 Argument.of("packageType", "PackageType", arguments.packageType()),
-                Argument.of(REPOSITORY_ID, "ID", arguments.repositoryId()));
+                Argument.of(REPOSITORY_ID, TYPE_ID, arguments.repositoryId()));
     }
 
     @Override
@@ -642,12 +621,12 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
 
     @Override
     public <R> Page<R> pendingMembers(final Paging paging, final Function<UserSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "pendingMembers",
                 child -> selection.apply(new UserSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -655,13 +634,13 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationPinnableItemsFilter arguments,
             final Function<PinnableItemSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "pinnableItems",
                 child -> selection.apply(new PinnableItemSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("types", "[PinnableItemType!]", arguments.types()));
     }
 
@@ -673,12 +652,12 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
 
     @Override
     public <R> Page<R> pinnedIssueFields(final Paging paging, final Function<IssueFieldsSelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.page(
                 "pinnedIssueFields",
                 child -> selection.apply(new IssueFieldsSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -686,13 +665,13 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationPinnedItemsFilter arguments,
             final Function<PinnableItemSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "pinnedItems",
                 child -> selection.apply(new PinnableItemSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("types", "[PinnableItemType!]", arguments.types()));
     }
 
@@ -707,18 +686,13 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
         return cursor.getRequired("pinnedItemsRemaining", ScalarType.INT);
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> @Nullable R project(final int number, final Function<ProjectSelector, R> selection) {
         return cursor.object(
                 "project",
                 child -> selection.apply(new ProjectSelectorImpl(child)),
-                Argument.of("number", INT, number));
+                Argument.of("number", TYPE_INT_NON_NULL, number));
     }
 
     @Override
@@ -726,42 +700,32 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
         return cursor.object(
                 "projectV2",
                 child -> selection.apply(new ProjectV2SelectorImpl(child)),
-                Argument.of("number", INT, number));
+                Argument.of("number", TYPE_INT_NON_NULL, number));
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> Page<R> projects(
             final Paging paging,
             final OrganizationProjectsFilter arguments,
             final Function<ProjectSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "projects",
                 child -> selection.apply(new ProjectSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "ProjectOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of("search", STRING, arguments.search()),
+                Argument.of("search", TYPE_STRING, arguments.search()),
                 Argument.of("states", "[ProjectState!]", arguments.states()));
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public <R> Page<R> projects(final Paging paging, final Function<ProjectSelector, R> selection) {
         return projects(paging, OrganizationProjectsFilterBuilder.builder().build(), selection);
     }
@@ -781,19 +745,19 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationProjectsV2Filter arguments,
             final Function<ProjectV2Selector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "projectsV2",
                 child -> selection.apply(new ProjectV2SelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("minPermissionLevel", "ProjectV2PermissionLevel", arguments.minPermissionLevel()),
                 Argument.of(
                         ORDER_BY,
                         "ProjectV2Order",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(QUERY, STRING, arguments.query()));
+                Argument.of(QUERY, TYPE_STRING, arguments.query()));
     }
 
     @Override
@@ -803,12 +767,12 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
 
     @Override
     public <R> Page<R> recentProjects(final Paging paging, final Function<ProjectV2Selector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "recentProjects",
                 child -> selection.apply(new ProjectV2SelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -816,18 +780,18 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationRepositoriesFilter arguments,
             final Function<RepositorySelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "repositories",
                 child -> selection.apply(new RepositorySelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("affiliations", "[RepositoryAffiliation]", arguments.affiliations()),
-                Argument.of("hasIssuesEnabled", BOOLEAN, arguments.hasIssuesEnabled()),
-                Argument.of("isArchived", BOOLEAN, arguments.isArchived()),
-                Argument.of("isFork", BOOLEAN, arguments.isFork()),
-                Argument.of("isLocked", BOOLEAN, arguments.isLocked()),
+                Argument.of("hasIssuesEnabled", TYPE_BOOLEAN, arguments.hasIssuesEnabled()),
+                Argument.of("isArchived", TYPE_BOOLEAN, arguments.isArchived()),
+                Argument.of("isFork", TYPE_BOOLEAN, arguments.isFork()),
+                Argument.of("isLocked", TYPE_BOOLEAN, arguments.isLocked()),
                 Argument.of(
                         ORDER_BY,
                         "RepositoryOrder",
@@ -848,13 +812,13 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final String name,
             final OrganizationRepositoryFilter arguments,
             final Function<RepositorySelector, R> selection) {
-        requireNonNull(name, NAME);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(name, PARAM_NAME);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.object(
                 "repository",
                 child -> selection.apply(new RepositorySelectorImpl(child)),
-                Argument.of("followRenames", BOOLEAN, arguments.followRenames()),
-                Argument.of(NAME, STRING_2, name));
+                Argument.of("followRenames", TYPE_BOOLEAN, arguments.followRenames()),
+                Argument.of(PARAM_NAME, TYPE_STRING_NON_NULL, name));
     }
 
     @Override
@@ -865,12 +829,12 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
     @Override
     public <R> Page<R> repositoryCustomProperties(
             final Paging paging, final Function<RepositoryCustomPropertySelector, R> selection) {
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.page(
                 "repositoryCustomProperties",
                 child -> selection.apply(new RepositoryCustomPropertySelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -880,7 +844,7 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
         return cursor.object(
                 "repositoryCustomProperty",
                 child -> selection.apply(new RepositoryCustomPropertySelectorImpl(child)),
-                Argument.of("propertyName", STRING_2, propertyName));
+                Argument.of("propertyName", TYPE_STRING_NON_NULL, propertyName));
     }
 
     @Override
@@ -888,15 +852,15 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationRepositoryDiscussionCommentsFilter arguments,
             final Function<DiscussionCommentSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "repositoryDiscussionComments",
                 child -> selection.apply(new DiscussionCommentSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("onlyAnswers", BOOLEAN, arguments.onlyAnswers()),
-                Argument.of(REPOSITORY_ID, "ID", arguments.repositoryId()));
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("onlyAnswers", TYPE_BOOLEAN, arguments.onlyAnswers()),
+                Argument.of(REPOSITORY_ID, TYPE_ID, arguments.repositoryId()));
     }
 
     @Override
@@ -913,19 +877,19 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationRepositoryDiscussionsFilter arguments,
             final Function<DiscussionSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "repositoryDiscussions",
                 child -> selection.apply(new DiscussionSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("answered", BOOLEAN, arguments.answered()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("answered", TYPE_BOOLEAN, arguments.answered()),
                 Argument.of(
                         ORDER_BY,
                         "DiscussionOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of(REPOSITORY_ID, "ID", arguments.repositoryId()),
+                Argument.of(REPOSITORY_ID, TYPE_ID, arguments.repositoryId()),
                 Argument.of("states", "[DiscussionState!]", arguments.states()));
     }
 
@@ -940,18 +904,18 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationRepositoryMigrationsFilter arguments,
             final Function<RepositoryMigrationSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "repositoryMigrations",
                 child -> selection.apply(new RepositoryMigrationSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "RepositoryMigrationOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of("repositoryName", STRING, arguments.repositoryName()),
+                Argument.of("repositoryName", TYPE_STRING, arguments.repositoryName()),
                 Argument.of("state", "MigrationState", arguments.state()));
     }
 
@@ -977,12 +941,12 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final int databaseId,
             final OrganizationRulesetFilter arguments,
             final Function<RepositoryRulesetSelector, R> selection) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.object(
                 "ruleset",
                 child -> selection.apply(new RepositoryRulesetSelectorImpl(child)),
-                Argument.of("databaseId", INT, databaseId),
-                Argument.of("includeParents", BOOLEAN, arguments.includeParents()));
+                Argument.of("databaseId", TYPE_INT_NON_NULL, databaseId),
+                Argument.of("includeParents", TYPE_BOOLEAN, arguments.includeParents()));
     }
 
     @Override
@@ -995,14 +959,14 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationRulesetsFilter arguments,
             final Function<RepositoryRulesetSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "rulesets",
                 child -> selection.apply(new RepositoryRulesetSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("includeParents", BOOLEAN, arguments.includeParents()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("includeParents", TYPE_BOOLEAN, arguments.includeParents()),
                 Argument.of("targets", "[RepositoryRulesetTarget!]", arguments.targets()));
     }
 
@@ -1022,13 +986,13 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationSponsoringFilter arguments,
             final Function<SponsorSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "sponsoring",
                 child -> selection.apply(new SponsorSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "SponsorOrder",
@@ -1045,18 +1009,18 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationSponsorsFilter arguments,
             final Function<SponsorSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "sponsors",
                 child -> selection.apply(new SponsorSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "SponsorOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of("tierId", "ID", arguments.tierId()));
+                Argument.of("tierId", TYPE_ID, arguments.tierId()));
     }
 
     @Override
@@ -1069,23 +1033,23 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationSponsorsActivitiesFilter arguments,
             final Function<SponsorsActivitySelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "sponsorsActivities",
                 child -> selection.apply(new SponsorsActivitySelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("actions", "[SponsorsActivityAction!]", arguments.actions()),
-                Argument.of("includeAsSponsor", BOOLEAN, arguments.includeAsSponsor()),
-                Argument.of("includePrivate", BOOLEAN, arguments.includePrivate()),
+                Argument.of("includeAsSponsor", TYPE_BOOLEAN, arguments.includeAsSponsor()),
+                Argument.of("includePrivate", TYPE_BOOLEAN, arguments.includePrivate()),
                 Argument.of(
                         ORDER_BY,
                         "SponsorsActivityOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
                 Argument.of("period", "SponsorsActivityPeriod", arguments.period()),
-                Argument.of("since", DATE_TIME, arguments.since()),
-                Argument.of("until", DATE_TIME, arguments.until()));
+                Argument.of("since", TYPE_DATE_TIME, arguments.since()),
+                Argument.of("until", TYPE_DATE_TIME, arguments.until()));
     }
 
     @Override
@@ -1103,11 +1067,11 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
     public <R> @Nullable R sponsorshipForViewerAsSponsor(
             final OrganizationSponsorshipForViewerAsSponsorFilter arguments,
             final Function<SponsorshipSelector, R> selection) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.object(
                 "sponsorshipForViewerAsSponsor",
                 child -> selection.apply(new SponsorshipSelectorImpl(child)),
-                Argument.of(ACTIVE_ONLY, BOOLEAN, arguments.activeOnly()));
+                Argument.of(ACTIVE_ONLY, TYPE_BOOLEAN, arguments.activeOnly()));
     }
 
     @Override
@@ -1120,11 +1084,11 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
     public <R> @Nullable R sponsorshipForViewerAsSponsorable(
             final OrganizationSponsorshipForViewerAsSponsorableFilter arguments,
             final Function<SponsorshipSelector, R> selection) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.object(
                 "sponsorshipForViewerAsSponsorable",
                 child -> selection.apply(new SponsorshipSelectorImpl(child)),
-                Argument.of(ACTIVE_ONLY, BOOLEAN, arguments.activeOnly()));
+                Argument.of(ACTIVE_ONLY, TYPE_BOOLEAN, arguments.activeOnly()));
     }
 
     @Override
@@ -1140,13 +1104,13 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationSponsorshipNewslettersFilter arguments,
             final Function<SponsorshipNewsletterSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "sponsorshipNewsletters",
                 child -> selection.apply(new SponsorshipNewsletterSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of(
                         ORDER_BY,
                         "SponsorshipNewsletterOrder",
@@ -1167,15 +1131,15 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationSponsorshipsAsMaintainerFilter arguments,
             final Function<SponsorshipSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "sponsorshipsAsMaintainer",
                 child -> selection.apply(new SponsorshipSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of(ACTIVE_ONLY, BOOLEAN, arguments.activeOnly()),
-                Argument.of("includePrivate", BOOLEAN, arguments.includePrivate()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of(ACTIVE_ONLY, TYPE_BOOLEAN, arguments.activeOnly()),
+                Argument.of("includePrivate", TYPE_BOOLEAN, arguments.includePrivate()),
                 Argument.of(
                         ORDER_BY,
                         "SponsorshipOrder",
@@ -1195,15 +1159,15 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
             final Paging paging,
             final OrganizationSponsorshipsAsSponsorFilter arguments,
             final Function<SponsorshipSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "sponsorshipsAsSponsor",
                 child -> selection.apply(new SponsorshipSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of(ACTIVE_ONLY, BOOLEAN, arguments.activeOnly()),
-                Argument.of("maintainerLogins", STRING_3, arguments.maintainerLogins()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of(ACTIVE_ONLY, TYPE_BOOLEAN, arguments.activeOnly()),
+                Argument.of("maintainerLogins", TYPE_STRING_NON_NULL_LIST, arguments.maintainerLogins()),
                 Argument.of(
                         ORDER_BY,
                         "SponsorshipOrder",
@@ -1220,30 +1184,32 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
     public <R> @Nullable R team(final String slug, final Function<TeamSelector, R> selection) {
         requireNonNull(slug, "slug");
         return cursor.object(
-                "team", child -> selection.apply(new TeamSelectorImpl(child)), Argument.of("slug", STRING_2, slug));
+                "team",
+                child -> selection.apply(new TeamSelectorImpl(child)),
+                Argument.of("slug", TYPE_STRING_NON_NULL, slug));
     }
 
     @Override
     public <R> Page<R> teams(
             final Paging paging, final OrganizationTeamsFilter arguments, final Function<TeamSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "teams",
                 child -> selection.apply(new TeamSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING, paging.after()),
-                Argument.of("ldapMapped", BOOLEAN, arguments.ldapMapped()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("ldapMapped", TYPE_BOOLEAN, arguments.ldapMapped()),
                 Argument.of("notificationSetting", "TeamNotificationSetting", arguments.notificationSetting()),
                 Argument.of(
                         ORDER_BY,
                         "TeamOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
                 Argument.of("privacy", "TeamPrivacy", arguments.privacy()),
-                Argument.of(QUERY, STRING, arguments.query()),
+                Argument.of(QUERY, TYPE_STRING, arguments.query()),
                 Argument.of("role", "TeamRole", arguments.role()),
-                Argument.of("rootTeamsOnly", BOOLEAN, arguments.rootTeamsOnly()),
-                Argument.of("userLogins", STRING_3, arguments.userLogins()));
+                Argument.of("rootTeamsOnly", TYPE_BOOLEAN, arguments.rootTeamsOnly()),
+                Argument.of("userLogins", TYPE_STRING_NON_NULL_LIST, arguments.userLogins()));
     }
 
     @Override
@@ -1264,13 +1230,13 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
     @Override
     public @Nullable Integer totalSponsorshipAmountAsSponsorInCents(
             final OrganizationTotalSponsorshipAmountAsSponsorInCentsFilter arguments) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.get(
                 "totalSponsorshipAmountAsSponsorInCents",
                 ScalarType.INT,
-                Argument.of("since", DATE_TIME, arguments.since()),
-                Argument.of("sponsorableLogins", STRING_3, arguments.sponsorableLogins()),
-                Argument.of("until", DATE_TIME, arguments.until()));
+                Argument.of("since", TYPE_DATE_TIME, arguments.since()),
+                Argument.of("sponsorableLogins", TYPE_STRING_NON_NULL_LIST, arguments.sponsorableLogins()),
+                Argument.of("until", TYPE_DATE_TIME, arguments.until()));
     }
 
     @Override
@@ -1305,13 +1271,8 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
         return cursor.getRequired("viewerCanChangePinnedItems", ScalarType.BOOLEAN);
     }
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings(REMOVAL)
     public boolean viewerCanCreateProjects() {
         return cursor.getRequired("viewerCanCreateProjects", ScalarType.BOOLEAN);
     }

@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class CloserSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"abbreviatedOid\":\"x\"" + "," + "\"__typename\":\"Commit\"" + "}";
 
@@ -24,9 +21,8 @@ class CloserSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new CloserSelectorImpl(new RecordingCursor(root)));
-        final CloserSelectorImpl selector = new CloserSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final CloserSelectorImpl selector =
+                SelectorReads.mapped(RESPONSE, CloserSelectorImpl::new, CloserSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

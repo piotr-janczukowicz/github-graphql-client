@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
@@ -15,7 +16,7 @@ class AcceptTopicSuggestionPayloadTest {
         final AcceptTopicSuggestionPayload input =
                 AcceptTopicSuggestionPayloadBuilder.builder().build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).isEmpty();
     }
@@ -28,7 +29,7 @@ class AcceptTopicSuggestionPayloadTest {
                 .repositoryId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(entry("clientMutationId", "x"), entry("name", "x"), entry("repositoryId", "x"));

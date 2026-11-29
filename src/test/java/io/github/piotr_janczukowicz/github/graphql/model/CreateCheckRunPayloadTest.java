@@ -8,41 +8,34 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class CreateCheckRunPayloadTest {
 
-    private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
-
-    @Test
-    void constructor_shouldFail_whenHeadShaIsNull() {
-        final CreateCheckRunPayloadBuilder builder =
-                CreateCheckRunPayloadBuilder.builder().name("x").repositoryId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("headSha must not be null");
+    private static CreateCheckRunPayloadBuilder valid() {
+        return CreateCheckRunPayloadBuilder.builder(ModelCatalogFixtures.createCheckRunPayload());
     }
 
-    @Test
-    void constructor_shouldFail_whenNameIsNull() {
-        final CreateCheckRunPayloadBuilder builder =
-                CreateCheckRunPayloadBuilder.builder().headSha("x").repositoryId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("name must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("headSha", valid().headSha(null)),
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("repositoryId", valid().repositoryId(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenRepositoryIdIsNull() {
-        final CreateCheckRunPayloadBuilder builder =
-                CreateCheckRunPayloadBuilder.builder().headSha("x").name("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final CreateCheckRunPayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("repositoryId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -53,7 +46,7 @@ class CreateCheckRunPayloadTest {
                 .repositoryId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("headSha", "x"), entry("name", "x"), entry("repositoryId", "x"));
     }
@@ -67,7 +60,7 @@ class CreateCheckRunPayloadTest {
                         .label("x")
                         .build()))
                 .clientMutationId("x")
-                .completedAt(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                .completedAt(Instant.parse("2024-05-01T10:15:30Z"))
                 .conclusion(CheckConclusionState.ACTION_REQUIRED)
                 .detailsUrl("x")
                 .externalId("x")
@@ -75,11 +68,11 @@ class CreateCheckRunPayloadTest {
                 .name("x")
                 .output(CheckRunOutputBuilder.builder().summary("x").title("x").build())
                 .repositoryId("x")
-                .startedAt(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                .startedAt(Instant.parse("2024-05-01T10:15:30Z"))
                 .status(RequestableCheckStatusState.COMPLETED)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -88,7 +81,7 @@ class CreateCheckRunPayloadTest {
                                 List.of(Map.ofEntries(
                                         entry("description", "x"), entry("identifier", "x"), entry("label", "x")))),
                         entry("clientMutationId", "x"),
-                        entry("completedAt", VALUE_2024_05_01_T10_15_30_Z),
+                        entry("completedAt", "2024-05-01T10:15:30Z"),
                         entry("conclusion", "ACTION_REQUIRED"),
                         entry("detailsUrl", "x"),
                         entry("externalId", "x"),
@@ -96,7 +89,7 @@ class CreateCheckRunPayloadTest {
                         entry("name", "x"),
                         entry("output", Map.ofEntries(entry("summary", "x"), entry("title", "x"))),
                         entry("repositoryId", "x"),
-                        entry("startedAt", VALUE_2024_05_01_T10_15_30_Z),
+                        entry("startedAt", "2024-05-01T10:15:30Z"),
                         entry("status", "COMPLETED"));
     }
 }

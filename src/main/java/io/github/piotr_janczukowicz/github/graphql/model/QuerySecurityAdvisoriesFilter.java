@@ -6,7 +6,6 @@ import java.time.Instant;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
-/** The optional arguments of {@code Query.securityAdvisories}; an argument left {@code null} is not sent. */
 @RecordBuilder
 public record QuerySecurityAdvisoriesFilter(
         @Nullable List<SecurityAdvisoryClassification> classifications,
@@ -18,9 +17,8 @@ public record QuerySecurityAdvisoriesFilter(
         @Nullable Instant publishedSince,
         @Nullable List<SecurityAdvisorySeverity> severities,
         @Nullable Instant updatedSince) {
-
     public QuerySecurityAdvisoriesFilter {
-        classifications = ListUtils.copyOrNull(classifications);
-        severities = ListUtils.copyOrNull(severities);
+        classifications = ListUtils.copy(classifications);
+        severities = ListUtils.copy(severities);
     }
 }

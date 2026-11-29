@@ -6,7 +6,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.CheckStepSelector;
 import java.time.Instant;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code CheckStep}; used by the generated selection code only. */
 final class CheckStepSelectorImpl implements CheckStepSelector {
 
     private final Cursor cursor;
@@ -23,8 +22,7 @@ final class CheckStepSelectorImpl implements CheckStepSelector {
     @Override
     public @Nullable CheckConclusionState conclusion() {
         return cursor.get(
-                "conclusion",
-                ScalarType.enumeration(CheckConclusionState::fromWire, CheckConclusionState.ACTION_REQUIRED));
+                "conclusion", ScalarType.enumeration(CheckConclusionState::of, CheckConclusionState.ACTION_REQUIRED));
     }
 
     @Override
@@ -54,7 +52,6 @@ final class CheckStepSelectorImpl implements CheckStepSelector {
 
     @Override
     public CheckStatusState status() {
-        return cursor.getRequired(
-                "status", ScalarType.enumeration(CheckStatusState::fromWire, CheckStatusState.COMPLETED));
+        return cursor.getRequired("status", ScalarType.enumeration(CheckStatusState::of, CheckStatusState.COMPLETED));
     }
 }

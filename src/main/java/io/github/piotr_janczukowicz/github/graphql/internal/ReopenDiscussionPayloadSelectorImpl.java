@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ReopenDiscussionPayload
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ReopenDiscussionPayload}; used by the generated selection code only. */
 final class ReopenDiscussionPayloadSelectorImpl implements ReopenDiscussionPayloadSelector {
 
     private final Cursor cursor;

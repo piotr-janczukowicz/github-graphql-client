@@ -21,10 +21,9 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code SecurityAdvisory}; used by the generated selection code only. */
 final class SecurityAdvisorySelectorImpl implements SecurityAdvisorySelector {
 
-    private static final String STRING = "String";
+    private static final String TYPE_STRING = "String";
 
     private final Cursor cursor;
 
@@ -36,8 +35,7 @@ final class SecurityAdvisorySelectorImpl implements SecurityAdvisorySelector {
     public SecurityAdvisoryClassification classification() {
         return cursor.getRequired(
                 "classification",
-                ScalarType.enumeration(
-                        SecurityAdvisoryClassification::fromWire, SecurityAdvisoryClassification.GENERAL));
+                ScalarType.enumeration(SecurityAdvisoryClassification::of, SecurityAdvisoryClassification.GENERAL));
     }
 
     @Override
@@ -45,13 +43,8 @@ final class SecurityAdvisorySelectorImpl implements SecurityAdvisorySelector {
         return cursor.get("cveId", ScalarType.STRING);
     }
 
-    /**
-     * @deprecated `cvss` will be removed. New `cvss_severities` field will now contain both `cvss_v3` and `cvss_v4`
-     *     properties. Removal on 2025-10-01 UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings("removal")
     public <R> R cvss(final Function<CVSSSelector, R> selection) {
         return cursor.objectRequired("cvss", child -> selection.apply(new CVSSSelectorImpl(child)));
     }
@@ -68,7 +61,7 @@ final class SecurityAdvisorySelectorImpl implements SecurityAdvisorySelector {
                 "cwes",
                 child -> selection.apply(new CWESelectorImpl(child)),
                 Argument.of("first", "Int!", paging.first()),
-                Argument.of("after", STRING, paging.after()));
+                Argument.of("after", TYPE_STRING, paging.after()));
     }
 
     @Override
@@ -146,8 +139,7 @@ final class SecurityAdvisorySelectorImpl implements SecurityAdvisorySelector {
     @Override
     public SecurityAdvisorySeverity severity() {
         return cursor.getRequired(
-                "severity",
-                ScalarType.enumeration(SecurityAdvisorySeverity::fromWire, SecurityAdvisorySeverity.CRITICAL));
+                "severity", ScalarType.enumeration(SecurityAdvisorySeverity::of, SecurityAdvisorySeverity.CRITICAL));
     }
 
     @Override
@@ -176,14 +168,14 @@ final class SecurityAdvisorySelectorImpl implements SecurityAdvisorySelector {
                 "vulnerabilities",
                 child -> selection.apply(new SecurityVulnerabilitySelectorImpl(child)),
                 Argument.of("first", "Int!", paging.first()),
-                Argument.of("after", STRING, paging.after()),
+                Argument.of("after", TYPE_STRING, paging.after()),
                 Argument.of("classifications", "[SecurityAdvisoryClassification!]", arguments.classifications()),
                 Argument.of("ecosystem", "SecurityAdvisoryEcosystem", arguments.ecosystem()),
                 Argument.of(
                         "orderBy",
                         "SecurityVulnerabilityOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of("package", STRING, arguments.packageValue()),
+                Argument.of("package", TYPE_STRING, arguments.packageValue()),
                 Argument.of("severities", "[SecurityAdvisorySeverity!]", arguments.severities()));
     }
 

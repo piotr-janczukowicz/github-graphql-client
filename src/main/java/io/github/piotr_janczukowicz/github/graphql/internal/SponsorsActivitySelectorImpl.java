@@ -11,7 +11,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code SponsorsActivity}; used by the generated selection code only. */
 final class SponsorsActivitySelectorImpl implements SponsorsActivitySelector {
 
     private final Cursor cursor;
@@ -24,14 +23,13 @@ final class SponsorsActivitySelectorImpl implements SponsorsActivitySelector {
     public SponsorsActivityAction action() {
         return cursor.getRequired(
                 "action",
-                ScalarType.enumeration(SponsorsActivityAction::fromWire, SponsorsActivityAction.CANCELLED_SPONSORSHIP));
+                ScalarType.enumeration(SponsorsActivityAction::of, SponsorsActivityAction.CANCELLED_SPONSORSHIP));
     }
 
     @Override
     public @Nullable SponsorshipPrivacy currentPrivacyLevel() {
         return cursor.get(
-                "currentPrivacyLevel",
-                ScalarType.enumeration(SponsorshipPrivacy::fromWire, SponsorshipPrivacy.PRIVATE));
+                "currentPrivacyLevel", ScalarType.enumeration(SponsorshipPrivacy::of, SponsorshipPrivacy.PRIVATE));
     }
 
     @Override
@@ -42,8 +40,7 @@ final class SponsorsActivitySelectorImpl implements SponsorsActivitySelector {
     @Override
     public @Nullable SponsorshipPaymentSource paymentSource() {
         return cursor.get(
-                "paymentSource",
-                ScalarType.enumeration(SponsorshipPaymentSource::fromWire, SponsorshipPaymentSource.GITHUB));
+                "paymentSource", ScalarType.enumeration(SponsorshipPaymentSource::of, SponsorshipPaymentSource.GITHUB));
     }
 
     @Override

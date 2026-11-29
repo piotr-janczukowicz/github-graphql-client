@@ -8,7 +8,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ProjectV2IterationField}; used by the generated selection code only. */
 final class ProjectV2IterationFieldSelectorImpl implements ProjectV2IterationFieldSelector {
 
     private final Cursor cursor;
@@ -31,7 +30,7 @@ final class ProjectV2IterationFieldSelectorImpl implements ProjectV2IterationFie
     @Override
     public ProjectV2FieldType dataType() {
         return cursor.getRequired(
-                "dataType", ScalarType.enumeration(ProjectV2FieldType::fromWire, ProjectV2FieldType.ASSIGNEES));
+                "dataType", ScalarType.enumeration(ProjectV2FieldType::of, ProjectV2FieldType.ASSIGNEES));
     }
 
     @Override

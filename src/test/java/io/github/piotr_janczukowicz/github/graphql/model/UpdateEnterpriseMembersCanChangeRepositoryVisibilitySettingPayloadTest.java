@@ -6,31 +6,36 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenEnterpriseIdIsNull() {
+    void constructor_shouldRefuseNull_whenEnterpriseIdIsNull() {
         final UpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayloadBuilder builder =
-                UpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayloadBuilder.builder()
-                        .settingValue(EnterpriseEnabledDisabledSettingValue.DISABLED);
+                UpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayloadBuilder.builder(
+                                ModelCatalogFixtures
+                                        .updateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayload())
+                        .enterpriseId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("enterpriseId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("enterpriseId");
     }
 
     @Test
-    void constructor_shouldFail_whenSettingValueIsNull() {
+    void constructor_shouldRefuseNull_whenSettingValueIsNull() {
         final UpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayloadBuilder builder =
-                UpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayloadBuilder.builder()
-                        .enterpriseId("x");
+                UpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayloadBuilder.builder(
+                                ModelCatalogFixtures
+                                        .updateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayload())
+                        .settingValue(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("settingValue must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("settingValue");
     }
 
     @Test
@@ -41,7 +46,7 @@ class UpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayloadTest {
                         .settingValue(EnterpriseEnabledDisabledSettingValue.DISABLED)
                         .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("enterpriseId", "x"), entry("settingValue", "DISABLED"));
     }
@@ -55,7 +60,7 @@ class UpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayloadTest {
                         .settingValue(EnterpriseEnabledDisabledSettingValue.DISABLED)
                         .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

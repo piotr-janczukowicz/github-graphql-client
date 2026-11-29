@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class CreateSponsorsTierPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenAmountIsNull() {
-        final CreateSponsorsTierPayloadBuilder builder =
-                CreateSponsorsTierPayloadBuilder.builder().description("x");
+    void constructor_shouldRefuseNull_whenAmountIsNull() {
+        final CreateSponsorsTierPayloadBuilder builder = CreateSponsorsTierPayloadBuilder.builder(
+                        ModelCatalogFixtures.createSponsorsTierPayload())
+                .amount(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("amount must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("amount");
     }
 
     @Test
-    void constructor_shouldFail_whenDescriptionIsNull() {
-        final CreateSponsorsTierPayloadBuilder builder =
-                CreateSponsorsTierPayloadBuilder.builder().amount(1);
+    void constructor_shouldRefuseNull_whenDescriptionIsNull() {
+        final CreateSponsorsTierPayloadBuilder builder = CreateSponsorsTierPayloadBuilder.builder(
+                        ModelCatalogFixtures.createSponsorsTierPayload())
+                .description(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("description must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("description");
     }
 
     @Test
@@ -38,7 +41,7 @@ class CreateSponsorsTierPayloadTest {
                 .description("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("amount", 1), entry("description", "x"));
     }
@@ -59,7 +62,7 @@ class CreateSponsorsTierPayloadTest {
                 .welcomeMessage("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

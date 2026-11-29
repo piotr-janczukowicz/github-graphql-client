@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class BypassActorSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"clientId\":\"x\"" + "," + "\"__typename\":\"App\"" + "}";
 
@@ -24,10 +21,8 @@ class BypassActorSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new BypassActorSelectorImpl(new RecordingCursor(root)));
-        final BypassActorSelectorImpl selector =
-                new BypassActorSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final BypassActorSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, BypassActorSelectorImpl::new, BypassActorSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

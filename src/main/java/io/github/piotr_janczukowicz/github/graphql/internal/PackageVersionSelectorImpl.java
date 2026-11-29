@@ -14,7 +14,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ReleaseSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code PackageVersion}; used by the generated selection code only. */
 final class PackageVersionSelectorImpl implements PackageVersionSelector {
 
     private final Cursor cursor;

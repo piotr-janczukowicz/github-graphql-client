@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class MergeBranchPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"clientMutationId\":\"x\"" + "," + "\"mergeCommit\":{\"abbreviatedOid\": \"x\"}" + "}";
@@ -26,10 +23,8 @@ class MergeBranchPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new MergeBranchPayloadSelectorImpl(new RecordingCursor(root)));
-        final MergeBranchPayloadSelectorImpl selector =
-                new MergeBranchPayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final MergeBranchPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, MergeBranchPayloadSelectorImpl::new, MergeBranchPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

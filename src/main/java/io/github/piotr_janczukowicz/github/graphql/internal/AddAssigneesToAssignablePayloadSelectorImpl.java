@@ -5,9 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.AssignableSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code AddAssigneesToAssignablePayload}; used by the generated selection code only.
- */
 final class AddAssigneesToAssignablePayloadSelectorImpl implements AddAssigneesToAssignablePayloadSelector {
 
     private final Cursor cursor;

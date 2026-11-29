@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.RepositoryCodeownersErrorSelector;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code RepositoryCodeownersError}; used by the generated selection code only. */
 final class RepositoryCodeownersErrorSelectorImpl implements RepositoryCodeownersErrorSelector {
 
     private final Cursor cursor;

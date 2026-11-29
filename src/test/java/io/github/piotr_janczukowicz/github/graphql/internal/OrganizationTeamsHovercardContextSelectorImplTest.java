@@ -9,12 +9,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class OrganizationTeamsHovercardContextSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"message\":\"x\"" + "," + "\"octicon\":\"x\"" + ","
             + "\"relevantTeams\":{\"nodes\": [{\"avatarUrl\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -33,10 +30,10 @@ class OrganizationTeamsHovercardContextSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new OrganizationTeamsHovercardContextSelectorImpl(new RecordingCursor(root)));
-        final OrganizationTeamsHovercardContextSelectorImpl selector =
-                new OrganizationTeamsHovercardContextSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final OrganizationTeamsHovercardContextSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                OrganizationTeamsHovercardContextSelectorImpl::new,
+                OrganizationTeamsHovercardContextSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

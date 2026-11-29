@@ -5,9 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.LabelableSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code ClearLabelsFromLabelablePayload}; used by the generated selection code only.
- */
 final class ClearLabelsFromLabelablePayloadSelectorImpl implements ClearLabelsFromLabelablePayloadSelector {
 
     private final Cursor cursor;

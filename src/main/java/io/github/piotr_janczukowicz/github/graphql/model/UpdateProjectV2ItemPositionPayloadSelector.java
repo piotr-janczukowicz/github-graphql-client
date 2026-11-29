@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.Paging;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code UpdateProjectV2ItemPositionPayload}. */
 public interface UpdateProjectV2ItemPositionPayloadSelector {
 
     @Nullable String clientMutationId();

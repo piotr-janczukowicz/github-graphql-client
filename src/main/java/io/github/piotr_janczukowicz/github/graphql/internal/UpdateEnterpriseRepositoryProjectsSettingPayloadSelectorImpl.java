@@ -5,10 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UpdateEnterpriseReposit
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code UpdateEnterpriseRepositoryProjectsSettingPayload}; used by the generated
- * selection code only.
- */
 final class UpdateEnterpriseRepositoryProjectsSettingPayloadSelectorImpl
         implements UpdateEnterpriseRepositoryProjectsSettingPayloadSelector {
 

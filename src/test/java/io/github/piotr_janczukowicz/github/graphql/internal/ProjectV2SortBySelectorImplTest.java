@@ -9,12 +9,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class ProjectV2SortBySelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"direction\":\"ASC\"" + "," + "\"field\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + "}";
@@ -28,10 +25,8 @@ class ProjectV2SortBySelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ProjectV2SortBySelectorImpl(new RecordingCursor(root)));
-        final ProjectV2SortBySelectorImpl selector =
-                new ProjectV2SortBySelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ProjectV2SortBySelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, ProjectV2SortBySelectorImpl::new, ProjectV2SortBySelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

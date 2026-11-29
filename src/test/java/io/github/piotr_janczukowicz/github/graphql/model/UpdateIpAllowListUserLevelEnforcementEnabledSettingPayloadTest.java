@@ -6,31 +6,34 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UpdateIpAllowListUserLevelEnforcementEnabledSettingPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenOwnerIdIsNull() {
+    void constructor_shouldRefuseNull_whenOwnerIdIsNull() {
         final UpdateIpAllowListUserLevelEnforcementEnabledSettingPayloadBuilder builder =
-                UpdateIpAllowListUserLevelEnforcementEnabledSettingPayloadBuilder.builder()
-                        .settingValue(IpAllowListUserLevelEnforcementEnabledSettingValue.DISABLED);
+                UpdateIpAllowListUserLevelEnforcementEnabledSettingPayloadBuilder.builder(
+                                ModelCatalogFixtures.updateIpAllowListUserLevelEnforcementEnabledSettingPayload())
+                        .ownerId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("ownerId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("ownerId");
     }
 
     @Test
-    void constructor_shouldFail_whenSettingValueIsNull() {
+    void constructor_shouldRefuseNull_whenSettingValueIsNull() {
         final UpdateIpAllowListUserLevelEnforcementEnabledSettingPayloadBuilder builder =
-                UpdateIpAllowListUserLevelEnforcementEnabledSettingPayloadBuilder.builder()
-                        .ownerId("x");
+                UpdateIpAllowListUserLevelEnforcementEnabledSettingPayloadBuilder.builder(
+                                ModelCatalogFixtures.updateIpAllowListUserLevelEnforcementEnabledSettingPayload())
+                        .settingValue(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("settingValue must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("settingValue");
     }
 
     @Test
@@ -41,7 +44,7 @@ class UpdateIpAllowListUserLevelEnforcementEnabledSettingPayloadTest {
                         .settingValue(IpAllowListUserLevelEnforcementEnabledSettingValue.DISABLED)
                         .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("ownerId", "x"), entry("settingValue", "DISABLED"));
     }
@@ -55,7 +58,7 @@ class UpdateIpAllowListUserLevelEnforcementEnabledSettingPayloadTest {
                         .settingValue(IpAllowListUserLevelEnforcementEnabledSettingValue.DISABLED)
                         .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

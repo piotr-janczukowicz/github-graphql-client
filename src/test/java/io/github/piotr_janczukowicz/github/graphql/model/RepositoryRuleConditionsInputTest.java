@@ -6,25 +6,18 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class RepositoryRuleConditionsInputTest {
-
-    private static final String EXCLUDE = "exclude";
-
-    private static final String NAME = "name";
-
-    private static final String PROPERTY_VALUES = "propertyValues";
-
-    private static final String INCLUDE = "include";
 
     @Test
     void toVariable_shouldContainOnlyTheRequiredFields_whenNothingElseIsSet() {
         final RepositoryRuleConditionsInput input =
                 RepositoryRuleConditionsInputBuilder.builder().build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).isEmpty();
     }
@@ -65,7 +58,7 @@ class RepositoryRuleConditionsInputTest {
                         .build())
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -73,28 +66,28 @@ class RepositoryRuleConditionsInputTest {
                                 "organizationProperty",
                                 Map.ofEntries(
                                         entry(
-                                                EXCLUDE,
+                                                "exclude",
                                                 List.of(Map.ofEntries(
-                                                        entry(NAME, "x"), entry(PROPERTY_VALUES, List.of("x"))))),
+                                                        entry("name", "x"), entry("propertyValues", List.of("x"))))),
                                         entry(
-                                                INCLUDE,
+                                                "include",
                                                 List.of(Map.ofEntries(
-                                                        entry(NAME, "x"), entry(PROPERTY_VALUES, List.of("x"))))))),
-                        entry("refName", Map.ofEntries(entry(EXCLUDE, List.of("x")), entry(INCLUDE, List.of("x")))),
+                                                        entry("name", "x"), entry("propertyValues", List.of("x"))))))),
+                        entry("refName", Map.ofEntries(entry("exclude", List.of("x")), entry("include", List.of("x")))),
                         entry("repositoryId", Map.ofEntries(entry("repositoryIds", List.of("x")))),
                         entry(
                                 "repositoryName",
-                                Map.ofEntries(entry(EXCLUDE, List.of("x")), entry(INCLUDE, List.of("x")))),
+                                Map.ofEntries(entry("exclude", List.of("x")), entry("include", List.of("x")))),
                         entry(
                                 "repositoryProperty",
                                 Map.ofEntries(
                                         entry(
-                                                EXCLUDE,
+                                                "exclude",
                                                 List.of(Map.ofEntries(
-                                                        entry(NAME, "x"), entry(PROPERTY_VALUES, List.of("x"))))),
+                                                        entry("name", "x"), entry("propertyValues", List.of("x"))))),
                                         entry(
-                                                INCLUDE,
+                                                "include",
                                                 List.of(Map.ofEntries(
-                                                        entry(NAME, "x"), entry(PROPERTY_VALUES, List.of("x"))))))));
+                                                        entry("name", "x"), entry("propertyValues", List.of("x"))))))));
     }
 }

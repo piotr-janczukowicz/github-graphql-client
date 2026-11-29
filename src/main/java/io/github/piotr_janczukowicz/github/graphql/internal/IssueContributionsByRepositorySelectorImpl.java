@@ -11,9 +11,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.IssueContributionsByRep
 import io.github.piotr_janczukowicz.github.graphql.model.RepositorySelector;
 import java.util.function.Function;
 
-/**
- * Reads and records the fields of {@code IssueContributionsByRepository}; used by the generated selection code only.
- */
 final class IssueContributionsByRepositorySelectorImpl implements IssueContributionsByRepositorySelector {
 
     private final Cursor cursor;

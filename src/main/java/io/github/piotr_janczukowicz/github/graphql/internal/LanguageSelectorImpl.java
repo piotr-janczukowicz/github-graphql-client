@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.LanguageSelector;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Language}; used by the generated selection code only. */
 final class LanguageSelectorImpl implements LanguageSelector {
 
     private final Cursor cursor;

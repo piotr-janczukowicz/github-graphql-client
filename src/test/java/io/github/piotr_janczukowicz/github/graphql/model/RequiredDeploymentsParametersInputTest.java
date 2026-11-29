@@ -7,20 +7,23 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class RequiredDeploymentsParametersInputTest {
 
     @Test
-    void constructor_shouldFail_whenRequiredDeploymentEnvironmentsIsNull() {
-        final RequiredDeploymentsParametersInputBuilder builder = RequiredDeploymentsParametersInputBuilder.builder();
+    void constructor_shouldRefuseNull_whenRequiredDeploymentEnvironmentsIsNull() {
+        final RequiredDeploymentsParametersInputBuilder builder = RequiredDeploymentsParametersInputBuilder.builder(
+                        ModelCatalogFixtures.requiredDeploymentsParametersInput())
+                .requiredDeploymentEnvironments(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
         assertThat(thrown)
                 .isInstanceOf(NullPointerException.class)
-                .hasMessage("requiredDeploymentEnvironments must not be null");
+                .hasMessageContaining("requiredDeploymentEnvironments");
     }
 
     @Test
@@ -29,7 +32,7 @@ class RequiredDeploymentsParametersInputTest {
                 .requiredDeploymentEnvironments(List.of("x"))
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("requiredDeploymentEnvironments", List.of("x")));
     }

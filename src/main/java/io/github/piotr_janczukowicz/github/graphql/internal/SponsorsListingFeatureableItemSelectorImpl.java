@@ -4,9 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.SponsorsListingFeaturea
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code SponsorsListingFeatureableItem}; used by the generated selection code only.
- */
 final class SponsorsListingFeatureableItemSelectorImpl implements SponsorsListingFeatureableItemSelector {
 
     private final Cursor cursor;

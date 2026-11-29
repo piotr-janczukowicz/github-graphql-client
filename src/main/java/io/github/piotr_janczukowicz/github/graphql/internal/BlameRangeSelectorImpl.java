@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.BlameRangeSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.CommitSelector;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code BlameRange}; used by the generated selection code only. */
 final class BlameRangeSelectorImpl implements BlameRangeSelector {
 
     private final Cursor cursor;

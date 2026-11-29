@@ -12,12 +12,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class StatusCheckRollupSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"commit\":{\"abbreviatedOid\": \"x\"}" + ","
             + "\"contexts\":{\"nodes\": [{\"__typename\": \"CheckRun\", \"completedAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -35,10 +32,8 @@ class StatusCheckRollupSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new StatusCheckRollupSelectorImpl(new RecordingCursor(root)));
-        final StatusCheckRollupSelectorImpl selector =
-                new StatusCheckRollupSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final StatusCheckRollupSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, StatusCheckRollupSelectorImpl::new, StatusCheckRollupSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

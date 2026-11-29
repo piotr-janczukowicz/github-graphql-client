@@ -5,10 +5,10 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
-@SuppressWarnings("removal")
 class DeclineTopicSuggestionPayloadTest {
 
     @Test
@@ -16,7 +16,7 @@ class DeclineTopicSuggestionPayloadTest {
         final DeclineTopicSuggestionPayload input =
                 DeclineTopicSuggestionPayloadBuilder.builder().build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).isEmpty();
     }
@@ -30,7 +30,7 @@ class DeclineTopicSuggestionPayloadTest {
                 .repositoryId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

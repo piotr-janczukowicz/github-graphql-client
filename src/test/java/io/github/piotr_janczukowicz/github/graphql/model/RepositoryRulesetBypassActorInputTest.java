@@ -7,18 +7,21 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.math.BigInteger;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class RepositoryRulesetBypassActorInputTest {
 
     @Test
-    void constructor_shouldFail_whenBypassModeIsNull() {
-        final RepositoryRulesetBypassActorInputBuilder builder = RepositoryRulesetBypassActorInputBuilder.builder();
+    void constructor_shouldRefuseNull_whenBypassModeIsNull() {
+        final RepositoryRulesetBypassActorInputBuilder builder = RepositoryRulesetBypassActorInputBuilder.builder(
+                        ModelCatalogFixtures.repositoryRulesetBypassActorInput())
+                .bypassMode(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("bypassMode must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("bypassMode");
     }
 
     @Test
@@ -27,7 +30,7 @@ class RepositoryRulesetBypassActorInputTest {
                 .bypassMode(RepositoryRulesetBypassActorBypassMode.ALWAYS)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("bypassMode", "ALWAYS"));
     }
@@ -45,7 +48,7 @@ class RepositoryRulesetBypassActorInputTest {
                 .repositoryRoleDatabaseId(1)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

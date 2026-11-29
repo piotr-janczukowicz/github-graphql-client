@@ -11,12 +11,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class AutoMergeDisabledEventSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"actor\":{\"avatarUrl\": \"x\"}" + ","
             + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"disabler\":{\"anyPinnableItems\": true}" + ","
@@ -37,10 +34,10 @@ class AutoMergeDisabledEventSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new AutoMergeDisabledEventSelectorImpl(new RecordingCursor(root)));
-        final AutoMergeDisabledEventSelectorImpl selector =
-                new AutoMergeDisabledEventSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final AutoMergeDisabledEventSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                AutoMergeDisabledEventSelectorImpl::new,
+                AutoMergeDisabledEventSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

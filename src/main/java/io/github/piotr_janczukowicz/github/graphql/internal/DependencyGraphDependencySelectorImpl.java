@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RepositorySelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code DependencyGraphDependency}; used by the generated selection code only. */
 final class DependencyGraphDependencySelectorImpl implements DependencyGraphDependencySelector {
 
     private final Cursor cursor;
@@ -19,13 +18,8 @@ final class DependencyGraphDependencySelectorImpl implements DependencyGraphDepe
         return cursor.getRequired("hasDependencies", ScalarType.BOOLEAN);
     }
 
-    /**
-     * @deprecated `packageLabel` will be removed. Use normalized `packageName` field instead. Removal on 2022-10-01
-     *     UTC.
-     */
+    @Deprecated
     @Override
-    @Deprecated(forRemoval = true)
-    @SuppressWarnings("removal")
     public String packageLabel() {
         return cursor.getRequired("packageLabel", ScalarType.STRING);
     }

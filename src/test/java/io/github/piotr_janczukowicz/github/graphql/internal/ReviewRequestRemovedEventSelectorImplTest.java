@@ -11,12 +11,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class ReviewRequestRemovedEventSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"actor\":{\"avatarUrl\": \"x\"}" + "," + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + ","
@@ -35,10 +32,10 @@ class ReviewRequestRemovedEventSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ReviewRequestRemovedEventSelectorImpl(new RecordingCursor(root)));
-        final ReviewRequestRemovedEventSelectorImpl selector =
-                new ReviewRequestRemovedEventSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ReviewRequestRemovedEventSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                ReviewRequestRemovedEventSelectorImpl::new,
+                ReviewRequestRemovedEventSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

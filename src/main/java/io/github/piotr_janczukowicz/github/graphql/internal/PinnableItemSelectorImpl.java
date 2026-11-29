@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.PinnableItemSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code PinnableItem}; used by the generated selection code only. */
 final class PinnableItemSelectorImpl implements PinnableItemSelector {
 
     private final Cursor cursor;

@@ -9,13 +9,10 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings("deprecation")
 @UnitTest
-@SuppressWarnings({"deprecation", "removal"})
 class ProjectV2WorkflowSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"databaseId\":1" + "," + "\"enabled\":true" + ","
@@ -38,10 +35,8 @@ class ProjectV2WorkflowSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ProjectV2WorkflowSelectorImpl(new RecordingCursor(root)));
-        final ProjectV2WorkflowSelectorImpl selector =
-                new ProjectV2WorkflowSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ProjectV2WorkflowSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, ProjectV2WorkflowSelectorImpl::new, ProjectV2WorkflowSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

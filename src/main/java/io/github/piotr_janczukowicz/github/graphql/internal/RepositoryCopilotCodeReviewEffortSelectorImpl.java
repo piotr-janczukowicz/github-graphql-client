@@ -4,9 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.CopilotCodeReviewEffort
 import io.github.piotr_janczukowicz.github.graphql.model.RepositoryCopilotCodeReviewEffortSelector;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code RepositoryCopilotCodeReviewEffort}; used by the generated selection code only.
- */
 final class RepositoryCopilotCodeReviewEffortSelectorImpl implements RepositoryCopilotCodeReviewEffortSelector {
 
     private final Cursor cursor;
@@ -19,13 +16,13 @@ final class RepositoryCopilotCodeReviewEffortSelectorImpl implements RepositoryC
     public @Nullable CopilotCodeReviewEffortLevel configured() {
         return cursor.get(
                 "configured",
-                ScalarType.enumeration(CopilotCodeReviewEffortLevel::fromWire, CopilotCodeReviewEffortLevel.AUTO));
+                ScalarType.enumeration(CopilotCodeReviewEffortLevel::of, CopilotCodeReviewEffortLevel.AUTO));
     }
 
     @Override
     public CopilotCodeReviewEffortLevel effective() {
         return cursor.getRequired(
                 "effective",
-                ScalarType.enumeration(CopilotCodeReviewEffortLevel::fromWire, CopilotCodeReviewEffortLevel.AUTO));
+                ScalarType.enumeration(CopilotCodeReviewEffortLevel::of, CopilotCodeReviewEffortLevel.AUTO));
     }
 }

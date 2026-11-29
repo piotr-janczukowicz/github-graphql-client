@@ -6,7 +6,6 @@ import java.time.Instant;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
-/** The optional arguments of {@code User.sponsorsActivities}; an argument left {@code null} is not sent. */
 @RecordBuilder
 public record UserSponsorsActivitiesFilter(
         @Nullable List<SponsorsActivityAction> actions,
@@ -16,8 +15,7 @@ public record UserSponsorsActivitiesFilter(
         @Nullable SponsorsActivityPeriod period,
         @Nullable Instant since,
         @Nullable Instant until) {
-
     public UserSponsorsActivitiesFilter {
-        actions = ListUtils.copyOrNull(actions);
+        actions = ListUtils.copy(actions);
     }
 }

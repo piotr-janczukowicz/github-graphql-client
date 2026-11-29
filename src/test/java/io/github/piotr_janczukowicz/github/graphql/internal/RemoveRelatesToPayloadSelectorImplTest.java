@@ -8,12 +8,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class RemoveRelatesToPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"clientMutationId\":\"x\"" + "," + "\"issue\":{\"activeLockReason\": \"OFF_TOPIC\"}" + ","
@@ -29,10 +26,10 @@ class RemoveRelatesToPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new RemoveRelatesToPayloadSelectorImpl(new RecordingCursor(root)));
-        final RemoveRelatesToPayloadSelectorImpl selector =
-                new RemoveRelatesToPayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final RemoveRelatesToPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                RemoveRelatesToPayloadSelectorImpl::new,
+                RemoveRelatesToPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

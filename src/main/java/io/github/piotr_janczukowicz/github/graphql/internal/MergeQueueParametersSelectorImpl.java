@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.MergeQueueGroupingStrat
 import io.github.piotr_janczukowicz.github.graphql.model.MergeQueueMergeMethod;
 import io.github.piotr_janczukowicz.github.graphql.model.MergeQueueParametersSelector;
 
-/** Reads and records the fields of {@code MergeQueueParameters}; used by the generated selection code only. */
 final class MergeQueueParametersSelectorImpl implements MergeQueueParametersSelector {
 
     private final Cursor cursor;
@@ -22,7 +21,7 @@ final class MergeQueueParametersSelectorImpl implements MergeQueueParametersSele
     public MergeQueueGroupingStrategy groupingStrategy() {
         return cursor.getRequired(
                 "groupingStrategy",
-                ScalarType.enumeration(MergeQueueGroupingStrategy::fromWire, MergeQueueGroupingStrategy.ALLGREEN));
+                ScalarType.enumeration(MergeQueueGroupingStrategy::of, MergeQueueGroupingStrategy.ALLGREEN));
     }
 
     @Override
@@ -38,7 +37,7 @@ final class MergeQueueParametersSelectorImpl implements MergeQueueParametersSele
     @Override
     public MergeQueueMergeMethod mergeMethod() {
         return cursor.getRequired(
-                "mergeMethod", ScalarType.enumeration(MergeQueueMergeMethod::fromWire, MergeQueueMergeMethod.MERGE));
+                "mergeMethod", ScalarType.enumeration(MergeQueueMergeMethod::of, MergeQueueMergeMethod.MERGE));
     }
 
     @Override

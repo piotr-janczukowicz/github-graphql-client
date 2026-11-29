@@ -7,31 +7,32 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UpdateProjectV2CollaboratorsPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenCollaboratorsIsNull() {
-        final UpdateProjectV2CollaboratorsPayloadBuilder builder =
-                UpdateProjectV2CollaboratorsPayloadBuilder.builder().projectId("x");
+    void constructor_shouldRefuseNull_whenCollaboratorsIsNull() {
+        final UpdateProjectV2CollaboratorsPayloadBuilder builder = UpdateProjectV2CollaboratorsPayloadBuilder.builder(
+                        ModelCatalogFixtures.updateProjectV2CollaboratorsPayload())
+                .collaborators(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("collaborators must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("collaborators");
     }
 
     @Test
-    void constructor_shouldFail_whenProjectIdIsNull() {
-        final UpdateProjectV2CollaboratorsPayloadBuilder builder = UpdateProjectV2CollaboratorsPayloadBuilder.builder()
-                .collaborators(List.of(ProjectV2CollaboratorBuilder.builder()
-                        .role(ProjectV2Roles.ADMIN)
-                        .build()));
+    void constructor_shouldRefuseNull_whenProjectIdIsNull() {
+        final UpdateProjectV2CollaboratorsPayloadBuilder builder = UpdateProjectV2CollaboratorsPayloadBuilder.builder(
+                        ModelCatalogFixtures.updateProjectV2CollaboratorsPayload())
+                .projectId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("projectId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("projectId");
     }
 
     @Test
@@ -43,7 +44,7 @@ class UpdateProjectV2CollaboratorsPayloadTest {
                 .projectId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -61,7 +62,7 @@ class UpdateProjectV2CollaboratorsPayloadTest {
                 .projectId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

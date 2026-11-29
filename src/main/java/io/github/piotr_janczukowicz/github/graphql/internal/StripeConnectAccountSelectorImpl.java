@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.StripeConnectAccountSel
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code StripeConnectAccount}; used by the generated selection code only. */
 final class StripeConnectAccountSelectorImpl implements StripeConnectAccountSelector {
 
     private final Cursor cursor;

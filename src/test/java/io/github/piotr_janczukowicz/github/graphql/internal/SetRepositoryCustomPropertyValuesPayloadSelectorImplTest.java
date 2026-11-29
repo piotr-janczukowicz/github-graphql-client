@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class SetRepositoryCustomPropertyValuesPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"clientMutationId\":\"x\"" + "," + "\"repository\":{\"allowUpdateBranch\": true}" + "}";
@@ -26,11 +23,10 @@ class SetRepositoryCustomPropertyValuesPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new SetRepositoryCustomPropertyValuesPayloadSelectorImpl(new RecordingCursor(root)));
-        final SetRepositoryCustomPropertyValuesPayloadSelectorImpl selector =
-                new SetRepositoryCustomPropertyValuesPayloadSelectorImpl(
-                        new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final SetRepositoryCustomPropertyValuesPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                SetRepositoryCustomPropertyValuesPayloadSelectorImpl::new,
+                SetRepositoryCustomPropertyValuesPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

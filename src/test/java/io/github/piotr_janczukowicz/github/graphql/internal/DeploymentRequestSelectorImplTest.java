@@ -11,12 +11,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class DeploymentRequestSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"currentUserCanApprove\":true" + "," + "\"environment\":{\"databaseId\": 1}" + ","
@@ -35,10 +32,8 @@ class DeploymentRequestSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new DeploymentRequestSelectorImpl(new RecordingCursor(root)));
-        final DeploymentRequestSelectorImpl selector =
-                new DeploymentRequestSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final DeploymentRequestSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, DeploymentRequestSelectorImpl::new, DeploymentRequestSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

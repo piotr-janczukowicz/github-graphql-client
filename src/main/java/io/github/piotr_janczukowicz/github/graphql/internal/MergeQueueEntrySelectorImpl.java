@@ -10,7 +10,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code MergeQueueEntry}; used by the generated selection code only. */
 final class MergeQueueEntrySelectorImpl implements MergeQueueEntrySelector {
 
     private final Cursor cursor;
@@ -77,6 +76,6 @@ final class MergeQueueEntrySelectorImpl implements MergeQueueEntrySelector {
     @Override
     public MergeQueueEntryState state() {
         return cursor.getRequired(
-                "state", ScalarType.enumeration(MergeQueueEntryState::fromWire, MergeQueueEntryState.AWAITING_CHECKS));
+                "state", ScalarType.enumeration(MergeQueueEntryState::of, MergeQueueEntryState.AWAITING_CHECKS));
     }
 }

@@ -7,7 +7,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code RenamedTitleEvent}; used by the generated selection code only. */
 final class RenamedTitleEventSelectorImpl implements RenamedTitleEventSelector {
 
     private final Cursor cursor;

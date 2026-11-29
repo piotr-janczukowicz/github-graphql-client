@@ -49,39 +49,24 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Query}; used by the generated selection code only. */
 final class QuerySelectorImpl implements QuerySelector {
 
-    private static final String KEY = "key";
-
-    private static final String STRING = "String!";
-
-    private static final String SLUG = "slug";
-
-    private static final String ARGUMENTS = "arguments";
-
-    private static final String INVITATION_TOKEN = "invitationToken";
-
-    private static final String STRING_2 = "String";
-
-    private static final String ENTERPRISE_SLUG = "enterpriseSlug";
-
-    private static final String USER_LOGIN = "userLogin";
-
-    private static final String BOOLEAN = "Boolean";
-
-    private static final String PAGING = "paging";
-
+    private static final String TYPE_STRING_NON_NULL = "String!";
+    private static final String TYPE_STRING = "String";
+    private static final String TYPE_BOOLEAN = "Boolean";
+    private static final String TYPE_INT_NON_NULL = "Int!";
+    private static final String PARAM_KEY = "key";
+    private static final String PARAM_SLUG = "slug";
+    private static final String PARAM_ARGUMENTS = "arguments";
+    private static final String PARAM_INVITATION_TOKEN = "invitationToken";
+    private static final String PARAM_ENTERPRISE_SLUG = "enterpriseSlug";
+    private static final String PARAM_USER_LOGIN = "userLogin";
+    private static final String PARAM_ID = "id";
+    private static final String PARAM_PAGING = "paging";
     private static final String FIRST = "first";
-
-    private static final String INT = "Int!";
-
     private static final String AFTER = "after";
-
-    private static final String LOGIN = "login";
-
-    private static final String NAME = "name";
-
+    private static final String PARAM_LOGIN = "login";
+    private static final String PARAM_NAME = "name";
     private static final String ORDER_BY = "orderBy";
 
     private final Cursor cursor;
@@ -92,11 +77,11 @@ final class QuerySelectorImpl implements QuerySelector {
 
     @Override
     public <R> @Nullable R codeOfConduct(final String key, final Function<CodeOfConductSelector, R> selection) {
-        requireNonNull(key, KEY);
+        requireNonNull(key, PARAM_KEY);
         return cursor.object(
                 "codeOfConduct",
                 child -> selection.apply(new CodeOfConductSelectorImpl(child)),
-                Argument.of(KEY, STRING, key));
+                Argument.of(PARAM_KEY, TYPE_STRING_NON_NULL, key));
     }
 
     @Override
@@ -107,13 +92,13 @@ final class QuerySelectorImpl implements QuerySelector {
     @Override
     public <R> @Nullable R enterprise(
             final String slug, final QueryEnterpriseFilter arguments, final Function<EnterpriseSelector, R> selection) {
-        requireNonNull(slug, SLUG);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(slug, PARAM_SLUG);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.object(
                 "enterprise",
                 child -> selection.apply(new EnterpriseSelectorImpl(child)),
-                Argument.of(INVITATION_TOKEN, STRING_2, arguments.invitationToken()),
-                Argument.of(SLUG, STRING, slug));
+                Argument.of(PARAM_INVITATION_TOKEN, TYPE_STRING, arguments.invitationToken()),
+                Argument.of(PARAM_SLUG, TYPE_STRING_NON_NULL, slug));
     }
 
     @Override
@@ -127,25 +112,25 @@ final class QuerySelectorImpl implements QuerySelector {
             final EnterpriseAdministratorRole role,
             final String userLogin,
             final Function<EnterpriseAdministratorInvitationSelector, R> selection) {
-        requireNonNull(enterpriseSlug, ENTERPRISE_SLUG);
+        requireNonNull(enterpriseSlug, PARAM_ENTERPRISE_SLUG);
         requireNonNull(role, "role");
-        requireNonNull(userLogin, USER_LOGIN);
+        requireNonNull(userLogin, PARAM_USER_LOGIN);
         return cursor.object(
                 "enterpriseAdministratorInvitation",
                 child -> selection.apply(new EnterpriseAdministratorInvitationSelectorImpl(child)),
-                Argument.of(ENTERPRISE_SLUG, STRING, enterpriseSlug),
+                Argument.of(PARAM_ENTERPRISE_SLUG, TYPE_STRING_NON_NULL, enterpriseSlug),
                 Argument.of("role", "EnterpriseAdministratorRole!", role),
-                Argument.of(USER_LOGIN, STRING, userLogin));
+                Argument.of(PARAM_USER_LOGIN, TYPE_STRING_NON_NULL, userLogin));
     }
 
     @Override
     public <R> @Nullable R enterpriseAdministratorInvitationByToken(
             final String invitationToken, final Function<EnterpriseAdministratorInvitationSelector, R> selection) {
-        requireNonNull(invitationToken, INVITATION_TOKEN);
+        requireNonNull(invitationToken, PARAM_INVITATION_TOKEN);
         return cursor.object(
                 "enterpriseAdministratorInvitationByToken",
                 child -> selection.apply(new EnterpriseAdministratorInvitationSelectorImpl(child)),
-                Argument.of(INVITATION_TOKEN, STRING, invitationToken));
+                Argument.of(PARAM_INVITATION_TOKEN, TYPE_STRING_NON_NULL, invitationToken));
     }
 
     @Override
@@ -153,35 +138,37 @@ final class QuerySelectorImpl implements QuerySelector {
             final String enterpriseSlug,
             final String userLogin,
             final Function<EnterpriseMemberInvitationSelector, R> selection) {
-        requireNonNull(enterpriseSlug, ENTERPRISE_SLUG);
-        requireNonNull(userLogin, USER_LOGIN);
+        requireNonNull(enterpriseSlug, PARAM_ENTERPRISE_SLUG);
+        requireNonNull(userLogin, PARAM_USER_LOGIN);
         return cursor.object(
                 "enterpriseMemberInvitation",
                 child -> selection.apply(new EnterpriseMemberInvitationSelectorImpl(child)),
-                Argument.of(ENTERPRISE_SLUG, STRING, enterpriseSlug),
-                Argument.of(USER_LOGIN, STRING, userLogin));
+                Argument.of(PARAM_ENTERPRISE_SLUG, TYPE_STRING_NON_NULL, enterpriseSlug),
+                Argument.of(PARAM_USER_LOGIN, TYPE_STRING_NON_NULL, userLogin));
     }
 
     @Override
     public <R> @Nullable R enterpriseMemberInvitationByToken(
             final String invitationToken, final Function<EnterpriseMemberInvitationSelector, R> selection) {
-        requireNonNull(invitationToken, INVITATION_TOKEN);
+        requireNonNull(invitationToken, PARAM_INVITATION_TOKEN);
         return cursor.object(
                 "enterpriseMemberInvitationByToken",
                 child -> selection.apply(new EnterpriseMemberInvitationSelectorImpl(child)),
-                Argument.of(INVITATION_TOKEN, STRING, invitationToken));
+                Argument.of(PARAM_INVITATION_TOKEN, TYPE_STRING_NON_NULL, invitationToken));
     }
 
     @Override
     public String id() {
-        return cursor.getRequired("id", ScalarType.STRING);
+        return cursor.getRequired(PARAM_ID, ScalarType.STRING);
     }
 
     @Override
     public <R> @Nullable R license(final String key, final Function<LicenseSelector, R> selection) {
-        requireNonNull(key, KEY);
+        requireNonNull(key, PARAM_KEY);
         return cursor.object(
-                "license", child -> selection.apply(new LicenseSelectorImpl(child)), Argument.of(KEY, STRING, key));
+                "license",
+                child -> selection.apply(new LicenseSelectorImpl(child)),
+                Argument.of(PARAM_KEY, TYPE_STRING_NON_NULL, key));
     }
 
     @Override
@@ -193,12 +180,12 @@ final class QuerySelectorImpl implements QuerySelector {
     public <R> List<R> marketplaceCategories(
             final QueryMarketplaceCategoriesFilter arguments,
             final Function<MarketplaceCategorySelector, R> selection) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.listRequired(
                 "marketplaceCategories",
                 child -> selection.apply(new MarketplaceCategorySelectorImpl(child)),
-                Argument.of("excludeEmpty", BOOLEAN, arguments.excludeEmpty()),
-                Argument.of("excludeSubcategories", BOOLEAN, arguments.excludeSubcategories()),
+                Argument.of("excludeEmpty", TYPE_BOOLEAN, arguments.excludeEmpty()),
+                Argument.of("excludeSubcategories", TYPE_BOOLEAN, arguments.excludeSubcategories()),
                 Argument.of("includeCategories", "[String!]", arguments.includeCategories()));
     }
 
@@ -213,13 +200,13 @@ final class QuerySelectorImpl implements QuerySelector {
             final String slug,
             final QueryMarketplaceCategoryFilter arguments,
             final Function<MarketplaceCategorySelector, R> selection) {
-        requireNonNull(slug, SLUG);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(slug, PARAM_SLUG);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.object(
                 "marketplaceCategory",
                 child -> selection.apply(new MarketplaceCategorySelectorImpl(child)),
-                Argument.of(SLUG, STRING, slug),
-                Argument.of("useTopicAliases", BOOLEAN, arguments.useTopicAliases()));
+                Argument.of(PARAM_SLUG, TYPE_STRING_NON_NULL, slug),
+                Argument.of("useTopicAliases", TYPE_BOOLEAN, arguments.useTopicAliases()));
     }
 
     @Override
@@ -232,11 +219,11 @@ final class QuerySelectorImpl implements QuerySelector {
     @Override
     public <R> @Nullable R marketplaceListing(
             final String slug, final Function<MarketplaceListingSelector, R> selection) {
-        requireNonNull(slug, SLUG);
+        requireNonNull(slug, PARAM_SLUG);
         return cursor.object(
                 "marketplaceListing",
                 child -> selection.apply(new MarketplaceListingSelectorImpl(child)),
-                Argument.of(SLUG, STRING, slug));
+                Argument.of(PARAM_SLUG, TYPE_STRING_NON_NULL, slug));
     }
 
     @Override
@@ -244,22 +231,22 @@ final class QuerySelectorImpl implements QuerySelector {
             final Paging paging,
             final QueryMarketplaceListingsFilter arguments,
             final Function<MarketplaceListingSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "marketplaceListings",
                 child -> selection.apply(new MarketplaceListingSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING_2, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("adminId", "ID", arguments.adminId()),
-                Argument.of("allStates", BOOLEAN, arguments.allStates()),
-                Argument.of("categorySlug", STRING_2, arguments.categorySlug()),
+                Argument.of("allStates", TYPE_BOOLEAN, arguments.allStates()),
+                Argument.of("categorySlug", TYPE_STRING, arguments.categorySlug()),
                 Argument.of("organizationId", "ID", arguments.organizationId()),
-                Argument.of("primaryCategoryOnly", BOOLEAN, arguments.primaryCategoryOnly()),
+                Argument.of("primaryCategoryOnly", TYPE_BOOLEAN, arguments.primaryCategoryOnly()),
                 Argument.of("slugs", "[String]", arguments.slugs()),
-                Argument.of("useTopicAliases", BOOLEAN, arguments.useTopicAliases()),
-                Argument.of("viewerCanAdmin", BOOLEAN, arguments.viewerCanAdmin()),
-                Argument.of("withFreeTrialsOnly", BOOLEAN, arguments.withFreeTrialsOnly()));
+                Argument.of("useTopicAliases", TYPE_BOOLEAN, arguments.useTopicAliases()),
+                Argument.of("viewerCanAdmin", TYPE_BOOLEAN, arguments.viewerCanAdmin()),
+                Argument.of("withFreeTrialsOnly", TYPE_BOOLEAN, arguments.withFreeTrialsOnly()));
     }
 
     @Override
@@ -276,9 +263,9 @@ final class QuerySelectorImpl implements QuerySelector {
 
     @Override
     public <R> @Nullable R node(final String id, final Function<NodeSelector, R> selection) {
-        requireNonNull(id, "id");
+        requireNonNull(id, PARAM_ID);
         return cursor.object(
-                "node", child -> selection.apply(new NodeSelectorImpl(child)), Argument.of("id", "ID!", id));
+                "node", child -> selection.apply(new NodeSelectorImpl(child)), Argument.of(PARAM_ID, "ID!", id));
     }
 
     @Override
@@ -290,21 +277,21 @@ final class QuerySelectorImpl implements QuerySelector {
 
     @Override
     public <R> @Nullable R organization(final String login, final Function<OrganizationSelector, R> selection) {
-        requireNonNull(login, LOGIN);
+        requireNonNull(login, PARAM_LOGIN);
         return cursor.object(
                 "organization",
                 child -> selection.apply(new OrganizationSelectorImpl(child)),
-                Argument.of(LOGIN, STRING, login));
+                Argument.of(PARAM_LOGIN, TYPE_STRING_NON_NULL, login));
     }
 
     @Override
     public <R> @Nullable R rateLimit(
             final QueryRateLimitFilter arguments, final Function<RateLimitSelector, R> selection) {
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.object(
                 "rateLimit",
                 child -> selection.apply(new RateLimitSelectorImpl(child)),
-                Argument.of("dryRun", BOOLEAN, arguments.dryRun()));
+                Argument.of("dryRun", TYPE_BOOLEAN, arguments.dryRun()));
     }
 
     @Override
@@ -323,15 +310,15 @@ final class QuerySelectorImpl implements QuerySelector {
             final String owner,
             final QueryRepositoryFilter arguments,
             final Function<RepositorySelector, R> selection) {
-        requireNonNull(name, NAME);
+        requireNonNull(name, PARAM_NAME);
         requireNonNull(owner, "owner");
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.object(
                 "repository",
                 child -> selection.apply(new RepositorySelectorImpl(child)),
-                Argument.of("followRenames", BOOLEAN, arguments.followRenames()),
-                Argument.of(NAME, STRING, name),
-                Argument.of("owner", STRING, owner));
+                Argument.of("followRenames", TYPE_BOOLEAN, arguments.followRenames()),
+                Argument.of(PARAM_NAME, TYPE_STRING_NON_NULL, name),
+                Argument.of("owner", TYPE_STRING_NON_NULL, owner));
     }
 
     @Override
@@ -342,11 +329,11 @@ final class QuerySelectorImpl implements QuerySelector {
 
     @Override
     public <R> @Nullable R repositoryOwner(final String login, final Function<RepositoryOwnerSelector, R> selection) {
-        requireNonNull(login, LOGIN);
+        requireNonNull(login, PARAM_LOGIN);
         return cursor.object(
                 "repositoryOwner",
                 child -> selection.apply(new RepositoryOwnerSelectorImpl(child)),
-                Argument.of(LOGIN, STRING, login));
+                Argument.of(PARAM_LOGIN, TYPE_STRING_NON_NULL, login));
     }
 
     @Override
@@ -366,13 +353,13 @@ final class QuerySelectorImpl implements QuerySelector {
             final Function<SearchResultItemSelector, R> selection) {
         requireNonNull(query, "query");
         requireNonNull(type, "type");
-        requireNonNull(paging, PAGING);
+        requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
                 "search",
                 child -> selection.apply(new SearchResultItemSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING_2, paging.after()),
-                Argument.of("query", STRING, query),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of("query", TYPE_STRING_NON_NULL, query),
                 Argument.of("type", "SearchType!", type));
     }
 
@@ -381,13 +368,13 @@ final class QuerySelectorImpl implements QuerySelector {
             final Paging paging,
             final QuerySecurityAdvisoriesFilter arguments,
             final Function<SecurityAdvisorySelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "securityAdvisories",
                 child -> selection.apply(new SecurityAdvisorySelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING_2, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("classifications", "[SecurityAdvisoryClassification!]", arguments.classifications()),
                 Argument.of("epssPercentage", "Float", arguments.epssPercentage()),
                 Argument.of("epssPercentile", "Float", arguments.epssPercentile()),
@@ -397,7 +384,7 @@ final class QuerySelectorImpl implements QuerySelector {
                         arguments.identifier() == null
                                 ? null
                                 : arguments.identifier().toVariable()),
-                Argument.of("isWithdrawn", BOOLEAN, arguments.isWithdrawn()),
+                Argument.of("isWithdrawn", TYPE_BOOLEAN, arguments.isWithdrawn()),
                 Argument.of(
                         ORDER_BY,
                         "SecurityAdvisoryOrder",
@@ -420,7 +407,7 @@ final class QuerySelectorImpl implements QuerySelector {
         return cursor.object(
                 "securityAdvisory",
                 child -> selection.apply(new SecurityAdvisorySelectorImpl(child)),
-                Argument.of("ghsaId", STRING, ghsaId));
+                Argument.of("ghsaId", TYPE_STRING_NON_NULL, ghsaId));
     }
 
     @Override
@@ -428,20 +415,20 @@ final class QuerySelectorImpl implements QuerySelector {
             final Paging paging,
             final QuerySecurityVulnerabilitiesFilter arguments,
             final Function<SecurityVulnerabilitySelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "securityVulnerabilities",
                 child -> selection.apply(new SecurityVulnerabilitySelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING_2, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("classifications", "[SecurityAdvisoryClassification!]", arguments.classifications()),
                 Argument.of("ecosystem", "SecurityAdvisoryEcosystem", arguments.ecosystem()),
                 Argument.of(
                         ORDER_BY,
                         "SecurityVulnerabilityOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of("package", STRING_2, arguments.packageValue()),
+                Argument.of("package", TYPE_STRING, arguments.packageValue()),
                 Argument.of("severities", "[SecurityAdvisorySeverity!]", arguments.severities()));
     }
 
@@ -457,21 +444,21 @@ final class QuerySelectorImpl implements QuerySelector {
             final Paging paging,
             final QuerySponsorablesFilter arguments,
             final Function<SponsorableItemSelector, R> selection) {
-        requireNonNull(paging, PAGING);
-        requireNonNull(arguments, ARGUMENTS);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.pageRequired(
                 "sponsorables",
                 child -> selection.apply(new SponsorableItemSelectorImpl(child)),
-                Argument.of(FIRST, INT, paging.first()),
-                Argument.of(AFTER, STRING_2, paging.after()),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
                 Argument.of("dependencyEcosystem", "SecurityAdvisoryEcosystem", arguments.dependencyEcosystem()),
                 Argument.of("ecosystem", "DependencyGraphEcosystem", arguments.ecosystem()),
-                Argument.of("onlyDependencies", BOOLEAN, arguments.onlyDependencies()),
+                Argument.of("onlyDependencies", TYPE_BOOLEAN, arguments.onlyDependencies()),
                 Argument.of(
                         ORDER_BY,
                         "SponsorableOrder",
                         arguments.orderBy() == null ? null : arguments.orderBy().toVariable()),
-                Argument.of("orgLoginForDependencies", STRING_2, arguments.orgLoginForDependencies()));
+                Argument.of("orgLoginForDependencies", TYPE_STRING, arguments.orgLoginForDependencies()));
     }
 
     @Override
@@ -481,16 +468,20 @@ final class QuerySelectorImpl implements QuerySelector {
 
     @Override
     public <R> @Nullable R topic(final String name, final Function<TopicSelector, R> selection) {
-        requireNonNull(name, NAME);
+        requireNonNull(name, PARAM_NAME);
         return cursor.object(
-                "topic", child -> selection.apply(new TopicSelectorImpl(child)), Argument.of(NAME, STRING, name));
+                "topic",
+                child -> selection.apply(new TopicSelectorImpl(child)),
+                Argument.of(PARAM_NAME, TYPE_STRING_NON_NULL, name));
     }
 
     @Override
     public <R> @Nullable R user(final String login, final Function<UserSelector, R> selection) {
-        requireNonNull(login, LOGIN);
+        requireNonNull(login, PARAM_LOGIN);
         return cursor.object(
-                "user", child -> selection.apply(new UserSelectorImpl(child)), Argument.of(LOGIN, STRING, login));
+                "user",
+                child -> selection.apply(new UserSelectorImpl(child)),
+                Argument.of(PARAM_LOGIN, TYPE_STRING_NON_NULL, login));
     }
 
     @Override

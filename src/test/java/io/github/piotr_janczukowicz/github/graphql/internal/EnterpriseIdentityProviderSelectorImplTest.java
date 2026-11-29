@@ -13,12 +13,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class EnterpriseIdentityProviderSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"digestMethod\":\"SHA1\"" + ","
             + "\"enterprise\":{\"avatarUrl\": \"x\"}" + ","
@@ -55,10 +52,10 @@ class EnterpriseIdentityProviderSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new EnterpriseIdentityProviderSelectorImpl(new RecordingCursor(root)));
-        final EnterpriseIdentityProviderSelectorImpl selector =
-                new EnterpriseIdentityProviderSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final EnterpriseIdentityProviderSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                EnterpriseIdentityProviderSelectorImpl::new,
+                EnterpriseIdentityProviderSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -77,10 +74,10 @@ class EnterpriseIdentityProviderSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new EnterpriseIdentityProviderSelectorImpl(new RecordingCursor(root)));
-        final EnterpriseIdentityProviderSelectorImpl selector =
-                new EnterpriseIdentityProviderSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final EnterpriseIdentityProviderSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                EnterpriseIdentityProviderSelectorImpl::new,
+                EnterpriseIdentityProviderSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

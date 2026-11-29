@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class ReviewDismissalAllowanceActorSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"clientId\":\"x\"" + "," + "\"__typename\":\"App\"" + "}";
 
@@ -24,10 +21,10 @@ class ReviewDismissalAllowanceActorSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ReviewDismissalAllowanceActorSelectorImpl(new RecordingCursor(root)));
-        final ReviewDismissalAllowanceActorSelectorImpl selector =
-                new ReviewDismissalAllowanceActorSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ReviewDismissalAllowanceActorSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                ReviewDismissalAllowanceActorSelectorImpl::new,
+                ReviewDismissalAllowanceActorSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

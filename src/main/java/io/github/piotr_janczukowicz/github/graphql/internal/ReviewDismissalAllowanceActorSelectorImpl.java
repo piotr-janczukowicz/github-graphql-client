@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ReviewDismissalAllowanc
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ReviewDismissalAllowanceActor}; used by the generated selection code only. */
 final class ReviewDismissalAllowanceActorSelectorImpl implements ReviewDismissalAllowanceActorSelector {
 
     private final Cursor cursor;

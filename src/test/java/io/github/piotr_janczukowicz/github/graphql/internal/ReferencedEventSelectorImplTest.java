@@ -12,12 +12,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class ReferencedEventSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"actor\":{\"avatarUrl\": \"x\"}" + ","
             + "\"commit\":{\"abbreviatedOid\": \"x\"}" + "," + "\"commitRepository\":{\"allowUpdateBranch\": true}"
@@ -40,10 +37,8 @@ class ReferencedEventSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ReferencedEventSelectorImpl(new RecordingCursor(root)));
-        final ReferencedEventSelectorImpl selector =
-                new ReferencedEventSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ReferencedEventSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, ReferencedEventSelectorImpl::new, ReferencedEventSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

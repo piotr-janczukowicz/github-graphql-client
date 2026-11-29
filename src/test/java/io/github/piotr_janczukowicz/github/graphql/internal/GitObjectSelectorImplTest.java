@@ -8,12 +8,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class GitObjectSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"abbreviatedOid\":\"x\"" + "," + "\"commitResourcePath\":\"x\"" + ","
             + "\"commitUrl\":\"x\"" + "," + "\"id\":\"x\"" + "," + "\"oid\":\"x\"" + ","
@@ -33,10 +30,8 @@ class GitObjectSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new GitObjectSelectorImpl(new RecordingCursor(root)));
-        final GitObjectSelectorImpl selector =
-                new GitObjectSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final GitObjectSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, GitObjectSelectorImpl::new, GitObjectSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

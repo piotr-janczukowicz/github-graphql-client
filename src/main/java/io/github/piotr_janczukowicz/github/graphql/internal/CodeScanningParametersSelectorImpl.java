@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.CodeScanningToolSelecto
 import java.util.List;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code CodeScanningParameters}; used by the generated selection code only. */
 final class CodeScanningParametersSelectorImpl implements CodeScanningParametersSelector {
 
     private final Cursor cursor;

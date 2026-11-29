@@ -17,12 +17,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class ReactableSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"databaseId\":1" + "," + "\"id\":\"x\"" + ","
             + "\"reactionGroups\":[{\"content\": \"CONFUSED\"}]" + ","
@@ -58,10 +55,8 @@ class ReactableSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ReactableSelectorImpl(new RecordingCursor(root)));
-        final ReactableSelectorImpl selector =
-                new ReactableSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ReactableSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, ReactableSelectorImpl::new, ReactableSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -77,10 +72,8 @@ class ReactableSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new ReactableSelectorImpl(new RecordingCursor(root)));
-        final ReactableSelectorImpl selector =
-                new ReactableSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ReactableSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, ReactableSelectorImpl::new, ReactableSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

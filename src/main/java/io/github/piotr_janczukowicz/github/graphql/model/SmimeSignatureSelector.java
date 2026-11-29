@@ -4,7 +4,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code SmimeSignature}. */
 public interface SmimeSignatureSelector {
 
     String email();

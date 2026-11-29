@@ -12,12 +12,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class OIDCProviderSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"enterprise\":{\"avatarUrl\": \"x\"}" + ","
             + "\"externalIdentities\":{\"nodes\": [{\"guid\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -48,10 +45,8 @@ class OIDCProviderSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new OIDCProviderSelectorImpl(new RecordingCursor(root)));
-        final OIDCProviderSelectorImpl selector =
-                new OIDCProviderSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final OIDCProviderSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, OIDCProviderSelectorImpl::new, OIDCProviderSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -60,10 +55,8 @@ class OIDCProviderSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new OIDCProviderSelectorImpl(new RecordingCursor(root)));
-        final OIDCProviderSelectorImpl selector =
-                new OIDCProviderSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final OIDCProviderSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, OIDCProviderSelectorImpl::new, OIDCProviderSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

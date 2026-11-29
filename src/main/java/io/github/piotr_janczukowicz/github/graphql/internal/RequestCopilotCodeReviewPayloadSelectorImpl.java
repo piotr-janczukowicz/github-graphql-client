@@ -8,9 +8,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ReviewRequestSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code RequestCopilotCodeReviewPayload}; used by the generated selection code only.
- */
 final class RequestCopilotCodeReviewPayloadSelectorImpl implements RequestCopilotCodeReviewPayloadSelector {
 
     private final Cursor cursor;
@@ -34,7 +31,7 @@ final class RequestCopilotCodeReviewPayloadSelectorImpl implements RequestCopilo
         return cursor.get(
                 "failureReason",
                 ScalarType.enumeration(
-                        CopilotCodeReviewRequestReason::fromWire, CopilotCodeReviewRequestReason.ACTOR_INELIGIBLE));
+                        CopilotCodeReviewRequestReason::of, CopilotCodeReviewRequestReason.ACTOR_INELIGIBLE));
     }
 
     @Override

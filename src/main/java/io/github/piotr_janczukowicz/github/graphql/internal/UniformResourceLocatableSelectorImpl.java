@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UniformResourceLocatabl
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code UniformResourceLocatable}; used by the generated selection code only. */
 final class UniformResourceLocatableSelectorImpl implements UniformResourceLocatableSelector {
 
     private final Cursor cursor;

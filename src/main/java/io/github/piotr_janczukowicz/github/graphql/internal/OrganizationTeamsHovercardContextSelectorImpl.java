@@ -8,9 +8,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.OrganizationTeamsHoverc
 import io.github.piotr_janczukowicz.github.graphql.model.TeamSelector;
 import java.util.function.Function;
 
-/**
- * Reads and records the fields of {@code OrganizationTeamsHovercardContext}; used by the generated selection code only.
- */
 final class OrganizationTeamsHovercardContextSelectorImpl implements OrganizationTeamsHovercardContextSelector {
 
     private final Cursor cursor;

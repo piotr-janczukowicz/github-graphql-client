@@ -9,7 +9,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code AddedToMergeQueueEvent}; used by the generated selection code only. */
 final class AddedToMergeQueueEventSelectorImpl implements AddedToMergeQueueEventSelector {
 
     private final Cursor cursor;

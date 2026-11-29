@@ -12,12 +12,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class AddedToMergeQueueEventSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"actor\":{\"avatarUrl\": \"x\"}" + ","
             + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"enqueuer\":{\"anyPinnableItems\": true}" + ","
@@ -37,10 +34,10 @@ class AddedToMergeQueueEventSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new AddedToMergeQueueEventSelectorImpl(new RecordingCursor(root)));
-        final AddedToMergeQueueEventSelectorImpl selector =
-                new AddedToMergeQueueEventSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final AddedToMergeQueueEventSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                AddedToMergeQueueEventSelectorImpl::new,
+                AddedToMergeQueueEventSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

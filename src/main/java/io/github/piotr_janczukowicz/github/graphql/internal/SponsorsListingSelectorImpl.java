@@ -21,7 +21,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code SponsorsListing}; used by the generated selection code only. */
 final class SponsorsListingSelectorImpl implements SponsorsListingSelector {
 
     private final Cursor cursor;

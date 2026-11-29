@@ -7,29 +7,32 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class ApproveDeploymentsPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenEnvironmentIdsIsNull() {
-        final ApproveDeploymentsPayloadBuilder builder =
-                ApproveDeploymentsPayloadBuilder.builder().workflowRunId("x");
+    void constructor_shouldRefuseNull_whenEnvironmentIdsIsNull() {
+        final ApproveDeploymentsPayloadBuilder builder = ApproveDeploymentsPayloadBuilder.builder(
+                        ModelCatalogFixtures.approveDeploymentsPayload())
+                .environmentIds(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("environmentIds must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("environmentIds");
     }
 
     @Test
-    void constructor_shouldFail_whenWorkflowRunIdIsNull() {
-        final ApproveDeploymentsPayloadBuilder builder =
-                ApproveDeploymentsPayloadBuilder.builder().environmentIds(List.of("x"));
+    void constructor_shouldRefuseNull_whenWorkflowRunIdIsNull() {
+        final ApproveDeploymentsPayloadBuilder builder = ApproveDeploymentsPayloadBuilder.builder(
+                        ModelCatalogFixtures.approveDeploymentsPayload())
+                .workflowRunId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("workflowRunId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("workflowRunId");
     }
 
     @Test
@@ -39,7 +42,7 @@ class ApproveDeploymentsPayloadTest {
                 .workflowRunId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("environmentIds", List.of("x")), entry("workflowRunId", "x"));
     }
@@ -53,7 +56,7 @@ class ApproveDeploymentsPayloadTest {
                 .workflowRunId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

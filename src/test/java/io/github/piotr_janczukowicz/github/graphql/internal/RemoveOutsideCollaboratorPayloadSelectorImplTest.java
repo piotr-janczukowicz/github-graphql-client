@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class RemoveOutsideCollaboratorPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"clientMutationId\":\"x\"" + "," + "\"removedUser\":{\"anyPinnableItems\": true}" + "}";
@@ -26,10 +23,10 @@ class RemoveOutsideCollaboratorPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new RemoveOutsideCollaboratorPayloadSelectorImpl(new RecordingCursor(root)));
-        final RemoveOutsideCollaboratorPayloadSelectorImpl selector =
-                new RemoveOutsideCollaboratorPayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final RemoveOutsideCollaboratorPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                RemoveOutsideCollaboratorPayloadSelectorImpl::new,
+                RemoveOutsideCollaboratorPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

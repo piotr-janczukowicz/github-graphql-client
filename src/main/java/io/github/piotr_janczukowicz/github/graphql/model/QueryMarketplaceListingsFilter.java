@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.util.ListUtils;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
-/** The optional arguments of {@code Query.marketplaceListings}; an argument left {@code null} is not sent. */
 @RecordBuilder
 public record QueryMarketplaceListingsFilter(
         @Nullable String adminId,
@@ -17,8 +16,7 @@ public record QueryMarketplaceListingsFilter(
         @Nullable Boolean useTopicAliases,
         @Nullable Boolean viewerCanAdmin,
         @Nullable Boolean withFreeTrialsOnly) {
-
     public QueryMarketplaceListingsFilter {
-        slugs = ListUtils.copyOrNull(slugs);
+        slugs = ListUtils.copy(slugs);
     }
 }

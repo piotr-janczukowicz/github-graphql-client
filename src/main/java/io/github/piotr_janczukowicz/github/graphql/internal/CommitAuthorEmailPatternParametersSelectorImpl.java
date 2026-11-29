@@ -3,10 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.CommitAuthorEmailPatternParametersSelector;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code CommitAuthorEmailPatternParameters}; used by the generated selection code
- * only.
- */
 final class CommitAuthorEmailPatternParametersSelectorImpl implements CommitAuthorEmailPatternParametersSelector {
 
     private final Cursor cursor;

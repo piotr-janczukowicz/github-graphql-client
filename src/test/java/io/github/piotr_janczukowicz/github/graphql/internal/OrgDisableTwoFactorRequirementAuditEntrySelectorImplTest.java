@@ -12,13 +12,10 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings("deprecation")
 @UnitTest
-@SuppressWarnings({"deprecation", "removal"})
 class OrgDisableTwoFactorRequirementAuditEntrySelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"action\":\"x\"" + ","
             + "\"actor\":{\"__typename\": \"Bot\", \"avatarUrl\": \"x\"}" + "," + "\"actorIp\":\"x\"" + ","
@@ -54,11 +51,10 @@ class OrgDisableTwoFactorRequirementAuditEntrySelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new OrgDisableTwoFactorRequirementAuditEntrySelectorImpl(new RecordingCursor(root)));
-        final OrgDisableTwoFactorRequirementAuditEntrySelectorImpl selector =
-                new OrgDisableTwoFactorRequirementAuditEntrySelectorImpl(
-                        new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final OrgDisableTwoFactorRequirementAuditEntrySelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                OrgDisableTwoFactorRequirementAuditEntrySelectorImpl::new,
+                OrgDisableTwoFactorRequirementAuditEntrySelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

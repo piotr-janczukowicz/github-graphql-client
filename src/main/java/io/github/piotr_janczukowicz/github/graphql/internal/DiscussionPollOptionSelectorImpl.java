@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.DiscussionPollSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code DiscussionPollOption}; used by the generated selection code only. */
 final class DiscussionPollOptionSelectorImpl implements DiscussionPollOptionSelector {
 
     private final Cursor cursor;

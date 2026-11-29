@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class TeamRepositoryOrderTest {
 
     @Test
-    void constructor_shouldFail_whenDirectionIsNull() {
-        final TeamRepositoryOrderBuilder builder =
-                TeamRepositoryOrderBuilder.builder().field(TeamRepositoryOrderField.CREATED_AT);
+    void constructor_shouldRefuseNull_whenDirectionIsNull() {
+        final TeamRepositoryOrderBuilder builder = TeamRepositoryOrderBuilder.builder(
+                        ModelCatalogFixtures.teamRepositoryOrder())
+                .direction(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("direction must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("direction");
     }
 
     @Test
-    void constructor_shouldFail_whenFieldIsNull() {
-        final TeamRepositoryOrderBuilder builder =
-                TeamRepositoryOrderBuilder.builder().direction(OrderDirection.ASC);
+    void constructor_shouldRefuseNull_whenFieldIsNull() {
+        final TeamRepositoryOrderBuilder builder = TeamRepositoryOrderBuilder.builder(
+                        ModelCatalogFixtures.teamRepositoryOrder())
+                .field(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("field must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("field");
     }
 
     @Test
@@ -38,7 +41,7 @@ class TeamRepositoryOrderTest {
                 .field(TeamRepositoryOrderField.CREATED_AT)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("direction", "ASC"), entry("field", "CREATED_AT"));
     }

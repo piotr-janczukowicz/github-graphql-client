@@ -7,29 +7,34 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class AddPullRequestCreationCapBypassUsersPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenRepositoryIdIsNull() {
+    void constructor_shouldRefuseNull_whenRepositoryIdIsNull() {
         final AddPullRequestCreationCapBypassUsersPayloadBuilder builder =
-                AddPullRequestCreationCapBypassUsersPayloadBuilder.builder().userIds(List.of("x"));
+                AddPullRequestCreationCapBypassUsersPayloadBuilder.builder(
+                                ModelCatalogFixtures.addPullRequestCreationCapBypassUsersPayload())
+                        .repositoryId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("repositoryId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repositoryId");
     }
 
     @Test
-    void constructor_shouldFail_whenUserIdsIsNull() {
+    void constructor_shouldRefuseNull_whenUserIdsIsNull() {
         final AddPullRequestCreationCapBypassUsersPayloadBuilder builder =
-                AddPullRequestCreationCapBypassUsersPayloadBuilder.builder().repositoryId("x");
+                AddPullRequestCreationCapBypassUsersPayloadBuilder.builder(
+                                ModelCatalogFixtures.addPullRequestCreationCapBypassUsersPayload())
+                        .userIds(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("userIds must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("userIds");
     }
 
     @Test
@@ -40,7 +45,7 @@ class AddPullRequestCreationCapBypassUsersPayloadTest {
                         .userIds(List.of("x"))
                         .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("repositoryId", "x"), entry("userIds", List.of("x")));
     }
@@ -54,7 +59,7 @@ class AddPullRequestCreationCapBypassUsersPayloadTest {
                         .userIds(List.of("x"))
                         .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

@@ -12,13 +12,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings("deprecation")
 @UnitTest
-@SuppressWarnings({"deprecation", "removal"})
 class ProjectV2StatusUpdateSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"body\":\"x\"" + "," + "\"bodyHTML\":\"x\"" + ","
             + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"creator\":{\"avatarUrl\": \"x\"}" + ","
@@ -45,10 +42,10 @@ class ProjectV2StatusUpdateSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ProjectV2StatusUpdateSelectorImpl(new RecordingCursor(root)));
-        final ProjectV2StatusUpdateSelectorImpl selector =
-                new ProjectV2StatusUpdateSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ProjectV2StatusUpdateSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                ProjectV2StatusUpdateSelectorImpl::new,
+                ProjectV2StatusUpdateSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

@@ -6,39 +6,34 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class CopyProjectV2PayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenOwnerIdIsNull() {
-        final CopyProjectV2PayloadBuilder builder =
-                CopyProjectV2PayloadBuilder.builder().projectId("x").title("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("ownerId must not be null");
+    private static CopyProjectV2PayloadBuilder valid() {
+        return CopyProjectV2PayloadBuilder.builder(ModelCatalogFixtures.copyProjectV2Payload());
     }
 
-    @Test
-    void constructor_shouldFail_whenProjectIdIsNull() {
-        final CopyProjectV2PayloadBuilder builder =
-                CopyProjectV2PayloadBuilder.builder().ownerId("x").title("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("projectId must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("ownerId", valid().ownerId(null)),
+                Arguments.of("projectId", valid().projectId(null)),
+                Arguments.of("title", valid().title(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenTitleIsNull() {
-        final CopyProjectV2PayloadBuilder builder =
-                CopyProjectV2PayloadBuilder.builder().ownerId("x").projectId("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final CopyProjectV2PayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("title must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -49,7 +44,7 @@ class CopyProjectV2PayloadTest {
                 .title("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("ownerId", "x"), entry("projectId", "x"), entry("title", "x"));
     }
@@ -64,7 +59,7 @@ class CopyProjectV2PayloadTest {
                 .title("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.CreateCheckRunPayloadSe
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code CreateCheckRunPayload}; used by the generated selection code only. */
 final class CreateCheckRunPayloadSelectorImpl implements CreateCheckRunPayloadSelector {
 
     private final Cursor cursor;

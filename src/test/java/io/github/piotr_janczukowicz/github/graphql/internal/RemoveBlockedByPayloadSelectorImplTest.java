@@ -8,12 +8,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class RemoveBlockedByPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"blockingIssue\":{\"activeLockReason\": \"OFF_TOPIC\"}" + ","
             + "\"clientMutationId\":\"x\"" + "," + "\"issue\":{\"activeLockReason\": \"OFF_TOPIC\"}" + "}";
@@ -28,10 +25,10 @@ class RemoveBlockedByPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new RemoveBlockedByPayloadSelectorImpl(new RecordingCursor(root)));
-        final RemoveBlockedByPayloadSelectorImpl selector =
-                new RemoveBlockedByPayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final RemoveBlockedByPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                RemoveBlockedByPayloadSelectorImpl::new,
+                RemoveBlockedByPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

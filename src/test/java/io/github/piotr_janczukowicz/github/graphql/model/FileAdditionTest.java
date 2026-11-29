@@ -6,27 +6,30 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class FileAdditionTest {
 
     @Test
-    void constructor_shouldFail_whenContentsIsNull() {
-        final FileAdditionBuilder builder = FileAdditionBuilder.builder().path("x");
+    void constructor_shouldRefuseNull_whenContentsIsNull() {
+        final FileAdditionBuilder builder =
+                FileAdditionBuilder.builder(ModelCatalogFixtures.fileAddition()).contents(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("contents must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("contents");
     }
 
     @Test
-    void constructor_shouldFail_whenPathIsNull() {
-        final FileAdditionBuilder builder = FileAdditionBuilder.builder().contents("x");
+    void constructor_shouldRefuseNull_whenPathIsNull() {
+        final FileAdditionBuilder builder =
+                FileAdditionBuilder.builder(ModelCatalogFixtures.fileAddition()).path(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("path must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("path");
     }
 
     @Test
@@ -34,7 +37,7 @@ class FileAdditionTest {
         final FileAddition input =
                 FileAdditionBuilder.builder().contents("x").path("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("contents", "x"), entry("path", "x"));
     }

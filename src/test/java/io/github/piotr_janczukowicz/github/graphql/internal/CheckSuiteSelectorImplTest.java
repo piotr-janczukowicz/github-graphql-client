@@ -28,14 +28,11 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class CheckSuiteSelectorImplTest {
 
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"app\":{\"clientId\": \"x\"}" + "," + "\"branch\":{\"id\": \"x\"}" + ","
@@ -97,10 +94,8 @@ class CheckSuiteSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new CheckSuiteSelectorImpl(new RecordingCursor(root)));
-        final CheckSuiteSelectorImpl selector =
-                new CheckSuiteSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final CheckSuiteSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, CheckSuiteSelectorImpl::new, CheckSuiteSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -127,10 +122,8 @@ class CheckSuiteSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new CheckSuiteSelectorImpl(new RecordingCursor(root)));
-        final CheckSuiteSelectorImpl selector =
-                new CheckSuiteSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final CheckSuiteSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, CheckSuiteSelectorImpl::new, CheckSuiteSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

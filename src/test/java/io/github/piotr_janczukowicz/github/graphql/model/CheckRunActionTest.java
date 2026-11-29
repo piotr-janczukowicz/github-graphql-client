@@ -6,39 +6,34 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class CheckRunActionTest {
 
-    @Test
-    void constructor_shouldFail_whenDescriptionIsNull() {
-        final CheckRunActionBuilder builder =
-                CheckRunActionBuilder.builder().identifier("x").label("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("description must not be null");
+    private static CheckRunActionBuilder valid() {
+        return CheckRunActionBuilder.builder(ModelCatalogFixtures.checkRunAction());
     }
 
-    @Test
-    void constructor_shouldFail_whenIdentifierIsNull() {
-        final CheckRunActionBuilder builder =
-                CheckRunActionBuilder.builder().description("x").label("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("identifier must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("description", valid().description(null)),
+                Arguments.of("identifier", valid().identifier(null)),
+                Arguments.of("label", valid().label(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenLabelIsNull() {
-        final CheckRunActionBuilder builder =
-                CheckRunActionBuilder.builder().description("x").identifier("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final CheckRunActionBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("label must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -49,7 +44,7 @@ class CheckRunActionTest {
                 .label("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("description", "x"), entry("identifier", "x"), entry("label", "x"));
     }

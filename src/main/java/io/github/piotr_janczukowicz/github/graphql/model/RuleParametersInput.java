@@ -1,12 +1,10 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
 import io.github.piotr_janczukowicz.annotation.RecordBuilder;
-import java.util.Collections;
-import java.util.LinkedHashMap;
+import io.github.piotr_janczukowicz.graphql.Variables;
 import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
-/** The GraphQL input object {@code RuleParametersInput}; a field left {@code null} is not sent. */
 @RecordBuilder
 public record RuleParametersInput(
         @Nullable BranchNamePatternParametersInput branchNamePattern,
@@ -28,71 +26,33 @@ public record RuleParametersInput(
         @Nullable TagNamePatternParametersInput tagNamePattern,
         @Nullable UpdateParametersInput update,
         @Nullable WorkflowsParametersInput workflows) {
-
-    /**
-     * Returns this input object as GraphQL expects it in a variable; a field left {@code null} is left out.
-     *
-     * @return the field names and their values
-     */
-    public Map<String, Object> toVariable() {
-        final Map<String, Object> variable = new LinkedHashMap<>();
-        if (this.branchNamePattern != null) {
-            variable.put("branchNamePattern", this.branchNamePattern.toVariable());
-        }
-        if (this.codeCoverage != null) {
-            variable.put("codeCoverage", this.codeCoverage.toVariable());
-        }
-        if (this.codeQuality != null) {
-            variable.put("codeQuality", this.codeQuality.toVariable());
-        }
-        if (this.codeScanning != null) {
-            variable.put("codeScanning", this.codeScanning.toVariable());
-        }
-        if (this.commitAuthorEmailPattern != null) {
-            variable.put("commitAuthorEmailPattern", this.commitAuthorEmailPattern.toVariable());
-        }
-        if (this.commitMessagePattern != null) {
-            variable.put("commitMessagePattern", this.commitMessagePattern.toVariable());
-        }
-        if (this.committerEmailPattern != null) {
-            variable.put("committerEmailPattern", this.committerEmailPattern.toVariable());
-        }
-        if (this.copilotCodeReview != null) {
-            variable.put("copilotCodeReview", this.copilotCodeReview.toVariable());
-        }
-        if (this.fileExtensionRestriction != null) {
-            variable.put("fileExtensionRestriction", this.fileExtensionRestriction.toVariable());
-        }
-        if (this.filePathRestriction != null) {
-            variable.put("filePathRestriction", this.filePathRestriction.toVariable());
-        }
-        if (this.maxFilePathLength != null) {
-            variable.put("maxFilePathLength", this.maxFilePathLength.toVariable());
-        }
-        if (this.maxFileSize != null) {
-            variable.put("maxFileSize", this.maxFileSize.toVariable());
-        }
-        if (this.mergeQueue != null) {
-            variable.put("mergeQueue", this.mergeQueue.toVariable());
-        }
-        if (this.pullRequest != null) {
-            variable.put("pullRequest", this.pullRequest.toVariable());
-        }
-        if (this.requiredDeployments != null) {
-            variable.put("requiredDeployments", this.requiredDeployments.toVariable());
-        }
-        if (this.requiredStatusChecks != null) {
-            variable.put("requiredStatusChecks", this.requiredStatusChecks.toVariable());
-        }
-        if (this.tagNamePattern != null) {
-            variable.put("tagNamePattern", this.tagNamePattern.toVariable());
-        }
-        if (this.update != null) {
-            variable.put("update", this.update.toVariable());
-        }
-        if (this.workflows != null) {
-            variable.put("workflows", this.workflows.toVariable());
-        }
-        return Collections.unmodifiableMap(variable);
+    public Map<String, @Nullable Object> toVariable() {
+        return Variables.builder()
+                .value("branchNamePattern", branchNamePattern, BranchNamePatternParametersInput::toVariable)
+                .value("codeCoverage", codeCoverage, CodeCoverageParametersInput::toVariable)
+                .value("codeQuality", codeQuality, CodeQualityParametersInput::toVariable)
+                .value("codeScanning", codeScanning, CodeScanningParametersInput::toVariable)
+                .value(
+                        "commitAuthorEmailPattern",
+                        commitAuthorEmailPattern,
+                        CommitAuthorEmailPatternParametersInput::toVariable)
+                .value("commitMessagePattern", commitMessagePattern, CommitMessagePatternParametersInput::toVariable)
+                .value("committerEmailPattern", committerEmailPattern, CommitterEmailPatternParametersInput::toVariable)
+                .value("copilotCodeReview", copilotCodeReview, CopilotCodeReviewParametersInput::toVariable)
+                .value(
+                        "fileExtensionRestriction",
+                        fileExtensionRestriction,
+                        FileExtensionRestrictionParametersInput::toVariable)
+                .value("filePathRestriction", filePathRestriction, FilePathRestrictionParametersInput::toVariable)
+                .value("maxFilePathLength", maxFilePathLength, MaxFilePathLengthParametersInput::toVariable)
+                .value("maxFileSize", maxFileSize, MaxFileSizeParametersInput::toVariable)
+                .value("mergeQueue", mergeQueue, MergeQueueParametersInput::toVariable)
+                .value("pullRequest", pullRequest, PullRequestParametersInput::toVariable)
+                .value("requiredDeployments", requiredDeployments, RequiredDeploymentsParametersInput::toVariable)
+                .value("requiredStatusChecks", requiredStatusChecks, RequiredStatusChecksParametersInput::toVariable)
+                .value("tagNamePattern", tagNamePattern, TagNamePatternParametersInput::toVariable)
+                .value("update", update, UpdateParametersInput::toVariable)
+                .value("workflows", workflows, WorkflowsParametersInput::toVariable)
+                .build();
     }
 }

@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class CheckAnnotationRangeTest {
 
     @Test
-    void constructor_shouldFail_whenEndLineIsNull() {
-        final CheckAnnotationRangeBuilder builder =
-                CheckAnnotationRangeBuilder.builder().startLine(1);
+    void constructor_shouldRefuseNull_whenEndLineIsNull() {
+        final CheckAnnotationRangeBuilder builder = CheckAnnotationRangeBuilder.builder(
+                        ModelCatalogFixtures.checkAnnotationRange())
+                .endLine(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("endLine must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("endLine");
     }
 
     @Test
-    void constructor_shouldFail_whenStartLineIsNull() {
-        final CheckAnnotationRangeBuilder builder =
-                CheckAnnotationRangeBuilder.builder().endLine(1);
+    void constructor_shouldRefuseNull_whenStartLineIsNull() {
+        final CheckAnnotationRangeBuilder builder = CheckAnnotationRangeBuilder.builder(
+                        ModelCatalogFixtures.checkAnnotationRange())
+                .startLine(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("startLine must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("startLine");
     }
 
     @Test
@@ -36,7 +39,7 @@ class CheckAnnotationRangeTest {
         final CheckAnnotationRange input =
                 CheckAnnotationRangeBuilder.builder().endLine(1).startLine(1).build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("endLine", 1), entry("startLine", 1));
     }
@@ -50,7 +53,7 @@ class CheckAnnotationRangeTest {
                 .startLine(1)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

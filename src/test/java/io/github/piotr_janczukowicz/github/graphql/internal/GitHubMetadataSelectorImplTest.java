@@ -6,12 +6,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class GitHubMetadataSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"gitHubServicesSha\":\"x\"" + "," + "\"gitIpAddresses\":[\"x\"]"
             + "," + "\"githubEnterpriseImporterIpAddresses\":[\"x\"]" + "," + "\"hookIpAddresses\":[\"x\"]" + ","
@@ -32,10 +29,8 @@ class GitHubMetadataSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new GitHubMetadataSelectorImpl(new RecordingCursor(root)));
-        final GitHubMetadataSelectorImpl selector =
-                new GitHubMetadataSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final GitHubMetadataSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, GitHubMetadataSelectorImpl::new, GitHubMetadataSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

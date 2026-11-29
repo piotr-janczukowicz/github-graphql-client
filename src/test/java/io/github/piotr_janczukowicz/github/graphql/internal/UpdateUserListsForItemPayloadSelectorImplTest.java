@@ -10,12 +10,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class UpdateUserListsForItemPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"clientMutationId\":\"x\"" + ","
             + "\"item\":{\"__typename\": \"Repository\", \"allowUpdateBranch\": true}" + ","
@@ -33,10 +30,10 @@ class UpdateUserListsForItemPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new UpdateUserListsForItemPayloadSelectorImpl(new RecordingCursor(root)));
-        final UpdateUserListsForItemPayloadSelectorImpl selector =
-                new UpdateUserListsForItemPayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final UpdateUserListsForItemPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                UpdateUserListsForItemPayloadSelectorImpl::new,
+                UpdateUserListsForItemPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

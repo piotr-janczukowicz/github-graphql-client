@@ -7,7 +7,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code BlockingRemovedEvent}; used by the generated selection code only. */
 final class BlockingRemovedEventSelectorImpl implements BlockingRemovedEventSelector {
 
     private final Cursor cursor;

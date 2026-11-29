@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code GistComment}. */
 public interface GistCommentSelector {
 
     <R> @Nullable R author(Function<ActorSelector, R> selection);

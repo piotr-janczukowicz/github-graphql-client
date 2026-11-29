@@ -1,11 +1,37 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-/** The GraphQL enum {@code TeamRepositoryOrderField}; it is only sent to GitHub, never read. */
+import io.github.piotr_janczukowicz.util.EnumUtils;
+
 public enum TeamRepositoryOrderField {
-    CREATED_AT,
-    NAME,
-    PERMISSION,
-    PUSHED_AT,
-    STARGAZERS,
-    UPDATED_AT
+    CREATED_AT("CREATED_AT"),
+    NAME("NAME"),
+    PERMISSION("PERMISSION"),
+    PUSHED_AT("PUSHED_AT"),
+    STARGAZERS("STARGAZERS"),
+    UPDATED_AT("UPDATED_AT");
+
+    private static final EnumUtils.ValueIndex<TeamRepositoryOrderField> VALUE_INDEX =
+            EnumUtils.index(TeamRepositoryOrderField.class, TeamRepositoryOrderField::value);
+
+    private final String value;
+
+    TeamRepositoryOrderField(final String value) {
+        this.value = value;
+    }
+
+    public String value() {
+        return value;
+    }
+
+    /**
+     * Resolves the constant that has {@code value}.
+     *
+     * @param value the value of a constant
+     * @return the matching constant
+     * @throws NullPointerException if {@code value} is {@code null}
+     * @throws IllegalArgumentException if no constant has {@code value}
+     */
+    public static TeamRepositoryOrderField of(final String value) {
+        return VALUE_INDEX.require(value, "team repository order field");
+    }
 }

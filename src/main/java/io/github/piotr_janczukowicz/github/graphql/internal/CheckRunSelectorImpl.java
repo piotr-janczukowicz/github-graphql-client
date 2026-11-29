@@ -21,7 +21,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code CheckRun}; used by the generated selection code only. */
 final class CheckRunSelectorImpl implements CheckRunSelector {
 
     private final Cursor cursor;
@@ -53,8 +52,7 @@ final class CheckRunSelectorImpl implements CheckRunSelector {
     @Override
     public @Nullable CheckConclusionState conclusion() {
         return cursor.get(
-                "conclusion",
-                ScalarType.enumeration(CheckConclusionState::fromWire, CheckConclusionState.ACTION_REQUIRED));
+                "conclusion", ScalarType.enumeration(CheckConclusionState::of, CheckConclusionState.ACTION_REQUIRED));
     }
 
     @Override
@@ -130,8 +128,7 @@ final class CheckRunSelectorImpl implements CheckRunSelector {
 
     @Override
     public CheckStatusState status() {
-        return cursor.getRequired(
-                "status", ScalarType.enumeration(CheckStatusState::fromWire, CheckStatusState.COMPLETED));
+        return cursor.getRequired("status", ScalarType.enumeration(CheckStatusState::of, CheckStatusState.COMPLETED));
     }
 
     @Override

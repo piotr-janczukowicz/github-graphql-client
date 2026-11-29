@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class CreateDeploymentStatusPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenDeploymentIdIsNull() {
-        final CreateDeploymentStatusPayloadBuilder builder =
-                CreateDeploymentStatusPayloadBuilder.builder().state(DeploymentStatusState.ERROR);
+    void constructor_shouldRefuseNull_whenDeploymentIdIsNull() {
+        final CreateDeploymentStatusPayloadBuilder builder = CreateDeploymentStatusPayloadBuilder.builder(
+                        ModelCatalogFixtures.createDeploymentStatusPayload())
+                .deploymentId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("deploymentId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("deploymentId");
     }
 
     @Test
-    void constructor_shouldFail_whenStateIsNull() {
-        final CreateDeploymentStatusPayloadBuilder builder =
-                CreateDeploymentStatusPayloadBuilder.builder().deploymentId("x");
+    void constructor_shouldRefuseNull_whenStateIsNull() {
+        final CreateDeploymentStatusPayloadBuilder builder = CreateDeploymentStatusPayloadBuilder.builder(
+                        ModelCatalogFixtures.createDeploymentStatusPayload())
+                .state(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("state must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("state");
     }
 
     @Test
@@ -38,7 +41,7 @@ class CreateDeploymentStatusPayloadTest {
                 .state(DeploymentStatusState.ERROR)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("deploymentId", "x"), entry("state", "ERROR"));
     }
@@ -56,7 +59,7 @@ class CreateDeploymentStatusPayloadTest {
                 .state(DeploymentStatusState.ERROR)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

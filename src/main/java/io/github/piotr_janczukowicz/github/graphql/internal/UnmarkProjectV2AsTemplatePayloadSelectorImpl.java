@@ -5,9 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UnmarkProjectV2AsTempla
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code UnmarkProjectV2AsTemplatePayload}; used by the generated selection code only.
- */
 final class UnmarkProjectV2AsTemplatePayloadSelectorImpl implements UnmarkProjectV2AsTemplatePayloadSelector {
 
     private final Cursor cursor;

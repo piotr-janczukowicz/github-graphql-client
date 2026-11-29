@@ -10,7 +10,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Mannequin}; used by the generated selection code only. */
 final class MannequinSelectorImpl implements MannequinSelector {
 
     private final Cursor cursor;

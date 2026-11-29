@@ -6,18 +6,21 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class InviteEnterpriseMemberPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenEnterpriseIdIsNull() {
-        final InviteEnterpriseMemberPayloadBuilder builder = InviteEnterpriseMemberPayloadBuilder.builder();
+    void constructor_shouldRefuseNull_whenEnterpriseIdIsNull() {
+        final InviteEnterpriseMemberPayloadBuilder builder = InviteEnterpriseMemberPayloadBuilder.builder(
+                        ModelCatalogFixtures.inviteEnterpriseMemberPayload())
+                .enterpriseId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("enterpriseId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("enterpriseId");
     }
 
     @Test
@@ -25,7 +28,7 @@ class InviteEnterpriseMemberPayloadTest {
         final InviteEnterpriseMemberPayload input =
                 InviteEnterpriseMemberPayloadBuilder.builder().enterpriseId("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("enterpriseId", "x"));
     }
@@ -39,7 +42,7 @@ class InviteEnterpriseMemberPayloadTest {
                 .invitee("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

@@ -5,10 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UpdateCheckSuitePrefere
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code UpdateCheckSuitePreferencesPayload}; used by the generated selection code
- * only.
- */
 final class UpdateCheckSuitePreferencesPayloadSelectorImpl implements UpdateCheckSuitePreferencesPayloadSelector {
 
     private final Cursor cursor;

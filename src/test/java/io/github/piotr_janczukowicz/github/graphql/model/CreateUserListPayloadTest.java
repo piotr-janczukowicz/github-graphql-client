@@ -6,18 +6,21 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class CreateUserListPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenNameIsNull() {
-        final CreateUserListPayloadBuilder builder = CreateUserListPayloadBuilder.builder();
+    void constructor_shouldRefuseNull_whenNameIsNull() {
+        final CreateUserListPayloadBuilder builder = CreateUserListPayloadBuilder.builder(
+                        ModelCatalogFixtures.createUserListPayload())
+                .name(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("name must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
     }
 
     @Test
@@ -25,7 +28,7 @@ class CreateUserListPayloadTest {
         final CreateUserListPayload input =
                 CreateUserListPayloadBuilder.builder().name("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("name", "x"));
     }
@@ -39,7 +42,7 @@ class CreateUserListPayloadTest {
                 .name("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

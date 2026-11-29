@@ -22,15 +22,12 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings("deprecation")
 @UnitTest
-@SuppressWarnings({"deprecation", "removal"})
 class SecurityAdvisorySelectorImplTest {
 
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"classification\":\"GENERAL\"" + "," + "\"cveId\":\"x\"" + ","
             + "\"cvss\":{\"score\": 1.5}" + "," + "\"cvssSeverities\":{\"cvssV3\": {\"score\": 1.5}}" + ","
@@ -96,10 +93,8 @@ class SecurityAdvisorySelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new SecurityAdvisorySelectorImpl(new RecordingCursor(root)));
-        final SecurityAdvisorySelectorImpl selector =
-                new SecurityAdvisorySelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final SecurityAdvisorySelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, SecurityAdvisorySelectorImpl::new, SecurityAdvisorySelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -134,10 +129,8 @@ class SecurityAdvisorySelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new SecurityAdvisorySelectorImpl(new RecordingCursor(root)));
-        final SecurityAdvisorySelectorImpl selector =
-                new SecurityAdvisorySelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final SecurityAdvisorySelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, SecurityAdvisorySelectorImpl::new, SecurityAdvisorySelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code UpdateUserListsForItemPayload}; used by the generated selection code only. */
 final class UpdateUserListsForItemPayloadSelectorImpl implements UpdateUserListsForItemPayloadSelector {
 
     private final Cursor cursor;

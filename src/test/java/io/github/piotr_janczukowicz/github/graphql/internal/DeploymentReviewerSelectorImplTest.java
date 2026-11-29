@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class DeploymentReviewerSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"avatarUrl\":\"x\"" + "," + "\"__typename\":\"Team\"" + "}";
 
@@ -24,10 +21,8 @@ class DeploymentReviewerSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new DeploymentReviewerSelectorImpl(new RecordingCursor(root)));
-        final DeploymentReviewerSelectorImpl selector =
-                new DeploymentReviewerSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final DeploymentReviewerSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, DeploymentReviewerSelectorImpl::new, DeploymentReviewerSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

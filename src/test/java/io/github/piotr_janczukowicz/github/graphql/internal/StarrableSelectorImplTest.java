@@ -15,12 +15,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class StarrableSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"id\":\"x\"" + "," + "\"stargazerCount\":1" + ","
             + "\"stargazers\":{\"nodes\": [{\"anyPinnableItems\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -53,10 +50,8 @@ class StarrableSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new StarrableSelectorImpl(new RecordingCursor(root)));
-        final StarrableSelectorImpl selector =
-                new StarrableSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final StarrableSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, StarrableSelectorImpl::new, StarrableSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -67,10 +62,8 @@ class StarrableSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new StarrableSelectorImpl(new RecordingCursor(root)));
-        final StarrableSelectorImpl selector =
-                new StarrableSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final StarrableSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, StarrableSelectorImpl::new, StarrableSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

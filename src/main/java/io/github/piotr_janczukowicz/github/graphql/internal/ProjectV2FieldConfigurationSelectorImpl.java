@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2FieldConfigura
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code ProjectV2FieldConfiguration}; used by the generated selection code only. */
 final class ProjectV2FieldConfigurationSelectorImpl implements ProjectV2FieldConfigurationSelector {
 
     private final Cursor cursor;

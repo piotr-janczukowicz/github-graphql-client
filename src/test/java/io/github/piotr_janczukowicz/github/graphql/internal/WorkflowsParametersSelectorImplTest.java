@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class WorkflowsParametersSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"doNotEnforceOnCreate\":true" + "," + "\"workflows\":[{\"path\": \"x\"}]" + "}";
@@ -26,10 +23,8 @@ class WorkflowsParametersSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new WorkflowsParametersSelectorImpl(new RecordingCursor(root)));
-        final WorkflowsParametersSelectorImpl selector =
-                new WorkflowsParametersSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final WorkflowsParametersSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, WorkflowsParametersSelectorImpl::new, WorkflowsParametersSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

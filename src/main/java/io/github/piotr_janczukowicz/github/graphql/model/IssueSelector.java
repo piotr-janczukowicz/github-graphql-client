@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code Issue}. */
 public interface IssueSelector {
 
     @Nullable LockReason activeLockReason();
@@ -106,19 +105,13 @@ public interface IssueSelector {
 
     <R> @Nullable R pinnedIssueComment(Function<PinnedIssueCommentSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> Page<R> projectCards(
             Paging paging, IssueProjectCardsFilter arguments, Function<ProjectCardSelector, R> selection);
 
-    /**
-     * @deprecated Projects (classic) is being deprecated in favor of the new Projects experience, see:
-     *     https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. Removal on 2025-04-01 UTC.
-     */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> Page<R> projectCards(Paging paging, Function<ProjectCardSelector, R> selection);
 
     <R> Page<R> projectItems(
@@ -163,13 +156,13 @@ public interface IssueSelector {
 
     <R> Page<R> suggestedActors(Paging paging, Function<AssigneeSelector, R> selection);
 
-    /** @deprecated `timeline` will be removed Use Issue.timelineItems instead. Removal on 2020-10-01 UTC. */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> Page<R> timeline(
             Paging paging, IssueTimelineFilter arguments, Function<IssueTimelineItemSelector, R> selection);
 
-    /** @deprecated `timeline` will be removed Use Issue.timelineItems instead. Removal on 2020-10-01 UTC. */
-    @Deprecated(forRemoval = true)
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     <R> Page<R> timeline(Paging paging, Function<IssueTimelineItemSelector, R> selection);
 
     <R> Page<R> timelineItems(

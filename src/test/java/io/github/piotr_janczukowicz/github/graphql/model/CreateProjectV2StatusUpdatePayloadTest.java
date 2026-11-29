@@ -7,18 +7,21 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.time.LocalDate;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class CreateProjectV2StatusUpdatePayloadTest {
 
     @Test
-    void constructor_shouldFail_whenProjectIdIsNull() {
-        final CreateProjectV2StatusUpdatePayloadBuilder builder = CreateProjectV2StatusUpdatePayloadBuilder.builder();
+    void constructor_shouldRefuseNull_whenProjectIdIsNull() {
+        final CreateProjectV2StatusUpdatePayloadBuilder builder = CreateProjectV2StatusUpdatePayloadBuilder.builder(
+                        ModelCatalogFixtures.createProjectV2StatusUpdatePayload())
+                .projectId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("projectId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("projectId");
     }
 
     @Test
@@ -27,7 +30,7 @@ class CreateProjectV2StatusUpdatePayloadTest {
                 .projectId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("projectId", "x"));
     }
@@ -43,7 +46,7 @@ class CreateProjectV2StatusUpdatePayloadTest {
                 .targetDate(LocalDate.of(2024, 5, 1))
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

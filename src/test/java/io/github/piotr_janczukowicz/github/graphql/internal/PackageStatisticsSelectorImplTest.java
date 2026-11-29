@@ -6,12 +6,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class PackageStatisticsSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"downloadsTotalCount\":1" + "}";
 
@@ -23,10 +20,8 @@ class PackageStatisticsSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new PackageStatisticsSelectorImpl(new RecordingCursor(root)));
-        final PackageStatisticsSelectorImpl selector =
-                new PackageStatisticsSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final PackageStatisticsSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, PackageStatisticsSelectorImpl::new, PackageStatisticsSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

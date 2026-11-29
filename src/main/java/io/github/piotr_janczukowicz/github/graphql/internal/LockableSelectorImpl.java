@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.LockableSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Lockable}; used by the generated selection code only. */
 final class LockableSelectorImpl implements LockableSelector {
 
     private final Cursor cursor;
@@ -16,7 +15,7 @@ final class LockableSelectorImpl implements LockableSelector {
 
     @Override
     public @Nullable LockReason activeLockReason() {
-        return cursor.get("activeLockReason", ScalarType.enumeration(LockReason::fromWire, LockReason.OFF_TOPIC));
+        return cursor.get("activeLockReason", ScalarType.enumeration(LockReason::of, LockReason.OFF_TOPIC));
     }
 
     @Override

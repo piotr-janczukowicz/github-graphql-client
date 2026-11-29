@@ -8,7 +8,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code PendingCloseSuggestion}; used by the generated selection code only. */
 final class PendingCloseSuggestionSelectorImpl implements PendingCloseSuggestionSelector {
 
     private final Cursor cursor;
@@ -44,8 +43,7 @@ final class PendingCloseSuggestionSelectorImpl implements PendingCloseSuggestion
 
     @Override
     public @Nullable IssueStateReason stateReason() {
-        return cursor.get(
-                "stateReason", ScalarType.enumeration(IssueStateReason::fromWire, IssueStateReason.COMPLETED));
+        return cursor.get("stateReason", ScalarType.enumeration(IssueStateReason::of, IssueStateReason.COMPLETED));
     }
 
     @Override

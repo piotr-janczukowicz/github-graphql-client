@@ -5,10 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RepositoryCustomPropert
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code DeleteRepositoryCustomPropertyPayload}; used by the generated selection code
- * only.
- */
 final class DeleteRepositoryCustomPropertyPayloadSelectorImpl implements DeleteRepositoryCustomPropertyPayloadSelector {
 
     private final Cursor cursor;

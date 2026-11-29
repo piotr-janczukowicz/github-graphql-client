@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.WorkflowFileReferenceSelector;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code WorkflowFileReference}; used by the generated selection code only. */
 final class WorkflowFileReferenceSelectorImpl implements WorkflowFileReferenceSelector {
 
     private final Cursor cursor;

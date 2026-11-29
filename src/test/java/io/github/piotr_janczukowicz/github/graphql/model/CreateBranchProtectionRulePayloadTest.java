@@ -7,29 +7,32 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class CreateBranchProtectionRulePayloadTest {
 
     @Test
-    void constructor_shouldFail_whenPatternIsNull() {
-        final CreateBranchProtectionRulePayloadBuilder builder =
-                CreateBranchProtectionRulePayloadBuilder.builder().repositoryId("x");
+    void constructor_shouldRefuseNull_whenPatternIsNull() {
+        final CreateBranchProtectionRulePayloadBuilder builder = CreateBranchProtectionRulePayloadBuilder.builder(
+                        ModelCatalogFixtures.createBranchProtectionRulePayload())
+                .pattern(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("pattern must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("pattern");
     }
 
     @Test
-    void constructor_shouldFail_whenRepositoryIdIsNull() {
-        final CreateBranchProtectionRulePayloadBuilder builder =
-                CreateBranchProtectionRulePayloadBuilder.builder().pattern("x");
+    void constructor_shouldRefuseNull_whenRepositoryIdIsNull() {
+        final CreateBranchProtectionRulePayloadBuilder builder = CreateBranchProtectionRulePayloadBuilder.builder(
+                        ModelCatalogFixtures.createBranchProtectionRulePayload())
+                .repositoryId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("repositoryId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repositoryId");
     }
 
     @Test
@@ -39,7 +42,7 @@ class CreateBranchProtectionRulePayloadTest {
                 .repositoryId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("pattern", "x"), entry("repositoryId", "x"));
     }
@@ -79,7 +82,7 @@ class CreateBranchProtectionRulePayloadTest {
                 .reviewDismissalActorIds(List.of("x"))
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

@@ -9,12 +9,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class LockLockablePayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"actor\":{\"avatarUrl\": \"x\"}" + "," + "\"clientMutationId\":\"x\""
             + "," + "\"lockedRecord\":{\"activeLockReason\": \"OFF_TOPIC\"}" + "}";
@@ -29,10 +26,8 @@ class LockLockablePayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new LockLockablePayloadSelectorImpl(new RecordingCursor(root)));
-        final LockLockablePayloadSelectorImpl selector =
-                new LockLockablePayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final LockLockablePayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, LockLockablePayloadSelectorImpl::new, LockLockablePayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

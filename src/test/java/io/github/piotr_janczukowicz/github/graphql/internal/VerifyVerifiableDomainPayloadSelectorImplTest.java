@@ -8,12 +8,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class VerifyVerifiableDomainPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"clientMutationId\":\"x\"" + "," + "\"domain\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + "}";
@@ -27,10 +24,10 @@ class VerifyVerifiableDomainPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new VerifyVerifiableDomainPayloadSelectorImpl(new RecordingCursor(root)));
-        final VerifyVerifiableDomainPayloadSelectorImpl selector =
-                new VerifyVerifiableDomainPayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final VerifyVerifiableDomainPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                VerifyVerifiableDomainPayloadSelectorImpl::new,
+                VerifyVerifiableDomainPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

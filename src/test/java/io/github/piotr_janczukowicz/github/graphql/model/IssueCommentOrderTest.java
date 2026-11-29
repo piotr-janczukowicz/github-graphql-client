@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class IssueCommentOrderTest {
 
     @Test
-    void constructor_shouldFail_whenDirectionIsNull() {
-        final IssueCommentOrderBuilder builder =
-                IssueCommentOrderBuilder.builder().field(IssueCommentOrderField.UPDATED_AT);
+    void constructor_shouldRefuseNull_whenDirectionIsNull() {
+        final IssueCommentOrderBuilder builder = IssueCommentOrderBuilder.builder(
+                        ModelCatalogFixtures.issueCommentOrder())
+                .direction(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("direction must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("direction");
     }
 
     @Test
-    void constructor_shouldFail_whenFieldIsNull() {
-        final IssueCommentOrderBuilder builder =
-                IssueCommentOrderBuilder.builder().direction(OrderDirection.ASC);
+    void constructor_shouldRefuseNull_whenFieldIsNull() {
+        final IssueCommentOrderBuilder builder = IssueCommentOrderBuilder.builder(
+                        ModelCatalogFixtures.issueCommentOrder())
+                .field(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("field must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("field");
     }
 
     @Test
@@ -38,7 +41,7 @@ class IssueCommentOrderTest {
                 .field(IssueCommentOrderField.UPDATED_AT)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("direction", "ASC"), entry("field", "UPDATED_AT"));
     }

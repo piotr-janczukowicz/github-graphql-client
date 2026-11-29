@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.util.ListUtils;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
-/** The optional arguments of {@code Enterprise.members}; an argument left {@code null} is not sent. */
 @RecordBuilder
 public record EnterpriseMembersFilter(
         @Nullable EnterpriseUserDeployment deployment,
@@ -15,8 +14,7 @@ public record EnterpriseMembersFilter(
         @Nullable String query,
         @Nullable EnterpriseUserAccountMembershipRole role,
         @Nullable TwoFactorCredentialSecurityType twoFactorMethodSecurity) {
-
     public EnterpriseMembersFilter {
-        organizationLogins = ListUtils.copyOrNull(organizationLogins);
+        organizationLogins = ListUtils.copy(organizationLogins);
     }
 }

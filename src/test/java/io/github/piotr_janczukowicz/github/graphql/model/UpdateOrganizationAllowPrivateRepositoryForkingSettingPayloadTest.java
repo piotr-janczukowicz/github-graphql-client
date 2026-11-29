@@ -6,31 +6,34 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UpdateOrganizationAllowPrivateRepositoryForkingSettingPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenForkingEnabledIsNull() {
+    void constructor_shouldRefuseNull_whenForkingEnabledIsNull() {
         final UpdateOrganizationAllowPrivateRepositoryForkingSettingPayloadBuilder builder =
-                UpdateOrganizationAllowPrivateRepositoryForkingSettingPayloadBuilder.builder()
-                        .organizationId("x");
+                UpdateOrganizationAllowPrivateRepositoryForkingSettingPayloadBuilder.builder(
+                                ModelCatalogFixtures.updateOrganizationAllowPrivateRepositoryForkingSettingPayload())
+                        .forkingEnabled(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("forkingEnabled must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("forkingEnabled");
     }
 
     @Test
-    void constructor_shouldFail_whenOrganizationIdIsNull() {
+    void constructor_shouldRefuseNull_whenOrganizationIdIsNull() {
         final UpdateOrganizationAllowPrivateRepositoryForkingSettingPayloadBuilder builder =
-                UpdateOrganizationAllowPrivateRepositoryForkingSettingPayloadBuilder.builder()
-                        .forkingEnabled(true);
+                UpdateOrganizationAllowPrivateRepositoryForkingSettingPayloadBuilder.builder(
+                                ModelCatalogFixtures.updateOrganizationAllowPrivateRepositoryForkingSettingPayload())
+                        .organizationId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("organizationId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("organizationId");
     }
 
     @Test
@@ -41,7 +44,7 @@ class UpdateOrganizationAllowPrivateRepositoryForkingSettingPayloadTest {
                         .organizationId("x")
                         .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("forkingEnabled", true), entry("organizationId", "x"));
     }
@@ -55,7 +58,7 @@ class UpdateOrganizationAllowPrivateRepositoryForkingSettingPayloadTest {
                         .organizationId("x")
                         .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

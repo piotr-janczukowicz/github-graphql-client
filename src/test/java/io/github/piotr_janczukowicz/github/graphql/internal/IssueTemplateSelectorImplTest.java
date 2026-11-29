@@ -16,12 +16,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class IssueTemplateSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"about\":\"x\"" + ","
             + "\"assignees\":{\"nodes\": [{\"anyPinnableItems\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -58,10 +55,8 @@ class IssueTemplateSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new IssueTemplateSelectorImpl(new RecordingCursor(root)));
-        final IssueTemplateSelectorImpl selector =
-                new IssueTemplateSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final IssueTemplateSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, IssueTemplateSelectorImpl::new, IssueTemplateSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -79,10 +74,8 @@ class IssueTemplateSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new IssueTemplateSelectorImpl(new RecordingCursor(root)));
-        final IssueTemplateSelectorImpl selector =
-                new IssueTemplateSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final IssueTemplateSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, IssueTemplateSelectorImpl::new, IssueTemplateSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

@@ -23,12 +23,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class EnterpriseTeamSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{"
             + "\"assignedOrganizations\":{\"nodes\": [{\"anyPinnableItems\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -87,10 +84,8 @@ class EnterpriseTeamSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new EnterpriseTeamSelectorImpl(new RecordingCursor(root)));
-        final EnterpriseTeamSelectorImpl selector =
-                new EnterpriseTeamSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final EnterpriseTeamSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, EnterpriseTeamSelectorImpl::new, EnterpriseTeamSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -116,10 +111,8 @@ class EnterpriseTeamSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new EnterpriseTeamSelectorImpl(new RecordingCursor(root)));
-        final EnterpriseTeamSelectorImpl selector =
-                new EnterpriseTeamSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final EnterpriseTeamSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, EnterpriseTeamSelectorImpl::new, EnterpriseTeamSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

@@ -12,10 +12,9 @@ import io.github.piotr_janczukowicz.github.graphql.model.OrganizationSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code OrganizationIdentityProvider}; used by the generated selection code only. */
 final class OrganizationIdentityProviderSelectorImpl implements OrganizationIdentityProviderSelector {
 
-    private static final String STRING = "String";
+    private static final String TYPE_STRING = "String";
 
     private final Cursor cursor;
 
@@ -39,10 +38,10 @@ final class OrganizationIdentityProviderSelectorImpl implements OrganizationIden
                 "externalIdentities",
                 child -> selection.apply(new ExternalIdentitySelectorImpl(child)),
                 Argument.of("first", "Int!", paging.first()),
-                Argument.of("after", STRING, paging.after()),
-                Argument.of("login", STRING, arguments.login()),
+                Argument.of("after", TYPE_STRING, paging.after()),
+                Argument.of("login", TYPE_STRING, arguments.login()),
                 Argument.of("membersOnly", "Boolean", arguments.membersOnly()),
-                Argument.of("userName", STRING, arguments.userName()));
+                Argument.of("userName", TYPE_STRING, arguments.userName()));
     }
 
     @Override

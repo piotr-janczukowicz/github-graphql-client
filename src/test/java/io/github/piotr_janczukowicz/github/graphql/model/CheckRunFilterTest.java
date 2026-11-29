@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
@@ -15,7 +16,7 @@ class CheckRunFilterTest {
     void toVariable_shouldContainOnlyTheRequiredFields_whenNothingElseIsSet() {
         final CheckRunFilter input = CheckRunFilterBuilder.builder().build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).isEmpty();
     }
@@ -31,7 +32,7 @@ class CheckRunFilterTest {
                 .statuses(List.of(CheckStatusState.COMPLETED))
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

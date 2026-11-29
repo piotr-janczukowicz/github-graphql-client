@@ -6,18 +6,21 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class RequiredStatusCheckInputTest {
 
     @Test
-    void constructor_shouldFail_whenContextIsNull() {
-        final RequiredStatusCheckInputBuilder builder = RequiredStatusCheckInputBuilder.builder();
+    void constructor_shouldRefuseNull_whenContextIsNull() {
+        final RequiredStatusCheckInputBuilder builder = RequiredStatusCheckInputBuilder.builder(
+                        ModelCatalogFixtures.requiredStatusCheckInput())
+                .context(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("context must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("context");
     }
 
     @Test
@@ -25,7 +28,7 @@ class RequiredStatusCheckInputTest {
         final RequiredStatusCheckInput input =
                 RequiredStatusCheckInputBuilder.builder().context("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("context", "x"));
     }
@@ -37,7 +40,7 @@ class RequiredStatusCheckInputTest {
                 .context("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("appId", "x"), entry("context", "x"));
     }

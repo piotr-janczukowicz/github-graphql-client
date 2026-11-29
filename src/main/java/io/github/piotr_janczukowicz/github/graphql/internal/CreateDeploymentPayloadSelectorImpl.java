@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.DeploymentSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code CreateDeploymentPayload}; used by the generated selection code only. */
 final class CreateDeploymentPayloadSelectorImpl implements CreateDeploymentPayloadSelector {
 
     private final Cursor cursor;

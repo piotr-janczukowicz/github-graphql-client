@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.OrganizationAuditEntryS
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code OrganizationAuditEntry}; used by the generated selection code only. */
 final class OrganizationAuditEntrySelectorImpl implements OrganizationAuditEntrySelector {
 
     private final Cursor cursor;

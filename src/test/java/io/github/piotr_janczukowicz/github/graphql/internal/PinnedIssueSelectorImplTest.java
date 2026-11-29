@@ -11,12 +11,9 @@ import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class PinnedIssueSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"databaseId\":1" + "," + "\"fullDatabaseId\":\"1\"" + ","
             + "\"id\":\"x\"" + "," + "\"issue\":{\"activeLockReason\": \"OFF_TOPIC\"}" + ","
@@ -35,10 +32,8 @@ class PinnedIssueSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new PinnedIssueSelectorImpl(new RecordingCursor(root)));
-        final PinnedIssueSelectorImpl selector =
-                new PinnedIssueSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final PinnedIssueSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, PinnedIssueSelectorImpl::new, PinnedIssueSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

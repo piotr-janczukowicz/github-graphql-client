@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class AccessUserNamespaceRepositoryPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenEnterpriseIdIsNull() {
-        final AccessUserNamespaceRepositoryPayloadBuilder builder =
-                AccessUserNamespaceRepositoryPayloadBuilder.builder().repositoryId("x");
+    void constructor_shouldRefuseNull_whenEnterpriseIdIsNull() {
+        final AccessUserNamespaceRepositoryPayloadBuilder builder = AccessUserNamespaceRepositoryPayloadBuilder.builder(
+                        ModelCatalogFixtures.accessUserNamespaceRepositoryPayload())
+                .enterpriseId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("enterpriseId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("enterpriseId");
     }
 
     @Test
-    void constructor_shouldFail_whenRepositoryIdIsNull() {
-        final AccessUserNamespaceRepositoryPayloadBuilder builder =
-                AccessUserNamespaceRepositoryPayloadBuilder.builder().enterpriseId("x");
+    void constructor_shouldRefuseNull_whenRepositoryIdIsNull() {
+        final AccessUserNamespaceRepositoryPayloadBuilder builder = AccessUserNamespaceRepositoryPayloadBuilder.builder(
+                        ModelCatalogFixtures.accessUserNamespaceRepositoryPayload())
+                .repositoryId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("repositoryId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repositoryId");
     }
 
     @Test
@@ -38,7 +41,7 @@ class AccessUserNamespaceRepositoryPayloadTest {
                 .repositoryId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("enterpriseId", "x"), entry("repositoryId", "x"));
     }
@@ -51,7 +54,7 @@ class AccessUserNamespaceRepositoryPayloadTest {
                 .repositoryId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

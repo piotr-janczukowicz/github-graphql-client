@@ -7,57 +7,35 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class CreateRepositoryRulesetPayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenConditionsIsNull() {
-        final CreateRepositoryRulesetPayloadBuilder builder = CreateRepositoryRulesetPayloadBuilder.builder()
-                .enforcement(RuleEnforcement.ACTIVE)
-                .name("x")
-                .sourceId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("conditions must not be null");
+    private static CreateRepositoryRulesetPayloadBuilder valid() {
+        return CreateRepositoryRulesetPayloadBuilder.builder(ModelCatalogFixtures.createRepositoryRulesetPayload());
     }
 
-    @Test
-    void constructor_shouldFail_whenEnforcementIsNull() {
-        final CreateRepositoryRulesetPayloadBuilder builder = CreateRepositoryRulesetPayloadBuilder.builder()
-                .conditions(RepositoryRuleConditionsInputBuilder.builder().build())
-                .name("x")
-                .sourceId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("enforcement must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("conditions", valid().conditions(null)),
+                Arguments.of("enforcement", valid().enforcement(null)),
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("sourceId", valid().sourceId(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenNameIsNull() {
-        final CreateRepositoryRulesetPayloadBuilder builder = CreateRepositoryRulesetPayloadBuilder.builder()
-                .conditions(RepositoryRuleConditionsInputBuilder.builder().build())
-                .enforcement(RuleEnforcement.ACTIVE)
-                .sourceId("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final CreateRepositoryRulesetPayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("name must not be null");
-    }
-
-    @Test
-    void constructor_shouldFail_whenSourceIdIsNull() {
-        final CreateRepositoryRulesetPayloadBuilder builder = CreateRepositoryRulesetPayloadBuilder.builder()
-                .conditions(RepositoryRuleConditionsInputBuilder.builder().build())
-                .enforcement(RuleEnforcement.ACTIVE)
-                .name("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("sourceId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -69,7 +47,7 @@ class CreateRepositoryRulesetPayloadTest {
                 .sourceId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
@@ -96,7 +74,7 @@ class CreateRepositoryRulesetPayloadTest {
                 .target(RepositoryRulesetTarget.BRANCH)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

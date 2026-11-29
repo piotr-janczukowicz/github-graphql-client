@@ -7,40 +7,34 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.time.LocalDate;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class ProjectV2IterationTest {
 
-    @Test
-    void constructor_shouldFail_whenDurationIsNull() {
-        final ProjectV2IterationBuilder builder = ProjectV2IterationBuilder.builder()
-                .startDate(LocalDate.of(2024, 5, 1))
-                .title("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("duration must not be null");
+    private static ProjectV2IterationBuilder valid() {
+        return ProjectV2IterationBuilder.builder(ModelCatalogFixtures.projectV2Iteration());
     }
 
-    @Test
-    void constructor_shouldFail_whenStartDateIsNull() {
-        final ProjectV2IterationBuilder builder =
-                ProjectV2IterationBuilder.builder().duration(1).title("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("startDate must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("duration", valid().duration(null)),
+                Arguments.of("startDate", valid().startDate(null)),
+                Arguments.of("title", valid().title(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenTitleIsNull() {
-        final ProjectV2IterationBuilder builder =
-                ProjectV2IterationBuilder.builder().duration(1).startDate(LocalDate.of(2024, 5, 1));
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final ProjectV2IterationBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("title must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -51,7 +45,7 @@ class ProjectV2IterationTest {
                 .title("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(entry("duration", 1), entry("startDate", "2024-05-01"), entry("title", "x"));
@@ -66,7 +60,7 @@ class ProjectV2IterationTest {
                 .title("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

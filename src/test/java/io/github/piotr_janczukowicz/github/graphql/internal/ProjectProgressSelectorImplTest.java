@@ -6,13 +6,10 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings("deprecation")
 @UnitTest
-@SuppressWarnings({"deprecation", "removal"})
 class ProjectProgressSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"doneCount\":1" + "," + "\"donePercentage\":1.5" + ","
             + "\"enabled\":true" + "," + "\"inProgressCount\":1" + "," + "\"inProgressPercentage\":1.5" + ","
@@ -32,10 +29,8 @@ class ProjectProgressSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ProjectProgressSelectorImpl(new RecordingCursor(root)));
-        final ProjectProgressSelectorImpl selector =
-                new ProjectProgressSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ProjectProgressSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, ProjectProgressSelectorImpl::new, ProjectProgressSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

@@ -16,10 +16,9 @@ import io.github.piotr_janczukowicz.github.graphql.model.IssueSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.IssueState;
 import io.github.piotr_janczukowicz.github.graphql.model.QuerySelector;
 import io.github.piotr_janczukowicz.github.graphql.model.RepositoryIssuesFilterBuilder;
-import io.github.piotr_janczukowicz.github.pagination.GitHubPaginationLimitExceededException;
-import io.github.piotr_janczukowicz.http.client.HttpClientConfiguration;
 import io.github.piotr_janczukowicz.http.client.authentication.AuthenticationProviders;
 import io.github.piotr_janczukowicz.pagination.PaginationConfiguration;
+import io.github.piotr_janczukowicz.pagination.PaginationLimitExceededException;
 import io.github.piotr_janczukowicz.test.http.StubHttpServer;
 import io.github.piotr_janczukowicz.testsupport.IntegrationTest;
 import java.net.URI;
@@ -40,10 +39,8 @@ class GitHubGraphQLPaginateIntegrationTest {
     static final StubHttpServer HTTP = new StubHttpServer();
 
     private static GitHubClient client(final PaginationConfiguration pagination) {
-        final HttpClientConfiguration http = HttpClientConfiguration.builder(URI.create(HTTP.baseUri() + "/"))
-                .build();
         final GitHubClientConfiguration configuration = GitHubClientConfiguration.builder()
-                .configuration(http)
+                .baseUri(URI.create(HTTP.baseUri() + "/"))
                 .pagination(pagination)
                 .build();
         return GitHubClients.create(AuthenticationProviders.bearer("gh-token"), "test-agent/1.0", configuration);
@@ -241,7 +238,7 @@ class GitHubGraphQLPaginateIntegrationTest {
                     () -> graphql.paginate(Paging.first(1), TITLES).toList());
         }
 
-        assertThat(thrown).isInstanceOf(GitHubPaginationLimitExceededException.class);
+        assertThat(thrown).isInstanceOf(PaginationLimitExceededException.class);
     }
 
     @Test
@@ -283,7 +280,7 @@ class GitHubGraphQLPaginateIntegrationTest {
                     () -> graphql.paginate(Paging.first(1), TITLES).toList());
         }
 
-        assertThat(thrown).isInstanceOf(GitHubPaginationLimitExceededException.class);
+        assertThat(thrown).isInstanceOf(PaginationLimitExceededException.class);
     }
 
     @Test

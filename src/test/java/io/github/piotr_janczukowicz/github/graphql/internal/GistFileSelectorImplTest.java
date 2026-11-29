@@ -8,12 +8,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class GistFileSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"encodedName\":\"x\"" + "," + "\"encoding\":\"x\"" + "," + "\"extension\":\"x\"" + ","
@@ -42,10 +39,8 @@ class GistFileSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new GistFileSelectorImpl(new RecordingCursor(root)));
         final GistFileSelectorImpl selector =
-                new GistFileSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+                SelectorReads.mapped(RESPONSE, GistFileSelectorImpl::new, GistFileSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -54,10 +49,8 @@ class GistFileSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new GistFileSelectorImpl(new RecordingCursor(root)));
-        final GistFileSelectorImpl selector =
-                new GistFileSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final GistFileSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, GistFileSelectorImpl::new, GistFileSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

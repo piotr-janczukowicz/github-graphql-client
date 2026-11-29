@@ -1,31 +1,36 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/**
- * The GraphQL enum {@code ContributionLevel}. {@link #UNRECOGNIZED} stands for a value GitHub added after this version.
- */
 public enum ContributionLevel {
-    FIRST_QUARTILE,
-    FOURTH_QUARTILE,
-    NONE,
-    SECOND_QUARTILE,
-    THIRD_QUARTILE,
-    UNRECOGNIZED;
+    FIRST_QUARTILE("FIRST_QUARTILE"),
+    FOURTH_QUARTILE("FOURTH_QUARTILE"),
+    NONE("NONE"),
+    SECOND_QUARTILE("SECOND_QUARTILE"),
+    THIRD_QUARTILE("THIRD_QUARTILE"),
+    UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<ContributionLevel> WIRE_INDEX =
-            EnumUtils.index(ContributionLevel.class, ContributionLevel::name);
+    private static final EnumUtils.ValueIndex<ContributionLevel> VALUE_INDEX =
+            EnumUtils.index(ContributionLevel.class, ContributionLevel::value);
+
+    private final String value;
+
+    ContributionLevel(final String value) {
+        this.value = value;
+    }
+
+    public String value() {
+        return value;
+    }
 
     /**
-     * Returns the constant for a value GitHub sent.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value the GraphQL value name
-     * @return the constant, or {@link #UNRECOGNIZED} when this version does not know the value
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
+     * @throws NullPointerException if {@code value} is {@code null}
      */
-    public static ContributionLevel fromWire(final String value) {
-        requireNonNull(value, "value");
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static ContributionLevel of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

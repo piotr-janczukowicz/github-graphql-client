@@ -11,12 +11,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class RemovedFromStackEventSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"actor\":{\"avatarUrl\": \"x\"}" + "," + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + ","
@@ -36,10 +33,10 @@ class RemovedFromStackEventSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new RemovedFromStackEventSelectorImpl(new RecordingCursor(root)));
-        final RemovedFromStackEventSelectorImpl selector =
-                new RemovedFromStackEventSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final RemovedFromStackEventSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                RemovedFromStackEventSelectorImpl::new,
+                RemovedFromStackEventSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

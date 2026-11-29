@@ -8,7 +8,6 @@ import java.time.Instant;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code DeploymentStatus}; used by the generated selection code only. */
 final class DeploymentStatusSelectorImpl implements DeploymentStatusSelector {
 
     private final Cursor cursor;
@@ -60,7 +59,7 @@ final class DeploymentStatusSelectorImpl implements DeploymentStatusSelector {
     @Override
     public DeploymentStatusState state() {
         return cursor.getRequired(
-                "state", ScalarType.enumeration(DeploymentStatusState::fromWire, DeploymentStatusState.ERROR));
+                "state", ScalarType.enumeration(DeploymentStatusState::of, DeploymentStatusState.ERROR));
     }
 
     @Override

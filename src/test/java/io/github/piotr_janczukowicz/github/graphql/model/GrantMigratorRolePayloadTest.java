@@ -6,40 +6,34 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GrantMigratorRolePayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenActorIsNull() {
-        final GrantMigratorRolePayloadBuilder builder = GrantMigratorRolePayloadBuilder.builder()
-                .actorType(ActorType.TEAM)
-                .organizationId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("actor must not be null");
+    private static GrantMigratorRolePayloadBuilder valid() {
+        return GrantMigratorRolePayloadBuilder.builder(ModelCatalogFixtures.grantMigratorRolePayload());
     }
 
-    @Test
-    void constructor_shouldFail_whenActorTypeIsNull() {
-        final GrantMigratorRolePayloadBuilder builder =
-                GrantMigratorRolePayloadBuilder.builder().actor("x").organizationId("x");
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("actorType must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("actor", valid().actor(null)),
+                Arguments.of("actorType", valid().actorType(null)),
+                Arguments.of("organizationId", valid().organizationId(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenOrganizationIdIsNull() {
-        final GrantMigratorRolePayloadBuilder builder =
-                GrantMigratorRolePayloadBuilder.builder().actor("x").actorType(ActorType.TEAM);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GrantMigratorRolePayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("organizationId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -50,7 +44,7 @@ class GrantMigratorRolePayloadTest {
                 .organizationId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(entry("actor", "x"), entry("actorType", "TEAM"), entry("organizationId", "x"));
@@ -65,7 +59,7 @@ class GrantMigratorRolePayloadTest {
                 .organizationId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

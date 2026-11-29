@@ -12,12 +12,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class UnlabeledEventSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"actor\":{\"avatarUrl\": \"x\"}" + "," + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + ","
@@ -37,10 +34,8 @@ class UnlabeledEventSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new UnlabeledEventSelectorImpl(new RecordingCursor(root)));
-        final UnlabeledEventSelectorImpl selector =
-                new UnlabeledEventSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final UnlabeledEventSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, UnlabeledEventSelectorImpl::new, UnlabeledEventSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

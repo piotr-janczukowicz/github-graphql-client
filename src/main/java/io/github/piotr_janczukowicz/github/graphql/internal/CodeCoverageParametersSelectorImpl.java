@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.CodeCoverageParametersSelector;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code CodeCoverageParameters}; used by the generated selection code only. */
 final class CodeCoverageParametersSelectorImpl implements CodeCoverageParametersSelector {
 
     private final Cursor cursor;

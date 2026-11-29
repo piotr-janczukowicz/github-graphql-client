@@ -6,7 +6,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UpdatePullRequestPayloa
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code UpdatePullRequestPayload}; used by the generated selection code only. */
 final class UpdatePullRequestPayloadSelectorImpl implements UpdatePullRequestPayloadSelector {
 
     private final Cursor cursor;

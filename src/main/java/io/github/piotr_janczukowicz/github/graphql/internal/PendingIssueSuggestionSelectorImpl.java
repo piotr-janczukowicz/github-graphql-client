@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.PendingIssueSuggestionS
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code PendingIssueSuggestion}; used by the generated selection code only. */
 final class PendingIssueSuggestionSelectorImpl implements PendingIssueSuggestionSelector {
 
     private final Cursor cursor;

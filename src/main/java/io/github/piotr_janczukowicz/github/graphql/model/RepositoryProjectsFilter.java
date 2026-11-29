@@ -5,14 +5,12 @@ import io.github.piotr_janczukowicz.util.ListUtils;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
-/** The optional arguments of {@code Repository.projects}; an argument left {@code null} is not sent. */
 @RecordBuilder
 public record RepositoryProjectsFilter(
         @Nullable ProjectOrder orderBy,
         @Nullable String search,
         @Nullable List<ProjectState> states) {
-
     public RepositoryProjectsFilter {
-        states = ListUtils.copyOrNull(states);
+        states = ListUtils.copy(states);
     }
 }

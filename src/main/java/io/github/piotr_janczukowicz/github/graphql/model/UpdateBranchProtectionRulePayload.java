@@ -3,14 +3,12 @@ package io.github.piotr_janczukowicz.github.graphql.model;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.annotation.RecordBuilder;
+import io.github.piotr_janczukowicz.graphql.Variables;
 import io.github.piotr_janczukowicz.util.ListUtils;
-import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
-/** The GraphQL input object {@code UpdateBranchProtectionRuleInput}; a field left {@code null} is not sent. */
 @RecordBuilder
 public record UpdateBranchProtectionRulePayload(
         @Nullable Boolean allowsDeletions,
@@ -42,114 +40,48 @@ public record UpdateBranchProtectionRulePayload(
         @Nullable Boolean restrictsPushes,
         @Nullable Boolean restrictsReviewDismissals,
         @Nullable List<String> reviewDismissalActorIds) {
-
     public UpdateBranchProtectionRulePayload {
         requireNonNull(branchProtectionRuleId, "branchProtectionRuleId");
-        bypassForcePushActorIds = ListUtils.copyOrNull(bypassForcePushActorIds);
-        bypassPullRequestActorIds = ListUtils.copyOrNull(bypassPullRequestActorIds);
-        pushActorIds = ListUtils.copyOrNull(pushActorIds);
-        requiredDeploymentEnvironments = ListUtils.copyOrNull(requiredDeploymentEnvironments);
-        requiredStatusCheckContexts = ListUtils.copyOrNull(requiredStatusCheckContexts);
-        requiredStatusChecks = ListUtils.copyOrNull(requiredStatusChecks);
-        reviewDismissalActorIds = ListUtils.copyOrNull(reviewDismissalActorIds);
+        bypassForcePushActorIds = ListUtils.copy(bypassForcePushActorIds);
+        bypassPullRequestActorIds = ListUtils.copy(bypassPullRequestActorIds);
+        pushActorIds = ListUtils.copy(pushActorIds);
+        requiredDeploymentEnvironments = ListUtils.copy(requiredDeploymentEnvironments);
+        requiredStatusCheckContexts = ListUtils.copy(requiredStatusCheckContexts);
+        requiredStatusChecks = ListUtils.copy(requiredStatusChecks);
+        reviewDismissalActorIds = ListUtils.copy(reviewDismissalActorIds);
     }
 
-    /**
-     * Returns this input object as GraphQL expects it in a variable; a field left {@code null} is left out.
-     *
-     * @return the field names and their values
-     */
-    public Map<String, Object> toVariable() {
-        final Map<String, Object> variable = new LinkedHashMap<>();
-        if (this.allowsDeletions != null) {
-            variable.put("allowsDeletions", this.allowsDeletions);
-        }
-        if (this.allowsForcePushes != null) {
-            variable.put("allowsForcePushes", this.allowsForcePushes);
-        }
-        if (this.blocksCreations != null) {
-            variable.put("blocksCreations", this.blocksCreations);
-        }
-        variable.put("branchProtectionRuleId", this.branchProtectionRuleId);
-        if (this.bypassForcePushActorIds != null) {
-            variable.put("bypassForcePushActorIds", this.bypassForcePushActorIds);
-        }
-        if (this.bypassPullRequestActorIds != null) {
-            variable.put("bypassPullRequestActorIds", this.bypassPullRequestActorIds);
-        }
-        if (this.clientMutationId != null) {
-            variable.put("clientMutationId", this.clientMutationId);
-        }
-        if (this.dismissesStaleReviews != null) {
-            variable.put("dismissesStaleReviews", this.dismissesStaleReviews);
-        }
-        if (this.isAdminEnforced != null) {
-            variable.put("isAdminEnforced", this.isAdminEnforced);
-        }
-        if (this.lockAllowsFetchAndMerge != null) {
-            variable.put("lockAllowsFetchAndMerge", this.lockAllowsFetchAndMerge);
-        }
-        if (this.lockBranch != null) {
-            variable.put("lockBranch", this.lockBranch);
-        }
-        if (this.pattern != null) {
-            variable.put("pattern", this.pattern);
-        }
-        if (this.pushActorIds != null) {
-            variable.put("pushActorIds", this.pushActorIds);
-        }
-        if (this.requireLastPushApproval != null) {
-            variable.put("requireLastPushApproval", this.requireLastPushApproval);
-        }
-        if (this.requiredApprovingReviewCount != null) {
-            variable.put("requiredApprovingReviewCount", this.requiredApprovingReviewCount);
-        }
-        if (this.requiredDeploymentEnvironments != null) {
-            variable.put("requiredDeploymentEnvironments", this.requiredDeploymentEnvironments);
-        }
-        if (this.requiredStatusCheckContexts != null) {
-            variable.put("requiredStatusCheckContexts", this.requiredStatusCheckContexts);
-        }
-        if (this.requiredStatusChecks != null) {
-            variable.put(
-                    "requiredStatusChecks",
-                    this.requiredStatusChecks.stream()
-                            .map(RequiredStatusCheckInput::toVariable)
-                            .toList());
-        }
-        if (this.requiresApprovingReviews != null) {
-            variable.put("requiresApprovingReviews", this.requiresApprovingReviews);
-        }
-        if (this.requiresCodeOwnerReviews != null) {
-            variable.put("requiresCodeOwnerReviews", this.requiresCodeOwnerReviews);
-        }
-        if (this.requiresCommitSignatures != null) {
-            variable.put("requiresCommitSignatures", this.requiresCommitSignatures);
-        }
-        if (this.requiresConversationResolution != null) {
-            variable.put("requiresConversationResolution", this.requiresConversationResolution);
-        }
-        if (this.requiresDeployments != null) {
-            variable.put("requiresDeployments", this.requiresDeployments);
-        }
-        if (this.requiresLinearHistory != null) {
-            variable.put("requiresLinearHistory", this.requiresLinearHistory);
-        }
-        if (this.requiresStatusChecks != null) {
-            variable.put("requiresStatusChecks", this.requiresStatusChecks);
-        }
-        if (this.requiresStrictStatusChecks != null) {
-            variable.put("requiresStrictStatusChecks", this.requiresStrictStatusChecks);
-        }
-        if (this.restrictsPushes != null) {
-            variable.put("restrictsPushes", this.restrictsPushes);
-        }
-        if (this.restrictsReviewDismissals != null) {
-            variable.put("restrictsReviewDismissals", this.restrictsReviewDismissals);
-        }
-        if (this.reviewDismissalActorIds != null) {
-            variable.put("reviewDismissalActorIds", this.reviewDismissalActorIds);
-        }
-        return Collections.unmodifiableMap(variable);
+    public Map<String, @Nullable Object> toVariable() {
+        return Variables.builder()
+                .value("allowsDeletions", allowsDeletions)
+                .value("allowsForcePushes", allowsForcePushes)
+                .value("blocksCreations", blocksCreations)
+                .value("branchProtectionRuleId", branchProtectionRuleId)
+                .value("bypassForcePushActorIds", bypassForcePushActorIds)
+                .value("bypassPullRequestActorIds", bypassPullRequestActorIds)
+                .value("clientMutationId", clientMutationId)
+                .value("dismissesStaleReviews", dismissesStaleReviews)
+                .value("isAdminEnforced", isAdminEnforced)
+                .value("lockAllowsFetchAndMerge", lockAllowsFetchAndMerge)
+                .value("lockBranch", lockBranch)
+                .value("pattern", pattern)
+                .value("pushActorIds", pushActorIds)
+                .value("requireLastPushApproval", requireLastPushApproval)
+                .value("requiredApprovingReviewCount", requiredApprovingReviewCount)
+                .value("requiredDeploymentEnvironments", requiredDeploymentEnvironments)
+                .value("requiredStatusCheckContexts", requiredStatusCheckContexts)
+                .values("requiredStatusChecks", requiredStatusChecks, RequiredStatusCheckInput::toVariable)
+                .value("requiresApprovingReviews", requiresApprovingReviews)
+                .value("requiresCodeOwnerReviews", requiresCodeOwnerReviews)
+                .value("requiresCommitSignatures", requiresCommitSignatures)
+                .value("requiresConversationResolution", requiresConversationResolution)
+                .value("requiresDeployments", requiresDeployments)
+                .value("requiresLinearHistory", requiresLinearHistory)
+                .value("requiresStatusChecks", requiresStatusChecks)
+                .value("requiresStrictStatusChecks", requiresStrictStatusChecks)
+                .value("restrictsPushes", restrictsPushes)
+                .value("restrictsReviewDismissals", restrictsReviewDismissals)
+                .value("reviewDismissalActorIds", reviewDismissalActorIds)
+                .build();
     }
 }

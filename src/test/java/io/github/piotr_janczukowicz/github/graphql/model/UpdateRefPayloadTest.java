@@ -6,29 +6,30 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UpdateRefPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenOidIsNull() {
-        final UpdateRefPayloadBuilder builder =
-                UpdateRefPayloadBuilder.builder().refId("x");
+    void constructor_shouldRefuseNull_whenOidIsNull() {
+        final UpdateRefPayloadBuilder builder = UpdateRefPayloadBuilder.builder(ModelCatalogFixtures.updateRefPayload())
+                .oid(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("oid must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("oid");
     }
 
     @Test
-    void constructor_shouldFail_whenRefIdIsNull() {
-        final UpdateRefPayloadBuilder builder =
-                UpdateRefPayloadBuilder.builder().oid("x");
+    void constructor_shouldRefuseNull_whenRefIdIsNull() {
+        final UpdateRefPayloadBuilder builder = UpdateRefPayloadBuilder.builder(ModelCatalogFixtures.updateRefPayload())
+                .refId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("refId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("refId");
     }
 
     @Test
@@ -36,7 +37,7 @@ class UpdateRefPayloadTest {
         final UpdateRefPayload input =
                 UpdateRefPayloadBuilder.builder().oid("x").refId("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("oid", "x"), entry("refId", "x"));
     }
@@ -50,7 +51,7 @@ class UpdateRefPayloadTest {
                 .refId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

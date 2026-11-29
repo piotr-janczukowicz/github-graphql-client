@@ -6,31 +6,34 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class UpdateOrganizationCopilotCodeReviewPolicyPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenOrganizationIdIsNull() {
+    void constructor_shouldRefuseNull_whenOrganizationIdIsNull() {
         final UpdateOrganizationCopilotCodeReviewPolicyPayloadBuilder builder =
-                UpdateOrganizationCopilotCodeReviewPolicyPayloadBuilder.builder()
-                        .state(OrganizationCopilotCodeReviewPolicyState.DISABLED);
+                UpdateOrganizationCopilotCodeReviewPolicyPayloadBuilder.builder(
+                                ModelCatalogFixtures.updateOrganizationCopilotCodeReviewPolicyPayload())
+                        .organizationId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("organizationId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("organizationId");
     }
 
     @Test
-    void constructor_shouldFail_whenStateIsNull() {
+    void constructor_shouldRefuseNull_whenStateIsNull() {
         final UpdateOrganizationCopilotCodeReviewPolicyPayloadBuilder builder =
-                UpdateOrganizationCopilotCodeReviewPolicyPayloadBuilder.builder()
-                        .organizationId("x");
+                UpdateOrganizationCopilotCodeReviewPolicyPayloadBuilder.builder(
+                                ModelCatalogFixtures.updateOrganizationCopilotCodeReviewPolicyPayload())
+                        .state(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("state must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("state");
     }
 
     @Test
@@ -41,7 +44,7 @@ class UpdateOrganizationCopilotCodeReviewPolicyPayloadTest {
                         .state(OrganizationCopilotCodeReviewPolicyState.DISABLED)
                         .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("organizationId", "x"), entry("state", "DISABLED"));
     }
@@ -55,7 +58,7 @@ class UpdateOrganizationCopilotCodeReviewPolicyPayloadTest {
                         .state(OrganizationCopilotCodeReviewPolicyState.DISABLED)
                         .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

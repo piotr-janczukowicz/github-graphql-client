@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.Paging;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Selection of the GraphQL type {@code DeploymentReview}. */
 public interface DeploymentReviewSelector {
 
     String comment();

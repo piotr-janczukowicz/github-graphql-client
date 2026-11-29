@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.github.graphql;
 
+import io.github.piotr_janczukowicz.util.ListUtils;
 import java.io.Serial;
 import java.util.List;
 
@@ -21,7 +22,7 @@ public final class GitHubGraphQLException extends RuntimeException {
      */
     public GitHubGraphQLException(final List<GraphQLError> errors) {
         super(describe(errors));
-        this.errors = List.copyOf(errors);
+        this.errors = ListUtils.copyOf(errors, "errors");
     }
 
     /**

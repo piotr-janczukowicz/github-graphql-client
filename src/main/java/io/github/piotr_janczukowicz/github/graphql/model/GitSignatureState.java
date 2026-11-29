@@ -1,43 +1,48 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/**
- * The GraphQL enum {@code GitSignatureState}. {@link #UNRECOGNIZED} stands for a value GitHub added after this version.
- */
 public enum GitSignatureState {
-    BAD_CERT,
-    BAD_EMAIL,
-    EXPIRED_KEY,
-    GPGVERIFY_ERROR,
-    GPGVERIFY_UNAVAILABLE,
-    INVALID,
-    MALFORMED_SIG,
-    NOT_SIGNING_KEY,
-    NO_USER,
-    OCSP_ERROR,
-    OCSP_PENDING,
-    OCSP_REVOKED,
-    UNKNOWN_KEY,
-    UNKNOWN_SIG_TYPE,
-    UNSIGNED,
-    UNVERIFIED_EMAIL,
-    VALID,
-    UNRECOGNIZED;
+    BAD_CERT("BAD_CERT"),
+    BAD_EMAIL("BAD_EMAIL"),
+    EXPIRED_KEY("EXPIRED_KEY"),
+    GPGVERIFY_ERROR("GPGVERIFY_ERROR"),
+    GPGVERIFY_UNAVAILABLE("GPGVERIFY_UNAVAILABLE"),
+    INVALID("INVALID"),
+    MALFORMED_SIG("MALFORMED_SIG"),
+    NOT_SIGNING_KEY("NOT_SIGNING_KEY"),
+    NO_USER("NO_USER"),
+    OCSP_ERROR("OCSP_ERROR"),
+    OCSP_PENDING("OCSP_PENDING"),
+    OCSP_REVOKED("OCSP_REVOKED"),
+    UNKNOWN_KEY("UNKNOWN_KEY"),
+    UNKNOWN_SIG_TYPE("UNKNOWN_SIG_TYPE"),
+    UNSIGNED("UNSIGNED"),
+    UNVERIFIED_EMAIL("UNVERIFIED_EMAIL"),
+    VALID("VALID"),
+    UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<GitSignatureState> WIRE_INDEX =
-            EnumUtils.index(GitSignatureState.class, GitSignatureState::name);
+    private static final EnumUtils.ValueIndex<GitSignatureState> VALUE_INDEX =
+            EnumUtils.index(GitSignatureState.class, GitSignatureState::value);
+
+    private final String value;
+
+    GitSignatureState(final String value) {
+        this.value = value;
+    }
+
+    public String value() {
+        return value;
+    }
 
     /**
-     * Returns the constant for a value GitHub sent.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value the GraphQL value name
-     * @return the constant, or {@link #UNRECOGNIZED} when this version does not know the value
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
+     * @throws NullPointerException if {@code value} is {@code null}
      */
-    public static GitSignatureState fromWire(final String value) {
-        requireNonNull(value, "value");
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static GitSignatureState of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

@@ -1,7 +1,33 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-/** The GraphQL enum {@code RefOrderField}; it is only sent to GitHub, never read. */
+import io.github.piotr_janczukowicz.util.EnumUtils;
+
 public enum RefOrderField {
-    ALPHABETICAL,
-    TAG_COMMIT_DATE
+    ALPHABETICAL("ALPHABETICAL"),
+    TAG_COMMIT_DATE("TAG_COMMIT_DATE");
+
+    private static final EnumUtils.ValueIndex<RefOrderField> VALUE_INDEX =
+            EnumUtils.index(RefOrderField.class, RefOrderField::value);
+
+    private final String value;
+
+    RefOrderField(final String value) {
+        this.value = value;
+    }
+
+    public String value() {
+        return value;
+    }
+
+    /**
+     * Resolves the constant that has {@code value}.
+     *
+     * @param value the value of a constant
+     * @return the matching constant
+     * @throws NullPointerException if {@code value} is {@code null}
+     * @throws IllegalArgumentException if no constant has {@code value}
+     */
+    public static RefOrderField of(final String value) {
+        return VALUE_INDEX.require(value, "ref order field");
+    }
 }

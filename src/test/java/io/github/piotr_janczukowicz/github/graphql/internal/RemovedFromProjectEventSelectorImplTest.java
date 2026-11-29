@@ -9,13 +9,10 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings("deprecation")
 @UnitTest
-@SuppressWarnings({"deprecation", "removal"})
 class RemovedFromProjectEventSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"actor\":{\"avatarUrl\": \"x\"}" + ","
             + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"databaseId\":1" + "," + "\"id\":\"x\"" + ","
@@ -34,10 +31,10 @@ class RemovedFromProjectEventSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new RemovedFromProjectEventSelectorImpl(new RecordingCursor(root)));
-        final RemovedFromProjectEventSelectorImpl selector =
-                new RemovedFromProjectEventSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final RemovedFromProjectEventSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                RemovedFromProjectEventSelectorImpl::new,
+                RemovedFromProjectEventSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

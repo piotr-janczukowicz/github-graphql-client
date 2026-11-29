@@ -1,31 +1,44 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/**
- * The GraphQL enum {@code OrganizationInvitationSource}. {@link #UNRECOGNIZED} stands for a value GitHub added after
- * this version.
- */
 public enum OrganizationInvitationSource {
-    ENTERPRISE_ORGANIZATION_CREATION,
-    MEMBER,
-    SCIM,
-    UNKNOWN,
-    UNRECOGNIZED;
+    ENTERPRISE_ORGANIZATION_CREATION("ENTERPRISE_ORGANIZATION_CREATION"),
+    MEMBER("MEMBER"),
+    SCIM("SCIM"),
+    UNKNOWN("UNKNOWN"),
+    UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<OrganizationInvitationSource> WIRE_INDEX =
-            EnumUtils.index(OrganizationInvitationSource.class, OrganizationInvitationSource::name);
+    private static final EnumUtils.ValueIndex<OrganizationInvitationSource> VALUE_INDEX =
+            EnumUtils.index(OrganizationInvitationSource.class, constant -> constant.value);
+
+    private final String value;
+
+    OrganizationInvitationSource(final String value) {
+        this.value = value;
+    }
 
     /**
-     * Returns the constant for a value GitHub sent.
+     * Returns the value sent and expected in JSON.
      *
-     * @param value the GraphQL value name
-     * @return the constant, or {@link #UNRECOGNIZED} when this version does not know the value
+     * @return the value
+     * @throws IllegalArgumentException if this is {@link #UNRECOGNIZED}
      */
-    public static OrganizationInvitationSource fromWire(final String value) {
-        requireNonNull(value, "value");
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public String value() {
+        if (this == UNRECOGNIZED) {
+            throw new IllegalArgumentException("UNRECOGNIZED cannot be sent");
+        }
+        return value;
+    }
+
+    /**
+     * Resolves the constant that has {@code value}.
+     *
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
+     * @throws NullPointerException if {@code value} is {@code null}
+     */
+    public static OrganizationInvitationSource of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

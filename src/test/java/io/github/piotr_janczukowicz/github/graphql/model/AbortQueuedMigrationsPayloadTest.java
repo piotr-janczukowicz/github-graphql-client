@@ -6,18 +6,21 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class AbortQueuedMigrationsPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenOwnerIdIsNull() {
-        final AbortQueuedMigrationsPayloadBuilder builder = AbortQueuedMigrationsPayloadBuilder.builder();
+    void constructor_shouldRefuseNull_whenOwnerIdIsNull() {
+        final AbortQueuedMigrationsPayloadBuilder builder = AbortQueuedMigrationsPayloadBuilder.builder(
+                        ModelCatalogFixtures.abortQueuedMigrationsPayload())
+                .ownerId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("ownerId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("ownerId");
     }
 
     @Test
@@ -25,7 +28,7 @@ class AbortQueuedMigrationsPayloadTest {
         final AbortQueuedMigrationsPayload input =
                 AbortQueuedMigrationsPayloadBuilder.builder().ownerId("x").build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("ownerId", "x"));
     }
@@ -37,7 +40,7 @@ class AbortQueuedMigrationsPayloadTest {
                 .ownerId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("clientMutationId", "x"), entry("ownerId", "x"));
     }

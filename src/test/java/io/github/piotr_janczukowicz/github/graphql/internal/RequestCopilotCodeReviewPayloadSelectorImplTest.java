@@ -11,12 +11,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class RequestCopilotCodeReviewPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"actor\":{\"avatarUrl\": \"x\"}" + "," + "\"clientMutationId\":\"x\""
             + "," + "\"failureReason\":\"ACTOR_INELIGIBLE\"" + ","
@@ -36,10 +33,10 @@ class RequestCopilotCodeReviewPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new RequestCopilotCodeReviewPayloadSelectorImpl(new RecordingCursor(root)));
-        final RequestCopilotCodeReviewPayloadSelectorImpl selector =
-                new RequestCopilotCodeReviewPayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final RequestCopilotCodeReviewPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                RequestCopilotCodeReviewPayloadSelectorImpl::new,
+                RequestCopilotCodeReviewPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.MergeQueueEntrySelector
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code EnqueuePullRequestPayload}; used by the generated selection code only. */
 final class EnqueuePullRequestPayloadSelectorImpl implements EnqueuePullRequestPayloadSelector {
 
     private final Cursor cursor;

@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.BlameSelector;
 import java.util.List;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code Blame}; used by the generated selection code only. */
 final class BlameSelectorImpl implements BlameSelector {
 
     private final Cursor cursor;

@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.WorkflowRunFileSelector
 import io.github.piotr_janczukowicz.github.graphql.model.WorkflowRunSelector;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code WorkflowRunFile}; used by the generated selection code only. */
 final class WorkflowRunFileSelectorImpl implements WorkflowRunFileSelector {
 
     private final Cursor cursor;

@@ -7,12 +7,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class UpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"clientMutationId\":\"x\"" + ","
             + "\"enterprise\":{\"avatarUrl\": \"x\"}" + "," + "\"message\":\"x\"" + "}";
@@ -28,12 +25,12 @@ class UpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingPayloadSele
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new UpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingPayloadSelectorImpl(
-                new RecordingCursor(root)));
         final UpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingPayloadSelectorImpl selector =
-                new UpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingPayloadSelectorImpl(
-                        new MappingCursor(MAPPER.readTree(RESPONSE), root));
+                SelectorReads.mapped(
+                        RESPONSE,
+                        UpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingPayloadSelectorImpl::new,
+                        UpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingPayloadSelectorImplTest
+                                ::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

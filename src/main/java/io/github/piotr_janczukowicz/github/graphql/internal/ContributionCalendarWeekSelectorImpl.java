@@ -6,7 +6,6 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.function.Function;
 
-/** Reads and records the fields of {@code ContributionCalendarWeek}; used by the generated selection code only. */
 final class ContributionCalendarWeekSelectorImpl implements ContributionCalendarWeekSelector {
 
     private final Cursor cursor;

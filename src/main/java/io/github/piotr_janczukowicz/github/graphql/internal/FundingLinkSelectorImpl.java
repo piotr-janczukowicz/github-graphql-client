@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 import io.github.piotr_janczukowicz.github.graphql.model.FundingLinkSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.FundingPlatform;
 
-/** Reads and records the fields of {@code FundingLink}; used by the generated selection code only. */
 final class FundingLinkSelectorImpl implements FundingLinkSelector {
 
     private final Cursor cursor;
@@ -15,7 +14,7 @@ final class FundingLinkSelectorImpl implements FundingLinkSelector {
     @Override
     public FundingPlatform platform() {
         return cursor.getRequired(
-                "platform", ScalarType.enumeration(FundingPlatform::fromWire, FundingPlatform.BUY_ME_A_COFFEE));
+                "platform", ScalarType.enumeration(FundingPlatform::of, FundingPlatform.BUY_ME_A_COFFEE));
     }
 
     @Override

@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.Paging;
 import java.time.Instant;
 import java.util.function.Function;
 
-/** Selection of the GraphQL type {@code EnterpriseServerInstallation}. */
 public interface EnterpriseServerInstallationSelector {
 
     Instant createdAt();

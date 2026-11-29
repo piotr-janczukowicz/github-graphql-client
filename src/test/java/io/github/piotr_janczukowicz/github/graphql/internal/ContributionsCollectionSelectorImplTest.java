@@ -34,12 +34,9 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class ContributionsCollectionSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"commitContributionsByRepository\":[{\"resourcePath\": \"x\"}]" + ","
             + "\"contributionCalendar\":{\"colors\": [\"x\"]}" + "," + "\"contributionYears\":[1]" + ","
@@ -222,10 +219,10 @@ class ContributionsCollectionSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ContributionsCollectionSelectorImpl(new RecordingCursor(root)));
-        final ContributionsCollectionSelectorImpl selector =
-                new ContributionsCollectionSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ContributionsCollectionSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                ContributionsCollectionSelectorImpl::new,
+                ContributionsCollectionSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -273,10 +270,10 @@ class ContributionsCollectionSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new ContributionsCollectionSelectorImpl(new RecordingCursor(root)));
-        final ContributionsCollectionSelectorImpl selector =
-                new ContributionsCollectionSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ContributionsCollectionSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                ContributionsCollectionSelectorImpl::new,
+                ContributionsCollectionSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.Paging;
 import java.util.List;
 import java.util.function.Function;
 
-/** Selection of the GraphQL type {@code Topic}. */
 public interface TopicSelector {
 
     String id();

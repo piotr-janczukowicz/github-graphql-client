@@ -6,29 +6,32 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class CreateProjectV2IssueFieldPayloadTest {
 
     @Test
-    void constructor_shouldFail_whenIssueFieldIdIsNull() {
-        final CreateProjectV2IssueFieldPayloadBuilder builder =
-                CreateProjectV2IssueFieldPayloadBuilder.builder().projectId("x");
+    void constructor_shouldRefuseNull_whenIssueFieldIdIsNull() {
+        final CreateProjectV2IssueFieldPayloadBuilder builder = CreateProjectV2IssueFieldPayloadBuilder.builder(
+                        ModelCatalogFixtures.createProjectV2IssueFieldPayload())
+                .issueFieldId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("issueFieldId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("issueFieldId");
     }
 
     @Test
-    void constructor_shouldFail_whenProjectIdIsNull() {
-        final CreateProjectV2IssueFieldPayloadBuilder builder =
-                CreateProjectV2IssueFieldPayloadBuilder.builder().issueFieldId("x");
+    void constructor_shouldRefuseNull_whenProjectIdIsNull() {
+        final CreateProjectV2IssueFieldPayloadBuilder builder = CreateProjectV2IssueFieldPayloadBuilder.builder(
+                        ModelCatalogFixtures.createProjectV2IssueFieldPayload())
+                .projectId(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("projectId must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("projectId");
     }
 
     @Test
@@ -38,7 +41,7 @@ class CreateProjectV2IssueFieldPayloadTest {
                 .projectId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("issueFieldId", "x"), entry("projectId", "x"));
     }
@@ -51,7 +54,7 @@ class CreateProjectV2IssueFieldPayloadTest {
                 .projectId("x")
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(entry("clientMutationId", "x"), entry("issueFieldId", "x"), entry("projectId", "x"));

@@ -7,29 +7,32 @@ import static org.assertj.core.api.Assertions.entry;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class ProjectColumnImportTest {
 
     @Test
-    void constructor_shouldFail_whenColumnNameIsNull() {
-        final ProjectColumnImportBuilder builder =
-                ProjectColumnImportBuilder.builder().position(1);
+    void constructor_shouldRefuseNull_whenColumnNameIsNull() {
+        final ProjectColumnImportBuilder builder = ProjectColumnImportBuilder.builder(
+                        ModelCatalogFixtures.projectColumnImport())
+                .columnName(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("columnName must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("columnName");
     }
 
     @Test
-    void constructor_shouldFail_whenPositionIsNull() {
-        final ProjectColumnImportBuilder builder =
-                ProjectColumnImportBuilder.builder().columnName("x");
+    void constructor_shouldRefuseNull_whenPositionIsNull() {
+        final ProjectColumnImportBuilder builder = ProjectColumnImportBuilder.builder(
+                        ModelCatalogFixtures.projectColumnImport())
+                .position(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("position must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("position");
     }
 
     @Test
@@ -37,7 +40,7 @@ class ProjectColumnImportTest {
         final ProjectColumnImport input =
                 ProjectColumnImportBuilder.builder().columnName("x").position(1).build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsExactly(entry("columnName", "x"), entry("position", 1));
     }
@@ -53,7 +56,7 @@ class ProjectColumnImportTest {
                 .position(1)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

@@ -6,45 +6,35 @@ import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class UpdateEnterpriseAdministratorRolePayloadTest {
 
-    @Test
-    void constructor_shouldFail_whenEnterpriseIdIsNull() {
-        final UpdateEnterpriseAdministratorRolePayloadBuilder builder =
-                UpdateEnterpriseAdministratorRolePayloadBuilder.builder()
-                        .login("x")
-                        .role(EnterpriseAdministratorRole.BILLING_MANAGER);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("enterpriseId must not be null");
+    private static UpdateEnterpriseAdministratorRolePayloadBuilder valid() {
+        return UpdateEnterpriseAdministratorRolePayloadBuilder.builder(
+                ModelCatalogFixtures.updateEnterpriseAdministratorRolePayload());
     }
 
-    @Test
-    void constructor_shouldFail_whenLoginIsNull() {
-        final UpdateEnterpriseAdministratorRolePayloadBuilder builder =
-                UpdateEnterpriseAdministratorRolePayloadBuilder.builder()
-                        .enterpriseId("x")
-                        .role(EnterpriseAdministratorRole.BILLING_MANAGER);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("login must not be null");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("enterpriseId", valid().enterpriseId(null)),
+                Arguments.of("login", valid().login(null)),
+                Arguments.of("role", valid().role(null)));
     }
 
-    @Test
-    void constructor_shouldFail_whenRoleIsNull() {
-        final UpdateEnterpriseAdministratorRolePayloadBuilder builder =
-                UpdateEnterpriseAdministratorRolePayloadBuilder.builder()
-                        .enterpriseId("x")
-                        .login("x");
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final UpdateEnterpriseAdministratorRolePayloadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("role must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
@@ -55,7 +45,7 @@ class UpdateEnterpriseAdministratorRolePayloadTest {
                 .role(EnterpriseAdministratorRole.BILLING_MANAGER)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(entry("enterpriseId", "x"), entry("login", "x"), entry("role", "BILLING_MANAGER"));
@@ -70,7 +60,7 @@ class UpdateEnterpriseAdministratorRolePayloadTest {
                 .role(EnterpriseAdministratorRole.BILLING_MANAGER)
                 .build();
 
-        final Map<String, Object> variable = input.toVariable();
+        final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(

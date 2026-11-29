@@ -9,12 +9,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class PinEnvironmentPayloadSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"clientMutationId\":\"x\"" + "," + "\"environment\":{\"databaseId\": 1}" + ","
@@ -30,10 +27,10 @@ class PinEnvironmentPayloadSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new PinEnvironmentPayloadSelectorImpl(new RecordingCursor(root)));
-        final PinEnvironmentPayloadSelectorImpl selector =
-                new PinEnvironmentPayloadSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final PinEnvironmentPayloadSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                PinEnvironmentPayloadSelectorImpl::new,
+                PinEnvironmentPayloadSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

@@ -9,10 +9,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.RevokeEnterpriseOrganiz
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code RevokeEnterpriseOrganizationsMigratorRolePayload}; used by the generated
- * selection code only.
- */
 final class RevokeEnterpriseOrganizationsMigratorRolePayloadSelectorImpl
         implements RevokeEnterpriseOrganizationsMigratorRolePayloadSelector {
 

@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.CloserSelector;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code Closer}; used by the generated selection code only. */
 final class CloserSelectorImpl implements CloserSelector {
 
     private final Cursor cursor;

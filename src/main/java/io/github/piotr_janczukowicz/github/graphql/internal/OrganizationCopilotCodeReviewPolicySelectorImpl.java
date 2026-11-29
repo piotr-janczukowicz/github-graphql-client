@@ -5,10 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.OrganizationCopilotCode
 import io.github.piotr_janczukowicz.github.graphql.model.OrganizationCopilotCodeReviewPolicyState;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Reads and records the fields of {@code OrganizationCopilotCodeReviewPolicy}; used by the generated selection code
- * only.
- */
 final class OrganizationCopilotCodeReviewPolicySelectorImpl implements OrganizationCopilotCodeReviewPolicySelector {
 
     private final Cursor cursor;
@@ -22,7 +18,7 @@ final class OrganizationCopilotCodeReviewPolicySelectorImpl implements Organizat
         return cursor.get(
                 "configuredState",
                 ScalarType.enumeration(
-                        OrganizationCopilotCodeReviewPolicyState::fromWire,
+                        OrganizationCopilotCodeReviewPolicyState::of,
                         OrganizationCopilotCodeReviewPolicyState.DISABLED));
     }
 
@@ -36,7 +32,7 @@ final class OrganizationCopilotCodeReviewPolicySelectorImpl implements Organizat
         return cursor.getRequired(
                 "effectiveState",
                 ScalarType.enumeration(
-                        OrganizationCopilotCodeReviewPolicyState::fromWire,
+                        OrganizationCopilotCodeReviewPolicyState::of,
                         OrganizationCopilotCodeReviewPolicyState.DISABLED));
     }
 
@@ -45,7 +41,7 @@ final class OrganizationCopilotCodeReviewPolicySelectorImpl implements Organizat
         return cursor.getRequired(
                 "managedBy",
                 ScalarType.enumeration(
-                        OrganizationCopilotCodeReviewPolicyManager::fromWire,
+                        OrganizationCopilotCodeReviewPolicyManager::of,
                         OrganizationCopilotCodeReviewPolicyManager.ENTERPRISE));
     }
 }

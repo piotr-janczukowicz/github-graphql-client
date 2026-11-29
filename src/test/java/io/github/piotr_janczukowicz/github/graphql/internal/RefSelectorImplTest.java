@@ -24,12 +24,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class RefSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{"
             + "\"associatedPullRequests\":{\"nodes\": [{\"activeLockReason\": \"OFF_TOPIC\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -84,9 +81,8 @@ class RefSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new RefSelectorImpl(new RecordingCursor(root)));
-        final RefSelectorImpl selector = new RefSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final RefSelectorImpl selector =
+                SelectorReads.mapped(RESPONSE, RefSelectorImpl::new, RefSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -106,9 +102,8 @@ class RefSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new RefSelectorImpl(new RecordingCursor(root)));
-        final RefSelectorImpl selector = new RefSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final RefSelectorImpl selector =
+                SelectorReads.mapped(RESPONSE, RefSelectorImpl::new, RefSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 

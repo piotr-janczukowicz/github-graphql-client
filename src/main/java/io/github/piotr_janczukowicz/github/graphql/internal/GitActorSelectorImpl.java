@@ -10,7 +10,6 @@ import java.time.OffsetDateTime;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code GitActor}; used by the generated selection code only. */
 final class GitActorSelectorImpl implements GitActorSelector {
 
     private final Cursor cursor;

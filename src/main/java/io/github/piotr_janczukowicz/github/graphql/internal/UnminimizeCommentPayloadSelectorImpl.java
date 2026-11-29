@@ -5,7 +5,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.UnminimizeCommentPayloa
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code UnminimizeCommentPayload}; used by the generated selection code only. */
 final class UnminimizeCommentPayloadSelectorImpl implements UnminimizeCommentPayloadSelector {
 
     private final Cursor cursor;

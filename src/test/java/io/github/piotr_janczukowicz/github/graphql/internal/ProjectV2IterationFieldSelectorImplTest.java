@@ -10,12 +10,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class ProjectV2IterationFieldSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"configuration\":{\"duration\": 1}" + ","
             + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"dataType\":\"ASSIGNEES\"" + "," + "\"databaseId\":1"
@@ -38,10 +35,10 @@ class ProjectV2IterationFieldSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new ProjectV2IterationFieldSelectorImpl(new RecordingCursor(root)));
-        final ProjectV2IterationFieldSelectorImpl selector =
-                new ProjectV2IterationFieldSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final ProjectV2IterationFieldSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                ProjectV2IterationFieldSelectorImpl::new,
+                ProjectV2IterationFieldSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

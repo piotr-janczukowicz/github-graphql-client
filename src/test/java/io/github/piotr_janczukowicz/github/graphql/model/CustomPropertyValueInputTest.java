@@ -15,15 +15,15 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class CustomPropertyValueInputTest {
 
-    private static final String VALUE = "value";
-
     @Test
-    void constructor_shouldFail_whenPropertyNameIsNull() {
-        final CustomPropertyValueInputBuilder builder = CustomPropertyValueInputBuilder.builder();
+    void constructor_shouldRefuseNull_whenPropertyNameIsNull() {
+        final CustomPropertyValueInputBuilder builder = CustomPropertyValueInputBuilder.builder(
+                        ModelCatalogFixtures.customPropertyValueInput())
+                .propertyName(null);
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessage("propertyName must not be null");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("propertyName");
     }
 
     @Test
@@ -45,7 +45,7 @@ class CustomPropertyValueInputTest {
 
         final Map<String, @Nullable Object> variable = input.toVariable();
 
-        assertThat(variable).containsExactly(entry("propertyName", "x"), entry(VALUE, "x"));
+        assertThat(variable).containsExactly(entry("propertyName", "x"), entry("value", "x"));
     }
 
     @Test
@@ -57,7 +57,7 @@ class CustomPropertyValueInputTest {
 
         final Map<String, @Nullable Object> variable = input.toVariable();
 
-        assertThat(variable).containsEntry(VALUE, null);
+        assertThat(variable).containsEntry("value", null);
     }
 
     @Test
@@ -69,6 +69,6 @@ class CustomPropertyValueInputTest {
 
         final Map<String, @Nullable Object> variable = input.toVariable();
 
-        assertThat(variable).containsEntry(VALUE, List.of("x"));
+        assertThat(variable).containsEntry("value", List.of("x"));
     }
 }

@@ -6,12 +6,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class FilePathRestrictionParametersSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE =
             "{" + "\"ignoredFilePaths\":[\"x\"]" + "," + "\"restrictedFilePaths\":[\"x\"]" + "}";
@@ -25,10 +22,10 @@ class FilePathRestrictionParametersSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new FilePathRestrictionParametersSelectorImpl(new RecordingCursor(root)));
-        final FilePathRestrictionParametersSelectorImpl selector =
-                new FilePathRestrictionParametersSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final FilePathRestrictionParametersSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                FilePathRestrictionParametersSelectorImpl::new,
+                FilePathRestrictionParametersSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 

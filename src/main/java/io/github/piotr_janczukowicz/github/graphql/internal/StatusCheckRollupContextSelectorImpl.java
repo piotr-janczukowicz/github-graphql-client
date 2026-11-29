@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.StatusCheckRollupContex
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Reads and records the fields of {@code StatusCheckRollupContext}; used by the generated selection code only. */
 final class StatusCheckRollupContextSelectorImpl implements StatusCheckRollupContextSelector {
 
     private final Cursor cursor;

@@ -9,12 +9,9 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 @UnitTest
 class MarketplaceListingSelectorImplTest {
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private static final String RESPONSE = "{" + "\"app\":{\"clientId\": \"x\"}" + "," + "\"companyUrl\":\"x\"" + ","
             + "\"configurationResourcePath\":\"x\"" + "," + "\"configurationUrl\":\"x\"" + ","
@@ -110,10 +107,8 @@ class MarketplaceListingSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithArguments(new MarketplaceListingSelectorImpl(new RecordingCursor(root)));
-        final MarketplaceListingSelectorImpl selector =
-                new MarketplaceListingSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final MarketplaceListingSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE, MarketplaceListingSelectorImpl::new, MarketplaceListingSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);
 
@@ -179,10 +174,10 @@ class MarketplaceListingSelectorImplTest {
 
     @Test
     void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
-        final FieldSelection root = FieldSelection.root();
-        readWithoutArguments(new MarketplaceListingSelectorImpl(new RecordingCursor(root)));
-        final MarketplaceListingSelectorImpl selector =
-                new MarketplaceListingSelectorImpl(new MappingCursor(MAPPER.readTree(RESPONSE), root));
+        final MarketplaceListingSelectorImpl selector = SelectorReads.mapped(
+                RESPONSE,
+                MarketplaceListingSelectorImpl::new,
+                MarketplaceListingSelectorImplTest::readWithoutArguments);
 
         final List<Object> values = readWithoutArguments(selector);
 
