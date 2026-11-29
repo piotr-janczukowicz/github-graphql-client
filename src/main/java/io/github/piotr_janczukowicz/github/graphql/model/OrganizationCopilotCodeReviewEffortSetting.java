@@ -3,7 +3,7 @@ package io.github.piotr_janczukowicz.github.graphql.model;
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
 public enum OrganizationCopilotCodeReviewEffortSetting {
-    AUTO("AUTO"),
+    ADAPTIVE("ADAPTIVE"),
     BALANCED("BALANCED"),
     INHERIT("INHERIT"),
     LITE("LITE"),

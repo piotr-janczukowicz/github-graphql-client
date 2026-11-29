@@ -1834,6 +1834,10 @@ final class ModelCatalogFixtures {
         return OrganizationPinnableItemsFilterBuilder.builder().build();
     }
 
+    static OrganizationPinnedIssueFieldsFilter organizationPinnedIssueFieldsFilter() {
+        return OrganizationPinnedIssueFieldsFilterBuilder.builder().build();
+    }
+
     static OrganizationPinnedItemsFilter organizationPinnedItemsFilter() {
         return OrganizationPinnedItemsFilterBuilder.builder().build();
     }
@@ -1988,6 +1992,13 @@ final class ModelCatalogFixtures {
         return PinnedEnvironmentOrderBuilder.builder()
                 .direction(OrderDirection.ASC)
                 .field(PinnedEnvironmentOrderField.POSITION)
+                .build();
+    }
+
+    static PinnedIssueFieldOrder pinnedIssueFieldOrder() {
+        return PinnedIssueFieldOrderBuilder.builder()
+                .direction(OrderDirection.ASC)
+                .field(PinnedIssueFieldOrderField.POSITION)
                 .build();
     }
 
@@ -2210,6 +2221,10 @@ final class ModelCatalogFixtures {
         return PublishSponsorsTierPayloadBuilder.builder().tierId("x").build();
     }
 
+    static PullRequestAutoMergeRequestFilter pullRequestAutoMergeRequestFilter() {
+        return PullRequestAutoMergeRequestFilterBuilder.builder().build();
+    }
+
     static PullRequestClosingIssuesReferencesFilter pullRequestClosingIssuesReferencesFilter() {
         return PullRequestClosingIssuesReferencesFilterBuilder.builder().build();
     }
@@ -2309,6 +2324,14 @@ final class ModelCatalogFixtures {
 
     static PullRequestTimelineItemsFilter pullRequestTimelineItemsFilter() {
         return PullRequestTimelineItemsFilterBuilder.builder().build();
+    }
+
+    static PullRequestViewerCanDisableAutoMergeFilter pullRequestViewerCanDisableAutoMergeFilter() {
+        return PullRequestViewerCanDisableAutoMergeFilterBuilder.builder().build();
+    }
+
+    static PullRequestViewerCanEnableAutoMergeFilter pullRequestViewerCanEnableAutoMergeFilter() {
+        return PullRequestViewerCanEnableAutoMergeFilterBuilder.builder().build();
     }
 
     static PullRequestViewerMergeBodyTextFilter pullRequestViewerMergeBodyTextFilter() {
@@ -2699,6 +2722,10 @@ final class ModelCatalogFixtures {
         return RepositoryPinnedEnvironmentsFilterBuilder.builder().build();
     }
 
+    static RepositoryPinnedIssueFieldsFilter repositoryPinnedIssueFieldsFilter() {
+        return RepositoryPinnedIssueFieldsFilterBuilder.builder().build();
+    }
+
     static RepositoryProjectsFilter repositoryProjectsFilter() {
         return RepositoryProjectsFilterBuilder.builder().build();
     }
@@ -2922,6 +2949,10 @@ final class ModelCatalogFixtures {
                         .build()))
                 .issueId("x")
                 .build();
+    }
+
+    static SetIssueStatusPayload setIssueStatusPayload() {
+        return SetIssueStatusPayloadBuilder.builder().issueId("x").statusId("x").build();
     }
 
     static SetOrganizationInteractionLimitPayload setOrganizationInteractionLimitPayload() {
@@ -3770,6 +3801,14 @@ final class ModelCatalogFixtures {
         return UserIssueCommentsFilterBuilder.builder().build();
     }
 
+    static UserIssueFieldsFilter userIssueFieldsFilter() {
+        return UserIssueFieldsFilterBuilder.builder().build();
+    }
+
+    static UserIssueTypesFilter userIssueTypesFilter() {
+        return UserIssueTypesFilterBuilder.builder().build();
+    }
+
     static UserIssuesFilter userIssuesFilter() {
         return UserIssuesFilterBuilder.builder().build();
     }
@@ -3788,6 +3827,10 @@ final class ModelCatalogFixtures {
 
     static UserPinnableItemsFilter userPinnableItemsFilter() {
         return UserPinnableItemsFilterBuilder.builder().build();
+    }
+
+    static UserPinnedIssueFieldsFilter userPinnedIssueFieldsFilter() {
+        return UserPinnedIssueFieldsFilterBuilder.builder().build();
     }
 
     static UserPinnedItemsFilter userPinnedItemsFilter() {

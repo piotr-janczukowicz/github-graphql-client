@@ -22,6 +22,8 @@ public interface PullRequestReviewCommentSelector {
 
     <R> @Nullable R commit(Function<CommitSelector, R> selection);
 
+    @Nullable CopilotCodeReviewSeverity copilotCodeReviewSeverity();
+
     <R> List<R> copilotCodeReviewSources(Function<CopilotCodeReviewSourceSelector, R> selection);
 
     Instant createdAt();

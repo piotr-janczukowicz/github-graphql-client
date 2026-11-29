@@ -58,6 +58,7 @@ class UpdateIssuePayloadTest {
                 .stateInput(IssueStateUpdateInputBuilder.builder()
                         .value(IssueState.CLOSED)
                         .build())
+                .statusId("x")
                 .title("x")
                 .build();
 
@@ -82,6 +83,7 @@ class UpdateIssuePayloadTest {
                         entry("projectIds", List.of("x")),
                         entry("state", "CLOSED"),
                         entry("stateInput", Map.ofEntries(entry("value", "CLOSED"))),
+                        entry("statusId", "x"),
                         entry("title", "x"));
     }
 }

@@ -373,6 +373,8 @@ import io.github.piotr_janczukowicz.github.graphql.model.SetEnterpriseIdentityPr
 import io.github.piotr_janczukowicz.github.graphql.model.SetEnterpriseIdentityProviderPayloadSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.SetIssueFieldValuePayload;
 import io.github.piotr_janczukowicz.github.graphql.model.SetIssueFieldValuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.SetIssueStatusPayload;
+import io.github.piotr_janczukowicz.github.graphql.model.SetIssueStatusPayloadSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.SetOrganizationInteractionLimitPayload;
 import io.github.piotr_janczukowicz.github.graphql.model.SetOrganizationInteractionLimitPayloadSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.SetRepositoryCustomPropertyValuesPayload;
@@ -2524,6 +2526,16 @@ final class MutationSelectorImpl implements MutationSelector {
                 "setIssueFieldValue",
                 child -> selection.apply(new SetIssueFieldValuePayloadSelectorImpl(child)),
                 Argument.of(PARAM_INPUT, "SetIssueFieldValueInput!", input.toVariable()));
+    }
+
+    @Override
+    public <R> @Nullable R setIssueStatus(
+            final SetIssueStatusPayload input, final Function<SetIssueStatusPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "setIssueStatus",
+                child -> selection.apply(new SetIssueStatusPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "SetIssueStatusInput!", input.toVariable()));
     }
 
     @Override

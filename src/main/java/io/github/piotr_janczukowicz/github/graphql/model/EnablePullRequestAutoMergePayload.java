@@ -14,6 +14,7 @@ public record EnablePullRequestAutoMergePayload(
         @Nullable String commitBody,
         @Nullable String commitHeadline,
         @Nullable String expectedHeadOid,
+        @Nullable Boolean includeStack,
         @Nullable PullRequestMergeMethod mergeMethod,
         String pullRequestId) {
     public EnablePullRequestAutoMergePayload {
@@ -27,6 +28,7 @@ public record EnablePullRequestAutoMergePayload(
                 .value("commitBody", commitBody)
                 .value("commitHeadline", commitHeadline)
                 .value("expectedHeadOid", expectedHeadOid)
+                .value("includeStack", includeStack)
                 .value("mergeMethod", mergeMethod, PullRequestMergeMethod::value)
                 .value("pullRequestId", pullRequestId)
                 .build();

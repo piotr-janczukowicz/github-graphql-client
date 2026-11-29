@@ -16,13 +16,13 @@ final class RepositoryCopilotCodeReviewEffortSelectorImpl implements RepositoryC
     public @Nullable CopilotCodeReviewEffortLevel configured() {
         return cursor.get(
                 "configured",
-                ScalarType.enumeration(CopilotCodeReviewEffortLevel::of, CopilotCodeReviewEffortLevel.AUTO));
+                ScalarType.enumeration(CopilotCodeReviewEffortLevel::of, CopilotCodeReviewEffortLevel.ADAPTIVE));
     }
 
     @Override
     public CopilotCodeReviewEffortLevel effective() {
         return cursor.getRequired(
                 "effective",
-                ScalarType.enumeration(CopilotCodeReviewEffortLevel::of, CopilotCodeReviewEffortLevel.AUTO));
+                ScalarType.enumeration(CopilotCodeReviewEffortLevel::of, CopilotCodeReviewEffortLevel.ADAPTIVE));
     }
 }

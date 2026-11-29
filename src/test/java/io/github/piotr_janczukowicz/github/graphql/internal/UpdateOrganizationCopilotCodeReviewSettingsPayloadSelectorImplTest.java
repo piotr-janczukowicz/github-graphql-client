@@ -15,7 +15,7 @@ class UpdateOrganizationCopilotCodeReviewSettingsPayloadSelectorImplTest {
 
     private static final String RESPONSE =
             "{" + "\"clientMutationId\":\"x\"" + "," + "\"conflict\":\"SETTING_NOT_EDITABLE\"" + ","
-                    + "\"settings\":{\"availableReviewEfforts\": [\"AUTO\"]}" + "}";
+                    + "\"settings\":{\"availableReviewEfforts\": [\"ADAPTIVE\"]}" + "}";
 
     private static List<Object> readWithArguments(
             final UpdateOrganizationCopilotCodeReviewSettingsPayloadSelectorImpl selector) {
@@ -39,6 +39,6 @@ class UpdateOrganizationCopilotCodeReviewSettingsPayloadSelectorImplTest {
                 .containsExactly(
                         "x",
                         OrganizationCopilotCodeReviewSettingsConflict.SETTING_NOT_EDITABLE,
-                        List.of(CopilotCodeReviewEffortLevel.AUTO));
+                        List.of(CopilotCodeReviewEffortLevel.ADAPTIVE));
     }
 }

@@ -91,7 +91,7 @@ final class PullRequestReviewSelectorImpl implements PullRequestReviewSelector {
     public @Nullable CopilotCodeReviewEffort copilotCodeReviewEffort() {
         return cursor.get(
                 "copilotCodeReviewEffort",
-                ScalarType.enumeration(CopilotCodeReviewEffort::of, CopilotCodeReviewEffort.AUTO));
+                ScalarType.enumeration(CopilotCodeReviewEffort::of, CopilotCodeReviewEffort.ADAPTIVE));
     }
 
     @Override

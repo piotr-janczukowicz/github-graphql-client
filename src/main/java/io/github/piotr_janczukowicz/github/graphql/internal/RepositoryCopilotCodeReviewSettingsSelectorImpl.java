@@ -19,7 +19,12 @@ final class RepositoryCopilotCodeReviewSettingsSelectorImpl implements Repositor
     public List<CopilotCodeReviewEffortLevel> availableReviewEfforts() {
         return cursor.scalarListRequired(
                 "availableReviewEfforts",
-                ScalarType.enumeration(CopilotCodeReviewEffortLevel::of, CopilotCodeReviewEffortLevel.AUTO));
+                ScalarType.enumeration(CopilotCodeReviewEffortLevel::of, CopilotCodeReviewEffortLevel.ADAPTIVE));
+    }
+
+    @Override
+    public boolean crossRepoContextEnabled() {
+        return cursor.getRequired("crossRepoContextEnabled", ScalarType.BOOLEAN);
     }
 
     @Override

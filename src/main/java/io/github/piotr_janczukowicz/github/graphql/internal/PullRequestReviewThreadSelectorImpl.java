@@ -8,6 +8,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.DiffSide;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestReviewCommentSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestReviewThreadCommentsFilter;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestReviewThreadCommentsFilterBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.PullRequestReviewThreadResolutionReason;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestReviewThreadSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestReviewThreadSubjectType;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestSelector;
@@ -98,6 +99,15 @@ final class PullRequestReviewThreadSelectorImpl implements PullRequestReviewThre
     @Override
     public <R> R repository(final Function<RepositorySelector, R> selection) {
         return cursor.objectRequired("repository", child -> selection.apply(new RepositorySelectorImpl(child)));
+    }
+
+    @Override
+    public @Nullable PullRequestReviewThreadResolutionReason resolutionReason() {
+        return cursor.get(
+                "resolutionReason",
+                ScalarType.enumeration(
+                        PullRequestReviewThreadResolutionReason::of,
+                        PullRequestReviewThreadResolutionReason.ADDRESSED));
     }
 
     @Override

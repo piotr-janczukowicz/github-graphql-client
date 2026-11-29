@@ -35,6 +35,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.PackageSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.PinnedDiscussionSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.PinnedEnvironmentSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.PinnedIssueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.PlanningStatusSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2Selector;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestCreationCapConfigSelector;
@@ -92,6 +93,8 @@ import io.github.piotr_janczukowicz.github.graphql.model.RepositoryPackagesFilte
 import io.github.piotr_janczukowicz.github.graphql.model.RepositoryPermission;
 import io.github.piotr_janczukowicz.github.graphql.model.RepositoryPinnedEnvironmentsFilter;
 import io.github.piotr_janczukowicz.github.graphql.model.RepositoryPinnedEnvironmentsFilterBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.RepositoryPinnedIssueFieldsFilter;
+import io.github.piotr_janczukowicz.github.graphql.model.RepositoryPinnedIssueFieldsFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.RepositoryPlanFeaturesSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.RepositoryProjectsFilter;
 import io.github.piotr_janczukowicz.github.graphql.model.RepositoryProjectsFilterBuilder;
@@ -1000,6 +1003,30 @@ final class RepositorySelectorImpl implements RepositorySelector {
     }
 
     @Override
+    public <R> Page<R> pinnedIssueFields(
+            final Paging paging,
+            final RepositoryPinnedIssueFieldsFilter arguments,
+            final Function<IssueFieldsSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
+        return cursor.page(
+                "pinnedIssueFields",
+                child -> selection.apply(new IssueFieldsSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of(
+                        ORDER_BY,
+                        "PinnedIssueFieldOrder",
+                        arguments.orderBy() == null ? null : arguments.orderBy().toVariable()));
+    }
+
+    @Override
+    public <R> Page<R> pinnedIssueFields(final Paging paging, final Function<IssueFieldsSelector, R> selection) {
+        return pinnedIssueFields(
+                paging, RepositoryPinnedIssueFieldsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
     public <R> Page<R> pinnedIssues(final Paging paging, final Function<PinnedIssueSelector, R> selection) {
         requireNonNull(paging, PARAM_PAGING);
         return cursor.page(
@@ -1013,6 +1040,16 @@ final class RepositorySelectorImpl implements RepositorySelector {
     public <R> R planFeatures(final Function<RepositoryPlanFeaturesSelector, R> selection) {
         return cursor.objectRequired(
                 "planFeatures", child -> selection.apply(new RepositoryPlanFeaturesSelectorImpl(child)));
+    }
+
+    @Override
+    public <R> Page<R> planningStatuses(final Paging paging, final Function<PlanningStatusSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "planningStatuses",
+                child -> selection.apply(new PlanningStatusSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Override

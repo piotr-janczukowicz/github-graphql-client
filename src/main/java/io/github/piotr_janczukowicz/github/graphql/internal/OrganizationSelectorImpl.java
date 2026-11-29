@@ -47,6 +47,8 @@ import io.github.piotr_janczukowicz.github.graphql.model.OrganizationPackagesFil
 import io.github.piotr_janczukowicz.github.graphql.model.OrganizationPackagesFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.OrganizationPinnableItemsFilter;
 import io.github.piotr_janczukowicz.github.graphql.model.OrganizationPinnableItemsFilterBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.OrganizationPinnedIssueFieldsFilter;
+import io.github.piotr_janczukowicz.github.graphql.model.OrganizationPinnedIssueFieldsFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.OrganizationPinnedItemsFilter;
 import io.github.piotr_janczukowicz.github.graphql.model.OrganizationPinnedItemsFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.OrganizationProjectsFilter;
@@ -90,6 +92,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.OrganizationTotalSponso
 import io.github.piotr_janczukowicz.github.graphql.model.OrganizationTotalSponsorshipAmountAsSponsorInCentsFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.PackageSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.PinnableItemSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.PlanningStatusSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProfileItemShowcaseSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2Selector;
@@ -651,13 +654,27 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
     }
 
     @Override
-    public <R> Page<R> pinnedIssueFields(final Paging paging, final Function<IssueFieldsSelector, R> selection) {
+    public <R> Page<R> pinnedIssueFields(
+            final Paging paging,
+            final OrganizationPinnedIssueFieldsFilter arguments,
+            final Function<IssueFieldsSelector, R> selection) {
         requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
         return cursor.page(
                 "pinnedIssueFields",
                 child -> selection.apply(new IssueFieldsSelectorImpl(child)),
                 Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
-                Argument.of(AFTER, TYPE_STRING, paging.after()));
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of(
+                        ORDER_BY,
+                        "PinnedIssueFieldOrder",
+                        arguments.orderBy() == null ? null : arguments.orderBy().toVariable()));
+    }
+
+    @Override
+    public <R> Page<R> pinnedIssueFields(final Paging paging, final Function<IssueFieldsSelector, R> selection) {
+        return pinnedIssueFields(
+                paging, OrganizationPinnedIssueFieldsFilterBuilder.builder().build(), selection);
     }
 
     @Override
@@ -684,6 +701,16 @@ final class OrganizationSelectorImpl implements OrganizationSelector {
     @Override
     public int pinnedItemsRemaining() {
         return cursor.getRequired("pinnedItemsRemaining", ScalarType.INT);
+    }
+
+    @Override
+    public <R> Page<R> planningStatuses(final Paging paging, final Function<PlanningStatusSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "planningStatuses",
+                child -> selection.apply(new PlanningStatusSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Deprecated

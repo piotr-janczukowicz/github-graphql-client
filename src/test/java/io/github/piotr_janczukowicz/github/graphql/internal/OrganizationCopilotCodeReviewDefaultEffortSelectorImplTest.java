@@ -13,8 +13,8 @@ import org.junit.jupiter.api.Test;
 class OrganizationCopilotCodeReviewDefaultEffortSelectorImplTest {
 
     private static final String RESPONSE =
-            "{" + "\"configured\":\"AUTO\"" + "," + "\"editable\":true" + "," + "\"effective\":\"AUTO\"" + ","
-                    + "\"githubDefault\":\"AUTO\"" + "," + "\"managedBy\":\"ENTERPRISE\"" + "}";
+            "{" + "\"configured\":\"ADAPTIVE\"" + "," + "\"editable\":true" + "," + "\"effective\":\"ADAPTIVE\"" + ","
+                    + "\"githubDefault\":\"ADAPTIVE\"" + "," + "\"managedBy\":\"ENTERPRISE\"" + "}";
 
     private static List<Object> readWithArguments(
             final OrganizationCopilotCodeReviewDefaultEffortSelectorImpl selector) {
@@ -38,10 +38,10 @@ class OrganizationCopilotCodeReviewDefaultEffortSelectorImplTest {
 
         assertThat(values)
                 .containsExactly(
-                        CopilotCodeReviewEffortLevel.AUTO,
+                        CopilotCodeReviewEffortLevel.ADAPTIVE,
                         true,
-                        CopilotCodeReviewEffortLevel.AUTO,
-                        CopilotCodeReviewEffortLevel.AUTO,
+                        CopilotCodeReviewEffortLevel.ADAPTIVE,
+                        CopilotCodeReviewEffortLevel.ADAPTIVE,
                         OrganizationCopilotCodeReviewPolicyManager.ENTERPRISE);
     }
 }

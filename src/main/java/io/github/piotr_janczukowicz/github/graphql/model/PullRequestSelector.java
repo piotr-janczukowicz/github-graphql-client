@@ -22,6 +22,9 @@ public interface PullRequestSelector {
 
     CommentAuthorAssociation authorAssociation();
 
+    <R> @Nullable R autoMergeRequest(
+            PullRequestAutoMergeRequestFilter arguments, Function<AutoMergeRequestSelector, R> selection);
+
     <R> @Nullable R autoMergeRequest(Function<AutoMergeRequestSelector, R> selection);
 
     <R> @Nullable R baseRef(Function<RefSelector, R> selection);
@@ -257,9 +260,13 @@ public interface PullRequestSelector {
 
     boolean viewerCanDeleteHeadRef();
 
+    boolean viewerCanDisableAutoMerge(PullRequestViewerCanDisableAutoMergeFilter arguments);
+
     boolean viewerCanDisableAutoMerge();
 
     boolean viewerCanEditFiles();
+
+    boolean viewerCanEnableAutoMerge(PullRequestViewerCanEnableAutoMergeFilter arguments);
 
     boolean viewerCanEnableAutoMerge();
 

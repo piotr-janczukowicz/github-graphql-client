@@ -12,8 +12,8 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class OrganizationCopilotCodeReviewSettingsSelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"availableReviewEfforts\":[\"AUTO\"]" + ","
-            + "\"defaultReviewEffort\":{\"configured\": \"AUTO\"}" + "}";
+    private static final String RESPONSE = "{" + "\"availableReviewEfforts\":[\"ADAPTIVE\"]" + ","
+            + "\"defaultReviewEffort\":{\"configured\": \"ADAPTIVE\"}" + "}";
 
     private static List<Object> readWithArguments(final OrganizationCopilotCodeReviewSettingsSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -32,6 +32,6 @@ class OrganizationCopilotCodeReviewSettingsSelectorImplTest {
         final List<Object> values = readWithArguments(selector);
 
         assertThat(values)
-                .containsExactly(List.of(CopilotCodeReviewEffortLevel.AUTO), CopilotCodeReviewEffortLevel.AUTO);
+                .containsExactly(List.of(CopilotCodeReviewEffortLevel.ADAPTIVE), CopilotCodeReviewEffortLevel.ADAPTIVE);
     }
 }

@@ -39,13 +39,13 @@ class RequestCopilotCodeReviewPayloadTest {
         final RequestCopilotCodeReviewPayload input = RequestCopilotCodeReviewPayloadBuilder.builder()
                 .clientMutationId("x")
                 .pullRequestId("x")
-                .reviewEffort(CopilotCodeReviewEffort.AUTO)
+                .reviewEffort(CopilotCodeReviewEffort.ADAPTIVE)
                 .build();
 
         final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
                 .containsExactly(
-                        entry("clientMutationId", "x"), entry("pullRequestId", "x"), entry("reviewEffort", "AUTO"));
+                        entry("clientMutationId", "x"), entry("pullRequestId", "x"), entry("reviewEffort", "ADAPTIVE"));
     }
 }

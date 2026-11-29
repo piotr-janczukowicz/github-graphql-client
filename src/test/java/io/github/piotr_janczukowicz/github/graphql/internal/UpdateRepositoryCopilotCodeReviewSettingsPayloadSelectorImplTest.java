@@ -12,8 +12,8 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class UpdateRepositoryCopilotCodeReviewSettingsPayloadSelectorImplTest {
 
-    private static final String RESPONSE =
-            "{" + "\"clientMutationId\":\"x\"" + "," + "\"settings\":{\"availableReviewEfforts\": [\"AUTO\"]}" + "}";
+    private static final String RESPONSE = "{" + "\"clientMutationId\":\"x\"" + ","
+            + "\"settings\":{\"availableReviewEfforts\": [\"ADAPTIVE\"]}" + "}";
 
     private static List<Object> readWithArguments(
             final UpdateRepositoryCopilotCodeReviewSettingsPayloadSelectorImpl selector) {
@@ -32,6 +32,6 @@ class UpdateRepositoryCopilotCodeReviewSettingsPayloadSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly("x", List.of(CopilotCodeReviewEffortLevel.AUTO));
+        assertThat(values).containsExactly("x", List.of(CopilotCodeReviewEffortLevel.ADAPTIVE));
     }
 }

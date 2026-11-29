@@ -8,6 +8,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.ActorSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.CommentAuthorAssociation;
 import io.github.piotr_janczukowicz.github.graphql.model.CommentCannotUpdateReason;
 import io.github.piotr_janczukowicz.github.graphql.model.CommitSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.CopilotCodeReviewSeverity;
 import io.github.piotr_janczukowicz.github.graphql.model.CopilotCodeReviewSourceSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestReviewCommentReactionsFilter;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestReviewCommentReactionsFilterBuilder;
@@ -64,6 +65,13 @@ final class PullRequestReviewCommentSelectorImpl implements PullRequestReviewCom
     @Override
     public <R> @Nullable R commit(final Function<CommitSelector, R> selection) {
         return cursor.object("commit", child -> selection.apply(new CommitSelectorImpl(child)));
+    }
+
+    @Override
+    public @Nullable CopilotCodeReviewSeverity copilotCodeReviewSeverity() {
+        return cursor.get(
+                "copilotCodeReviewSeverity",
+                ScalarType.enumeration(CopilotCodeReviewSeverity::of, CopilotCodeReviewSeverity.HIGH));
     }
 
     @Override

@@ -41,10 +41,11 @@ class UpdateRepositoryCopilotCodeReviewSettingsPayloadTest {
         final UpdateRepositoryCopilotCodeReviewSettingsPayload input =
                 UpdateRepositoryCopilotCodeReviewSettingsPayloadBuilder.builder()
                         .clientMutationId("x")
+                        .crossRepoContextEnabled(true)
                         .customInstructionsEnabled(true)
                         .mcpEnabled(true)
                         .repositoryId("x")
-                        .reviewEffort(RepositoryCopilotCodeReviewEffortSetting.AUTO)
+                        .reviewEffort(RepositoryCopilotCodeReviewEffortSetting.ADAPTIVE)
                         .severityFilter(CopilotCodeReviewSeverityFilter.LOW)
                         .build();
 
@@ -53,10 +54,11 @@ class UpdateRepositoryCopilotCodeReviewSettingsPayloadTest {
         assertThat(variable)
                 .containsExactly(
                         entry("clientMutationId", "x"),
+                        entry("crossRepoContextEnabled", true),
                         entry("customInstructionsEnabled", true),
                         entry("mcpEnabled", true),
                         entry("repositoryId", "x"),
-                        entry("reviewEffort", "AUTO"),
+                        entry("reviewEffort", "ADAPTIVE"),
                         entry("severityFilter", "LOW"));
     }
 }

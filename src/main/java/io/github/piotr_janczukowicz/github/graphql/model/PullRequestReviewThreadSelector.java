@@ -36,6 +36,8 @@ public interface PullRequestReviewThreadSelector {
 
     <R> R repository(Function<RepositorySelector, R> selection);
 
+    @Nullable PullRequestReviewThreadResolutionReason resolutionReason();
+
     <R> @Nullable R resolvedBy(Function<UserSelector, R> selection);
 
     @Nullable DiffSide startDiffSide();

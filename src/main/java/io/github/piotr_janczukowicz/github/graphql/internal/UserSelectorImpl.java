@@ -14,10 +14,13 @@ import io.github.piotr_janczukowicz.github.graphql.model.GistCommentSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GistSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.HovercardSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.IssueCommentSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.IssueFieldsSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.IssueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.IssueTypeSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.OrganizationSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.PackageSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.PinnableItemSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.PlanningStatusSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProfileItemShowcaseSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2Selector;
@@ -48,6 +51,10 @@ import io.github.piotr_janczukowicz.github.graphql.model.UserHovercardFilter;
 import io.github.piotr_janczukowicz.github.graphql.model.UserHovercardFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.UserIssueCommentsFilter;
 import io.github.piotr_janczukowicz.github.graphql.model.UserIssueCommentsFilterBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.UserIssueFieldsFilter;
+import io.github.piotr_janczukowicz.github.graphql.model.UserIssueFieldsFilterBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.UserIssueTypesFilter;
+import io.github.piotr_janczukowicz.github.graphql.model.UserIssueTypesFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.UserIssuesFilter;
 import io.github.piotr_janczukowicz.github.graphql.model.UserIssuesFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.UserLifetimeReceivedSponsorshipValuesFilter;
@@ -60,6 +67,8 @@ import io.github.piotr_janczukowicz.github.graphql.model.UserPackagesFilter;
 import io.github.piotr_janczukowicz.github.graphql.model.UserPackagesFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.UserPinnableItemsFilter;
 import io.github.piotr_janczukowicz.github.graphql.model.UserPinnableItemsFilterBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.UserPinnedIssueFieldsFilter;
+import io.github.piotr_janczukowicz.github.graphql.model.UserPinnedIssueFieldsFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.UserPinnedItemsFilter;
 import io.github.piotr_janczukowicz.github.graphql.model.UserPinnedItemsFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.UserProjectsFilter;
@@ -446,6 +455,50 @@ final class UserSelectorImpl implements UserSelector {
     }
 
     @Override
+    public <R> Page<R> issueFields(
+            final Paging paging,
+            final UserIssueFieldsFilter arguments,
+            final Function<IssueFieldsSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
+        return cursor.page(
+                "issueFields",
+                child -> selection.apply(new IssueFieldsSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of(
+                        PARAM_ORDER_BY,
+                        "IssueFieldOrder",
+                        arguments.orderBy() == null ? null : arguments.orderBy().toVariable()));
+    }
+
+    @Override
+    public <R> Page<R> issueFields(final Paging paging, final Function<IssueFieldsSelector, R> selection) {
+        return issueFields(paging, UserIssueFieldsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R> Page<R> issueTypes(
+            final Paging paging, final UserIssueTypesFilter arguments, final Function<IssueTypeSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
+        return cursor.page(
+                "issueTypes",
+                child -> selection.apply(new IssueTypeSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of(
+                        PARAM_ORDER_BY,
+                        "IssueTypeOrder",
+                        arguments.orderBy() == null ? null : arguments.orderBy().toVariable()));
+    }
+
+    @Override
+    public <R> Page<R> issueTypes(final Paging paging, final Function<IssueTypeSelector, R> selection) {
+        return issueTypes(paging, UserIssueTypesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
     public <R> Page<R> issues(
             final Paging paging, final UserIssuesFilter arguments, final Function<IssueSelector, R> selection) {
         requireNonNull(paging, PARAM_PAGING);
@@ -623,6 +676,30 @@ final class UserSelectorImpl implements UserSelector {
     }
 
     @Override
+    public <R> Page<R> pinnedIssueFields(
+            final Paging paging,
+            final UserPinnedIssueFieldsFilter arguments,
+            final Function<IssueFieldsSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(arguments, PARAM_ARGUMENTS);
+        return cursor.page(
+                "pinnedIssueFields",
+                child -> selection.apply(new IssueFieldsSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()),
+                Argument.of(
+                        PARAM_ORDER_BY,
+                        "PinnedIssueFieldOrder",
+                        arguments.orderBy() == null ? null : arguments.orderBy().toVariable()));
+    }
+
+    @Override
+    public <R> Page<R> pinnedIssueFields(final Paging paging, final Function<IssueFieldsSelector, R> selection) {
+        return pinnedIssueFields(
+                paging, UserPinnedIssueFieldsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
     public <R> Page<R> pinnedItems(
             final Paging paging,
             final UserPinnedItemsFilter arguments,
@@ -645,6 +722,16 @@ final class UserSelectorImpl implements UserSelector {
     @Override
     public int pinnedItemsRemaining() {
         return cursor.getRequired("pinnedItemsRemaining", ScalarType.INT);
+    }
+
+    @Override
+    public <R> Page<R> planningStatuses(final Paging paging, final Function<PlanningStatusSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "planningStatuses",
+                child -> selection.apply(new PlanningStatusSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.first()),
+                Argument.of(AFTER, TYPE_STRING, paging.after()));
     }
 
     @Deprecated

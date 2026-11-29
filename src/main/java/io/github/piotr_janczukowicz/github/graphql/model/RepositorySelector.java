@@ -239,9 +239,16 @@ public interface RepositorySelector {
 
     <R> Page<R> pinnedEnvironments(Paging paging, Function<PinnedEnvironmentSelector, R> selection);
 
+    <R> Page<R> pinnedIssueFields(
+            Paging paging, RepositoryPinnedIssueFieldsFilter arguments, Function<IssueFieldsSelector, R> selection);
+
+    <R> Page<R> pinnedIssueFields(Paging paging, Function<IssueFieldsSelector, R> selection);
+
     <R> Page<R> pinnedIssues(Paging paging, Function<PinnedIssueSelector, R> selection);
 
     <R> R planFeatures(Function<RepositoryPlanFeaturesSelector, R> selection);
+
+    <R> Page<R> planningStatuses(Paging paging, Function<PlanningStatusSelector, R> selection);
 
     <R> @Nullable R primaryLanguage(Function<LanguageSelector, R> selection);
 

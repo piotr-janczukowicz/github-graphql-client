@@ -7,6 +7,8 @@ public interface RepositoryCopilotCodeReviewSettingsSelector {
 
     List<CopilotCodeReviewEffortLevel> availableReviewEfforts();
 
+    boolean crossRepoContextEnabled();
+
     boolean customInstructionsEnabled();
 
     boolean mcpEnabled();

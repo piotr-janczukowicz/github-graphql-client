@@ -42,6 +42,7 @@ class EnablePullRequestAutoMergePayloadTest {
                 .commitBody("x")
                 .commitHeadline("x")
                 .expectedHeadOid("x")
+                .includeStack(true)
                 .mergeMethod(PullRequestMergeMethod.MERGE)
                 .pullRequestId("x")
                 .build();
@@ -55,6 +56,7 @@ class EnablePullRequestAutoMergePayloadTest {
                         entry("commitBody", "x"),
                         entry("commitHeadline", "x"),
                         entry("expectedHeadOid", "x"),
+                        entry("includeStack", true),
                         entry("mergeMethod", "MERGE"),
                         entry("pullRequestId", "x"));
     }

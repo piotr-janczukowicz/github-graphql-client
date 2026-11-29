@@ -21,16 +21,19 @@ final class EnterpriseBillingInfoSelectorImpl implements EnterpriseBillingInfoSe
         return cursor.getRequired("assetPacks", ScalarType.INT);
     }
 
+    @Deprecated
     @Override
     public double bandwidthQuota() {
         return cursor.getRequired("bandwidthQuota", ScalarType.FLOAT);
     }
 
+    @Deprecated
     @Override
     public double bandwidthUsage() {
         return cursor.getRequired("bandwidthUsage", ScalarType.FLOAT);
     }
 
+    @Deprecated
     @Override
     public int bandwidthUsagePercentage() {
         return cursor.getRequired("bandwidthUsagePercentage", ScalarType.INT);

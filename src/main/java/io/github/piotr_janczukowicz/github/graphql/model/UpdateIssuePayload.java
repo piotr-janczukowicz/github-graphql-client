@@ -26,6 +26,7 @@ public record UpdateIssuePayload(
         @Nullable List<String> projectIds,
         @Nullable IssueState state,
         @Nullable IssueStateUpdateInput stateInput,
+        @Nullable String statusId,
         @Nullable String title) {
     public UpdateIssuePayload {
         assigneeIds = ListUtils.copy(assigneeIds);
@@ -54,6 +55,7 @@ public record UpdateIssuePayload(
                 .value("projectIds", projectIds)
                 .value("state", state, IssueState::value)
                 .value("stateInput", stateInput, IssueStateUpdateInput::toVariable)
+                .value("statusId", statusId)
                 .value("title", title)
                 .build();
     }
