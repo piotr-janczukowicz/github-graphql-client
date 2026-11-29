@@ -67,7 +67,10 @@ import io.github.piotr_janczukowicz.github.graphql.model.PinnedDiscussionSelecto
 import io.github.piotr_janczukowicz.github.graphql.model.PinnedEnvironmentOrderBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.PinnedEnvironmentOrderField;
 import io.github.piotr_janczukowicz.github.graphql.model.PinnedEnvironmentSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.PinnedIssueFieldOrderBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.PinnedIssueFieldOrderField;
 import io.github.piotr_janczukowicz.github.graphql.model.PinnedIssueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.PlanningStatusSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectOrderBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectOrderField;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectSelector;
@@ -118,6 +121,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.RepositoryOwnerSelector
 import io.github.piotr_janczukowicz.github.graphql.model.RepositoryPackagesFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.RepositoryPermission;
 import io.github.piotr_janczukowicz.github.graphql.model.RepositoryPinnedEnvironmentsFilterBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.RepositoryPinnedIssueFieldsFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.RepositoryPlanFeaturesSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.RepositoryPrivacy;
 import io.github.piotr_janczukowicz.github.graphql.model.RepositoryProjectsFilterBuilder;
@@ -224,9 +228,13 @@ class RepositorySelectorImplTest {
             + ","
             + "\"pinnedEnvironments\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
+            + "\"pinnedIssueFields\":{\"nodes\": [{\"__typename\": \"IssueFieldDate\", \"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
             + "\"pinnedIssues\":{\"nodes\": [{\"databaseId\": 1}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"planFeatures\":{\"codeowners\": true}" + "," + "\"primaryLanguage\":{\"color\": \"x\"}" + ","
-            + "\"project\":{\"closed\": true}" + "," + "\"projectV2\":{\"closed\": true}" + ","
+            + "," + "\"planFeatures\":{\"codeowners\": true}" + ","
+            + "\"planningStatuses\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"primaryLanguage\":{\"color\": \"x\"}" + "," + "\"project\":{\"closed\": true}" + ","
+            + "\"projectV2\":{\"closed\": true}" + ","
             + "\"projects\":{\"nodes\": [{\"closed\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"projectsResourcePath\":\"x\"" + "," + "\"projectsUrl\":\"x\"" + ","
             + "\"projectsV2\":{\"nodes\": [{\"closed\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -240,7 +248,7 @@ class RepositorySelectorImplTest {
             + "\"refs\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"release\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
             + "\"releases\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"repositoryCopilotCodeReviewSettings\":{\"availableReviewEfforts\": [\"AUTO\"]}" + ","
+            + "," + "\"repositoryCopilotCodeReviewSettings\":{\"availableReviewEfforts\": [\"ADAPTIVE\"]}" + ","
             + "\"repositoryCustomPropertyValue\":{\"propertyName\": \"x\"}" + ","
             + "\"repositoryCustomPropertyValues\":{\"nodes\": [{\"propertyName\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
@@ -505,8 +513,18 @@ class RepositorySelectorImplTest {
                                 .build())
                         .build(),
                 PinnedEnvironmentSelector::createdAt));
+        values.add(selector.pinnedIssueFields(
+                Paging.first(1),
+                RepositoryPinnedIssueFieldsFilterBuilder.builder()
+                        .orderBy(PinnedIssueFieldOrderBuilder.builder()
+                                .direction(OrderDirection.ASC)
+                                .field(PinnedIssueFieldOrderField.POSITION)
+                                .build())
+                        .build(),
+                child -> child.on(IssueFieldDateSelector.class, IssueFieldDateSelector::createdAt)));
         values.add(selector.pinnedIssues(Paging.first(1), PinnedIssueSelector::databaseId));
         values.add(selector.planFeatures(RepositoryPlanFeaturesSelector::codeowners));
+        values.add(selector.planningStatuses(Paging.first(1), PlanningStatusSelector::id));
         values.add(selector.primaryLanguage(LanguageSelector::color));
         values.add(selector.project(1, ProjectSelector::closed));
         values.add(selector.projectV2(1, ProjectV2Selector::closed));
@@ -679,6 +697,8 @@ class RepositorySelectorImplTest {
         values.add(selector.object(GitObjectSelector::abbreviatedOid));
         values.add(selector.packages(Paging.first(1), PackageSelector::id));
         values.add(selector.pinnedEnvironments(Paging.first(1), PinnedEnvironmentSelector::createdAt));
+        values.add(selector.pinnedIssueFields(
+                Paging.first(1), child -> child.on(IssueFieldDateSelector.class, IssueFieldDateSelector::createdAt)));
         values.add(selector.projects(Paging.first(1), ProjectSelector::closed));
         values.add(selector.projectsV2(Paging.first(1), ProjectV2Selector::closed));
         values.add(selector.pullRequests(Paging.first(1), PullRequestSelector::activeLockReason));
@@ -789,8 +809,10 @@ class RepositorySelectorImplTest {
                         true,
                         new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Page<>(List.of(1), false, null),
                         true,
+                        new Page<>(List.of("x"), false, null),
                         "x",
                         true,
                         true,
@@ -810,7 +832,7 @@ class RepositorySelectorImplTest {
                         new Page<>(List.of("x"), false, null),
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
-                        List.of(CopilotCodeReviewEffortLevel.AUTO),
+                        List.of(CopilotCodeReviewEffortLevel.ADAPTIVE),
                         "x",
                         new Page<>(List.of("x"), false, null),
                         new Page<>(List.of("x"), false, null),
@@ -881,6 +903,7 @@ class RepositorySelectorImplTest {
                         new Page<>(List.of(true), false, null),
                         "x",
                         new Page<>(List.of("x"), false, null),
+                        new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Page<>(List.of(true), false, null),
                         new Page<>(List.of(true), false, null),

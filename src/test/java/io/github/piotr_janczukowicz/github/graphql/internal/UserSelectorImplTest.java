@@ -26,11 +26,18 @@ import io.github.piotr_janczukowicz.github.graphql.model.HovercardContextSelecto
 import io.github.piotr_janczukowicz.github.graphql.model.IssueCommentOrderBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.IssueCommentOrderField;
 import io.github.piotr_janczukowicz.github.graphql.model.IssueCommentSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.IssueFieldDateSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.IssueFieldOrderBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.IssueFieldOrderField;
 import io.github.piotr_janczukowicz.github.graphql.model.IssueFiltersBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.IssueOrderBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.IssueOrderField;
 import io.github.piotr_janczukowicz.github.graphql.model.IssueSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.IssueState;
+import io.github.piotr_janczukowicz.github.graphql.model.IssueTypeColor;
+import io.github.piotr_janczukowicz.github.graphql.model.IssueTypeOrderBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.IssueTypeOrderField;
+import io.github.piotr_janczukowicz.github.graphql.model.IssueTypeSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.LockReason;
 import io.github.piotr_janczukowicz.github.graphql.model.OrderDirection;
 import io.github.piotr_janczukowicz.github.graphql.model.OrganizationOrderBuilder;
@@ -40,6 +47,9 @@ import io.github.piotr_janczukowicz.github.graphql.model.PackageOrderBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.PackageSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.PackageType;
 import io.github.piotr_janczukowicz.github.graphql.model.PinnableItemType;
+import io.github.piotr_janczukowicz.github.graphql.model.PinnedIssueFieldOrderBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.PinnedIssueFieldOrderField;
+import io.github.piotr_janczukowicz.github.graphql.model.PlanningStatusSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProfileItemShowcaseSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectOrderBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectOrderField;
@@ -90,6 +100,8 @@ import io.github.piotr_janczukowicz.github.graphql.model.UserEnterprisesFilterBu
 import io.github.piotr_janczukowicz.github.graphql.model.UserGistsFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.UserHovercardFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.UserIssueCommentsFilterBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.UserIssueFieldsFilterBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.UserIssueTypesFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.UserIssuesFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.UserLifetimeReceivedSponsorshipValuesFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.UserListSelector;
@@ -97,6 +109,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.UserListSuggestionSelec
 import io.github.piotr_janczukowicz.github.graphql.model.UserOrganizationsFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.UserPackagesFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.UserPinnableItemsFilterBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.UserPinnedIssueFieldsFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.UserPinnedItemsFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.UserProjectsFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.UserProjectsV2FilterBuilder;
@@ -158,6 +171,10 @@ class UserSelectorImplTest {
             + "\"isSponsoringViewer\":true" + "," + "\"isViewer\":true" + ","
             + "\"issueComments\":{\"nodes\": [{\"authorAssociation\": \"COLLABORATOR\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
+            + "\"issueFields\":{\"nodes\": [{\"__typename\": \"IssueFieldDate\", \"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"issueTypes\":{\"nodes\": [{\"color\": \"BLUE\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
             + "\"issues\":{\"nodes\": [{\"activeLockReason\": \"OFF_TOPIC\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"itemShowcase\":{\"hasPinnedItems\": true}" + ","
             + "\"lifetimeReceivedSponsorshipValues\":{\"nodes\": [{\"amountInCents\": 1}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -172,9 +189,12 @@ class UserSelectorImplTest {
             + ","
             + "\"pinnableItems\":{\"nodes\": [{\"__typename\": \"Gist\", \"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
+            + "\"pinnedIssueFields\":{\"nodes\": [{\"__typename\": \"IssueFieldDate\", \"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
             + "\"pinnedItems\":{\"nodes\": [{\"__typename\": \"Gist\", \"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"pinnedItemsRemaining\":1" + "," + "\"project\":{\"closed\": true}" + ","
-            + "\"projectV2\":{\"closed\": true}" + ","
+            + "," + "\"pinnedItemsRemaining\":1" + ","
+            + "\"planningStatuses\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"project\":{\"closed\": true}" + "," + "\"projectV2\":{\"closed\": true}" + ","
             + "\"projects\":{\"nodes\": [{\"closed\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"projectsResourcePath\":\"x\"" + "," + "\"projectsUrl\":\"x\"" + ","
             + "\"projectsV2\":{\"nodes\": [{\"closed\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -301,6 +321,24 @@ class UserSelectorImplTest {
                                 .build())
                         .build(),
                 IssueCommentSelector::authorAssociation));
+        values.add(selector.issueFields(
+                Paging.first(1),
+                UserIssueFieldsFilterBuilder.builder()
+                        .orderBy(IssueFieldOrderBuilder.builder()
+                                .direction(OrderDirection.ASC)
+                                .field(IssueFieldOrderField.CREATED_AT)
+                                .build())
+                        .build(),
+                child -> child.on(IssueFieldDateSelector.class, IssueFieldDateSelector::createdAt)));
+        values.add(selector.issueTypes(
+                Paging.first(1),
+                UserIssueTypesFilterBuilder.builder()
+                        .orderBy(IssueTypeOrderBuilder.builder()
+                                .direction(OrderDirection.ASC)
+                                .field(IssueTypeOrderField.CREATED_AT)
+                                .build())
+                        .build(),
+                IssueTypeSelector::color));
         values.add(selector.issues(
                 Paging.first(1),
                 UserIssuesFilterBuilder.builder()
@@ -354,6 +392,15 @@ class UserSelectorImplTest {
                         .types(List.of(PinnableItemType.GIST))
                         .build(),
                 child -> child.on(GistSelector.class, GistSelector::createdAt)));
+        values.add(selector.pinnedIssueFields(
+                Paging.first(1),
+                UserPinnedIssueFieldsFilterBuilder.builder()
+                        .orderBy(PinnedIssueFieldOrderBuilder.builder()
+                                .direction(OrderDirection.ASC)
+                                .field(PinnedIssueFieldOrderField.POSITION)
+                                .build())
+                        .build(),
+                child -> child.on(IssueFieldDateSelector.class, IssueFieldDateSelector::createdAt)));
         values.add(selector.pinnedItems(
                 Paging.first(1),
                 UserPinnedItemsFilterBuilder.builder()
@@ -361,6 +408,7 @@ class UserSelectorImplTest {
                         .build(),
                 child -> child.on(GistSelector.class, GistSelector::createdAt)));
         values.add(selector.pinnedItemsRemaining());
+        values.add(selector.planningStatuses(Paging.first(1), PlanningStatusSelector::id));
         values.add(selector.project(1, ProjectSelector::closed));
         values.add(selector.projectV2(1, ProjectV2Selector::closed));
         values.add(selector.projects(
@@ -614,6 +662,9 @@ class UserSelectorImplTest {
         values.add(selector.gists(Paging.first(1), GistSelector::createdAt));
         values.add(selector.hovercard(child -> child.contexts(HovercardContextSelector::message)));
         values.add(selector.issueComments(Paging.first(1), IssueCommentSelector::authorAssociation));
+        values.add(selector.issueFields(
+                Paging.first(1), child -> child.on(IssueFieldDateSelector.class, IssueFieldDateSelector::createdAt)));
+        values.add(selector.issueTypes(Paging.first(1), IssueTypeSelector::color));
         values.add(selector.issues(Paging.first(1), IssueSelector::activeLockReason));
         values.add(selector.lifetimeReceivedSponsorshipValues(
                 Paging.first(1), SponsorAndLifetimeValueSelector::amountInCents));
@@ -621,6 +672,8 @@ class UserSelectorImplTest {
         values.add(selector.packages(Paging.first(1), PackageSelector::id));
         values.add(selector.pinnableItems(
                 Paging.first(1), child -> child.on(GistSelector.class, GistSelector::createdAt)));
+        values.add(selector.pinnedIssueFields(
+                Paging.first(1), child -> child.on(IssueFieldDateSelector.class, IssueFieldDateSelector::createdAt)));
         values.add(
                 selector.pinnedItems(Paging.first(1), child -> child.on(GistSelector.class, GistSelector::createdAt)));
         values.add(selector.projects(Paging.first(1), ProjectSelector::closed));
@@ -703,6 +756,8 @@ class UserSelectorImplTest {
                         true,
                         true,
                         new Page<>(List.of(CommentAuthorAssociation.COLLABORATOR), false, null),
+                        new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Page<>(List.of(IssueTypeColor.BLUE), false, null),
                         new Page<>(List.of(LockReason.OFF_TOPIC), false, null),
                         true,
                         new Page<>(List.of(1), false, null),
@@ -717,7 +772,9 @@ class UserSelectorImplTest {
                         new Page<>(List.of("x"), false, null),
                         new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         1,
+                        new Page<>(List.of("x"), false, null),
                         true,
                         true,
                         new Page<>(List.of(true), false, null),
@@ -784,10 +841,13 @@ class UserSelectorImplTest {
                         new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         List.of("x"),
                         new Page<>(List.of(CommentAuthorAssociation.COLLABORATOR), false, null),
+                        new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Page<>(List.of(IssueTypeColor.BLUE), false, null),
                         new Page<>(List.of(LockReason.OFF_TOPIC), false, null),
                         new Page<>(List.of(1), false, null),
                         new Page<>(List.of(true), false, null),
                         new Page<>(List.of("x"), false, null),
+                        new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Page<>(List.of(true), false, null),

@@ -10,6 +10,7 @@ import org.jspecify.annotations.Nullable;
 @RecordBuilder
 public record UpdateRepositoryCopilotCodeReviewSettingsPayload(
         @Nullable String clientMutationId,
+        @Nullable Boolean crossRepoContextEnabled,
         @Nullable Boolean customInstructionsEnabled,
         @Nullable Boolean mcpEnabled,
         String repositoryId,
@@ -22,6 +23,7 @@ public record UpdateRepositoryCopilotCodeReviewSettingsPayload(
     public Map<String, @Nullable Object> toVariable() {
         return Variables.builder()
                 .value("clientMutationId", clientMutationId)
+                .value("crossRepoContextEnabled", crossRepoContextEnabled)
                 .value("customInstructionsEnabled", customInstructionsEnabled)
                 .value("mcpEnabled", mcpEnabled)
                 .value("repositoryId", repositoryId)

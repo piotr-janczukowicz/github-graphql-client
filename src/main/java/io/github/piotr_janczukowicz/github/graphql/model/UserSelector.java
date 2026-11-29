@@ -97,6 +97,14 @@ public interface UserSelector {
 
     <R> Page<R> issueComments(Paging paging, Function<IssueCommentSelector, R> selection);
 
+    <R> Page<R> issueFields(Paging paging, UserIssueFieldsFilter arguments, Function<IssueFieldsSelector, R> selection);
+
+    <R> Page<R> issueFields(Paging paging, Function<IssueFieldsSelector, R> selection);
+
+    <R> Page<R> issueTypes(Paging paging, UserIssueTypesFilter arguments, Function<IssueTypeSelector, R> selection);
+
+    <R> Page<R> issueTypes(Paging paging, Function<IssueTypeSelector, R> selection);
+
     <R> Page<R> issues(Paging paging, UserIssuesFilter arguments, Function<IssueSelector, R> selection);
 
     <R> Page<R> issues(Paging paging, Function<IssueSelector, R> selection);
@@ -139,12 +147,19 @@ public interface UserSelector {
 
     <R> Page<R> pinnableItems(Paging paging, Function<PinnableItemSelector, R> selection);
 
+    <R> Page<R> pinnedIssueFields(
+            Paging paging, UserPinnedIssueFieldsFilter arguments, Function<IssueFieldsSelector, R> selection);
+
+    <R> Page<R> pinnedIssueFields(Paging paging, Function<IssueFieldsSelector, R> selection);
+
     <R> Page<R> pinnedItems(
             Paging paging, UserPinnedItemsFilter arguments, Function<PinnableItemSelector, R> selection);
 
     <R> Page<R> pinnedItems(Paging paging, Function<PinnableItemSelector, R> selection);
 
     int pinnedItemsRemaining();
+
+    <R> Page<R> planningStatuses(Paging paging, Function<PlanningStatusSelector, R> selection);
 
     /** @deprecated Deprecated in the API description. */
     @Deprecated

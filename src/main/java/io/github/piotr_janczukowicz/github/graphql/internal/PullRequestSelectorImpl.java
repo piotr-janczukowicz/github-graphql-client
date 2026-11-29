@@ -23,6 +23,8 @@ import io.github.piotr_janczukowicz.github.graphql.model.MilestoneSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectCardSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2Selector;
+import io.github.piotr_janczukowicz.github.graphql.model.PullRequestAutoMergeRequestFilter;
+import io.github.piotr_janczukowicz.github.graphql.model.PullRequestAutoMergeRequestFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestChangedFileSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestClosingIssuesReferencesFilter;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestClosingIssuesReferencesFilterBuilder;
@@ -62,6 +64,10 @@ import io.github.piotr_janczukowicz.github.graphql.model.PullRequestTimelineItem
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestTimelineItemsFilter;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestTimelineItemsFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestTimelineItemsSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.PullRequestViewerCanDisableAutoMergeFilter;
+import io.github.piotr_janczukowicz.github.graphql.model.PullRequestViewerCanDisableAutoMergeFilterBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.PullRequestViewerCanEnableAutoMergeFilter;
+import io.github.piotr_janczukowicz.github.graphql.model.PullRequestViewerCanEnableAutoMergeFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestViewerMergeBodyTextFilter;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestViewerMergeBodyTextFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestViewerMergeHeadlineTextFilter;
@@ -93,6 +99,7 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
     private static final String FIRST = "first";
     private static final String AFTER = "after";
     private static final String PARAM_ARGUMENTS = "arguments";
+    private static final String INCLUDE_STACK = "includeStack";
     private static final String ORDER_BY = "orderBy";
     private static final String QUERY = "query";
 
@@ -145,8 +152,19 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
     }
 
     @Override
+    public <R> @Nullable R autoMergeRequest(
+            final PullRequestAutoMergeRequestFilter arguments, final Function<AutoMergeRequestSelector, R> selection) {
+        requireNonNull(arguments, PARAM_ARGUMENTS);
+        return cursor.object(
+                "autoMergeRequest",
+                child -> selection.apply(new AutoMergeRequestSelectorImpl(child)),
+                Argument.of(INCLUDE_STACK, TYPE_BOOLEAN, arguments.includeStack()));
+    }
+
+    @Override
     public <R> @Nullable R autoMergeRequest(final Function<AutoMergeRequestSelector, R> selection) {
-        return cursor.object("autoMergeRequest", child -> selection.apply(new AutoMergeRequestSelectorImpl(child)));
+        return autoMergeRequest(
+                PullRequestAutoMergeRequestFilterBuilder.builder().build(), selection);
     }
 
     @Override
@@ -884,8 +902,18 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
     }
 
     @Override
+    public boolean viewerCanDisableAutoMerge(final PullRequestViewerCanDisableAutoMergeFilter arguments) {
+        requireNonNull(arguments, PARAM_ARGUMENTS);
+        return cursor.getRequired(
+                "viewerCanDisableAutoMerge",
+                ScalarType.BOOLEAN,
+                Argument.of(INCLUDE_STACK, TYPE_BOOLEAN, arguments.includeStack()));
+    }
+
+    @Override
     public boolean viewerCanDisableAutoMerge() {
-        return cursor.getRequired("viewerCanDisableAutoMerge", ScalarType.BOOLEAN);
+        return viewerCanDisableAutoMerge(
+                PullRequestViewerCanDisableAutoMergeFilterBuilder.builder().build());
     }
 
     @Override
@@ -894,8 +922,18 @@ final class PullRequestSelectorImpl implements PullRequestSelector {
     }
 
     @Override
+    public boolean viewerCanEnableAutoMerge(final PullRequestViewerCanEnableAutoMergeFilter arguments) {
+        requireNonNull(arguments, PARAM_ARGUMENTS);
+        return cursor.getRequired(
+                "viewerCanEnableAutoMerge",
+                ScalarType.BOOLEAN,
+                Argument.of(INCLUDE_STACK, TYPE_BOOLEAN, arguments.includeStack()));
+    }
+
+    @Override
     public boolean viewerCanEnableAutoMerge() {
-        return cursor.getRequired("viewerCanEnableAutoMerge", ScalarType.BOOLEAN);
+        return viewerCanEnableAutoMerge(
+                PullRequestViewerCanEnableAutoMergeFilterBuilder.builder().build());
     }
 
     @Override

@@ -225,6 +225,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.PinnedEnvironmentSelect
 import io.github.piotr_janczukowicz.github.graphql.model.PinnedEventSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.PinnedIssueCommentSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.PinnedIssueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.PlanningStatusSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.PrivateRepositoryForkingDisableAuditEntrySelector;
 import io.github.piotr_janczukowicz.github.graphql.model.PrivateRepositoryForkingEnableAuditEntrySelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectCardItemSelector;
@@ -917,6 +918,7 @@ final class Selectors {
             Map.entry(
                     PinnedIssueCommentSelector.class,
                     new Branch("PinnedIssueComment", PinnedIssueCommentSelectorImpl::new)),
+            Map.entry(PlanningStatusSelector.class, new Branch("PlanningStatus", PlanningStatusSelectorImpl::new)),
             Map.entry(
                     PrivateRepositoryForkingDisableAuditEntrySelector.class,
                     new Branch(
@@ -1634,6 +1636,7 @@ final class Selectors {
                             PinnedEventSelector.class,
                             PinnedIssueSelector.class,
                             PinnedIssueCommentSelector.class,
+                            PlanningStatusSelector.class,
                             PrivateRepositoryForkingDisableAuditEntrySelector.class,
                             PrivateRepositoryForkingEnableAuditEntrySelector.class,
                             ProjectSelector.class,

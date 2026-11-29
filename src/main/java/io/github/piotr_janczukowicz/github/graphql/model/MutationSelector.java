@@ -587,6 +587,8 @@ public interface MutationSelector {
     <R> @Nullable R setIssueFieldValue(
             SetIssueFieldValuePayload input, Function<SetIssueFieldValuePayloadSelector, R> selection);
 
+    <R> @Nullable R setIssueStatus(SetIssueStatusPayload input, Function<SetIssueStatusPayloadSelector, R> selection);
+
     <R> @Nullable R setOrganizationInteractionLimit(
             SetOrganizationInteractionLimitPayload input,
             Function<SetOrganizationInteractionLimitPayloadSelector, R> selection);

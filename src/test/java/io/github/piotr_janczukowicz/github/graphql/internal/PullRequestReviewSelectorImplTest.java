@@ -40,7 +40,7 @@ class PullRequestReviewSelectorImplTest {
             + "\"authorAssociation\":\"COLLABORATOR\"" + "," + "\"authorCanPushToRepository\":true" + ","
             + "\"body\":\"x\"" + "," + "\"bodyHTML\":\"x\"" + "," + "\"bodyText\":\"x\"" + ","
             + "\"comments\":{\"nodes\": [{\"authorAssociation\": \"COLLABORATOR\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"commit\":{\"abbreviatedOid\": \"x\"}" + "," + "\"copilotCodeReviewEffort\":\"AUTO\"" + ","
+            + "," + "\"commit\":{\"abbreviatedOid\": \"x\"}" + "," + "\"copilotCodeReviewEffort\":\"ADAPTIVE\"" + ","
             + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"createdViaEmail\":true" + "," + "\"databaseId\":1"
             + "," + "\"editor\":{\"avatarUrl\": \"x\"}" + "," + "\"fullDatabaseId\":\"1\"" + "," + "\"id\":\"x\"" + ","
             + "\"includesCreatedEdit\":true" + "," + "\"isCopilotCodeReview\":true" + "," + "\"isMinimized\":true" + ","
@@ -134,7 +134,7 @@ class PullRequestReviewSelectorImplTest {
                         "x",
                         new Page<>(List.of(CommentAuthorAssociation.COLLABORATOR), false, null),
                         "x",
-                        CopilotCodeReviewEffort.AUTO,
+                        CopilotCodeReviewEffort.ADAPTIVE,
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         true,
                         1,

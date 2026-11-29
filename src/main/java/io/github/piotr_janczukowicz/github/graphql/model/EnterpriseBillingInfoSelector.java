@@ -8,10 +8,16 @@ public interface EnterpriseBillingInfoSelector {
     @Deprecated
     int assetPacks();
 
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     double bandwidthQuota();
 
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     double bandwidthUsage();
 
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated
     int bandwidthUsagePercentage();
 
     double storageQuota();

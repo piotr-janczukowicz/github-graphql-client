@@ -9,6 +9,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.DiffSide;
 import io.github.piotr_janczukowicz.github.graphql.model.LockReason;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestReviewCommentSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestReviewThreadCommentsFilterBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.PullRequestReviewThreadResolutionReason;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestReviewThreadSubjectType;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.RepositorySelector;
@@ -27,9 +28,10 @@ class PullRequestReviewThreadSelectorImplTest {
             + "\"isOutdated\":true" + "," + "\"isResolved\":true" + "," + "\"line\":1" + "," + "\"originalLine\":1"
             + "," + "\"originalStartLine\":1" + "," + "\"path\":\"x\"" + ","
             + "\"pullRequest\":{\"activeLockReason\": \"OFF_TOPIC\"}" + ","
-            + "\"repository\":{\"allowUpdateBranch\": true}" + "," + "\"resolvedBy\":{\"anyPinnableItems\": true}" + ","
-            + "\"startDiffSide\":\"LEFT\"" + "," + "\"startLine\":1" + "," + "\"subjectType\":\"FILE\"" + ","
-            + "\"viewerCanReply\":true" + "," + "\"viewerCanResolve\":true" + "," + "\"viewerCanUnresolve\":true" + "}";
+            + "\"repository\":{\"allowUpdateBranch\": true}" + "," + "\"resolutionReason\":\"ADDRESSED\"" + ","
+            + "\"resolvedBy\":{\"anyPinnableItems\": true}" + "," + "\"startDiffSide\":\"LEFT\"" + ","
+            + "\"startLine\":1" + "," + "\"subjectType\":\"FILE\"" + "," + "\"viewerCanReply\":true" + ","
+            + "\"viewerCanResolve\":true" + "," + "\"viewerCanUnresolve\":true" + "}";
 
     private static List<Object> readWithArguments(final PullRequestReviewThreadSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -48,6 +50,7 @@ class PullRequestReviewThreadSelectorImplTest {
         values.add(selector.path());
         values.add(selector.pullRequest(PullRequestSelector::activeLockReason));
         values.add(selector.repository(RepositorySelector::allowUpdateBranch));
+        values.add(selector.resolutionReason());
         values.add(selector.resolvedBy(UserSelector::anyPinnableItems));
         values.add(selector.startDiffSide());
         values.add(selector.startLine());
@@ -87,6 +90,7 @@ class PullRequestReviewThreadSelectorImplTest {
                         "x",
                         LockReason.OFF_TOPIC,
                         true,
+                        PullRequestReviewThreadResolutionReason.ADDRESSED,
                         true,
                         DiffSide.LEFT,
                         1,

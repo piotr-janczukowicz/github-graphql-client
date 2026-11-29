@@ -51,6 +51,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.MilestoneSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.OrderDirection;
 import io.github.piotr_janczukowicz.github.graphql.model.PendingAssigneeSuggestionSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.PinnedIssueCommentSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.PlanningStatusSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectCardArchivedState;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectCardSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemSelector;
@@ -127,7 +128,7 @@ class IssueSelectorImplTest {
             + ","
             + "\"relatesTo\":{\"nodes\": [{\"activeLockReason\": \"OFF_TOPIC\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"repository\":{\"allowUpdateBranch\": true}" + "," + "\"resourcePath\":\"x\"" + ","
-            + "\"state\":\"CLOSED\"" + "," + "\"stateReason\":\"COMPLETED\"" + ","
+            + "\"state\":\"CLOSED\"" + "," + "\"stateReason\":\"COMPLETED\"" + "," + "\"status\":{\"id\": \"x\"}" + ","
             + "\"subIssues\":{\"nodes\": [{\"activeLockReason\": \"OFF_TOPIC\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"subIssuesSummary\":{\"completed\": 1}" + ","
             + "\"suggestedActors\":{\"nodes\": [{\"__typename\": \"Bot\", \"avatarUrl\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -145,10 +146,10 @@ class IssueSelectorImplTest {
             + "," + "\"viewerCanAssign\":true" + "," + "\"viewerCanClose\":true" + "," + "\"viewerCanDelete\":true"
             + "," + "\"viewerCanLabel\":true" + "," + "\"viewerCanReact\":true" + "," + "\"viewerCanReopen\":true" + ","
             + "\"viewerCanSetFields\":true" + "," + "\"viewerCanSetMilestone\":true" + ","
-            + "\"viewerCanSubscribe\":true" + "," + "\"viewerCanType\":true" + "," + "\"viewerCanUpdate\":true" + ","
-            + "\"viewerCanUpdateMetadata\":true" + "," + "\"viewerCannotUpdateReasons\":[\"ARCHIVED\"]" + ","
-            + "\"viewerDidAuthor\":true" + "," + "\"viewerSubscription\":\"IGNORED\"" + ","
-            + "\"viewerThreadSubscriptionFormAction\":\"NONE\"" + ","
+            + "\"viewerCanSetStatus\":true" + "," + "\"viewerCanSubscribe\":true" + "," + "\"viewerCanType\":true" + ","
+            + "\"viewerCanUpdate\":true" + "," + "\"viewerCanUpdateMetadata\":true" + ","
+            + "\"viewerCannotUpdateReasons\":[\"ARCHIVED\"]" + "," + "\"viewerDidAuthor\":true" + ","
+            + "\"viewerSubscription\":\"IGNORED\"" + "," + "\"viewerThreadSubscriptionFormAction\":\"NONE\"" + ","
             + "\"viewerThreadSubscriptionStatus\":\"DISABLED\"" + "}";
 
     @SuppressWarnings("PMD.NcssCount")
@@ -290,6 +291,7 @@ class IssueSelectorImplTest {
         values.add(selector.state());
         values.add(selector.stateReason(
                 IssueStateReasonFilterBuilder.builder().enableDuplicate(true).build()));
+        values.add(selector.status(PlanningStatusSelector::id));
         values.add(selector.subIssues(Paging.first(1), IssueSelector::activeLockReason));
         values.add(selector.subIssuesSummary(SubIssuesSummarySelector::completed));
         values.add(selector.suggestedActors(
@@ -328,6 +330,7 @@ class IssueSelectorImplTest {
         values.add(selector.viewerCanReopen());
         values.add(selector.viewerCanSetFields());
         values.add(selector.viewerCanSetMilestone());
+        values.add(selector.viewerCanSetStatus());
         values.add(selector.viewerCanSubscribe());
         values.add(selector.viewerCanType());
         values.add(selector.viewerCanUpdate());
@@ -426,6 +429,7 @@ class IssueSelectorImplTest {
                         "x",
                         IssueState.CLOSED,
                         IssueStateReason.COMPLETED,
+                        "x",
                         new Page<>(List.of(LockReason.OFF_TOPIC), false, null),
                         1,
                         new Page<>(List.of("x"), false, null),
@@ -439,6 +443,7 @@ class IssueSelectorImplTest {
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         "x",
                         new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        true,
                         true,
                         true,
                         true,

@@ -8,6 +8,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.ActorSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.CommentAuthorAssociation;
 import io.github.piotr_janczukowicz.github.graphql.model.CommentCannotUpdateReason;
 import io.github.piotr_janczukowicz.github.graphql.model.CommitSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.CopilotCodeReviewSeverity;
 import io.github.piotr_janczukowicz.github.graphql.model.CopilotCodeReviewSourceKind;
 import io.github.piotr_janczukowicz.github.graphql.model.CopilotCodeReviewSourceSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.LockReason;
@@ -41,6 +42,7 @@ class PullRequestReviewCommentSelectorImplTest {
     private static final String RESPONSE = "{" + "\"author\":{\"avatarUrl\": \"x\"}" + ","
             + "\"authorAssociation\":\"COLLABORATOR\"" + "," + "\"body\":\"x\"" + "," + "\"bodyHTML\":\"x\"" + ","
             + "\"bodyText\":\"x\"" + "," + "\"commit\":{\"abbreviatedOid\": \"x\"}" + ","
+            + "\"copilotCodeReviewSeverity\":\"HIGH\"" + ","
             + "\"copilotCodeReviewSources\":[{\"kind\": \"CUSTOM_INSTRUCTIONS\"}]" + ","
             + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"createdViaEmail\":true" + "," + "\"databaseId\":1"
             + "," + "\"diffHunk\":\"x\"" + "," + "\"draftedAt\":\"2024-05-01T10:15:30Z\"" + ","
@@ -71,6 +73,7 @@ class PullRequestReviewCommentSelectorImplTest {
         values.add(selector.bodyHTML());
         values.add(selector.bodyText());
         values.add(selector.commit(CommitSelector::abbreviatedOid));
+        values.add(selector.copilotCodeReviewSeverity());
         values.add(selector.copilotCodeReviewSources(CopilotCodeReviewSourceSelector::kind));
         values.add(selector.createdAt());
         values.add(selector.createdViaEmail());
@@ -149,6 +152,7 @@ class PullRequestReviewCommentSelectorImplTest {
                         "x",
                         "x",
                         "x",
+                        CopilotCodeReviewSeverity.HIGH,
                         List.of(CopilotCodeReviewSourceKind.CUSTOM_INSTRUCTIONS),
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         true,

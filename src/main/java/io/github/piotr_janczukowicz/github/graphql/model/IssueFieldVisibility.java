@@ -4,7 +4,9 @@ import io.github.piotr_janczukowicz.util.EnumUtils;
 
 public enum IssueFieldVisibility {
     ALL("ALL"),
+    @Deprecated
     ORG_ONLY("ORG_ONLY"),
+    RESTRICTED("RESTRICTED"),
     UNRECOGNIZED("unrecognized");
 
     private static final EnumUtils.ValueIndex<IssueFieldVisibility> VALUE_INDEX =

@@ -18,7 +18,7 @@ final class OrganizationCopilotCodeReviewSettingsSelectorImpl implements Organiz
     public List<CopilotCodeReviewEffortLevel> availableReviewEfforts() {
         return cursor.scalarListRequired(
                 "availableReviewEfforts",
-                ScalarType.enumeration(CopilotCodeReviewEffortLevel::of, CopilotCodeReviewEffortLevel.AUTO));
+                ScalarType.enumeration(CopilotCodeReviewEffortLevel::of, CopilotCodeReviewEffortLevel.ADAPTIVE));
     }
 
     @Override

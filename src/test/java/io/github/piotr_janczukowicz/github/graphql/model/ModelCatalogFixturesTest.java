@@ -2672,6 +2672,14 @@ class ModelCatalogFixturesTest {
     }
 
     @Test
+    void organizationPinnedIssueFieldsFilter_shouldEqualItsBuilderCopy() {
+        final OrganizationPinnedIssueFieldsFilter fixture = ModelCatalogFixtures.organizationPinnedIssueFieldsFilter();
+
+        assertThat(OrganizationPinnedIssueFieldsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
     void organizationPinnedItemsFilter_shouldEqualItsBuilderCopy() {
         final OrganizationPinnedItemsFilter fixture = ModelCatalogFixtures.organizationPinnedItemsFilter();
 
@@ -2940,6 +2948,13 @@ class ModelCatalogFixturesTest {
         final PinnedEnvironmentOrder fixture = ModelCatalogFixtures.pinnedEnvironmentOrder();
 
         assertThat(PinnedEnvironmentOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void pinnedIssueFieldOrder_shouldEqualItsBuilderCopy() {
+        final PinnedIssueFieldOrder fixture = ModelCatalogFixtures.pinnedIssueFieldOrder();
+
+        assertThat(PinnedIssueFieldOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
@@ -3266,6 +3281,14 @@ class ModelCatalogFixturesTest {
     }
 
     @Test
+    void pullRequestAutoMergeRequestFilter_shouldEqualItsBuilderCopy() {
+        final PullRequestAutoMergeRequestFilter fixture = ModelCatalogFixtures.pullRequestAutoMergeRequestFilter();
+
+        assertThat(PullRequestAutoMergeRequestFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
     void pullRequestClosingIssuesReferencesFilter_shouldEqualItsBuilderCopy() {
         final PullRequestClosingIssuesReferencesFilter fixture =
                 ModelCatalogFixtures.pullRequestClosingIssuesReferencesFilter();
@@ -3442,6 +3465,26 @@ class ModelCatalogFixturesTest {
         final PullRequestTimelineItemsFilter fixture = ModelCatalogFixtures.pullRequestTimelineItemsFilter();
 
         assertThat(PullRequestTimelineItemsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void pullRequestViewerCanDisableAutoMergeFilter_shouldEqualItsBuilderCopy() {
+        final PullRequestViewerCanDisableAutoMergeFilter fixture =
+                ModelCatalogFixtures.pullRequestViewerCanDisableAutoMergeFilter();
+
+        assertThat(PullRequestViewerCanDisableAutoMergeFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void pullRequestViewerCanEnableAutoMergeFilter_shouldEqualItsBuilderCopy() {
+        final PullRequestViewerCanEnableAutoMergeFilter fixture =
+                ModelCatalogFixtures.pullRequestViewerCanEnableAutoMergeFilter();
+
+        assertThat(PullRequestViewerCanEnableAutoMergeFilterBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
@@ -4032,6 +4075,14 @@ class ModelCatalogFixturesTest {
     }
 
     @Test
+    void repositoryPinnedIssueFieldsFilter_shouldEqualItsBuilderCopy() {
+        final RepositoryPinnedIssueFieldsFilter fixture = ModelCatalogFixtures.repositoryPinnedIssueFieldsFilter();
+
+        assertThat(RepositoryPinnedIssueFieldsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
     void repositoryProjectsFilter_shouldEqualItsBuilderCopy() {
         final RepositoryProjectsFilter fixture = ModelCatalogFixtures.repositoryProjectsFilter();
 
@@ -4330,6 +4381,13 @@ class ModelCatalogFixturesTest {
         final SetIssueFieldValuePayload fixture = ModelCatalogFixtures.setIssueFieldValuePayload();
 
         assertThat(SetIssueFieldValuePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void setIssueStatusPayload_shouldEqualItsBuilderCopy() {
+        final SetIssueStatusPayload fixture = ModelCatalogFixtures.setIssueStatusPayload();
+
+        assertThat(SetIssueStatusPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
@@ -5504,6 +5562,20 @@ class ModelCatalogFixturesTest {
     }
 
     @Test
+    void userIssueFieldsFilter_shouldEqualItsBuilderCopy() {
+        final UserIssueFieldsFilter fixture = ModelCatalogFixtures.userIssueFieldsFilter();
+
+        assertThat(UserIssueFieldsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void userIssueTypesFilter_shouldEqualItsBuilderCopy() {
+        final UserIssueTypesFilter fixture = ModelCatalogFixtures.userIssueTypesFilter();
+
+        assertThat(UserIssueTypesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
     void userIssuesFilter_shouldEqualItsBuilderCopy() {
         final UserIssuesFilter fixture = ModelCatalogFixtures.userIssuesFilter();
 
@@ -5539,6 +5611,13 @@ class ModelCatalogFixturesTest {
         final UserPinnableItemsFilter fixture = ModelCatalogFixtures.userPinnableItemsFilter();
 
         assertThat(UserPinnableItemsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void userPinnedIssueFieldsFilter_shouldEqualItsBuilderCopy() {
+        final UserPinnedIssueFieldsFilter fixture = ModelCatalogFixtures.userPinnedIssueFieldsFilter();
+
+        assertThat(UserPinnedIssueFieldsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test

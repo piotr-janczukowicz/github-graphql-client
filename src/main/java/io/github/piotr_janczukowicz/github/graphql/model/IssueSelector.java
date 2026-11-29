@@ -147,6 +147,8 @@ public interface IssueSelector {
 
     @Nullable IssueStateReason stateReason();
 
+    <R> @Nullable R status(Function<PlanningStatusSelector, R> selection);
+
     <R> Page<R> subIssues(Paging paging, Function<IssueSelector, R> selection);
 
     <R> R subIssuesSummary(Function<SubIssuesSummarySelector, R> selection);
@@ -203,6 +205,8 @@ public interface IssueSelector {
     @Nullable Boolean viewerCanSetFields();
 
     boolean viewerCanSetMilestone();
+
+    boolean viewerCanSetStatus();
 
     boolean viewerCanSubscribe();
 

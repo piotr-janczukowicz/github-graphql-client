@@ -8,7 +8,8 @@ import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
 @RecordBuilder
-public record DisablePullRequestAutoMergePayload(@Nullable String clientMutationId, String pullRequestId) {
+public record DisablePullRequestAutoMergePayload(
+        @Nullable String clientMutationId, @Nullable Boolean includeStack, String pullRequestId) {
     public DisablePullRequestAutoMergePayload {
         requireNonNull(pullRequestId, "pullRequestId");
     }
@@ -16,6 +17,7 @@ public record DisablePullRequestAutoMergePayload(@Nullable String clientMutation
     public Map<String, @Nullable Object> toVariable() {
         return Variables.builder()
                 .value("clientMutationId", clientMutationId)
+                .value("includeStack", includeStack)
                 .value("pullRequestId", pullRequestId)
                 .build();
     }

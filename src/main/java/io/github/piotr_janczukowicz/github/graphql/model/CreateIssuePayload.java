@@ -24,6 +24,7 @@ public record CreateIssuePayload(
         @Nullable List<String> projectIds,
         @Nullable List<String> projectV2Ids,
         String repositoryId,
+        @Nullable String statusId,
         String title) {
     public CreateIssuePayload {
         assigneeIds = ListUtils.copy(assigneeIds);
@@ -50,6 +51,7 @@ public record CreateIssuePayload(
                 .value("projectIds", projectIds)
                 .value("projectV2Ids", projectV2Ids)
                 .value("repositoryId", repositoryId)
+                .value("statusId", statusId)
                 .value("title", title)
                 .build();
     }

@@ -55,6 +55,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.OrganizationMannequinsF
 import io.github.piotr_janczukowicz.github.graphql.model.OrganizationMemberStatusesFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.OrganizationPackagesFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.OrganizationPinnableItemsFilterBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.OrganizationPinnedIssueFieldsFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.OrganizationPinnedItemsFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.OrganizationProjectsFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.OrganizationProjectsV2FilterBuilder;
@@ -80,6 +81,9 @@ import io.github.piotr_janczukowicz.github.graphql.model.PackageOrderBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.PackageSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.PackageType;
 import io.github.piotr_janczukowicz.github.graphql.model.PinnableItemType;
+import io.github.piotr_janczukowicz.github.graphql.model.PinnedIssueFieldOrderBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.PinnedIssueFieldOrderField;
+import io.github.piotr_janczukowicz.github.graphql.model.PlanningStatusSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProfileItemShowcaseSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectOrderBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectOrderField;
@@ -156,7 +160,7 @@ class OrganizationSelectorImplTest {
             + "\"auditLog\":{\"nodes\": [{\"__typename\": \"MembersCanDeleteReposClearAuditEntry\", \"enterpriseResourcePath\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"avatarUrl\":\"x\"" + ","
             + "\"copilotCodeReviewRunnerConfiguration\":{\"allowRepositoryCustomization\": true}" + ","
-            + "\"copilotCodeReviewSettings\":{\"availableReviewEfforts\": [\"AUTO\"]}" + ","
+            + "\"copilotCodeReviewSettings\":{\"availableReviewEfforts\": [\"ADAPTIVE\"]}" + ","
             + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"databaseId\":1" + "," + "\"description\":\"x\"" + ","
             + "\"descriptionHTML\":\"x\"" + ","
             + "\"domains\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -195,8 +199,9 @@ class OrganizationSelectorImplTest {
             + "\"pinnedIssueFields\":{\"nodes\": [{\"__typename\": \"IssueFieldDate\", \"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
             + "\"pinnedItems\":{\"nodes\": [{\"__typename\": \"Gist\", \"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"pinnedItemsRemaining\":1" + "," + "\"project\":{\"closed\": true}" + ","
-            + "\"projectV2\":{\"closed\": true}" + ","
+            + "," + "\"pinnedItemsRemaining\":1" + ","
+            + "\"planningStatuses\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"project\":{\"closed\": true}" + "," + "\"projectV2\":{\"closed\": true}" + ","
             + "\"projects\":{\"nodes\": [{\"closed\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"projectsResourcePath\":\"x\"" + "," + "\"projectsUrl\":\"x\"" + ","
             + "\"projectsV2\":{\"nodes\": [{\"closed\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -396,7 +401,14 @@ class OrganizationSelectorImplTest {
                         .build(),
                 child -> child.on(GistSelector.class, GistSelector::createdAt)));
         values.add(selector.pinnedIssueFields(
-                Paging.first(1), child -> child.on(IssueFieldDateSelector.class, IssueFieldDateSelector::createdAt)));
+                Paging.first(1),
+                OrganizationPinnedIssueFieldsFilterBuilder.builder()
+                        .orderBy(PinnedIssueFieldOrderBuilder.builder()
+                                .direction(OrderDirection.ASC)
+                                .field(PinnedIssueFieldOrderField.POSITION)
+                                .build())
+                        .build(),
+                child -> child.on(IssueFieldDateSelector.class, IssueFieldDateSelector::createdAt)));
         values.add(selector.pinnedItems(
                 Paging.first(1),
                 OrganizationPinnedItemsFilterBuilder.builder()
@@ -404,6 +416,7 @@ class OrganizationSelectorImplTest {
                         .build(),
                 child -> child.on(GistSelector.class, GistSelector::createdAt)));
         values.add(selector.pinnedItemsRemaining());
+        values.add(selector.planningStatuses(Paging.first(1), PlanningStatusSelector::id));
         values.add(selector.project(1, ProjectSelector::closed));
         values.add(selector.projectV2(1, ProjectV2Selector::closed));
         values.add(selector.projects(
@@ -642,6 +655,8 @@ class OrganizationSelectorImplTest {
         values.add(selector.packages(Paging.first(1), PackageSelector::id));
         values.add(selector.pinnableItems(
                 Paging.first(1), child -> child.on(GistSelector.class, GistSelector::createdAt)));
+        values.add(selector.pinnedIssueFields(
+                Paging.first(1), child -> child.on(IssueFieldDateSelector.class, IssueFieldDateSelector::createdAt)));
         values.add(
                 selector.pinnedItems(Paging.first(1), child -> child.on(GistSelector.class, GistSelector::createdAt)));
         values.add(selector.projects(Paging.first(1), ProjectSelector::closed));
@@ -686,7 +701,7 @@ class OrganizationSelectorImplTest {
                         new Page<>(List.of("x"), false, null),
                         "x",
                         true,
-                        List.of(CopilotCodeReviewEffortLevel.AUTO),
+                        List.of(CopilotCodeReviewEffortLevel.ADAPTIVE),
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         1,
                         "x",
@@ -728,6 +743,7 @@ class OrganizationSelectorImplTest {
                         new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         1,
+                        new Page<>(List.of("x"), false, null),
                         true,
                         true,
                         new Page<>(List.of(true), false, null),
@@ -799,6 +815,7 @@ class OrganizationSelectorImplTest {
                         new Page<>(List.of("x"), false, null),
                         new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Page<>(List.of("x"), false, null),
+                        new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Page<>(List.of(true), false, null),

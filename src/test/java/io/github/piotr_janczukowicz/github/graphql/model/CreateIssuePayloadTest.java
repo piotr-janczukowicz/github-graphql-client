@@ -63,6 +63,7 @@ class CreateIssuePayloadTest {
                 .projectIds(List.of("x"))
                 .projectV2Ids(List.of("x"))
                 .repositoryId("x")
+                .statusId("x")
                 .title("x")
                 .build();
 
@@ -83,6 +84,7 @@ class CreateIssuePayloadTest {
                         entry("projectIds", List.of("x")),
                         entry("projectV2Ids", List.of("x")),
                         entry("repositoryId", "x"),
+                        entry("statusId", "x"),
                         entry("title", "x"));
     }
 }

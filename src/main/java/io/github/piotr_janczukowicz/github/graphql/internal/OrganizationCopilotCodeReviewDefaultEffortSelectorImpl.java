@@ -18,7 +18,7 @@ final class OrganizationCopilotCodeReviewDefaultEffortSelectorImpl
     public @Nullable CopilotCodeReviewEffortLevel configured() {
         return cursor.get(
                 "configured",
-                ScalarType.enumeration(CopilotCodeReviewEffortLevel::of, CopilotCodeReviewEffortLevel.AUTO));
+                ScalarType.enumeration(CopilotCodeReviewEffortLevel::of, CopilotCodeReviewEffortLevel.ADAPTIVE));
     }
 
     @Override
@@ -30,14 +30,14 @@ final class OrganizationCopilotCodeReviewDefaultEffortSelectorImpl
     public CopilotCodeReviewEffortLevel effective() {
         return cursor.getRequired(
                 "effective",
-                ScalarType.enumeration(CopilotCodeReviewEffortLevel::of, CopilotCodeReviewEffortLevel.AUTO));
+                ScalarType.enumeration(CopilotCodeReviewEffortLevel::of, CopilotCodeReviewEffortLevel.ADAPTIVE));
     }
 
     @Override
     public CopilotCodeReviewEffortLevel githubDefault() {
         return cursor.getRequired(
                 "githubDefault",
-                ScalarType.enumeration(CopilotCodeReviewEffortLevel::of, CopilotCodeReviewEffortLevel.AUTO));
+                ScalarType.enumeration(CopilotCodeReviewEffortLevel::of, CopilotCodeReviewEffortLevel.ADAPTIVE));
     }
 
     @Override

@@ -13,13 +13,15 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class RepositoryCopilotCodeReviewSettingsSelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"availableReviewEfforts\":[\"AUTO\"]" + ","
-            + "\"customInstructionsEnabled\":true" + "," + "\"mcpEnabled\":true" + ","
-            + "\"reviewEffort\":{\"configured\": \"AUTO\"}" + "," + "\"severityFilter\":\"LOW\"" + "}";
+    private static final String RESPONSE =
+            "{" + "\"availableReviewEfforts\":[\"ADAPTIVE\"]" + "," + "\"crossRepoContextEnabled\":true" + ","
+                    + "\"customInstructionsEnabled\":true" + "," + "\"mcpEnabled\":true" + ","
+                    + "\"reviewEffort\":{\"configured\": \"ADAPTIVE\"}" + "," + "\"severityFilter\":\"LOW\"" + "}";
 
     private static List<Object> readWithArguments(final RepositoryCopilotCodeReviewSettingsSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.availableReviewEfforts());
+        values.add(selector.crossRepoContextEnabled());
         values.add(selector.customInstructionsEnabled());
         values.add(selector.mcpEnabled());
         values.add(selector.reviewEffort(RepositoryCopilotCodeReviewEffortSelector::configured));
@@ -38,10 +40,11 @@ class RepositoryCopilotCodeReviewSettingsSelectorImplTest {
 
         assertThat(values)
                 .containsExactly(
-                        List.of(CopilotCodeReviewEffortLevel.AUTO),
+                        List.of(CopilotCodeReviewEffortLevel.ADAPTIVE),
                         true,
                         true,
-                        CopilotCodeReviewEffortLevel.AUTO,
+                        true,
+                        CopilotCodeReviewEffortLevel.ADAPTIVE,
                         CopilotCodeReviewSeverityFilter.LOW);
     }
 }

@@ -37,6 +37,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2OrderBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2OrderField;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2PermissionLevel;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2Selector;
+import io.github.piotr_janczukowicz.github.graphql.model.PullRequestAutoMergeRequestFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestChangedFileSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestClosingIssuesReferencesFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestCommentsFilterBuilder;
@@ -62,6 +63,8 @@ import io.github.piotr_janczukowicz.github.graphql.model.PullRequestSuggestedRev
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestTimelineFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestTimelineItemsFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestTimelineItemsItemType;
+import io.github.piotr_janczukowicz.github.graphql.model.PullRequestViewerCanDisableAutoMergeFilterBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.PullRequestViewerCanEnableAutoMergeFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestViewerMergeBodyTextFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestViewerMergeHeadlineTextFilterBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.ReactionContent;
@@ -179,7 +182,11 @@ class PullRequestSelectorImplTest {
         values.add(selector.assignees(Paging.first(1), UserSelector::anyPinnableItems));
         values.add(selector.author(ActorSelector::avatarUrl));
         values.add(selector.authorAssociation());
-        values.add(selector.autoMergeRequest(AutoMergeRequestSelector::authorEmail));
+        values.add(selector.autoMergeRequest(
+                PullRequestAutoMergeRequestFilterBuilder.builder()
+                        .includeStack(true)
+                        .build(),
+                AutoMergeRequestSelector::authorEmail));
         values.add(selector.baseRef(RefSelector::id));
         values.add(selector.baseRefName());
         values.add(selector.baseRefOid());
@@ -359,9 +366,13 @@ class PullRequestSelectorImplTest {
         values.add(selector.viewerCanAssign());
         values.add(selector.viewerCanClose());
         values.add(selector.viewerCanDeleteHeadRef());
-        values.add(selector.viewerCanDisableAutoMerge());
+        values.add(selector.viewerCanDisableAutoMerge(PullRequestViewerCanDisableAutoMergeFilterBuilder.builder()
+                .includeStack(true)
+                .build()));
         values.add(selector.viewerCanEditFiles());
-        values.add(selector.viewerCanEnableAutoMerge());
+        values.add(selector.viewerCanEnableAutoMerge(PullRequestViewerCanEnableAutoMergeFilterBuilder.builder()
+                .includeStack(true)
+                .build()));
         values.add(selector.viewerCanLabel());
         values.add(selector.viewerCanMergeAsAdmin());
         values.add(selector.viewerCanReact());
@@ -385,6 +396,7 @@ class PullRequestSelectorImplTest {
 
     private static List<Object> readWithoutArguments(final PullRequestSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
+        values.add(selector.autoMergeRequest(AutoMergeRequestSelector::authorEmail));
         values.add(selector.closingIssuesReferences(Paging.first(1), IssueSelector::activeLockReason));
         values.add(selector.comments(Paging.first(1), IssueCommentSelector::authorAssociation));
         values.add(selector.hovercard(child -> child.contexts(HovercardContextSelector::message)));
@@ -403,6 +415,8 @@ class PullRequestSelectorImplTest {
         values.add(selector.timelineItems(
                 Paging.first(1),
                 child -> child.on(AddedToMergeQueueEventSelector.class, AddedToMergeQueueEventSelector::createdAt)));
+        values.add(selector.viewerCanDisableAutoMerge());
+        values.add(selector.viewerCanEnableAutoMerge());
         values.add(selector.viewerMergeBodyText());
         values.add(selector.viewerMergeHeadlineText());
         return values;
@@ -541,6 +555,7 @@ class PullRequestSelectorImplTest {
 
         assertThat(values)
                 .containsExactly(
+                        "x",
                         new Page<>(List.of(LockReason.OFF_TOPIC), false, null),
                         new Page<>(List.of(CommentAuthorAssociation.COLLABORATOR), false, null),
                         List.of("x"),
@@ -555,6 +570,8 @@ class PullRequestSelectorImplTest {
                         new Page<>(List.of(true), false, null),
                         new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Page<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        true,
+                        true,
                         "x",
                         "x");
     }

@@ -56,6 +56,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.LockReason;
 import io.github.piotr_janczukowicz.github.graphql.model.MilestoneSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.PendingIssueSuggestionSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.PinnedIssueCommentSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.PlanningStatusSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectCardSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2Selector;
@@ -576,6 +577,11 @@ final class IssueSelectorImpl implements IssueSelector {
     }
 
     @Override
+    public <R> @Nullable R status(final Function<PlanningStatusSelector, R> selection) {
+        return cursor.object("status", child -> selection.apply(new PlanningStatusSelectorImpl(child)));
+    }
+
+    @Override
     public <R> Page<R> subIssues(final Paging paging, final Function<IssueSelector, R> selection) {
         requireNonNull(paging, PARAM_PAGING);
         return cursor.pageRequired(
@@ -758,6 +764,11 @@ final class IssueSelectorImpl implements IssueSelector {
     @Override
     public boolean viewerCanSetMilestone() {
         return cursor.getRequired("viewerCanSetMilestone", ScalarType.BOOLEAN);
+    }
+
+    @Override
+    public boolean viewerCanSetStatus() {
+        return cursor.getRequired("viewerCanSetStatus", ScalarType.BOOLEAN);
     }
 
     @Override

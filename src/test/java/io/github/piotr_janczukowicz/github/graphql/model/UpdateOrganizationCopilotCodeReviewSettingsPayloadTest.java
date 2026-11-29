@@ -41,7 +41,7 @@ class UpdateOrganizationCopilotCodeReviewSettingsPayloadTest {
         final UpdateOrganizationCopilotCodeReviewSettingsPayload input =
                 UpdateOrganizationCopilotCodeReviewSettingsPayloadBuilder.builder()
                         .clientMutationId("x")
-                        .defaultReviewEffort(OrganizationCopilotCodeReviewEffortSetting.AUTO)
+                        .defaultReviewEffort(OrganizationCopilotCodeReviewEffortSetting.ADAPTIVE)
                         .organizationId("x")
                         .build();
 
@@ -50,7 +50,7 @@ class UpdateOrganizationCopilotCodeReviewSettingsPayloadTest {
         assertThat(variable)
                 .containsExactly(
                         entry("clientMutationId", "x"),
-                        entry("defaultReviewEffort", "AUTO"),
+                        entry("defaultReviewEffort", "ADAPTIVE"),
                         entry("organizationId", "x"));
     }
 }

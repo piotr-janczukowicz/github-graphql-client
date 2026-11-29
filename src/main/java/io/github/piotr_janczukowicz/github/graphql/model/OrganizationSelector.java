@@ -150,6 +150,9 @@ public interface OrganizationSelector {
 
     <R> Page<R> pinnableItems(Paging paging, Function<PinnableItemSelector, R> selection);
 
+    <R> Page<R> pinnedIssueFields(
+            Paging paging, OrganizationPinnedIssueFieldsFilter arguments, Function<IssueFieldsSelector, R> selection);
+
     <R> Page<R> pinnedIssueFields(Paging paging, Function<IssueFieldsSelector, R> selection);
 
     <R> Page<R> pinnedItems(
@@ -158,6 +161,8 @@ public interface OrganizationSelector {
     <R> Page<R> pinnedItems(Paging paging, Function<PinnableItemSelector, R> selection);
 
     int pinnedItemsRemaining();
+
+    <R> Page<R> planningStatuses(Paging paging, Function<PlanningStatusSelector, R> selection);
 
     /** @deprecated Deprecated in the API description. */
     @Deprecated

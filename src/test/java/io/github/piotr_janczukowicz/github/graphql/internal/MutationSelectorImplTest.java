@@ -417,6 +417,8 @@ import io.github.piotr_janczukowicz.github.graphql.model.SetEnterpriseIdentityPr
 import io.github.piotr_janczukowicz.github.graphql.model.SetEnterpriseIdentityProviderPayloadSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.SetIssueFieldValuePayloadBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.SetIssueFieldValuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.SetIssueStatusPayloadBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.SetIssueStatusPayloadSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.SetOrganizationInteractionLimitPayloadBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.SetOrganizationInteractionLimitPayloadSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.SetRepositoryCustomPropertyValuesPayloadBuilder;
@@ -804,6 +806,7 @@ class MutationSelectorImplTest {
             + "\"revokeMigratorRole\":{\"clientMutationId\": \"x\"}" + ","
             + "\"setEnterpriseIdentityProvider\":{\"clientMutationId\": \"x\"}" + ","
             + "\"setIssueFieldValue\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"setIssueStatus\":{\"clientMutationId\": \"x\"}" + ","
             + "\"setOrganizationInteractionLimit\":{\"clientMutationId\": \"x\"}" + ","
             + "\"setRepositoryCustomPropertyValues\":{\"clientMutationId\": \"x\"}" + ","
             + "\"setRepositoryInteractionLimit\":{\"clientMutationId\": \"x\"}" + ","
@@ -1805,6 +1808,12 @@ class MutationSelectorImplTest {
                         .issueId("x")
                         .build(),
                 SetIssueFieldValuePayloadSelector::clientMutationId));
+        values.add(selector.setIssueStatus(
+                SetIssueStatusPayloadBuilder.builder()
+                        .issueId("x")
+                        .statusId("x")
+                        .build(),
+                SetIssueStatusPayloadSelector::clientMutationId));
         values.add(selector.setOrganizationInteractionLimit(
                 SetOrganizationInteractionLimitPayloadBuilder.builder()
                         .limit(RepositoryInteractionLimit.COLLABORATORS_ONLY)
@@ -2342,6 +2351,6 @@ class MutationSelectorImplTest {
                         "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x",
                         "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x",
                         "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x",
-                        "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x");
+                        "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x");
     }
 }

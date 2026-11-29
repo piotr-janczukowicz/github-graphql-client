@@ -15,6 +15,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.CopilotCodeReviewEffort
 import io.github.piotr_janczukowicz.github.graphql.model.CopilotCodeReviewRequestReason;
 import io.github.piotr_janczukowicz.github.graphql.model.CopilotCodeReviewRunnerConfiguredBy;
 import io.github.piotr_janczukowicz.github.graphql.model.CopilotCodeReviewRunnerType;
+import io.github.piotr_janczukowicz.github.graphql.model.CopilotCodeReviewSeverity;
 import io.github.piotr_janczukowicz.github.graphql.model.CopilotCodeReviewSeverityFilter;
 import io.github.piotr_janczukowicz.github.graphql.model.CopilotCodeReviewSourceKind;
 import io.github.piotr_janczukowicz.github.graphql.model.CustomPropertyValueType;
@@ -102,6 +103,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.PullRequestMergeMethod;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestReviewCommentState;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestReviewDecision;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestReviewState;
+import io.github.piotr_janczukowicz.github.graphql.model.PullRequestReviewThreadResolutionReason;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestReviewThreadSubjectType;
 import io.github.piotr_janczukowicz.github.graphql.model.PullRequestState;
 import io.github.piotr_janczukowicz.github.graphql.model.ReactionContent;
@@ -218,6 +220,10 @@ class ReadEnumDecodeTest {
                         ScalarType.enumeration(
                                 CopilotCodeReviewRunnerType::of, CopilotCodeReviewRunnerType.UNRECOGNIZED),
                         CopilotCodeReviewRunnerType.UNRECOGNIZED),
+                Arguments.of(
+                        "CopilotCodeReviewSeverity",
+                        ScalarType.enumeration(CopilotCodeReviewSeverity::of, CopilotCodeReviewSeverity.UNRECOGNIZED),
+                        CopilotCodeReviewSeverity.UNRECOGNIZED),
                 Arguments.of(
                         "CopilotCodeReviewSeverityFilter",
                         ScalarType.enumeration(
@@ -628,6 +634,12 @@ class ReadEnumDecodeTest {
                         "PullRequestReviewState",
                         ScalarType.enumeration(PullRequestReviewState::of, PullRequestReviewState.UNRECOGNIZED),
                         PullRequestReviewState.UNRECOGNIZED),
+                Arguments.of(
+                        "PullRequestReviewThreadResolutionReason",
+                        ScalarType.enumeration(
+                                PullRequestReviewThreadResolutionReason::of,
+                                PullRequestReviewThreadResolutionReason.UNRECOGNIZED),
+                        PullRequestReviewThreadResolutionReason.UNRECOGNIZED),
                 Arguments.of(
                         "PullRequestReviewThreadSubjectType",
                         ScalarType.enumeration(

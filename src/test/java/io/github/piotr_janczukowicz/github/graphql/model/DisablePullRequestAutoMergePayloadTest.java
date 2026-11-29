@@ -38,11 +38,14 @@ class DisablePullRequestAutoMergePayloadTest {
     void toVariable_shouldContainEveryField_whenAllAreSet() {
         final DisablePullRequestAutoMergePayload input = DisablePullRequestAutoMergePayloadBuilder.builder()
                 .clientMutationId("x")
+                .includeStack(true)
                 .pullRequestId("x")
                 .build();
 
         final Map<String, @Nullable Object> variable = input.toVariable();
 
-        assertThat(variable).containsExactly(entry("clientMutationId", "x"), entry("pullRequestId", "x"));
+        assertThat(variable)
+                .containsExactly(
+                        entry("clientMutationId", "x"), entry("includeStack", true), entry("pullRequestId", "x"));
     }
 }
