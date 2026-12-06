@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.github.graphql.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import io.github.piotr_janczukowicz.graphql.internal.SelectorReads;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,7 +30,7 @@ class GitHubMetadataSelectorImplTest {
 
     @Test
     void read_shouldMapEveryField_whenTheResponseHasAllValues() {
-        final GitHubMetadataSelectorImpl selector = SelectorReads.mapped(
+        final GitHubMetadataSelectorImpl selector = SelectorReads.readMapped(
                 RESPONSE, GitHubMetadataSelectorImpl::new, GitHubMetadataSelectorImplTest::readWithArguments);
 
         final List<Object> values = readWithArguments(selector);

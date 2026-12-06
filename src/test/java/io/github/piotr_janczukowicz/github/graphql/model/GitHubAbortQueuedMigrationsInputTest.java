@@ -1,0 +1,47 @@
+package io.github.piotr_janczukowicz.github.graphql.model;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.Assertions.entry;
+
+import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import java.util.Map;
+import org.jspecify.annotations.Nullable;
+import org.junit.jupiter.api.Test;
+
+@UnitTest
+class GitHubAbortQueuedMigrationsInputTest {
+
+    @Test
+    void constructor_shouldRefuseNull_whenOwnerIdIsNull() {
+        final GitHubAbortQueuedMigrationsInputBuilder builder = GitHubAbortQueuedMigrationsInputBuilder.builder(
+                        ModelCatalogFixtures.abortQueuedMigrationsInput())
+                .ownerId(null);
+
+        final Throwable thrown = catchThrowable(builder::build);
+
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("ownerId");
+    }
+
+    @Test
+    void toVariable_shouldContainOnlyTheRequiredFields_whenNothingElseIsSet() {
+        final GitHubAbortQueuedMigrationsInput input =
+                GitHubAbortQueuedMigrationsInputBuilder.builder().ownerId("x").build();
+
+        final Map<String, @Nullable Object> variable = input.toVariable();
+
+        assertThat(variable).containsExactly(entry("ownerId", "x"));
+    }
+
+    @Test
+    void toVariable_shouldContainEveryField_whenAllAreSet() {
+        final GitHubAbortQueuedMigrationsInput input = GitHubAbortQueuedMigrationsInputBuilder.builder()
+                .clientMutationId("x")
+                .ownerId("x")
+                .build();
+
+        final Map<String, @Nullable Object> variable = input.toVariable();
+
+        assertThat(variable).containsExactly(entry("clientMutationId", "x"), entry("ownerId", "x"));
+    }
+}

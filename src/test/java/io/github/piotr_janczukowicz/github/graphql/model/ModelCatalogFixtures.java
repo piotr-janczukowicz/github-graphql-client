@@ -9,279 +9,288 @@ final class ModelCatalogFixtures {
         throw new UnsupportedOperationException("Utility class");
     }
 
-    static AbortQueuedMigrationsPayload abortQueuedMigrationsPayload() {
-        return AbortQueuedMigrationsPayloadBuilder.builder().ownerId("x").build();
+    static GitHubAbortQueuedMigrationsInput abortQueuedMigrationsInput() {
+        return GitHubAbortQueuedMigrationsInputBuilder.builder().ownerId("x").build();
     }
 
-    static AbortRepositoryMigrationPayload abortRepositoryMigrationPayload() {
-        return AbortRepositoryMigrationPayloadBuilder.builder().migrationId("x").build();
+    static GitHubAbortRepositoryMigrationInput abortRepositoryMigrationInput() {
+        return GitHubAbortRepositoryMigrationInputBuilder.builder()
+                .migrationId("x")
+                .build();
     }
 
-    static AcceptEnterpriseAdministratorInvitationPayload acceptEnterpriseAdministratorInvitationPayload() {
-        return AcceptEnterpriseAdministratorInvitationPayloadBuilder.builder()
+    static GitHubAcceptEnterpriseAdministratorInvitationInput acceptEnterpriseAdministratorInvitationInput() {
+        return GitHubAcceptEnterpriseAdministratorInvitationInputBuilder.builder()
                 .invitationId("x")
                 .build();
     }
 
-    static AcceptEnterpriseMemberInvitationPayload acceptEnterpriseMemberInvitationPayload() {
-        return AcceptEnterpriseMemberInvitationPayloadBuilder.builder()
+    static GitHubAcceptEnterpriseMemberInvitationInput acceptEnterpriseMemberInvitationInput() {
+        return GitHubAcceptEnterpriseMemberInvitationInputBuilder.builder()
                 .invitationId("x")
                 .build();
     }
 
-    static AcceptTopicSuggestionPayload acceptTopicSuggestionPayload() {
-        return AcceptTopicSuggestionPayloadBuilder.builder().build();
+    static GitHubAcceptTopicSuggestionInput acceptTopicSuggestionInput() {
+        return GitHubAcceptTopicSuggestionInputBuilder.builder().build();
     }
 
-    static AccessUserNamespaceRepositoryPayload accessUserNamespaceRepositoryPayload() {
-        return AccessUserNamespaceRepositoryPayloadBuilder.builder()
+    static GitHubAccessUserNamespaceRepositoryInput accessUserNamespaceRepositoryInput() {
+        return GitHubAccessUserNamespaceRepositoryInputBuilder.builder()
                 .enterpriseId("x")
                 .repositoryId("x")
                 .build();
     }
 
-    static ActorAvatarUrlFilter actorAvatarUrlFilter() {
-        return ActorAvatarUrlFilterBuilder.builder().build();
+    static GitHubActorAvatarUrlFilter actorAvatarUrlFilter() {
+        return GitHubActorAvatarUrlFilterBuilder.builder().build();
     }
 
-    static AddAssigneesToAssignablePayload addAssigneesToAssignablePayload() {
-        return AddAssigneesToAssignablePayloadBuilder.builder()
+    static GitHubAddAssigneesToAssignableInput addAssigneesToAssignableInput() {
+        return GitHubAddAssigneesToAssignableInputBuilder.builder()
                 .assignableId("x")
                 .build();
     }
 
-    static AddBlockedByPayload addBlockedByPayload() {
-        return AddBlockedByPayloadBuilder.builder()
+    static GitHubAddBlockedByInput addBlockedByInput() {
+        return GitHubAddBlockedByInputBuilder.builder()
                 .blockingIssueId("x")
                 .issueId("x")
                 .build();
     }
 
-    static AddCloseIssueReferencesPayload addCloseIssueReferencesPayload() {
-        return AddCloseIssueReferencesPayloadBuilder.builder()
+    static GitHubAddCloseIssueReferencesInput addCloseIssueReferencesInput() {
+        return GitHubAddCloseIssueReferencesInputBuilder.builder()
                 .issueId("x")
                 .pullRequestIds(List.of("x"))
                 .build();
     }
 
-    static AddCommentPayload addCommentPayload() {
-        return AddCommentPayloadBuilder.builder().body("x").subjectId("x").build();
+    static GitHubAddCommentInput addCommentInput() {
+        return GitHubAddCommentInputBuilder.builder().body("x").subjectId("x").build();
     }
 
-    static AddDiscussionCommentPayload addDiscussionCommentPayload() {
-        return AddDiscussionCommentPayloadBuilder.builder()
+    static GitHubAddDiscussionCommentInput addDiscussionCommentInput() {
+        return GitHubAddDiscussionCommentInputBuilder.builder()
                 .body("x")
                 .discussionId("x")
                 .build();
     }
 
-    static AddDiscussionPollVotePayload addDiscussionPollVotePayload() {
-        return AddDiscussionPollVotePayloadBuilder.builder().pollOptionId("x").build();
+    static GitHubAddDiscussionPollVoteInput addDiscussionPollVoteInput() {
+        return GitHubAddDiscussionPollVoteInputBuilder.builder()
+                .pollOptionId("x")
+                .build();
     }
 
-    static AddEnterpriseOrganizationMemberPayload addEnterpriseOrganizationMemberPayload() {
-        return AddEnterpriseOrganizationMemberPayloadBuilder.builder()
+    static GitHubAddEnterpriseOrganizationMemberInput addEnterpriseOrganizationMemberInput() {
+        return GitHubAddEnterpriseOrganizationMemberInputBuilder.builder()
                 .enterpriseId("x")
                 .organizationId("x")
                 .userIds(List.of("x"))
                 .build();
     }
 
-    static AddEnterpriseSupportEntitlementPayload addEnterpriseSupportEntitlementPayload() {
-        return AddEnterpriseSupportEntitlementPayloadBuilder.builder()
+    static GitHubAddEnterpriseSupportEntitlementInput addEnterpriseSupportEntitlementInput() {
+        return GitHubAddEnterpriseSupportEntitlementInputBuilder.builder()
                 .enterpriseId("x")
                 .login("x")
                 .build();
     }
 
-    static AddLabelsToLabelablePayload addLabelsToLabelablePayload() {
-        return AddLabelsToLabelablePayloadBuilder.builder().labelableId("x").build();
+    static GitHubAddLabelsToLabelableInput addLabelsToLabelableInput() {
+        return GitHubAddLabelsToLabelableInputBuilder.builder().labelableId("x").build();
     }
 
-    static AddProjectCardPayload addProjectCardPayload() {
-        return AddProjectCardPayloadBuilder.builder().projectColumnId("x").build();
+    static GitHubAddProjectCardInput addProjectCardInput() {
+        return GitHubAddProjectCardInputBuilder.builder().projectColumnId("x").build();
     }
 
-    static AddProjectColumnPayload addProjectColumnPayload() {
-        return AddProjectColumnPayloadBuilder.builder().name("x").projectId("x").build();
+    static GitHubAddProjectColumnInput addProjectColumnInput() {
+        return GitHubAddProjectColumnInputBuilder.builder()
+                .name("x")
+                .projectId("x")
+                .build();
     }
 
-    static AddProjectV2DraftIssuePayload addProjectV2DraftIssuePayload() {
-        return AddProjectV2DraftIssuePayloadBuilder.builder()
+    static GitHubAddProjectV2DraftIssueInput addProjectV2DraftIssueInput() {
+        return GitHubAddProjectV2DraftIssueInputBuilder.builder()
                 .projectId("x")
                 .title("x")
                 .build();
     }
 
-    static AddProjectV2ItemByIdPayload addProjectV2ItemByIdPayload() {
-        return AddProjectV2ItemByIdPayloadBuilder.builder()
+    static GitHubAddProjectV2ItemByIdInput addProjectV2ItemByIdInput() {
+        return GitHubAddProjectV2ItemByIdInputBuilder.builder()
                 .contentId("x")
                 .projectId("x")
                 .build();
     }
 
-    static AddPullRequestCreationCapBypassUsersPayload addPullRequestCreationCapBypassUsersPayload() {
-        return AddPullRequestCreationCapBypassUsersPayloadBuilder.builder()
+    static GitHubAddPullRequestCreationCapBypassUsersInput addPullRequestCreationCapBypassUsersInput() {
+        return GitHubAddPullRequestCreationCapBypassUsersInputBuilder.builder()
                 .repositoryId("x")
                 .userIds(List.of("x"))
                 .build();
     }
 
-    static AddPullRequestReviewCommentPayload addPullRequestReviewCommentPayload() {
-        return AddPullRequestReviewCommentPayloadBuilder.builder().build();
+    static GitHubAddPullRequestReviewCommentInput addPullRequestReviewCommentInput() {
+        return GitHubAddPullRequestReviewCommentInputBuilder.builder().build();
     }
 
-    static AddPullRequestReviewPayload addPullRequestReviewPayload() {
-        return AddPullRequestReviewPayloadBuilder.builder().pullRequestId("x").build();
+    static GitHubAddPullRequestReviewInput addPullRequestReviewInput() {
+        return GitHubAddPullRequestReviewInputBuilder.builder()
+                .pullRequestId("x")
+                .build();
     }
 
-    static AddPullRequestReviewThreadPayload addPullRequestReviewThreadPayload() {
-        return AddPullRequestReviewThreadPayloadBuilder.builder().body("x").build();
+    static GitHubAddPullRequestReviewThreadInput addPullRequestReviewThreadInput() {
+        return GitHubAddPullRequestReviewThreadInputBuilder.builder().body("x").build();
     }
 
-    static AddPullRequestReviewThreadReplyPayload addPullRequestReviewThreadReplyPayload() {
-        return AddPullRequestReviewThreadReplyPayloadBuilder.builder()
+    static GitHubAddPullRequestReviewThreadReplyInput addPullRequestReviewThreadReplyInput() {
+        return GitHubAddPullRequestReviewThreadReplyInputBuilder.builder()
                 .body("x")
                 .pullRequestReviewThreadId("x")
                 .build();
     }
 
-    static AddReactionPayload addReactionPayload() {
-        return AddReactionPayloadBuilder.builder()
-                .content(ReactionContent.CONFUSED)
+    static GitHubAddReactionInput addReactionInput() {
+        return GitHubAddReactionInputBuilder.builder()
+                .content(GitHubReactionContent.CONFUSED)
                 .subjectId("x")
                 .build();
     }
 
-    static AddRelatesToPayload addRelatesToPayload() {
-        return AddRelatesToPayloadBuilder.builder()
+    static GitHubAddRelatesToInput addRelatesToInput() {
+        return GitHubAddRelatesToInputBuilder.builder()
                 .issueId("x")
                 .relatedIssueId("x")
                 .build();
     }
 
-    static AddStarPayload addStarPayload() {
-        return AddStarPayloadBuilder.builder().starrableId("x").build();
+    static GitHubAddStarInput addStarInput() {
+        return GitHubAddStarInputBuilder.builder().starrableId("x").build();
     }
 
-    static AddSubIssuePayload addSubIssuePayload() {
-        return AddSubIssuePayloadBuilder.builder().issueId("x").build();
+    static GitHubAddSubIssueInput addSubIssueInput() {
+        return GitHubAddSubIssueInputBuilder.builder().issueId("x").build();
     }
 
-    static AddUpvotePayload addUpvotePayload() {
-        return AddUpvotePayloadBuilder.builder().subjectId("x").build();
+    static GitHubAddUpvoteInput addUpvoteInput() {
+        return GitHubAddUpvoteInputBuilder.builder().subjectId("x").build();
     }
 
-    static AddVerifiableDomainPayload addVerifiableDomainPayload() {
-        return AddVerifiableDomainPayloadBuilder.builder()
+    static GitHubAddVerifiableDomainInput addVerifiableDomainInput() {
+        return GitHubAddVerifiableDomainInputBuilder.builder()
                 .domain("x")
                 .ownerId("x")
                 .build();
     }
 
-    static AgentAssignmentInput agentAssignmentInput() {
-        return AgentAssignmentInputBuilder.builder().build();
+    static GitHubAgentAssignmentInput agentAssignmentInput() {
+        return GitHubAgentAssignmentInputBuilder.builder().build();
     }
 
-    static AppIpAllowListEntriesFilter appIpAllowListEntriesFilter() {
-        return AppIpAllowListEntriesFilterBuilder.builder().build();
+    static GitHubAppIpAllowListEntriesFilter appIpAllowListEntriesFilter() {
+        return GitHubAppIpAllowListEntriesFilterBuilder.builder().build();
     }
 
-    static AppLogoUrlFilter appLogoUrlFilter() {
-        return AppLogoUrlFilterBuilder.builder().build();
+    static GitHubAppLogoUrlFilter appLogoUrlFilter() {
+        return GitHubAppLogoUrlFilterBuilder.builder().build();
     }
 
-    static ApplyPendingIssueSuggestionsPayload applyPendingIssueSuggestionsPayload() {
-        return ApplyPendingIssueSuggestionsPayloadBuilder.builder()
+    static GitHubApplyPendingIssueSuggestionsInput applyPendingIssueSuggestionsInput() {
+        return GitHubApplyPendingIssueSuggestionsInputBuilder.builder()
                 .actorId("x")
                 .issueId("x")
-                .suggestions(List.of(PendingIssueSuggestionRefBuilder.builder()
-                        .kind(PendingIssueSuggestionKind.ASSIGNEE)
+                .suggestions(List.of(GitHubPendingIssueSuggestionRefBuilder.builder()
+                        .kind(GitHubPendingIssueSuggestionKind.ASSIGNEE)
                         .build()))
                 .build();
     }
 
-    static ApproveDeploymentsPayload approveDeploymentsPayload() {
-        return ApproveDeploymentsPayloadBuilder.builder()
+    static GitHubApproveDeploymentsInput approveDeploymentsInput() {
+        return GitHubApproveDeploymentsInputBuilder.builder()
                 .environmentIds(List.of("x"))
                 .workflowRunId("x")
                 .build();
     }
 
-    static ApproveVerifiableDomainPayload approveVerifiableDomainPayload() {
-        return ApproveVerifiableDomainPayloadBuilder.builder().id("x").build();
+    static GitHubApproveVerifiableDomainInput approveVerifiableDomainInput() {
+        return GitHubApproveVerifiableDomainInputBuilder.builder().id("x").build();
     }
 
-    static ArchiveProjectV2ItemPayload archiveProjectV2ItemPayload() {
-        return ArchiveProjectV2ItemPayloadBuilder.builder()
+    static GitHubArchiveProjectV2ItemInput archiveProjectV2ItemInput() {
+        return GitHubArchiveProjectV2ItemInputBuilder.builder()
                 .itemId("x")
                 .projectId("x")
                 .build();
     }
 
-    static ArchivePullRequestPayload archivePullRequestPayload() {
-        return ArchivePullRequestPayloadBuilder.builder().pullRequestId("x").build();
+    static GitHubArchivePullRequestInput archivePullRequestInput() {
+        return GitHubArchivePullRequestInputBuilder.builder().pullRequestId("x").build();
     }
 
-    static ArchiveRepositoryPayload archiveRepositoryPayload() {
-        return ArchiveRepositoryPayloadBuilder.builder().repositoryId("x").build();
+    static GitHubArchiveRepositoryInput archiveRepositoryInput() {
+        return GitHubArchiveRepositoryInputBuilder.builder().repositoryId("x").build();
     }
 
-    static AssignableSuggestedActorsFilter assignableSuggestedActorsFilter() {
-        return AssignableSuggestedActorsFilterBuilder.builder().build();
+    static GitHubAssignableSuggestedActorsFilter assignableSuggestedActorsFilter() {
+        return GitHubAssignableSuggestedActorsFilterBuilder.builder().build();
     }
 
-    static AssigneeUpdateInput assigneeUpdateInput() {
-        return AssigneeUpdateInputBuilder.builder().actorId("x").build();
+    static GitHubAssigneeUpdateInput assigneeUpdateInput() {
+        return GitHubAssigneeUpdateInputBuilder.builder().actorId("x").build();
     }
 
-    static AuditLogOrder auditLogOrder() {
-        return AuditLogOrderBuilder.builder().build();
+    static GitHubAuditLogOrder auditLogOrder() {
+        return GitHubAuditLogOrderBuilder.builder().build();
     }
 
-    static BotAvatarUrlFilter botAvatarUrlFilter() {
-        return BotAvatarUrlFilterBuilder.builder().build();
+    static GitHubBotAvatarUrlFilter botAvatarUrlFilter() {
+        return GitHubBotAvatarUrlFilterBuilder.builder().build();
     }
 
-    static BranchNamePatternParametersInput branchNamePatternParametersInput() {
-        return BranchNamePatternParametersInputBuilder.builder()
+    static GitHubBranchNamePatternParametersInput branchNamePatternParametersInput() {
+        return GitHubBranchNamePatternParametersInputBuilder.builder()
                 .operator("x")
                 .pattern("x")
                 .build();
     }
 
-    static BranchProtectionRuleMatchingRefsFilter branchProtectionRuleMatchingRefsFilter() {
-        return BranchProtectionRuleMatchingRefsFilterBuilder.builder().build();
+    static GitHubBranchProtectionRuleMatchingRefsFilter branchProtectionRuleMatchingRefsFilter() {
+        return GitHubBranchProtectionRuleMatchingRefsFilterBuilder.builder().build();
     }
 
-    static BulkSponsorship bulkSponsorship() {
-        return BulkSponsorshipBuilder.builder().amount(1).build();
+    static GitHubBulkSponsorship bulkSponsorship() {
+        return GitHubBulkSponsorshipBuilder.builder().amount(1).build();
     }
 
-    static CancelEnterpriseAdminInvitationPayload cancelEnterpriseAdminInvitationPayload() {
-        return CancelEnterpriseAdminInvitationPayloadBuilder.builder()
+    static GitHubCancelEnterpriseAdminInvitationInput cancelEnterpriseAdminInvitationInput() {
+        return GitHubCancelEnterpriseAdminInvitationInputBuilder.builder()
                 .invitationId("x")
                 .build();
     }
 
-    static CancelEnterpriseMemberInvitationPayload cancelEnterpriseMemberInvitationPayload() {
-        return CancelEnterpriseMemberInvitationPayloadBuilder.builder()
+    static GitHubCancelEnterpriseMemberInvitationInput cancelEnterpriseMemberInvitationInput() {
+        return GitHubCancelEnterpriseMemberInvitationInputBuilder.builder()
                 .invitationId("x")
                 .build();
     }
 
-    static CancelSponsorshipPayload cancelSponsorshipPayload() {
-        return CancelSponsorshipPayloadBuilder.builder().build();
+    static GitHubCancelSponsorshipInput cancelSponsorshipInput() {
+        return GitHubCancelSponsorshipInputBuilder.builder().build();
     }
 
-    static ChangeUserStatusPayload changeUserStatusPayload() {
-        return ChangeUserStatusPayloadBuilder.builder().build();
+    static GitHubChangeUserStatusInput changeUserStatusInput() {
+        return GitHubChangeUserStatusInputBuilder.builder().build();
     }
 
-    static CheckAnnotationData checkAnnotationData() {
-        return CheckAnnotationDataBuilder.builder()
-                .annotationLevel(CheckAnnotationLevel.FAILURE)
-                .location(CheckAnnotationRangeBuilder.builder()
+    static GitHubCheckAnnotationData checkAnnotationData() {
+        return GitHubCheckAnnotationDataBuilder.builder()
+                .annotationLevel(GitHubCheckAnnotationLevel.FAILURE)
+                .location(GitHubCheckAnnotationRangeBuilder.builder()
                         .endLine(1)
                         .startLine(1)
                         .build())
@@ -290,71 +299,76 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
-    static CheckAnnotationRange checkAnnotationRange() {
-        return CheckAnnotationRangeBuilder.builder().endLine(1).startLine(1).build();
+    static GitHubCheckAnnotationRange checkAnnotationRange() {
+        return GitHubCheckAnnotationRangeBuilder.builder()
+                .endLine(1)
+                .startLine(1)
+                .build();
     }
 
-    static CheckRunAction checkRunAction() {
-        return CheckRunActionBuilder.builder()
+    static GitHubCheckRunAction checkRunAction() {
+        return GitHubCheckRunActionBuilder.builder()
                 .description("x")
                 .identifier("x")
                 .label("x")
                 .build();
     }
 
-    static CheckRunFilter checkRunFilter() {
-        return CheckRunFilterBuilder.builder().build();
+    static GitHubCheckRunFilter checkRunFilter() {
+        return GitHubCheckRunFilterBuilder.builder().build();
     }
 
-    static CheckRunIsRequiredFilter checkRunIsRequiredFilter() {
-        return CheckRunIsRequiredFilterBuilder.builder().build();
+    static GitHubCheckRunIsRequiredFilter checkRunIsRequiredFilter() {
+        return GitHubCheckRunIsRequiredFilterBuilder.builder().build();
     }
 
-    static CheckRunOutput checkRunOutput() {
-        return CheckRunOutputBuilder.builder().summary("x").title("x").build();
+    static GitHubCheckRunOutput checkRunOutput() {
+        return GitHubCheckRunOutputBuilder.builder().summary("x").title("x").build();
     }
 
-    static CheckRunOutputImage checkRunOutputImage() {
-        return CheckRunOutputImageBuilder.builder().alt("x").imageUrl("x").build();
+    static GitHubCheckRunOutputImage checkRunOutputImage() {
+        return GitHubCheckRunOutputImageBuilder.builder().alt("x").imageUrl("x").build();
     }
 
-    static CheckRunStepsFilter checkRunStepsFilter() {
-        return CheckRunStepsFilterBuilder.builder().build();
+    static GitHubCheckRunStepsFilter checkRunStepsFilter() {
+        return GitHubCheckRunStepsFilterBuilder.builder().build();
     }
 
-    static CheckSuiteAutoTriggerPreference checkSuiteAutoTriggerPreference() {
-        return CheckSuiteAutoTriggerPreferenceBuilder.builder()
+    static GitHubCheckSuiteAutoTriggerPreference checkSuiteAutoTriggerPreference() {
+        return GitHubCheckSuiteAutoTriggerPreferenceBuilder.builder()
                 .appId("x")
                 .setting(true)
                 .build();
     }
 
-    static CheckSuiteCheckRunsFilter checkSuiteCheckRunsFilter() {
-        return CheckSuiteCheckRunsFilterBuilder.builder().build();
+    static GitHubCheckSuiteCheckRunsFilter checkSuiteCheckRunsFilter() {
+        return GitHubCheckSuiteCheckRunsFilterBuilder.builder().build();
     }
 
-    static CheckSuiteFilter checkSuiteFilter() {
-        return CheckSuiteFilterBuilder.builder().build();
+    static GitHubCheckSuiteFilter checkSuiteFilter() {
+        return GitHubCheckSuiteFilterBuilder.builder().build();
     }
 
-    static CheckSuiteMatchingPullRequestsFilter checkSuiteMatchingPullRequestsFilter() {
-        return CheckSuiteMatchingPullRequestsFilterBuilder.builder().build();
+    static GitHubCheckSuiteMatchingPullRequestsFilter checkSuiteMatchingPullRequestsFilter() {
+        return GitHubCheckSuiteMatchingPullRequestsFilterBuilder.builder().build();
     }
 
-    static ClearLabelsFromLabelablePayload clearLabelsFromLabelablePayload() {
-        return ClearLabelsFromLabelablePayloadBuilder.builder().labelableId("x").build();
+    static GitHubClearLabelsFromLabelableInput clearLabelsFromLabelableInput() {
+        return GitHubClearLabelsFromLabelableInputBuilder.builder()
+                .labelableId("x")
+                .build();
     }
 
-    static ClearProjectV2ItemFieldValuePayload clearProjectV2ItemFieldValuePayload() {
-        return ClearProjectV2ItemFieldValuePayloadBuilder.builder()
+    static GitHubClearProjectV2ItemFieldValueInput clearProjectV2ItemFieldValueInput() {
+        return GitHubClearProjectV2ItemFieldValueInputBuilder.builder()
                 .fieldId("x")
                 .itemId("x")
                 .projectId("x")
                 .build();
     }
 
-    static CloneProjectPayload cloneProjectPayload() {
-        return CloneProjectPayloadBuilder.builder()
+    static GitHubCloneProjectInput cloneProjectInput() {
+        return GitHubCloneProjectInputBuilder.builder()
                 .includeWorkflows(true)
                 .name("x")
                 .sourceId("x")
@@ -362,40 +376,40 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
-    static CloneTemplateRepositoryPayload cloneTemplateRepositoryPayload() {
-        return CloneTemplateRepositoryPayloadBuilder.builder()
+    static GitHubCloneTemplateRepositoryInput cloneTemplateRepositoryInput() {
+        return GitHubCloneTemplateRepositoryInputBuilder.builder()
                 .name("x")
                 .ownerId("x")
                 .repositoryId("x")
-                .visibility(RepositoryVisibility.INTERNAL)
+                .visibility(GitHubRepositoryVisibility.INTERNAL)
                 .build();
     }
 
-    static CloseDiscussionPayload closeDiscussionPayload() {
-        return CloseDiscussionPayloadBuilder.builder().discussionId("x").build();
+    static GitHubCloseDiscussionInput closeDiscussionInput() {
+        return GitHubCloseDiscussionInputBuilder.builder().discussionId("x").build();
     }
 
-    static CloseIssuePayload closeIssuePayload() {
-        return CloseIssuePayloadBuilder.builder().issueId("x").build();
+    static GitHubCloseIssueInput closeIssueInput() {
+        return GitHubCloseIssueInputBuilder.builder().issueId("x").build();
     }
 
-    static ClosePullRequestPayload closePullRequestPayload() {
-        return ClosePullRequestPayloadBuilder.builder().pullRequestId("x").build();
+    static GitHubClosePullRequestInput closePullRequestInput() {
+        return GitHubClosePullRequestInputBuilder.builder().pullRequestId("x").build();
     }
 
-    static CodeCoverageParametersInput codeCoverageParametersInput() {
-        return CodeCoverageParametersInputBuilder.builder().build();
+    static GitHubCodeCoverageParametersInput codeCoverageParametersInput() {
+        return GitHubCodeCoverageParametersInputBuilder.builder().build();
     }
 
-    static CodeQualityParametersInput codeQualityParametersInput() {
-        return CodeQualityParametersInputBuilder.builder()
-                .severity(CodeQualitySeverity.ALL)
+    static GitHubCodeQualityParametersInput codeQualityParametersInput() {
+        return GitHubCodeQualityParametersInputBuilder.builder()
+                .severity(GitHubCodeQualitySeverity.ALL)
                 .build();
     }
 
-    static CodeScanningParametersInput codeScanningParametersInput() {
-        return CodeScanningParametersInputBuilder.builder()
-                .codeScanningTools(List.of(CodeScanningToolInputBuilder.builder()
+    static GitHubCodeScanningParametersInput codeScanningParametersInput() {
+        return GitHubCodeScanningParametersInputBuilder.builder()
+                .codeScanningTools(List.of(GitHubCodeScanningToolInputBuilder.builder()
                         .alertsThreshold("x")
                         .securityAlertsThreshold("x")
                         .tool("x")
@@ -403,243 +417,249 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
-    static CodeScanningToolInput codeScanningToolInput() {
-        return CodeScanningToolInputBuilder.builder()
+    static GitHubCodeScanningToolInput codeScanningToolInput() {
+        return GitHubCodeScanningToolInputBuilder.builder()
                 .alertsThreshold("x")
                 .securityAlertsThreshold("x")
                 .tool("x")
                 .build();
     }
 
-    static CommitAssociatedPullRequestsFilter commitAssociatedPullRequestsFilter() {
-        return CommitAssociatedPullRequestsFilterBuilder.builder().build();
+    static GitHubCommitAssociatedPullRequestsFilter commitAssociatedPullRequestsFilter() {
+        return GitHubCommitAssociatedPullRequestsFilterBuilder.builder().build();
     }
 
-    static CommitAuthor commitAuthor() {
-        return CommitAuthorBuilder.builder().build();
+    static GitHubCommitAuthor commitAuthor() {
+        return GitHubCommitAuthorBuilder.builder().build();
     }
 
-    static CommitAuthorEmailPatternParametersInput commitAuthorEmailPatternParametersInput() {
-        return CommitAuthorEmailPatternParametersInputBuilder.builder()
+    static GitHubCommitAuthorEmailPatternParametersInput commitAuthorEmailPatternParametersInput() {
+        return GitHubCommitAuthorEmailPatternParametersInputBuilder.builder()
                 .operator("x")
                 .pattern("x")
                 .build();
     }
 
-    static CommitCheckSuitesFilter commitCheckSuitesFilter() {
-        return CommitCheckSuitesFilterBuilder.builder().build();
+    static GitHubCommitCheckSuitesFilter commitCheckSuitesFilter() {
+        return GitHubCommitCheckSuitesFilterBuilder.builder().build();
     }
 
-    static CommitCommentReactionsFilter commitCommentReactionsFilter() {
-        return CommitCommentReactionsFilterBuilder.builder().build();
+    static GitHubCommitCommentReactionsFilter commitCommentReactionsFilter() {
+        return GitHubCommitCommentReactionsFilterBuilder.builder().build();
     }
 
-    static CommitContributionOrder commitContributionOrder() {
-        return CommitContributionOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(CommitContributionOrderField.COMMIT_COUNT)
+    static GitHubCommitContributionOrder commitContributionOrder() {
+        return GitHubCommitContributionOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubCommitContributionOrderField.COMMIT_COUNT)
                 .build();
     }
 
-    static CommitContributionsByRepositoryContributionsFilter commitContributionsByRepositoryContributionsFilter() {
-        return CommitContributionsByRepositoryContributionsFilterBuilder.builder()
+    static GitHubCommitContributionsByRepositoryContributionsFilter
+            commitContributionsByRepositoryContributionsFilter() {
+        return GitHubCommitContributionsByRepositoryContributionsFilterBuilder.builder()
                 .build();
     }
 
-    static CommitDeploymentsFilter commitDeploymentsFilter() {
-        return CommitDeploymentsFilterBuilder.builder().build();
+    static GitHubCommitDeploymentsFilter commitDeploymentsFilter() {
+        return GitHubCommitDeploymentsFilterBuilder.builder().build();
     }
 
-    static CommitHistoryFilter commitHistoryFilter() {
-        return CommitHistoryFilterBuilder.builder().build();
+    static GitHubCommitHistoryFilter commitHistoryFilter() {
+        return GitHubCommitHistoryFilterBuilder.builder().build();
     }
 
-    static CommitMessage commitMessage() {
-        return CommitMessageBuilder.builder().headline("x").build();
+    static GitHubCommitMessage commitMessage() {
+        return GitHubCommitMessageBuilder.builder().headline("x").build();
     }
 
-    static CommitMessagePatternParametersInput commitMessagePatternParametersInput() {
-        return CommitMessagePatternParametersInputBuilder.builder()
+    static GitHubCommitMessagePatternParametersInput commitMessagePatternParametersInput() {
+        return GitHubCommitMessagePatternParametersInputBuilder.builder()
                 .operator("x")
                 .pattern("x")
                 .build();
     }
 
-    static CommittableBranch committableBranch() {
-        return CommittableBranchBuilder.builder().build();
+    static GitHubCommittableBranch committableBranch() {
+        return GitHubCommittableBranchBuilder.builder().build();
     }
 
-    static CommitterEmailPatternParametersInput committerEmailPatternParametersInput() {
-        return CommitterEmailPatternParametersInputBuilder.builder()
+    static GitHubCommitterEmailPatternParametersInput committerEmailPatternParametersInput() {
+        return GitHubCommitterEmailPatternParametersInputBuilder.builder()
                 .operator("x")
                 .pattern("x")
                 .build();
     }
 
-    static ContributionOrder contributionOrder() {
-        return ContributionOrderBuilder.builder().direction(OrderDirection.ASC).build();
+    static GitHubContributionOrder contributionOrder() {
+        return GitHubContributionOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .build();
     }
 
-    static ContributionsCollectionCommitContributionsByRepositoryFilter
+    static GitHubContributionsCollectionCommitContributionsByRepositoryFilter
             contributionsCollectionCommitContributionsByRepositoryFilter() {
-        return ContributionsCollectionCommitContributionsByRepositoryFilterBuilder.builder()
+        return GitHubContributionsCollectionCommitContributionsByRepositoryFilterBuilder.builder()
                 .build();
     }
 
-    static ContributionsCollectionIssueContributionsByRepositoryFilter
+    static GitHubContributionsCollectionIssueContributionsByRepositoryFilter
             contributionsCollectionIssueContributionsByRepositoryFilter() {
-        return ContributionsCollectionIssueContributionsByRepositoryFilterBuilder.builder()
+        return GitHubContributionsCollectionIssueContributionsByRepositoryFilterBuilder.builder()
                 .build();
     }
 
-    static ContributionsCollectionIssueContributionsFilter contributionsCollectionIssueContributionsFilter() {
-        return ContributionsCollectionIssueContributionsFilterBuilder.builder().build();
+    static GitHubContributionsCollectionIssueContributionsFilter contributionsCollectionIssueContributionsFilter() {
+        return GitHubContributionsCollectionIssueContributionsFilterBuilder.builder()
+                .build();
     }
 
-    static ContributionsCollectionPullRequestContributionsByRepositoryFilter
+    static GitHubContributionsCollectionPullRequestContributionsByRepositoryFilter
             contributionsCollectionPullRequestContributionsByRepositoryFilter() {
-        return ContributionsCollectionPullRequestContributionsByRepositoryFilterBuilder.builder()
+        return GitHubContributionsCollectionPullRequestContributionsByRepositoryFilterBuilder.builder()
                 .build();
     }
 
-    static ContributionsCollectionPullRequestContributionsFilter
+    static GitHubContributionsCollectionPullRequestContributionsFilter
             contributionsCollectionPullRequestContributionsFilter() {
-        return ContributionsCollectionPullRequestContributionsFilterBuilder.builder()
+        return GitHubContributionsCollectionPullRequestContributionsFilterBuilder.builder()
                 .build();
     }
 
-    static ContributionsCollectionPullRequestReviewContributionsByRepositoryFilter
+    static GitHubContributionsCollectionPullRequestReviewContributionsByRepositoryFilter
             contributionsCollectionPullRequestReviewContributionsByRepositoryFilter() {
-        return ContributionsCollectionPullRequestReviewContributionsByRepositoryFilterBuilder.builder()
+        return GitHubContributionsCollectionPullRequestReviewContributionsByRepositoryFilterBuilder.builder()
                 .build();
     }
 
-    static ContributionsCollectionPullRequestReviewContributionsFilter
+    static GitHubContributionsCollectionPullRequestReviewContributionsFilter
             contributionsCollectionPullRequestReviewContributionsFilter() {
-        return ContributionsCollectionPullRequestReviewContributionsFilterBuilder.builder()
+        return GitHubContributionsCollectionPullRequestReviewContributionsFilterBuilder.builder()
                 .build();
     }
 
-    static ContributionsCollectionRepositoryContributionsFilter contributionsCollectionRepositoryContributionsFilter() {
-        return ContributionsCollectionRepositoryContributionsFilterBuilder.builder()
+    static GitHubContributionsCollectionRepositoryContributionsFilter
+            contributionsCollectionRepositoryContributionsFilter() {
+        return GitHubContributionsCollectionRepositoryContributionsFilterBuilder.builder()
                 .build();
     }
 
-    static ContributionsCollectionTotalIssueContributionsFilter contributionsCollectionTotalIssueContributionsFilter() {
-        return ContributionsCollectionTotalIssueContributionsFilterBuilder.builder()
+    static GitHubContributionsCollectionTotalIssueContributionsFilter
+            contributionsCollectionTotalIssueContributionsFilter() {
+        return GitHubContributionsCollectionTotalIssueContributionsFilterBuilder.builder()
                 .build();
     }
 
-    static ContributionsCollectionTotalPullRequestContributionsFilter
+    static GitHubContributionsCollectionTotalPullRequestContributionsFilter
             contributionsCollectionTotalPullRequestContributionsFilter() {
-        return ContributionsCollectionTotalPullRequestContributionsFilterBuilder.builder()
+        return GitHubContributionsCollectionTotalPullRequestContributionsFilterBuilder.builder()
                 .build();
     }
 
-    static ContributionsCollectionTotalRepositoriesWithContributedIssuesFilter
+    static GitHubContributionsCollectionTotalRepositoriesWithContributedIssuesFilter
             contributionsCollectionTotalRepositoriesWithContributedIssuesFilter() {
-        return ContributionsCollectionTotalRepositoriesWithContributedIssuesFilterBuilder.builder()
+        return GitHubContributionsCollectionTotalRepositoriesWithContributedIssuesFilterBuilder.builder()
                 .build();
     }
 
-    static ContributionsCollectionTotalRepositoriesWithContributedPullRequestsFilter
+    static GitHubContributionsCollectionTotalRepositoriesWithContributedPullRequestsFilter
             contributionsCollectionTotalRepositoriesWithContributedPullRequestsFilter() {
-        return ContributionsCollectionTotalRepositoriesWithContributedPullRequestsFilterBuilder.builder()
+        return GitHubContributionsCollectionTotalRepositoriesWithContributedPullRequestsFilterBuilder.builder()
                 .build();
     }
 
-    static ContributionsCollectionTotalRepositoryContributionsFilter
+    static GitHubContributionsCollectionTotalRepositoryContributionsFilter
             contributionsCollectionTotalRepositoryContributionsFilter() {
-        return ContributionsCollectionTotalRepositoryContributionsFilterBuilder.builder()
+        return GitHubContributionsCollectionTotalRepositoryContributionsFilterBuilder.builder()
                 .build();
     }
 
-    static ConvertProjectCardNoteToIssuePayload convertProjectCardNoteToIssuePayload() {
-        return ConvertProjectCardNoteToIssuePayloadBuilder.builder()
+    static GitHubConvertProjectCardNoteToIssueInput convertProjectCardNoteToIssueInput() {
+        return GitHubConvertProjectCardNoteToIssueInputBuilder.builder()
                 .projectCardId("x")
                 .repositoryId("x")
                 .build();
     }
 
-    static ConvertProjectV2DraftIssueItemToIssuePayload convertProjectV2DraftIssueItemToIssuePayload() {
-        return ConvertProjectV2DraftIssueItemToIssuePayloadBuilder.builder()
+    static GitHubConvertProjectV2DraftIssueItemToIssueInput convertProjectV2DraftIssueItemToIssueInput() {
+        return GitHubConvertProjectV2DraftIssueItemToIssueInputBuilder.builder()
                 .itemId("x")
                 .repositoryId("x")
                 .build();
     }
 
-    static ConvertPullRequestToDraftPayload convertPullRequestToDraftPayload() {
-        return ConvertPullRequestToDraftPayloadBuilder.builder()
+    static GitHubConvertPullRequestToDraftInput convertPullRequestToDraftInput() {
+        return GitHubConvertPullRequestToDraftInputBuilder.builder()
                 .pullRequestId("x")
                 .build();
     }
 
-    static CopilotCodeReviewParametersInput copilotCodeReviewParametersInput() {
-        return CopilotCodeReviewParametersInputBuilder.builder().build();
+    static GitHubCopilotCodeReviewParametersInput copilotCodeReviewParametersInput() {
+        return GitHubCopilotCodeReviewParametersInputBuilder.builder().build();
     }
 
-    static CopyProjectV2Payload copyProjectV2Payload() {
-        return CopyProjectV2PayloadBuilder.builder()
+    static GitHubCopyProjectV2Input copyProjectV2Input() {
+        return GitHubCopyProjectV2InputBuilder.builder()
                 .ownerId("x")
                 .projectId("x")
                 .title("x")
                 .build();
     }
 
-    static CreateAttributionInvitationPayload createAttributionInvitationPayload() {
-        return CreateAttributionInvitationPayloadBuilder.builder()
+    static GitHubCreateAttributionInvitationInput createAttributionInvitationInput() {
+        return GitHubCreateAttributionInvitationInputBuilder.builder()
                 .ownerId("x")
                 .sourceId("x")
                 .targetId("x")
                 .build();
     }
 
-    static CreateBranchProtectionRulePayload createBranchProtectionRulePayload() {
-        return CreateBranchProtectionRulePayloadBuilder.builder()
+    static GitHubCreateBranchProtectionRuleInput createBranchProtectionRuleInput() {
+        return GitHubCreateBranchProtectionRuleInputBuilder.builder()
                 .pattern("x")
                 .repositoryId("x")
                 .build();
     }
 
-    static CreateCheckRunPayload createCheckRunPayload() {
-        return CreateCheckRunPayloadBuilder.builder()
+    static GitHubCreateCheckRunInput createCheckRunInput() {
+        return GitHubCreateCheckRunInputBuilder.builder()
                 .headSha("x")
                 .name("x")
                 .repositoryId("x")
                 .build();
     }
 
-    static CreateCheckSuitePayload createCheckSuitePayload() {
-        return CreateCheckSuitePayloadBuilder.builder()
+    static GitHubCreateCheckSuiteInput createCheckSuiteInput() {
+        return GitHubCreateCheckSuiteInputBuilder.builder()
                 .headSha("x")
                 .repositoryId("x")
                 .build();
     }
 
-    static CreateCommitOnBranchPayload createCommitOnBranchPayload() {
-        return CreateCommitOnBranchPayloadBuilder.builder()
-                .branch(CommittableBranchBuilder.builder().build())
+    static GitHubCreateCommitOnBranchInput createCommitOnBranchInput() {
+        return GitHubCreateCommitOnBranchInputBuilder.builder()
+                .branch(GitHubCommittableBranchBuilder.builder().build())
                 .expectedHeadOid("x")
-                .message(CommitMessageBuilder.builder().headline("x").build())
+                .message(GitHubCommitMessageBuilder.builder().headline("x").build())
                 .build();
     }
 
-    static CreateDeploymentPayload createDeploymentPayload() {
-        return CreateDeploymentPayloadBuilder.builder()
+    static GitHubCreateDeploymentInput createDeploymentInput() {
+        return GitHubCreateDeploymentInputBuilder.builder()
                 .refId("x")
                 .repositoryId("x")
                 .build();
     }
 
-    static CreateDeploymentStatusPayload createDeploymentStatusPayload() {
-        return CreateDeploymentStatusPayloadBuilder.builder()
+    static GitHubCreateDeploymentStatusInput createDeploymentStatusInput() {
+        return GitHubCreateDeploymentStatusInputBuilder.builder()
                 .deploymentId("x")
-                .state(DeploymentStatusState.ERROR)
+                .state(GitHubDeploymentStatusState.ERROR)
                 .build();
     }
 
-    static CreateDiscussionPayload createDiscussionPayload() {
-        return CreateDiscussionPayloadBuilder.builder()
+    static GitHubCreateDiscussionInput createDiscussionInput() {
+        return GitHubCreateDiscussionInputBuilder.builder()
                 .body("x")
                 .categoryId("x")
                 .repositoryId("x")
@@ -647,8 +667,8 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
-    static CreateEnterpriseOrganizationPayload createEnterpriseOrganizationPayload() {
-        return CreateEnterpriseOrganizationPayloadBuilder.builder()
+    static GitHubCreateEnterpriseOrganizationInput createEnterpriseOrganizationInput() {
+        return GitHubCreateEnterpriseOrganizationInputBuilder.builder()
                 .adminLogins(List.of("x"))
                 .billingEmail("x")
                 .enterpriseId("x")
@@ -657,109 +677,118 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
-    static CreateEnvironmentPayload createEnvironmentPayload() {
-        return CreateEnvironmentPayloadBuilder.builder()
+    static GitHubCreateEnvironmentInput createEnvironmentInput() {
+        return GitHubCreateEnvironmentInputBuilder.builder()
                 .name("x")
                 .repositoryId("x")
                 .build();
     }
 
-    static CreateIpAllowListEntryPayload createIpAllowListEntryPayload() {
-        return CreateIpAllowListEntryPayloadBuilder.builder()
+    static GitHubCreateIpAllowListEntryInput createIpAllowListEntryInput() {
+        return GitHubCreateIpAllowListEntryInputBuilder.builder()
                 .allowListValue("x")
                 .isActive(true)
                 .ownerId("x")
                 .build();
     }
 
-    static CreateIssueFieldPayload createIssueFieldPayload() {
-        return CreateIssueFieldPayloadBuilder.builder()
-                .dataType(IssueFieldDataType.DATE)
+    static GitHubCreateIssueFieldInput createIssueFieldInput() {
+        return GitHubCreateIssueFieldInputBuilder.builder()
+                .dataType(GitHubIssueFieldDataType.DATE)
                 .name("x")
                 .ownerId("x")
                 .build();
     }
 
-    static CreateIssueFieldValuePayload createIssueFieldValuePayload() {
-        return CreateIssueFieldValuePayloadBuilder.builder()
-                .issueField(IssueFieldCreateOrUpdateInputBuilder.builder()
+    static GitHubCreateIssueFieldValueInput createIssueFieldValueInput() {
+        return GitHubCreateIssueFieldValueInputBuilder.builder()
+                .issueField(GitHubIssueFieldCreateOrUpdateInputBuilder.builder()
                         .fieldId("x")
                         .build())
                 .issueId("x")
                 .build();
     }
 
-    static CreateIssuePayload createIssuePayload() {
-        return CreateIssuePayloadBuilder.builder().repositoryId("x").title("x").build();
+    static GitHubCreateIssueInput createIssueInput() {
+        return GitHubCreateIssueInputBuilder.builder()
+                .repositoryId("x")
+                .title("x")
+                .build();
     }
 
-    static CreateIssueTypePayload createIssueTypePayload() {
-        return CreateIssueTypePayloadBuilder.builder()
+    static GitHubCreateIssueTypeInput createIssueTypeInput() {
+        return GitHubCreateIssueTypeInputBuilder.builder()
                 .isEnabled(true)
                 .name("x")
                 .ownerId("x")
                 .build();
     }
 
-    static CreateLabelPayload createLabelPayload() {
-        return CreateLabelPayloadBuilder.builder()
+    static GitHubCreateLabelInput createLabelInput() {
+        return GitHubCreateLabelInputBuilder.builder()
                 .color("x")
                 .name("x")
                 .repositoryId("x")
                 .build();
     }
 
-    static CreateLinkedBranchPayload createLinkedBranchPayload() {
-        return CreateLinkedBranchPayloadBuilder.builder().issueId("x").oid("x").build();
-    }
-
-    static CreateMigrationSourcePayload createMigrationSourcePayload() {
-        return CreateMigrationSourcePayloadBuilder.builder()
-                .name("x")
-                .ownerId("x")
-                .type(MigrationSourceType.AZURE_DEVOPS)
+    static GitHubCreateLinkedBranchInput createLinkedBranchInput() {
+        return GitHubCreateLinkedBranchInputBuilder.builder()
+                .issueId("x")
+                .oid("x")
                 .build();
     }
 
-    static CreateProjectPayload createProjectPayload() {
-        return CreateProjectPayloadBuilder.builder().name("x").ownerId("x").build();
+    static GitHubCreateMigrationSourceInput createMigrationSourceInput() {
+        return GitHubCreateMigrationSourceInputBuilder.builder()
+                .name("x")
+                .ownerId("x")
+                .type(GitHubMigrationSourceType.AZURE_DEVOPS)
+                .build();
     }
 
-    static CreateProjectV2FieldPayload createProjectV2FieldPayload() {
-        return CreateProjectV2FieldPayloadBuilder.builder()
-                .dataType(ProjectV2CustomFieldType.DATE)
+    static GitHubCreateProjectInput createProjectInput() {
+        return GitHubCreateProjectInputBuilder.builder().name("x").ownerId("x").build();
+    }
+
+    static GitHubCreateProjectV2FieldInput createProjectV2FieldInput() {
+        return GitHubCreateProjectV2FieldInputBuilder.builder()
+                .dataType(GitHubProjectV2CustomFieldType.DATE)
                 .name("x")
                 .projectId("x")
                 .build();
     }
 
-    static CreateProjectV2IssueFieldPayload createProjectV2IssueFieldPayload() {
-        return CreateProjectV2IssueFieldPayloadBuilder.builder()
+    static GitHubCreateProjectV2Input createProjectV2Input() {
+        return GitHubCreateProjectV2InputBuilder.builder()
+                .ownerId("x")
+                .title("x")
+                .build();
+    }
+
+    static GitHubCreateProjectV2IssueFieldInput createProjectV2IssueFieldInput() {
+        return GitHubCreateProjectV2IssueFieldInputBuilder.builder()
                 .issueFieldId("x")
                 .projectId("x")
                 .build();
     }
 
-    static CreateProjectV2Payload createProjectV2Payload() {
-        return CreateProjectV2PayloadBuilder.builder().ownerId("x").title("x").build();
-    }
-
-    static CreateProjectV2StatusUpdatePayload createProjectV2StatusUpdatePayload() {
-        return CreateProjectV2StatusUpdatePayloadBuilder.builder()
+    static GitHubCreateProjectV2StatusUpdateInput createProjectV2StatusUpdateInput() {
+        return GitHubCreateProjectV2StatusUpdateInputBuilder.builder()
                 .projectId("x")
                 .build();
     }
 
-    static CreateProjectV2ViewPayload createProjectV2ViewPayload() {
-        return CreateProjectV2ViewPayloadBuilder.builder()
-                .layout(ProjectV2ViewLayout.BOARD_LAYOUT)
+    static GitHubCreateProjectV2ViewInput createProjectV2ViewInput() {
+        return GitHubCreateProjectV2ViewInputBuilder.builder()
+                .layout(GitHubProjectV2ViewLayout.BOARD_LAYOUT)
                 .name("x")
                 .projectId("x")
                 .build();
     }
 
-    static CreatePullRequestPayload createPullRequestPayload() {
-        return CreatePullRequestPayloadBuilder.builder()
+    static GitHubCreatePullRequestInput createPullRequestInput() {
+        return GitHubCreatePullRequestInputBuilder.builder()
                 .baseRefName("x")
                 .headRefName("x")
                 .repositoryId("x")
@@ -767,657 +796,675 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
-    static CreateRefPayload createRefPayload() {
-        return CreateRefPayloadBuilder.builder()
+    static GitHubCreateRefInput createRefInput() {
+        return GitHubCreateRefInputBuilder.builder()
                 .name("x")
                 .oid("x")
                 .repositoryId("x")
                 .build();
     }
 
-    static CreateRepositoryCustomPropertyPayload createRepositoryCustomPropertyPayload() {
-        return CreateRepositoryCustomPropertyPayloadBuilder.builder()
+    static GitHubCreateRepositoryCustomPropertyInput createRepositoryCustomPropertyInput() {
+        return GitHubCreateRepositoryCustomPropertyInputBuilder.builder()
                 .propertyName("x")
                 .sourceId("x")
-                .valueType(CustomPropertyValueType.MULTI_SELECT)
+                .valueType(GitHubCustomPropertyValueType.MULTI_SELECT)
                 .build();
     }
 
-    static CreateRepositoryPayload createRepositoryPayload() {
-        return CreateRepositoryPayloadBuilder.builder()
+    static GitHubCreateRepositoryInput createRepositoryInput() {
+        return GitHubCreateRepositoryInputBuilder.builder()
                 .name("x")
-                .visibility(RepositoryVisibility.INTERNAL)
+                .visibility(GitHubRepositoryVisibility.INTERNAL)
                 .build();
     }
 
-    static CreateRepositoryRulesetPayload createRepositoryRulesetPayload() {
-        return CreateRepositoryRulesetPayloadBuilder.builder()
-                .conditions(RepositoryRuleConditionsInputBuilder.builder().build())
-                .enforcement(RuleEnforcement.ACTIVE)
+    static GitHubCreateRepositoryRulesetInput createRepositoryRulesetInput() {
+        return GitHubCreateRepositoryRulesetInputBuilder.builder()
+                .conditions(GitHubRepositoryRuleConditionsInputBuilder.builder().build())
+                .enforcement(GitHubRuleEnforcement.ACTIVE)
                 .name("x")
                 .sourceId("x")
                 .build();
     }
 
-    static CreateSponsorsListingPayload createSponsorsListingPayload() {
-        return CreateSponsorsListingPayloadBuilder.builder().build();
+    static GitHubCreateSponsorsListingInput createSponsorsListingInput() {
+        return GitHubCreateSponsorsListingInputBuilder.builder().build();
     }
 
-    static CreateSponsorsTierPayload createSponsorsTierPayload() {
-        return CreateSponsorsTierPayloadBuilder.builder()
+    static GitHubCreateSponsorsTierInput createSponsorsTierInput() {
+        return GitHubCreateSponsorsTierInputBuilder.builder()
                 .amount(1)
                 .description("x")
                 .build();
     }
 
-    static CreateSponsorshipPayload createSponsorshipPayload() {
-        return CreateSponsorshipPayloadBuilder.builder().build();
+    static GitHubCreateSponsorshipInput createSponsorshipInput() {
+        return GitHubCreateSponsorshipInputBuilder.builder().build();
     }
 
-    static CreateSponsorshipsPayload createSponsorshipsPayload() {
-        return CreateSponsorshipsPayloadBuilder.builder()
+    static GitHubCreateSponsorshipsInput createSponsorshipsInput() {
+        return GitHubCreateSponsorshipsInputBuilder.builder()
                 .sponsorLogin("x")
-                .sponsorships(List.of(BulkSponsorshipBuilder.builder().amount(1).build()))
+                .sponsorships(
+                        List.of(GitHubBulkSponsorshipBuilder.builder().amount(1).build()))
                 .build();
     }
 
-    static CreateUserListPayload createUserListPayload() {
-        return CreateUserListPayloadBuilder.builder().name("x").build();
+    static GitHubCreateUserListInput createUserListInput() {
+        return GitHubCreateUserListInputBuilder.builder().name("x").build();
     }
 
-    static CustomPropertyValueInput customPropertyValueInput() {
-        return CustomPropertyValueInputBuilder.builder().propertyName("x").build();
+    static GitHubCustomPropertyValueInput customPropertyValueInput() {
+        return GitHubCustomPropertyValueInputBuilder.builder().propertyName("x").build();
     }
 
-    static DeclineTopicSuggestionPayload declineTopicSuggestionPayload() {
-        return DeclineTopicSuggestionPayloadBuilder.builder().build();
+    static GitHubDeclineTopicSuggestionInput declineTopicSuggestionInput() {
+        return GitHubDeclineTopicSuggestionInputBuilder.builder().build();
     }
 
-    static DeleteBranchProtectionRulePayload deleteBranchProtectionRulePayload() {
-        return DeleteBranchProtectionRulePayloadBuilder.builder()
+    static GitHubDeleteBranchProtectionRuleInput deleteBranchProtectionRuleInput() {
+        return GitHubDeleteBranchProtectionRuleInputBuilder.builder()
                 .branchProtectionRuleId("x")
                 .build();
     }
 
-    static DeleteDeploymentPayload deleteDeploymentPayload() {
-        return DeleteDeploymentPayloadBuilder.builder().id("x").build();
+    static GitHubDeleteDeploymentInput deleteDeploymentInput() {
+        return GitHubDeleteDeploymentInputBuilder.builder().id("x").build();
     }
 
-    static DeleteDiscussionCommentPayload deleteDiscussionCommentPayload() {
-        return DeleteDiscussionCommentPayloadBuilder.builder().id("x").build();
+    static GitHubDeleteDiscussionCommentInput deleteDiscussionCommentInput() {
+        return GitHubDeleteDiscussionCommentInputBuilder.builder().id("x").build();
     }
 
-    static DeleteDiscussionPayload deleteDiscussionPayload() {
-        return DeleteDiscussionPayloadBuilder.builder().id("x").build();
+    static GitHubDeleteDiscussionInput deleteDiscussionInput() {
+        return GitHubDeleteDiscussionInputBuilder.builder().id("x").build();
     }
 
-    static DeleteEnvironmentPayload deleteEnvironmentPayload() {
-        return DeleteEnvironmentPayloadBuilder.builder().id("x").build();
+    static GitHubDeleteEnvironmentInput deleteEnvironmentInput() {
+        return GitHubDeleteEnvironmentInputBuilder.builder().id("x").build();
     }
 
-    static DeleteIpAllowListEntryPayload deleteIpAllowListEntryPayload() {
-        return DeleteIpAllowListEntryPayloadBuilder.builder()
+    static GitHubDeleteIpAllowListEntryInput deleteIpAllowListEntryInput() {
+        return GitHubDeleteIpAllowListEntryInputBuilder.builder()
                 .ipAllowListEntryId("x")
                 .build();
     }
 
-    static DeleteIssueCommentPayload deleteIssueCommentPayload() {
-        return DeleteIssueCommentPayloadBuilder.builder().id("x").build();
+    static GitHubDeleteIssueCommentInput deleteIssueCommentInput() {
+        return GitHubDeleteIssueCommentInputBuilder.builder().id("x").build();
     }
 
-    static DeleteIssueFieldPayload deleteIssueFieldPayload() {
-        return DeleteIssueFieldPayloadBuilder.builder().fieldId("x").build();
+    static GitHubDeleteIssueFieldInput deleteIssueFieldInput() {
+        return GitHubDeleteIssueFieldInputBuilder.builder().fieldId("x").build();
     }
 
-    static DeleteIssueFieldValuePayload deleteIssueFieldValuePayload() {
-        return DeleteIssueFieldValuePayloadBuilder.builder()
+    static GitHubDeleteIssueFieldValueInput deleteIssueFieldValueInput() {
+        return GitHubDeleteIssueFieldValueInputBuilder.builder()
                 .fieldId("x")
                 .issueId("x")
                 .build();
     }
 
-    static DeleteIssuePayload deleteIssuePayload() {
-        return DeleteIssuePayloadBuilder.builder().issueId("x").build();
+    static GitHubDeleteIssueInput deleteIssueInput() {
+        return GitHubDeleteIssueInputBuilder.builder().issueId("x").build();
     }
 
-    static DeleteIssueTypePayload deleteIssueTypePayload() {
-        return DeleteIssueTypePayloadBuilder.builder().issueTypeId("x").build();
+    static GitHubDeleteIssueTypeInput deleteIssueTypeInput() {
+        return GitHubDeleteIssueTypeInputBuilder.builder().issueTypeId("x").build();
     }
 
-    static DeleteLabelPayload deleteLabelPayload() {
-        return DeleteLabelPayloadBuilder.builder().id("x").build();
+    static GitHubDeleteLabelInput deleteLabelInput() {
+        return GitHubDeleteLabelInputBuilder.builder().id("x").build();
     }
 
-    static DeleteLinkedBranchPayload deleteLinkedBranchPayload() {
-        return DeleteLinkedBranchPayloadBuilder.builder().linkedBranchId("x").build();
+    static GitHubDeleteLinkedBranchInput deleteLinkedBranchInput() {
+        return GitHubDeleteLinkedBranchInputBuilder.builder()
+                .linkedBranchId("x")
+                .build();
     }
 
-    static DeletePackageVersionPayload deletePackageVersionPayload() {
-        return DeletePackageVersionPayloadBuilder.builder()
+    static GitHubDeletePackageVersionInput deletePackageVersionInput() {
+        return GitHubDeletePackageVersionInputBuilder.builder()
                 .packageVersionId("x")
                 .build();
     }
 
-    static DeleteProjectCardPayload deleteProjectCardPayload() {
-        return DeleteProjectCardPayloadBuilder.builder().cardId("x").build();
+    static GitHubDeleteProjectCardInput deleteProjectCardInput() {
+        return GitHubDeleteProjectCardInputBuilder.builder().cardId("x").build();
     }
 
-    static DeleteProjectColumnPayload deleteProjectColumnPayload() {
-        return DeleteProjectColumnPayloadBuilder.builder().columnId("x").build();
+    static GitHubDeleteProjectColumnInput deleteProjectColumnInput() {
+        return GitHubDeleteProjectColumnInputBuilder.builder().columnId("x").build();
     }
 
-    static DeleteProjectPayload deleteProjectPayload() {
-        return DeleteProjectPayloadBuilder.builder().projectId("x").build();
+    static GitHubDeleteProjectInput deleteProjectInput() {
+        return GitHubDeleteProjectInputBuilder.builder().projectId("x").build();
     }
 
-    static DeleteProjectV2FieldPayload deleteProjectV2FieldPayload() {
-        return DeleteProjectV2FieldPayloadBuilder.builder().fieldId("x").build();
+    static GitHubDeleteProjectV2FieldInput deleteProjectV2FieldInput() {
+        return GitHubDeleteProjectV2FieldInputBuilder.builder().fieldId("x").build();
     }
 
-    static DeleteProjectV2ItemPayload deleteProjectV2ItemPayload() {
-        return DeleteProjectV2ItemPayloadBuilder.builder()
+    static GitHubDeleteProjectV2Input deleteProjectV2Input() {
+        return GitHubDeleteProjectV2InputBuilder.builder().projectId("x").build();
+    }
+
+    static GitHubDeleteProjectV2ItemInput deleteProjectV2ItemInput() {
+        return GitHubDeleteProjectV2ItemInputBuilder.builder()
                 .itemId("x")
                 .projectId("x")
                 .build();
     }
 
-    static DeleteProjectV2Payload deleteProjectV2Payload() {
-        return DeleteProjectV2PayloadBuilder.builder().projectId("x").build();
-    }
-
-    static DeleteProjectV2StatusUpdatePayload deleteProjectV2StatusUpdatePayload() {
-        return DeleteProjectV2StatusUpdatePayloadBuilder.builder()
+    static GitHubDeleteProjectV2StatusUpdateInput deleteProjectV2StatusUpdateInput() {
+        return GitHubDeleteProjectV2StatusUpdateInputBuilder.builder()
                 .statusUpdateId("x")
                 .build();
     }
 
-    static DeleteProjectV2ViewPayload deleteProjectV2ViewPayload() {
-        return DeleteProjectV2ViewPayloadBuilder.builder().viewId("x").build();
+    static GitHubDeleteProjectV2ViewInput deleteProjectV2ViewInput() {
+        return GitHubDeleteProjectV2ViewInputBuilder.builder().viewId("x").build();
     }
 
-    static DeleteProjectV2WorkflowPayload deleteProjectV2WorkflowPayload() {
-        return DeleteProjectV2WorkflowPayloadBuilder.builder().workflowId("x").build();
+    static GitHubDeleteProjectV2WorkflowInput deleteProjectV2WorkflowInput() {
+        return GitHubDeleteProjectV2WorkflowInputBuilder.builder()
+                .workflowId("x")
+                .build();
     }
 
-    static DeletePullRequestReviewCommentPayload deletePullRequestReviewCommentPayload() {
-        return DeletePullRequestReviewCommentPayloadBuilder.builder().id("x").build();
+    static GitHubDeletePullRequestReviewCommentInput deletePullRequestReviewCommentInput() {
+        return GitHubDeletePullRequestReviewCommentInputBuilder.builder()
+                .id("x")
+                .build();
     }
 
-    static DeletePullRequestReviewPayload deletePullRequestReviewPayload() {
-        return DeletePullRequestReviewPayloadBuilder.builder()
+    static GitHubDeletePullRequestReviewInput deletePullRequestReviewInput() {
+        return GitHubDeletePullRequestReviewInputBuilder.builder()
                 .pullRequestReviewId("x")
                 .build();
     }
 
-    static DeleteRefPayload deleteRefPayload() {
-        return DeleteRefPayloadBuilder.builder().refId("x").build();
+    static GitHubDeleteRefInput deleteRefInput() {
+        return GitHubDeleteRefInputBuilder.builder().refId("x").build();
     }
 
-    static DeleteRepositoryCustomPropertyPayload deleteRepositoryCustomPropertyPayload() {
-        return DeleteRepositoryCustomPropertyPayloadBuilder.builder().id("x").build();
+    static GitHubDeleteRepositoryCustomPropertyInput deleteRepositoryCustomPropertyInput() {
+        return GitHubDeleteRepositoryCustomPropertyInputBuilder.builder()
+                .id("x")
+                .build();
     }
 
-    static DeleteRepositoryRulesetPayload deleteRepositoryRulesetPayload() {
-        return DeleteRepositoryRulesetPayloadBuilder.builder()
+    static GitHubDeleteRepositoryRulesetInput deleteRepositoryRulesetInput() {
+        return GitHubDeleteRepositoryRulesetInputBuilder.builder()
                 .repositoryRulesetId("x")
                 .build();
     }
 
-    static DeleteUserListPayload deleteUserListPayload() {
-        return DeleteUserListPayloadBuilder.builder().listId("x").build();
+    static GitHubDeleteUserListInput deleteUserListInput() {
+        return GitHubDeleteUserListInputBuilder.builder().listId("x").build();
     }
 
-    static DeleteVerifiableDomainPayload deleteVerifiableDomainPayload() {
-        return DeleteVerifiableDomainPayloadBuilder.builder().id("x").build();
+    static GitHubDeleteVerifiableDomainInput deleteVerifiableDomainInput() {
+        return GitHubDeleteVerifiableDomainInputBuilder.builder().id("x").build();
     }
 
-    static DeploymentOrder deploymentOrder() {
-        return DeploymentOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(DeploymentOrderField.CREATED_AT)
+    static GitHubDeploymentOrder deploymentOrder() {
+        return GitHubDeploymentOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubDeploymentOrderField.CREATED_AT)
                 .build();
     }
 
-    static DequeuePullRequestPayload dequeuePullRequestPayload() {
-        return DequeuePullRequestPayloadBuilder.builder().id("x").build();
+    static GitHubDequeuePullRequestInput dequeuePullRequestInput() {
+        return GitHubDequeuePullRequestInputBuilder.builder().id("x").build();
     }
 
-    static DisablePullRequestAutoMergePayload disablePullRequestAutoMergePayload() {
-        return DisablePullRequestAutoMergePayloadBuilder.builder()
+    static GitHubDisablePullRequestAutoMergeInput disablePullRequestAutoMergeInput() {
+        return GitHubDisablePullRequestAutoMergeInputBuilder.builder()
                 .pullRequestId("x")
                 .build();
     }
 
-    static DiscussionCommentReactionsFilter discussionCommentReactionsFilter() {
-        return DiscussionCommentReactionsFilterBuilder.builder().build();
+    static GitHubDiscussionCommentReactionsFilter discussionCommentReactionsFilter() {
+        return GitHubDiscussionCommentReactionsFilterBuilder.builder().build();
     }
 
-    static DiscussionLabelsFilter discussionLabelsFilter() {
-        return DiscussionLabelsFilterBuilder.builder().build();
+    static GitHubDiscussionLabelsFilter discussionLabelsFilter() {
+        return GitHubDiscussionLabelsFilterBuilder.builder().build();
     }
 
-    static DiscussionOrder discussionOrder() {
-        return DiscussionOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(DiscussionOrderField.CREATED_AT)
+    static GitHubDiscussionOrder discussionOrder() {
+        return GitHubDiscussionOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubDiscussionOrderField.CREATED_AT)
                 .build();
     }
 
-    static DiscussionPollOptionOrder discussionPollOptionOrder() {
-        return DiscussionPollOptionOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(DiscussionPollOptionOrderField.AUTHORED_ORDER)
+    static GitHubDiscussionPollOptionOrder discussionPollOptionOrder() {
+        return GitHubDiscussionPollOptionOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubDiscussionPollOptionOrderField.AUTHORED_ORDER)
                 .build();
     }
 
-    static DiscussionPollOptionsFilter discussionPollOptionsFilter() {
-        return DiscussionPollOptionsFilterBuilder.builder().build();
+    static GitHubDiscussionPollOptionsFilter discussionPollOptionsFilter() {
+        return GitHubDiscussionPollOptionsFilterBuilder.builder().build();
     }
 
-    static DiscussionReactionsFilter discussionReactionsFilter() {
-        return DiscussionReactionsFilterBuilder.builder().build();
+    static GitHubDiscussionReactionsFilter discussionReactionsFilter() {
+        return GitHubDiscussionReactionsFilterBuilder.builder().build();
     }
 
-    static DismissPullRequestReviewPayload dismissPullRequestReviewPayload() {
-        return DismissPullRequestReviewPayloadBuilder.builder()
+    static GitHubDismissPullRequestReviewInput dismissPullRequestReviewInput() {
+        return GitHubDismissPullRequestReviewInputBuilder.builder()
                 .message("x")
                 .pullRequestReviewId("x")
                 .build();
     }
 
-    static DismissRepositoryVulnerabilityAlertPayload dismissRepositoryVulnerabilityAlertPayload() {
-        return DismissRepositoryVulnerabilityAlertPayloadBuilder.builder()
-                .dismissReason(DismissReason.FIX_STARTED)
+    static GitHubDismissRepositoryVulnerabilityAlertInput dismissRepositoryVulnerabilityAlertInput() {
+        return GitHubDismissRepositoryVulnerabilityAlertInputBuilder.builder()
+                .dismissReason(GitHubDismissReason.FIX_STARTED)
                 .repositoryVulnerabilityAlertId("x")
                 .build();
     }
 
-    static DismissalRestrictionInput dismissalRestrictionInput() {
-        return DismissalRestrictionInputBuilder.builder().enabled(true).build();
+    static GitHubDismissalRestrictionInput dismissalRestrictionInput() {
+        return GitHubDismissalRestrictionInputBuilder.builder().enabled(true).build();
     }
 
-    static DraftPullRequestReviewComment draftPullRequestReviewComment() {
-        return DraftPullRequestReviewCommentBuilder.builder()
+    static GitHubDraftPullRequestReviewComment draftPullRequestReviewComment() {
+        return GitHubDraftPullRequestReviewCommentBuilder.builder()
                 .body("x")
                 .path("x")
                 .position(1)
                 .build();
     }
 
-    static DraftPullRequestReviewThread draftPullRequestReviewThread() {
-        return DraftPullRequestReviewThreadBuilder.builder().body("x").build();
+    static GitHubDraftPullRequestReviewThread draftPullRequestReviewThread() {
+        return GitHubDraftPullRequestReviewThreadBuilder.builder().body("x").build();
     }
 
-    static EnablePullRequestAutoMergePayload enablePullRequestAutoMergePayload() {
-        return EnablePullRequestAutoMergePayloadBuilder.builder()
+    static GitHubEnablePullRequestAutoMergeInput enablePullRequestAutoMergeInput() {
+        return GitHubEnablePullRequestAutoMergeInputBuilder.builder()
                 .pullRequestId("x")
                 .build();
     }
 
-    static EnqueuePullRequestPayload enqueuePullRequestPayload() {
-        return EnqueuePullRequestPayloadBuilder.builder().pullRequestId("x").build();
+    static GitHubEnqueuePullRequestInput enqueuePullRequestInput() {
+        return GitHubEnqueuePullRequestInputBuilder.builder().pullRequestId("x").build();
     }
 
-    static EnterpriseAdministratorInvitationOrder enterpriseAdministratorInvitationOrder() {
-        return EnterpriseAdministratorInvitationOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(EnterpriseAdministratorInvitationOrderField.CREATED_AT)
+    static GitHubEnterpriseAdministratorInvitationOrder enterpriseAdministratorInvitationOrder() {
+        return GitHubEnterpriseAdministratorInvitationOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubEnterpriseAdministratorInvitationOrderField.CREATED_AT)
                 .build();
     }
 
-    static EnterpriseAvatarUrlFilter enterpriseAvatarUrlFilter() {
-        return EnterpriseAvatarUrlFilterBuilder.builder().build();
+    static GitHubEnterpriseAvatarUrlFilter enterpriseAvatarUrlFilter() {
+        return GitHubEnterpriseAvatarUrlFilterBuilder.builder().build();
     }
 
-    static EnterpriseEnterpriseTeamsFilter enterpriseEnterpriseTeamsFilter() {
-        return EnterpriseEnterpriseTeamsFilterBuilder.builder().build();
+    static GitHubEnterpriseEnterpriseTeamsFilter enterpriseEnterpriseTeamsFilter() {
+        return GitHubEnterpriseEnterpriseTeamsFilterBuilder.builder().build();
     }
 
-    static EnterpriseIdentityProviderExternalIdentitiesFilter enterpriseIdentityProviderExternalIdentitiesFilter() {
-        return EnterpriseIdentityProviderExternalIdentitiesFilterBuilder.builder()
+    static GitHubEnterpriseIdentityProviderExternalIdentitiesFilter
+            enterpriseIdentityProviderExternalIdentitiesFilter() {
+        return GitHubEnterpriseIdentityProviderExternalIdentitiesFilterBuilder.builder()
                 .build();
     }
 
-    static EnterpriseInnersourceVulnerabilitiesFilter enterpriseInnersourceVulnerabilitiesFilter() {
-        return EnterpriseInnersourceVulnerabilitiesFilterBuilder.builder().build();
+    static GitHubEnterpriseInnersourceVulnerabilitiesFilter enterpriseInnersourceVulnerabilitiesFilter() {
+        return GitHubEnterpriseInnersourceVulnerabilitiesFilterBuilder.builder().build();
     }
 
-    static EnterpriseMemberInvitationOrder enterpriseMemberInvitationOrder() {
-        return EnterpriseMemberInvitationOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(EnterpriseMemberInvitationOrderField.CREATED_AT)
+    static GitHubEnterpriseMemberInvitationOrder enterpriseMemberInvitationOrder() {
+        return GitHubEnterpriseMemberInvitationOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubEnterpriseMemberInvitationOrderField.CREATED_AT)
                 .build();
     }
 
-    static EnterpriseMemberOrder enterpriseMemberOrder() {
-        return EnterpriseMemberOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(EnterpriseMemberOrderField.CREATED_AT)
+    static GitHubEnterpriseMemberOrder enterpriseMemberOrder() {
+        return GitHubEnterpriseMemberOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubEnterpriseMemberOrderField.CREATED_AT)
                 .build();
     }
 
-    static EnterpriseMembersFilter enterpriseMembersFilter() {
-        return EnterpriseMembersFilterBuilder.builder().build();
+    static GitHubEnterpriseMembersFilter enterpriseMembersFilter() {
+        return GitHubEnterpriseMembersFilterBuilder.builder().build();
     }
 
-    static EnterpriseOrder enterpriseOrder() {
-        return EnterpriseOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(EnterpriseOrderField.NAME)
+    static GitHubEnterpriseOrder enterpriseOrder() {
+        return GitHubEnterpriseOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubEnterpriseOrderField.NAME)
                 .build();
     }
 
-    static EnterpriseOrganizationsFilter enterpriseOrganizationsFilter() {
-        return EnterpriseOrganizationsFilterBuilder.builder().build();
+    static GitHubEnterpriseOrganizationsFilter enterpriseOrganizationsFilter() {
+        return GitHubEnterpriseOrganizationsFilterBuilder.builder().build();
     }
 
-    static EnterpriseOwnerInfoAdminsFilter enterpriseOwnerInfoAdminsFilter() {
-        return EnterpriseOwnerInfoAdminsFilterBuilder.builder().build();
+    static GitHubEnterpriseOwnerInfoAdminsFilter enterpriseOwnerInfoAdminsFilter() {
+        return GitHubEnterpriseOwnerInfoAdminsFilterBuilder.builder().build();
     }
 
-    static EnterpriseOwnerInfoAllowPrivateRepositoryForkingSettingOrganizationsFilter
+    static GitHubEnterpriseOwnerInfoAllowPrivateRepositoryForkingSettingOrganizationsFilter
             enterpriseOwnerInfoAllowPrivateRepositoryForkingSettingOrganizationsFilter() {
-        return EnterpriseOwnerInfoAllowPrivateRepositoryForkingSettingOrganizationsFilterBuilder.builder()
+        return GitHubEnterpriseOwnerInfoAllowPrivateRepositoryForkingSettingOrganizationsFilterBuilder.builder()
                 .build();
     }
 
-    static EnterpriseOwnerInfoDefaultRepositoryPermissionSettingOrganizationsFilter
+    static GitHubEnterpriseOwnerInfoDefaultRepositoryPermissionSettingOrganizationsFilter
             enterpriseOwnerInfoDefaultRepositoryPermissionSettingOrganizationsFilter() {
-        return EnterpriseOwnerInfoDefaultRepositoryPermissionSettingOrganizationsFilterBuilder.builder()
+        return GitHubEnterpriseOwnerInfoDefaultRepositoryPermissionSettingOrganizationsFilterBuilder.builder()
                 .build();
     }
 
-    static EnterpriseOwnerInfoDomainsFilter enterpriseOwnerInfoDomainsFilter() {
-        return EnterpriseOwnerInfoDomainsFilterBuilder.builder().build();
+    static GitHubEnterpriseOwnerInfoDomainsFilter enterpriseOwnerInfoDomainsFilter() {
+        return GitHubEnterpriseOwnerInfoDomainsFilterBuilder.builder().build();
     }
 
-    static EnterpriseOwnerInfoEnterpriseServerInstallationsFilter
+    static GitHubEnterpriseOwnerInfoEnterpriseServerInstallationsFilter
             enterpriseOwnerInfoEnterpriseServerInstallationsFilter() {
-        return EnterpriseOwnerInfoEnterpriseServerInstallationsFilterBuilder.builder()
+        return GitHubEnterpriseOwnerInfoEnterpriseServerInstallationsFilterBuilder.builder()
                 .build();
     }
 
-    static EnterpriseOwnerInfoFailedInvitationsFilter enterpriseOwnerInfoFailedInvitationsFilter() {
-        return EnterpriseOwnerInfoFailedInvitationsFilterBuilder.builder().build();
+    static GitHubEnterpriseOwnerInfoFailedInvitationsFilter enterpriseOwnerInfoFailedInvitationsFilter() {
+        return GitHubEnterpriseOwnerInfoFailedInvitationsFilterBuilder.builder().build();
     }
 
-    static EnterpriseOwnerInfoIpAllowListEntriesFilter enterpriseOwnerInfoIpAllowListEntriesFilter() {
-        return EnterpriseOwnerInfoIpAllowListEntriesFilterBuilder.builder().build();
+    static GitHubEnterpriseOwnerInfoIpAllowListEntriesFilter enterpriseOwnerInfoIpAllowListEntriesFilter() {
+        return GitHubEnterpriseOwnerInfoIpAllowListEntriesFilterBuilder.builder()
+                .build();
     }
 
-    static EnterpriseOwnerInfoMembersCanChangeRepositoryVisibilitySettingOrganizationsFilter
+    static GitHubEnterpriseOwnerInfoMembersCanChangeRepositoryVisibilitySettingOrganizationsFilter
             enterpriseOwnerInfoMembersCanChangeRepositoryVisibilitySettingOrganizationsFilter() {
-        return EnterpriseOwnerInfoMembersCanChangeRepositoryVisibilitySettingOrganizationsFilterBuilder.builder()
+        return GitHubEnterpriseOwnerInfoMembersCanChangeRepositoryVisibilitySettingOrganizationsFilterBuilder.builder()
                 .build();
     }
 
-    static EnterpriseOwnerInfoMembersCanCreateRepositoriesSettingOrganizationsFilter
+    static GitHubEnterpriseOwnerInfoMembersCanCreateRepositoriesSettingOrganizationsFilter
             enterpriseOwnerInfoMembersCanCreateRepositoriesSettingOrganizationsFilter() {
-        return EnterpriseOwnerInfoMembersCanCreateRepositoriesSettingOrganizationsFilterBuilder.builder()
+        return GitHubEnterpriseOwnerInfoMembersCanCreateRepositoriesSettingOrganizationsFilterBuilder.builder()
                 .build();
     }
 
-    static EnterpriseOwnerInfoMembersCanDeleteIssuesSettingOrganizationsFilter
+    static GitHubEnterpriseOwnerInfoMembersCanDeleteIssuesSettingOrganizationsFilter
             enterpriseOwnerInfoMembersCanDeleteIssuesSettingOrganizationsFilter() {
-        return EnterpriseOwnerInfoMembersCanDeleteIssuesSettingOrganizationsFilterBuilder.builder()
+        return GitHubEnterpriseOwnerInfoMembersCanDeleteIssuesSettingOrganizationsFilterBuilder.builder()
                 .build();
     }
 
-    static EnterpriseOwnerInfoMembersCanDeleteRepositoriesSettingOrganizationsFilter
+    static GitHubEnterpriseOwnerInfoMembersCanDeleteRepositoriesSettingOrganizationsFilter
             enterpriseOwnerInfoMembersCanDeleteRepositoriesSettingOrganizationsFilter() {
-        return EnterpriseOwnerInfoMembersCanDeleteRepositoriesSettingOrganizationsFilterBuilder.builder()
+        return GitHubEnterpriseOwnerInfoMembersCanDeleteRepositoriesSettingOrganizationsFilterBuilder.builder()
                 .build();
     }
 
-    static EnterpriseOwnerInfoMembersCanInviteCollaboratorsSettingOrganizationsFilter
+    static GitHubEnterpriseOwnerInfoMembersCanInviteCollaboratorsSettingOrganizationsFilter
             enterpriseOwnerInfoMembersCanInviteCollaboratorsSettingOrganizationsFilter() {
-        return EnterpriseOwnerInfoMembersCanInviteCollaboratorsSettingOrganizationsFilterBuilder.builder()
+        return GitHubEnterpriseOwnerInfoMembersCanInviteCollaboratorsSettingOrganizationsFilterBuilder.builder()
                 .build();
     }
 
-    static EnterpriseOwnerInfoMembersCanUpdateProtectedBranchesSettingOrganizationsFilter
+    static GitHubEnterpriseOwnerInfoMembersCanUpdateProtectedBranchesSettingOrganizationsFilter
             enterpriseOwnerInfoMembersCanUpdateProtectedBranchesSettingOrganizationsFilter() {
-        return EnterpriseOwnerInfoMembersCanUpdateProtectedBranchesSettingOrganizationsFilterBuilder.builder()
+        return GitHubEnterpriseOwnerInfoMembersCanUpdateProtectedBranchesSettingOrganizationsFilterBuilder.builder()
                 .build();
     }
 
-    static EnterpriseOwnerInfoMembersCanViewDependencyInsightsSettingOrganizationsFilter
+    static GitHubEnterpriseOwnerInfoMembersCanViewDependencyInsightsSettingOrganizationsFilter
             enterpriseOwnerInfoMembersCanViewDependencyInsightsSettingOrganizationsFilter() {
-        return EnterpriseOwnerInfoMembersCanViewDependencyInsightsSettingOrganizationsFilterBuilder.builder()
+        return GitHubEnterpriseOwnerInfoMembersCanViewDependencyInsightsSettingOrganizationsFilterBuilder.builder()
                 .build();
     }
 
-    static EnterpriseOwnerInfoOrganizationProjectsSettingOrganizationsFilter
+    static GitHubEnterpriseOwnerInfoOrganizationProjectsSettingOrganizationsFilter
             enterpriseOwnerInfoOrganizationProjectsSettingOrganizationsFilter() {
-        return EnterpriseOwnerInfoOrganizationProjectsSettingOrganizationsFilterBuilder.builder()
+        return GitHubEnterpriseOwnerInfoOrganizationProjectsSettingOrganizationsFilterBuilder.builder()
                 .build();
     }
 
-    static EnterpriseOwnerInfoOutsideCollaboratorsFilter enterpriseOwnerInfoOutsideCollaboratorsFilter() {
-        return EnterpriseOwnerInfoOutsideCollaboratorsFilterBuilder.builder().build();
+    static GitHubEnterpriseOwnerInfoOutsideCollaboratorsFilter enterpriseOwnerInfoOutsideCollaboratorsFilter() {
+        return GitHubEnterpriseOwnerInfoOutsideCollaboratorsFilterBuilder.builder()
+                .build();
     }
 
-    static EnterpriseOwnerInfoPendingAdminInvitationsFilter enterpriseOwnerInfoPendingAdminInvitationsFilter() {
-        return EnterpriseOwnerInfoPendingAdminInvitationsFilterBuilder.builder().build();
+    static GitHubEnterpriseOwnerInfoPendingAdminInvitationsFilter enterpriseOwnerInfoPendingAdminInvitationsFilter() {
+        return GitHubEnterpriseOwnerInfoPendingAdminInvitationsFilterBuilder.builder()
+                .build();
     }
 
-    static EnterpriseOwnerInfoPendingCollaboratorInvitationsFilter
+    static GitHubEnterpriseOwnerInfoPendingCollaboratorInvitationsFilter
             enterpriseOwnerInfoPendingCollaboratorInvitationsFilter() {
-        return EnterpriseOwnerInfoPendingCollaboratorInvitationsFilterBuilder.builder()
+        return GitHubEnterpriseOwnerInfoPendingCollaboratorInvitationsFilterBuilder.builder()
                 .build();
     }
 
-    static EnterpriseOwnerInfoPendingMemberInvitationsFilter enterpriseOwnerInfoPendingMemberInvitationsFilter() {
-        return EnterpriseOwnerInfoPendingMemberInvitationsFilterBuilder.builder()
+    static GitHubEnterpriseOwnerInfoPendingMemberInvitationsFilter enterpriseOwnerInfoPendingMemberInvitationsFilter() {
+        return GitHubEnterpriseOwnerInfoPendingMemberInvitationsFilterBuilder.builder()
                 .build();
     }
 
-    static EnterpriseOwnerInfoPendingUnaffiliatedMemberInvitationsFilter
+    static GitHubEnterpriseOwnerInfoPendingUnaffiliatedMemberInvitationsFilter
             enterpriseOwnerInfoPendingUnaffiliatedMemberInvitationsFilter() {
-        return EnterpriseOwnerInfoPendingUnaffiliatedMemberInvitationsFilterBuilder.builder()
+        return GitHubEnterpriseOwnerInfoPendingUnaffiliatedMemberInvitationsFilterBuilder.builder()
                 .build();
     }
 
-    static EnterpriseOwnerInfoRepositoryDeployKeySettingOrganizationsFilter
+    static GitHubEnterpriseOwnerInfoRepositoryDeployKeySettingOrganizationsFilter
             enterpriseOwnerInfoRepositoryDeployKeySettingOrganizationsFilter() {
-        return EnterpriseOwnerInfoRepositoryDeployKeySettingOrganizationsFilterBuilder.builder()
+        return GitHubEnterpriseOwnerInfoRepositoryDeployKeySettingOrganizationsFilterBuilder.builder()
                 .build();
     }
 
-    static EnterpriseOwnerInfoRepositoryProjectsSettingOrganizationsFilter
+    static GitHubEnterpriseOwnerInfoRepositoryProjectsSettingOrganizationsFilter
             enterpriseOwnerInfoRepositoryProjectsSettingOrganizationsFilter() {
-        return EnterpriseOwnerInfoRepositoryProjectsSettingOrganizationsFilterBuilder.builder()
+        return GitHubEnterpriseOwnerInfoRepositoryProjectsSettingOrganizationsFilterBuilder.builder()
                 .build();
     }
 
-    static EnterpriseOwnerInfoSamlIdentityProviderSettingOrganizationsFilter
+    static GitHubEnterpriseOwnerInfoSamlIdentityProviderSettingOrganizationsFilter
             enterpriseOwnerInfoSamlIdentityProviderSettingOrganizationsFilter() {
-        return EnterpriseOwnerInfoSamlIdentityProviderSettingOrganizationsFilterBuilder.builder()
+        return GitHubEnterpriseOwnerInfoSamlIdentityProviderSettingOrganizationsFilterBuilder.builder()
                 .build();
     }
 
-    static EnterpriseOwnerInfoSupportEntitlementsFilter enterpriseOwnerInfoSupportEntitlementsFilter() {
-        return EnterpriseOwnerInfoSupportEntitlementsFilterBuilder.builder().build();
+    static GitHubEnterpriseOwnerInfoSupportEntitlementsFilter enterpriseOwnerInfoSupportEntitlementsFilter() {
+        return GitHubEnterpriseOwnerInfoSupportEntitlementsFilterBuilder.builder()
+                .build();
     }
 
-    static EnterpriseOwnerInfoTwoFactorRequiredSettingOrganizationsFilter
+    static GitHubEnterpriseOwnerInfoTwoFactorRequiredSettingOrganizationsFilter
             enterpriseOwnerInfoTwoFactorRequiredSettingOrganizationsFilter() {
-        return EnterpriseOwnerInfoTwoFactorRequiredSettingOrganizationsFilterBuilder.builder()
+        return GitHubEnterpriseOwnerInfoTwoFactorRequiredSettingOrganizationsFilterBuilder.builder()
                 .build();
     }
 
-    static EnterpriseServerInstallationOrder enterpriseServerInstallationOrder() {
-        return EnterpriseServerInstallationOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(EnterpriseServerInstallationOrderField.CREATED_AT)
+    static GitHubEnterpriseServerInstallationOrder enterpriseServerInstallationOrder() {
+        return GitHubEnterpriseServerInstallationOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubEnterpriseServerInstallationOrderField.CREATED_AT)
                 .build();
     }
 
-    static EnterpriseServerInstallationUserAccountsFilter enterpriseServerInstallationUserAccountsFilter() {
-        return EnterpriseServerInstallationUserAccountsFilterBuilder.builder().build();
+    static GitHubEnterpriseServerInstallationUserAccountsFilter enterpriseServerInstallationUserAccountsFilter() {
+        return GitHubEnterpriseServerInstallationUserAccountsFilterBuilder.builder()
+                .build();
     }
 
-    static EnterpriseServerInstallationUserAccountsUploadsFilter
+    static GitHubEnterpriseServerInstallationUserAccountsUploadsFilter
             enterpriseServerInstallationUserAccountsUploadsFilter() {
-        return EnterpriseServerInstallationUserAccountsUploadsFilterBuilder.builder()
+        return GitHubEnterpriseServerInstallationUserAccountsUploadsFilterBuilder.builder()
                 .build();
     }
 
-    static EnterpriseServerUserAccountEmailOrder enterpriseServerUserAccountEmailOrder() {
-        return EnterpriseServerUserAccountEmailOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(EnterpriseServerUserAccountEmailOrderField.EMAIL)
+    static GitHubEnterpriseServerUserAccountEmailOrder enterpriseServerUserAccountEmailOrder() {
+        return GitHubEnterpriseServerUserAccountEmailOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubEnterpriseServerUserAccountEmailOrderField.EMAIL)
                 .build();
     }
 
-    static EnterpriseServerUserAccountEmailsFilter enterpriseServerUserAccountEmailsFilter() {
-        return EnterpriseServerUserAccountEmailsFilterBuilder.builder().build();
+    static GitHubEnterpriseServerUserAccountEmailsFilter enterpriseServerUserAccountEmailsFilter() {
+        return GitHubEnterpriseServerUserAccountEmailsFilterBuilder.builder().build();
     }
 
-    static EnterpriseServerUserAccountOrder enterpriseServerUserAccountOrder() {
-        return EnterpriseServerUserAccountOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(EnterpriseServerUserAccountOrderField.LOGIN)
+    static GitHubEnterpriseServerUserAccountOrder enterpriseServerUserAccountOrder() {
+        return GitHubEnterpriseServerUserAccountOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubEnterpriseServerUserAccountOrderField.LOGIN)
                 .build();
     }
 
-    static EnterpriseServerUserAccountsUploadOrder enterpriseServerUserAccountsUploadOrder() {
-        return EnterpriseServerUserAccountsUploadOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(EnterpriseServerUserAccountsUploadOrderField.CREATED_AT)
+    static GitHubEnterpriseServerUserAccountsUploadOrder enterpriseServerUserAccountsUploadOrder() {
+        return GitHubEnterpriseServerUserAccountsUploadOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubEnterpriseServerUserAccountsUploadOrderField.CREATED_AT)
                 .build();
     }
 
-    static EnterpriseTeamAssignedOrganizationsFilter enterpriseTeamAssignedOrganizationsFilter() {
-        return EnterpriseTeamAssignedOrganizationsFilterBuilder.builder().build();
+    static GitHubEnterpriseTeamAssignedOrganizationsFilter enterpriseTeamAssignedOrganizationsFilter() {
+        return GitHubEnterpriseTeamAssignedOrganizationsFilterBuilder.builder().build();
     }
 
-    static EnterpriseTeamEnterpriseTeamMembersFilter enterpriseTeamEnterpriseTeamMembersFilter() {
-        return EnterpriseTeamEnterpriseTeamMembersFilterBuilder.builder().build();
+    static GitHubEnterpriseTeamEnterpriseTeamMembersFilter enterpriseTeamEnterpriseTeamMembersFilter() {
+        return GitHubEnterpriseTeamEnterpriseTeamMembersFilterBuilder.builder().build();
     }
 
-    static EnterpriseTeamMemberOrder enterpriseTeamMemberOrder() {
-        return EnterpriseTeamMemberOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(EnterpriseTeamMemberOrderField.CREATED_AT)
+    static GitHubEnterpriseTeamMemberOrder enterpriseTeamMemberOrder() {
+        return GitHubEnterpriseTeamMemberOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubEnterpriseTeamMemberOrderField.CREATED_AT)
                 .build();
     }
 
-    static EnterpriseTeamOrder enterpriseTeamOrder() {
-        return EnterpriseTeamOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(EnterpriseTeamOrderField.CREATED_AT)
+    static GitHubEnterpriseTeamOrder enterpriseTeamOrder() {
+        return GitHubEnterpriseTeamOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubEnterpriseTeamOrderField.CREATED_AT)
                 .build();
     }
 
-    static EnterpriseTeamOrganizationOrder enterpriseTeamOrganizationOrder() {
-        return EnterpriseTeamOrganizationOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(EnterpriseTeamOrganizationOrderField.CREATED_AT)
+    static GitHubEnterpriseTeamOrganizationOrder enterpriseTeamOrganizationOrder() {
+        return GitHubEnterpriseTeamOrganizationOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubEnterpriseTeamOrganizationOrderField.CREATED_AT)
                 .build();
     }
 
-    static EnterpriseUserAccountAvatarUrlFilter enterpriseUserAccountAvatarUrlFilter() {
-        return EnterpriseUserAccountAvatarUrlFilterBuilder.builder().build();
+    static GitHubEnterpriseUserAccountAvatarUrlFilter enterpriseUserAccountAvatarUrlFilter() {
+        return GitHubEnterpriseUserAccountAvatarUrlFilterBuilder.builder().build();
     }
 
-    static EnterpriseUserAccountEnterpriseInstallationsFilter enterpriseUserAccountEnterpriseInstallationsFilter() {
-        return EnterpriseUserAccountEnterpriseInstallationsFilterBuilder.builder()
+    static GitHubEnterpriseUserAccountEnterpriseInstallationsFilter
+            enterpriseUserAccountEnterpriseInstallationsFilter() {
+        return GitHubEnterpriseUserAccountEnterpriseInstallationsFilterBuilder.builder()
                 .build();
     }
 
-    static EnterpriseUserAccountOrganizationsFilter enterpriseUserAccountOrganizationsFilter() {
-        return EnterpriseUserAccountOrganizationsFilterBuilder.builder().build();
+    static GitHubEnterpriseUserAccountOrganizationsFilter enterpriseUserAccountOrganizationsFilter() {
+        return GitHubEnterpriseUserAccountOrganizationsFilterBuilder.builder().build();
     }
 
-    static EnterpriseUserNamespaceRepositoriesFilter enterpriseUserNamespaceRepositoriesFilter() {
-        return EnterpriseUserNamespaceRepositoriesFilterBuilder.builder().build();
+    static GitHubEnterpriseUserNamespaceRepositoriesFilter enterpriseUserNamespaceRepositoriesFilter() {
+        return GitHubEnterpriseUserNamespaceRepositoriesFilterBuilder.builder().build();
     }
 
-    static Environments environments() {
-        return EnvironmentsBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(EnvironmentOrderField.NAME)
+    static GitHubEnvironments environments() {
+        return GitHubEnvironmentsBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubEnvironmentOrderField.NAME)
                 .build();
     }
 
-    static FileAddition fileAddition() {
-        return FileAdditionBuilder.builder().contents("x").path("x").build();
+    static GitHubFileAddition fileAddition() {
+        return GitHubFileAdditionBuilder.builder().contents("x").path("x").build();
     }
 
-    static FileChanges fileChanges() {
-        return FileChangesBuilder.builder().build();
+    static GitHubFileChanges fileChanges() {
+        return GitHubFileChangesBuilder.builder().build();
     }
 
-    static FileDeletion fileDeletion() {
-        return FileDeletionBuilder.builder().path("x").build();
+    static GitHubFileDeletion fileDeletion() {
+        return GitHubFileDeletionBuilder.builder().path("x").build();
     }
 
-    static FileExtensionRestrictionParametersInput fileExtensionRestrictionParametersInput() {
-        return FileExtensionRestrictionParametersInputBuilder.builder()
+    static GitHubFileExtensionRestrictionParametersInput fileExtensionRestrictionParametersInput() {
+        return GitHubFileExtensionRestrictionParametersInputBuilder.builder()
                 .restrictedFileExtensions(List.of("x"))
                 .build();
     }
 
-    static FilePathRestrictionParametersInput filePathRestrictionParametersInput() {
-        return FilePathRestrictionParametersInputBuilder.builder()
+    static GitHubFilePathRestrictionParametersInput filePathRestrictionParametersInput() {
+        return GitHubFilePathRestrictionParametersInputBuilder.builder()
                 .restrictedFilePaths(List.of("x"))
                 .build();
     }
 
-    static FollowOrganizationPayload followOrganizationPayload() {
-        return FollowOrganizationPayloadBuilder.builder().organizationId("x").build();
-    }
-
-    static FollowUserPayload followUserPayload() {
-        return FollowUserPayloadBuilder.builder().userId("x").build();
-    }
-
-    static GistFileTextFilter gistFileTextFilter() {
-        return GistFileTextFilterBuilder.builder().build();
-    }
-
-    static GistFilesFilter gistFilesFilter() {
-        return GistFilesFilterBuilder.builder().build();
-    }
-
-    static GistForksFilter gistForksFilter() {
-        return GistForksFilterBuilder.builder().build();
-    }
-
-    static GistOrder gistOrder() {
-        return GistOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(GistOrderField.CREATED_AT)
+    static GitHubFollowOrganizationInput followOrganizationInput() {
+        return GitHubFollowOrganizationInputBuilder.builder()
+                .organizationId("x")
                 .build();
     }
 
-    static GistStargazersFilter gistStargazersFilter() {
-        return GistStargazersFilterBuilder.builder().build();
+    static GitHubFollowUserInput followUserInput() {
+        return GitHubFollowUserInputBuilder.builder().userId("x").build();
     }
 
-    static GitActorAvatarUrlFilter gitActorAvatarUrlFilter() {
-        return GitActorAvatarUrlFilterBuilder.builder().build();
+    static GitHubGistFileTextFilter gistFileTextFilter() {
+        return GitHubGistFileTextFilterBuilder.builder().build();
     }
 
-    static GrantEnterpriseOrganizationsMigratorRolePayload grantEnterpriseOrganizationsMigratorRolePayload() {
-        return GrantEnterpriseOrganizationsMigratorRolePayloadBuilder.builder()
+    static GitHubGistFilesFilter gistFilesFilter() {
+        return GitHubGistFilesFilterBuilder.builder().build();
+    }
+
+    static GitHubGistForksFilter gistForksFilter() {
+        return GitHubGistForksFilterBuilder.builder().build();
+    }
+
+    static GitHubGistOrder gistOrder() {
+        return GitHubGistOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubGistOrderField.CREATED_AT)
+                .build();
+    }
+
+    static GitHubGistStargazersFilter gistStargazersFilter() {
+        return GitHubGistStargazersFilterBuilder.builder().build();
+    }
+
+    static GitHubGitActorAvatarUrlFilter gitActorAvatarUrlFilter() {
+        return GitHubGitActorAvatarUrlFilterBuilder.builder().build();
+    }
+
+    static GitHubGrantEnterpriseOrganizationsMigratorRoleInput grantEnterpriseOrganizationsMigratorRoleInput() {
+        return GitHubGrantEnterpriseOrganizationsMigratorRoleInputBuilder.builder()
                 .enterpriseId("x")
                 .login("x")
                 .build();
     }
 
-    static GrantMigratorRolePayload grantMigratorRolePayload() {
-        return GrantMigratorRolePayloadBuilder.builder()
+    static GitHubGrantMigratorRoleInput grantMigratorRoleInput() {
+        return GitHubGrantMigratorRoleInputBuilder.builder()
                 .actor("x")
-                .actorType(ActorType.TEAM)
+                .actorType(GitHubActorType.TEAM)
                 .organizationId("x")
                 .build();
     }
 
-    static ImportProjectPayload importProjectPayload() {
-        return ImportProjectPayloadBuilder.builder()
-                .columnImports(List.of(ProjectColumnImportBuilder.builder()
+    static GitHubImportProjectInput importProjectInput() {
+        return GitHubImportProjectInputBuilder.builder()
+                .columnImports(List.of(GitHubProjectColumnImportBuilder.builder()
                         .columnName("x")
                         .position(1)
                         .build()))
@@ -1426,671 +1473,697 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
-    static InviteEnterpriseAdminPayload inviteEnterpriseAdminPayload() {
-        return InviteEnterpriseAdminPayloadBuilder.builder().enterpriseId("x").build();
-    }
-
-    static InviteEnterpriseMemberPayload inviteEnterpriseMemberPayload() {
-        return InviteEnterpriseMemberPayloadBuilder.builder().enterpriseId("x").build();
-    }
-
-    static IpAllowListEntryOrder ipAllowListEntryOrder() {
-        return IpAllowListEntryOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(IpAllowListEntryOrderField.ALLOW_LIST_VALUE)
+    static GitHubInviteEnterpriseAdminInput inviteEnterpriseAdminInput() {
+        return GitHubInviteEnterpriseAdminInputBuilder.builder()
+                .enterpriseId("x")
                 .build();
     }
 
-    static IssueBlockedByFilter issueBlockedByFilter() {
-        return IssueBlockedByFilterBuilder.builder().build();
-    }
-
-    static IssueBlockingFilter issueBlockingFilter() {
-        return IssueBlockingFilterBuilder.builder().build();
-    }
-
-    static IssueClosedByPullRequestsReferencesFilter issueClosedByPullRequestsReferencesFilter() {
-        return IssueClosedByPullRequestsReferencesFilterBuilder.builder().build();
-    }
-
-    static IssueCommentOrder issueCommentOrder() {
-        return IssueCommentOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(IssueCommentOrderField.UPDATED_AT)
+    static GitHubInviteEnterpriseMemberInput inviteEnterpriseMemberInput() {
+        return GitHubInviteEnterpriseMemberInputBuilder.builder()
+                .enterpriseId("x")
                 .build();
     }
 
-    static IssueCommentReactionsFilter issueCommentReactionsFilter() {
-        return IssueCommentReactionsFilterBuilder.builder().build();
-    }
-
-    static IssueCommentsFilter issueCommentsFilter() {
-        return IssueCommentsFilterBuilder.builder().build();
-    }
-
-    static IssueContributionsByRepositoryContributionsFilter issueContributionsByRepositoryContributionsFilter() {
-        return IssueContributionsByRepositoryContributionsFilterBuilder.builder()
+    static GitHubIpAllowListEntryOrder ipAllowListEntryOrder() {
+        return GitHubIpAllowListEntryOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubIpAllowListEntryOrderField.ALLOW_LIST_VALUE)
                 .build();
     }
 
-    static IssueDependencyOrder issueDependencyOrder() {
-        return IssueDependencyOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(IssueDependencyOrderField.CREATED_AT)
+    static GitHubIssueBlockedByFilter issueBlockedByFilter() {
+        return GitHubIssueBlockedByFilterBuilder.builder().build();
+    }
+
+    static GitHubIssueBlockingFilter issueBlockingFilter() {
+        return GitHubIssueBlockingFilterBuilder.builder().build();
+    }
+
+    static GitHubIssueClosedByPullRequestsReferencesFilter issueClosedByPullRequestsReferencesFilter() {
+        return GitHubIssueClosedByPullRequestsReferencesFilterBuilder.builder().build();
+    }
+
+    static GitHubIssueCommentOrder issueCommentOrder() {
+        return GitHubIssueCommentOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubIssueCommentOrderField.UPDATED_AT)
                 .build();
     }
 
-    static IssueFieldCreateOrUpdateInput issueFieldCreateOrUpdateInput() {
-        return IssueFieldCreateOrUpdateInputBuilder.builder().fieldId("x").build();
+    static GitHubIssueCommentReactionsFilter issueCommentReactionsFilter() {
+        return GitHubIssueCommentReactionsFilterBuilder.builder().build();
     }
 
-    static IssueFieldOrder issueFieldOrder() {
-        return IssueFieldOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(IssueFieldOrderField.CREATED_AT)
+    static GitHubIssueCommentsFilter issueCommentsFilter() {
+        return GitHubIssueCommentsFilterBuilder.builder().build();
+    }
+
+    static GitHubIssueContributionsByRepositoryContributionsFilter issueContributionsByRepositoryContributionsFilter() {
+        return GitHubIssueContributionsByRepositoryContributionsFilterBuilder.builder()
                 .build();
     }
 
-    static IssueFieldSingleSelectOptionInput issueFieldSingleSelectOptionInput() {
-        return IssueFieldSingleSelectOptionInputBuilder.builder()
-                .color(IssueFieldSingleSelectOptionColor.BLUE)
+    static GitHubIssueDependencyOrder issueDependencyOrder() {
+        return GitHubIssueDependencyOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubIssueDependencyOrderField.CREATED_AT)
+                .build();
+    }
+
+    static GitHubIssueFieldCreateOrUpdateInput issueFieldCreateOrUpdateInput() {
+        return GitHubIssueFieldCreateOrUpdateInputBuilder.builder().fieldId("x").build();
+    }
+
+    static GitHubIssueFieldOrder issueFieldOrder() {
+        return GitHubIssueFieldOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubIssueFieldOrderField.CREATED_AT)
+                .build();
+    }
+
+    static GitHubIssueFieldSingleSelectOptionInput issueFieldSingleSelectOptionInput() {
+        return GitHubIssueFieldSingleSelectOptionInputBuilder.builder()
+                .color(GitHubIssueFieldSingleSelectOptionColor.BLUE)
                 .name("x")
                 .priority(1)
                 .build();
     }
 
-    static IssueFieldUpdateInput issueFieldUpdateInput() {
-        return IssueFieldUpdateInputBuilder.builder()
+    static GitHubIssueFieldUpdateInput issueFieldUpdateInput() {
+        return GitHubIssueFieldUpdateInputBuilder.builder()
                 .fieldName("x")
-                .operation(IssueFieldUpdateOperation.ADD)
+                .operation(GitHubIssueFieldUpdateOperation.ADD)
                 .build();
     }
 
-    static IssueFieldValueFilter issueFieldValueFilter() {
-        return IssueFieldValueFilterBuilder.builder().build();
+    static GitHubIssueFieldValueFilter issueFieldValueFilter() {
+        return GitHubIssueFieldValueFilterBuilder.builder().build();
     }
 
-    static IssueFilters issueFilters() {
-        return IssueFiltersBuilder.builder().build();
+    static GitHubIssueFilters issueFilters() {
+        return GitHubIssueFiltersBuilder.builder().build();
     }
 
-    static IssueHovercardFilter issueHovercardFilter() {
-        return IssueHovercardFilterBuilder.builder().build();
+    static GitHubIssueHovercardFilter issueHovercardFilter() {
+        return GitHubIssueHovercardFilterBuilder.builder().build();
     }
 
-    static IssueLabelsFilter issueLabelsFilter() {
-        return IssueLabelsFilterBuilder.builder().build();
+    static GitHubIssueLabelsFilter issueLabelsFilter() {
+        return GitHubIssueLabelsFilterBuilder.builder().build();
     }
 
-    static IssueOrder issueOrder() {
-        return IssueOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(IssueOrderField.COMMENTS)
+    static GitHubIssueOrder issueOrder() {
+        return GitHubIssueOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubIssueOrderField.COMMENTS)
                 .build();
     }
 
-    static IssueProjectCardsFilter issueProjectCardsFilter() {
-        return IssueProjectCardsFilterBuilder.builder().build();
+    static GitHubIssueProjectCardsFilter issueProjectCardsFilter() {
+        return GitHubIssueProjectCardsFilterBuilder.builder().build();
     }
 
-    static IssueProjectItemsFilter issueProjectItemsFilter() {
-        return IssueProjectItemsFilterBuilder.builder().build();
+    static GitHubIssueProjectItemsFilter issueProjectItemsFilter() {
+        return GitHubIssueProjectItemsFilterBuilder.builder().build();
     }
 
-    static IssueProjectsV2Filter issueProjectsV2Filter() {
-        return IssueProjectsV2FilterBuilder.builder().build();
+    static GitHubIssueProjectsV2Filter issueProjectsV2Filter() {
+        return GitHubIssueProjectsV2FilterBuilder.builder().build();
     }
 
-    static IssueReactionsFilter issueReactionsFilter() {
-        return IssueReactionsFilterBuilder.builder().build();
+    static GitHubIssueReactionsFilter issueReactionsFilter() {
+        return GitHubIssueReactionsFilterBuilder.builder().build();
     }
 
-    static IssueRelatesToFilter issueRelatesToFilter() {
-        return IssueRelatesToFilterBuilder.builder().build();
+    static GitHubIssueRelatesToFilter issueRelatesToFilter() {
+        return GitHubIssueRelatesToFilterBuilder.builder().build();
     }
 
-    static IssueRelatesToOrder issueRelatesToOrder() {
-        return IssueRelatesToOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(IssueRelatesToOrderField.CREATED_AT)
+    static GitHubIssueRelatesToOrder issueRelatesToOrder() {
+        return GitHubIssueRelatesToOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubIssueRelatesToOrderField.CREATED_AT)
                 .build();
     }
 
-    static IssueStateReasonFilter issueStateReasonFilter() {
-        return IssueStateReasonFilterBuilder.builder().build();
+    static GitHubIssueStateReasonFilter issueStateReasonFilter() {
+        return GitHubIssueStateReasonFilterBuilder.builder().build();
     }
 
-    static IssueStateUpdateInput issueStateUpdateInput() {
-        return IssueStateUpdateInputBuilder.builder().value(IssueState.CLOSED).build();
-    }
-
-    static IssueSuggestedActorsFilter issueSuggestedActorsFilter() {
-        return IssueSuggestedActorsFilterBuilder.builder().build();
-    }
-
-    static IssueTemplateLabelsFilter issueTemplateLabelsFilter() {
-        return IssueTemplateLabelsFilterBuilder.builder().build();
-    }
-
-    static IssueTimelineFilter issueTimelineFilter() {
-        return IssueTimelineFilterBuilder.builder().build();
-    }
-
-    static IssueTimelineItemsFilter issueTimelineItemsFilter() {
-        return IssueTimelineItemsFilterBuilder.builder().build();
-    }
-
-    static IssueTrackedIssuesCountFilter issueTrackedIssuesCountFilter() {
-        return IssueTrackedIssuesCountFilterBuilder.builder().build();
-    }
-
-    static IssueTypeIssuesFilter issueTypeIssuesFilter() {
-        return IssueTypeIssuesFilterBuilder.builder().build();
-    }
-
-    static IssueTypeOrder issueTypeOrder() {
-        return IssueTypeOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(IssueTypeOrderField.CREATED_AT)
+    static GitHubIssueStateUpdateInput issueStateUpdateInput() {
+        return GitHubIssueStateUpdateInputBuilder.builder()
+                .value(GitHubIssueState.CLOSED)
                 .build();
     }
 
-    static IssueTypeUpdateInput issueTypeUpdateInput() {
-        return IssueTypeUpdateInputBuilder.builder().build();
+    static GitHubIssueSuggestedActorsFilter issueSuggestedActorsFilter() {
+        return GitHubIssueSuggestedActorsFilterBuilder.builder().build();
     }
 
-    static LabelIssuesFilter labelIssuesFilter() {
-        return LabelIssuesFilterBuilder.builder().build();
+    static GitHubIssueTemplateLabelsFilter issueTemplateLabelsFilter() {
+        return GitHubIssueTemplateLabelsFilterBuilder.builder().build();
     }
 
-    static LabelOrder labelOrder() {
-        return LabelOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(LabelOrderField.CREATED_AT)
+    static GitHubIssueTimelineFilter issueTimelineFilter() {
+        return GitHubIssueTimelineFilterBuilder.builder().build();
+    }
+
+    static GitHubIssueTimelineItemsFilter issueTimelineItemsFilter() {
+        return GitHubIssueTimelineItemsFilterBuilder.builder().build();
+    }
+
+    static GitHubIssueTrackedIssuesCountFilter issueTrackedIssuesCountFilter() {
+        return GitHubIssueTrackedIssuesCountFilterBuilder.builder().build();
+    }
+
+    static GitHubIssueTypeIssuesFilter issueTypeIssuesFilter() {
+        return GitHubIssueTypeIssuesFilterBuilder.builder().build();
+    }
+
+    static GitHubIssueTypeOrder issueTypeOrder() {
+        return GitHubIssueTypeOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubIssueTypeOrderField.CREATED_AT)
                 .build();
     }
 
-    static LabelPullRequestsFilter labelPullRequestsFilter() {
-        return LabelPullRequestsFilterBuilder.builder().build();
+    static GitHubIssueTypeUpdateInput issueTypeUpdateInput() {
+        return GitHubIssueTypeUpdateInputBuilder.builder().build();
     }
 
-    static LabelUpdateInput labelUpdateInput() {
-        return LabelUpdateInputBuilder.builder().labelId("x").build();
+    static GitHubLabelIssuesFilter labelIssuesFilter() {
+        return GitHubLabelIssuesFilterBuilder.builder().build();
     }
 
-    static LabelableLabelsFilter labelableLabelsFilter() {
-        return LabelableLabelsFilterBuilder.builder().build();
-    }
-
-    static LanguageOrder languageOrder() {
-        return LanguageOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(LanguageOrderField.SIZE)
+    static GitHubLabelOrder labelOrder() {
+        return GitHubLabelOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubLabelOrderField.CREATED_AT)
                 .build();
     }
 
-    static LinkProjectV2ToRepositoryPayload linkProjectV2ToRepositoryPayload() {
-        return LinkProjectV2ToRepositoryPayloadBuilder.builder()
+    static GitHubLabelPullRequestsFilter labelPullRequestsFilter() {
+        return GitHubLabelPullRequestsFilterBuilder.builder().build();
+    }
+
+    static GitHubLabelUpdateInput labelUpdateInput() {
+        return GitHubLabelUpdateInputBuilder.builder().labelId("x").build();
+    }
+
+    static GitHubLabelableLabelsFilter labelableLabelsFilter() {
+        return GitHubLabelableLabelsFilterBuilder.builder().build();
+    }
+
+    static GitHubLanguageOrder languageOrder() {
+        return GitHubLanguageOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubLanguageOrderField.SIZE)
+                .build();
+    }
+
+    static GitHubLinkProjectV2ToRepositoryInput linkProjectV2ToRepositoryInput() {
+        return GitHubLinkProjectV2ToRepositoryInputBuilder.builder()
                 .projectId("x")
                 .repositoryId("x")
                 .build();
     }
 
-    static LinkProjectV2ToTeamPayload linkProjectV2ToTeamPayload() {
-        return LinkProjectV2ToTeamPayloadBuilder.builder()
+    static GitHubLinkProjectV2ToTeamInput linkProjectV2ToTeamInput() {
+        return GitHubLinkProjectV2ToTeamInputBuilder.builder()
                 .projectId("x")
                 .teamId("x")
                 .build();
     }
 
-    static LinkRepositoryToProjectPayload linkRepositoryToProjectPayload() {
-        return LinkRepositoryToProjectPayloadBuilder.builder()
+    static GitHubLinkRepositoryToProjectInput linkRepositoryToProjectInput() {
+        return GitHubLinkRepositoryToProjectInputBuilder.builder()
                 .projectId("x")
                 .repositoryId("x")
                 .build();
     }
 
-    static LockLockablePayload lockLockablePayload() {
-        return LockLockablePayloadBuilder.builder().lockableId("x").build();
+    static GitHubLockLockableInput lockLockableInput() {
+        return GitHubLockLockableInputBuilder.builder().lockableId("x").build();
     }
 
-    static MannequinAvatarUrlFilter mannequinAvatarUrlFilter() {
-        return MannequinAvatarUrlFilterBuilder.builder().build();
+    static GitHubMannequinAvatarUrlFilter mannequinAvatarUrlFilter() {
+        return GitHubMannequinAvatarUrlFilterBuilder.builder().build();
     }
 
-    static MannequinOrder mannequinOrder() {
-        return MannequinOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(MannequinOrderField.CREATED_AT)
+    static GitHubMannequinOrder mannequinOrder() {
+        return GitHubMannequinOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubMannequinOrderField.CREATED_AT)
                 .build();
     }
 
-    static MarkDiscussionCommentAsAnswerPayload markDiscussionCommentAsAnswerPayload() {
-        return MarkDiscussionCommentAsAnswerPayloadBuilder.builder().id("x").build();
+    static GitHubMarkDiscussionCommentAsAnswerInput markDiscussionCommentAsAnswerInput() {
+        return GitHubMarkDiscussionCommentAsAnswerInputBuilder.builder().id("x").build();
     }
 
-    static MarkFileAsViewedPayload markFileAsViewedPayload() {
-        return MarkFileAsViewedPayloadBuilder.builder()
+    static GitHubMarkFileAsViewedInput markFileAsViewedInput() {
+        return GitHubMarkFileAsViewedInputBuilder.builder()
                 .path("x")
                 .pullRequestId("x")
                 .build();
     }
 
-    static MarkProjectV2AsTemplatePayload markProjectV2AsTemplatePayload() {
-        return MarkProjectV2AsTemplatePayloadBuilder.builder().projectId("x").build();
+    static GitHubMarkProjectV2AsTemplateInput markProjectV2AsTemplateInput() {
+        return GitHubMarkProjectV2AsTemplateInputBuilder.builder()
+                .projectId("x")
+                .build();
     }
 
-    static MarkPullRequestReadyForReviewPayload markPullRequestReadyForReviewPayload() {
-        return MarkPullRequestReadyForReviewPayloadBuilder.builder()
+    static GitHubMarkPullRequestReadyForReviewInput markPullRequestReadyForReviewInput() {
+        return GitHubMarkPullRequestReadyForReviewInputBuilder.builder()
                 .pullRequestId("x")
                 .build();
     }
 
-    static MarketplaceListingLogoUrlFilter marketplaceListingLogoUrlFilter() {
-        return MarketplaceListingLogoUrlFilterBuilder.builder().build();
+    static GitHubMarketplaceListingLogoUrlFilter marketplaceListingLogoUrlFilter() {
+        return GitHubMarketplaceListingLogoUrlFilterBuilder.builder().build();
     }
 
-    static MaxFilePathLengthParametersInput maxFilePathLengthParametersInput() {
-        return MaxFilePathLengthParametersInputBuilder.builder()
+    static GitHubMaxFilePathLengthParametersInput maxFilePathLengthParametersInput() {
+        return GitHubMaxFilePathLengthParametersInputBuilder.builder()
                 .maxFilePathLength(1)
                 .build();
     }
 
-    static MaxFileSizeParametersInput maxFileSizeParametersInput() {
-        return MaxFileSizeParametersInputBuilder.builder().maxFileSize(1).build();
+    static GitHubMaxFileSizeParametersInput maxFileSizeParametersInput() {
+        return GitHubMaxFileSizeParametersInputBuilder.builder().maxFileSize(1).build();
     }
 
-    static MergeBranchPayload mergeBranchPayload() {
-        return MergeBranchPayloadBuilder.builder()
+    static GitHubMergeBranchInput mergeBranchInput() {
+        return GitHubMergeBranchInputBuilder.builder()
                 .base("x")
                 .head("x")
                 .repositoryId("x")
                 .build();
     }
 
-    static MergePullRequestPayload mergePullRequestPayload() {
-        return MergePullRequestPayloadBuilder.builder().pullRequestId("x").build();
+    static GitHubMergePullRequestInput mergePullRequestInput() {
+        return GitHubMergePullRequestInputBuilder.builder().pullRequestId("x").build();
     }
 
-    static MergeQueueParametersInput mergeQueueParametersInput() {
-        return MergeQueueParametersInputBuilder.builder()
+    static GitHubMergeQueueParametersInput mergeQueueParametersInput() {
+        return GitHubMergeQueueParametersInputBuilder.builder()
                 .checkResponseTimeoutMinutes(1)
-                .groupingStrategy(MergeQueueGroupingStrategy.ALLGREEN)
+                .groupingStrategy(GitHubMergeQueueGroupingStrategy.ALLGREEN)
                 .maxEntriesToBuild(1)
                 .maxEntriesToMerge(1)
-                .mergeMethod(MergeQueueMergeMethod.MERGE)
+                .mergeMethod(GitHubMergeQueueMergeMethod.MERGE)
                 .minEntriesToMerge(1)
                 .minEntriesToMergeWaitMinutes(1)
                 .build();
     }
 
-    static MilestoneIssuesFilter milestoneIssuesFilter() {
-        return MilestoneIssuesFilterBuilder.builder().build();
+    static GitHubMilestoneIssuesFilter milestoneIssuesFilter() {
+        return GitHubMilestoneIssuesFilterBuilder.builder().build();
     }
 
-    static MilestoneOrder milestoneOrder() {
-        return MilestoneOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(MilestoneOrderField.CREATED_AT)
+    static GitHubMilestoneOrder milestoneOrder() {
+        return GitHubMilestoneOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubMilestoneOrderField.CREATED_AT)
                 .build();
     }
 
-    static MilestonePullRequestsFilter milestonePullRequestsFilter() {
-        return MilestonePullRequestsFilterBuilder.builder().build();
+    static GitHubMilestonePullRequestsFilter milestonePullRequestsFilter() {
+        return GitHubMilestonePullRequestsFilterBuilder.builder().build();
     }
 
-    static MinimizeCommentPayload minimizeCommentPayload() {
-        return MinimizeCommentPayloadBuilder.builder()
-                .classifier(ReportedContentClassifiers.ABUSE)
+    static GitHubMinimizeCommentInput minimizeCommentInput() {
+        return GitHubMinimizeCommentInputBuilder.builder()
+                .classifier(GitHubReportedContentClassifiers.ABUSE)
                 .subjectId("x")
                 .build();
     }
 
-    static MoveProjectCardPayload moveProjectCardPayload() {
-        return MoveProjectCardPayloadBuilder.builder().cardId("x").columnId("x").build();
-    }
-
-    static MoveProjectColumnPayload moveProjectColumnPayload() {
-        return MoveProjectColumnPayloadBuilder.builder().columnId("x").build();
-    }
-
-    static OIDCProviderExternalIdentitiesFilter oIDCProviderExternalIdentitiesFilter() {
-        return OIDCProviderExternalIdentitiesFilterBuilder.builder().build();
-    }
-
-    static OrgEnterpriseOwnerOrder orgEnterpriseOwnerOrder() {
-        return OrgEnterpriseOwnerOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(OrgEnterpriseOwnerOrderField.LOGIN)
+    static GitHubMoveProjectCardInput moveProjectCardInput() {
+        return GitHubMoveProjectCardInputBuilder.builder()
+                .cardId("x")
+                .columnId("x")
                 .build();
     }
 
-    static OrganizationAnyPinnableItemsFilter organizationAnyPinnableItemsFilter() {
-        return OrganizationAnyPinnableItemsFilterBuilder.builder().build();
+    static GitHubMoveProjectColumnInput moveProjectColumnInput() {
+        return GitHubMoveProjectColumnInputBuilder.builder().columnId("x").build();
     }
 
-    static OrganizationAuditLogFilter organizationAuditLogFilter() {
-        return OrganizationAuditLogFilterBuilder.builder().build();
+    static GitHubOidcProviderExternalIdentitiesFilter oidcProviderExternalIdentitiesFilter() {
+        return GitHubOidcProviderExternalIdentitiesFilterBuilder.builder().build();
     }
 
-    static OrganizationAvatarUrlFilter organizationAvatarUrlFilter() {
-        return OrganizationAvatarUrlFilterBuilder.builder().build();
-    }
-
-    static OrganizationDomainsFilter organizationDomainsFilter() {
-        return OrganizationDomainsFilterBuilder.builder().build();
-    }
-
-    static OrganizationEnterpriseOwnersFilter organizationEnterpriseOwnersFilter() {
-        return OrganizationEnterpriseOwnersFilterBuilder.builder().build();
-    }
-
-    static OrganizationIdentityProviderExternalIdentitiesFilter organizationIdentityProviderExternalIdentitiesFilter() {
-        return OrganizationIdentityProviderExternalIdentitiesFilterBuilder.builder()
+    static GitHubOrgEnterpriseOwnerOrder orgEnterpriseOwnerOrder() {
+        return GitHubOrgEnterpriseOwnerOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubOrgEnterpriseOwnerOrderField.LOGIN)
                 .build();
     }
 
-    static OrganizationInnersourceVulnerabilitiesFilter organizationInnersourceVulnerabilitiesFilter() {
-        return OrganizationInnersourceVulnerabilitiesFilterBuilder.builder().build();
+    static GitHubOrganizationAnyPinnableItemsFilter organizationAnyPinnableItemsFilter() {
+        return GitHubOrganizationAnyPinnableItemsFilterBuilder.builder().build();
     }
 
-    static OrganizationIpAllowListEntriesFilter organizationIpAllowListEntriesFilter() {
-        return OrganizationIpAllowListEntriesFilterBuilder.builder().build();
+    static GitHubOrganizationAuditLogFilter organizationAuditLogFilter() {
+        return GitHubOrganizationAuditLogFilterBuilder.builder().build();
     }
 
-    static OrganizationIssueFieldsFilter organizationIssueFieldsFilter() {
-        return OrganizationIssueFieldsFilterBuilder.builder().build();
+    static GitHubOrganizationAvatarUrlFilter organizationAvatarUrlFilter() {
+        return GitHubOrganizationAvatarUrlFilterBuilder.builder().build();
     }
 
-    static OrganizationIssueTypesFilter organizationIssueTypesFilter() {
-        return OrganizationIssueTypesFilterBuilder.builder().build();
+    static GitHubOrganizationDomainsFilter organizationDomainsFilter() {
+        return GitHubOrganizationDomainsFilterBuilder.builder().build();
     }
 
-    static OrganizationLifetimeReceivedSponsorshipValuesFilter organizationLifetimeReceivedSponsorshipValuesFilter() {
-        return OrganizationLifetimeReceivedSponsorshipValuesFilterBuilder.builder()
+    static GitHubOrganizationEnterpriseOwnersFilter organizationEnterpriseOwnersFilter() {
+        return GitHubOrganizationEnterpriseOwnersFilterBuilder.builder().build();
+    }
+
+    static GitHubOrganizationIdentityProviderExternalIdentitiesFilter
+            organizationIdentityProviderExternalIdentitiesFilter() {
+        return GitHubOrganizationIdentityProviderExternalIdentitiesFilterBuilder.builder()
                 .build();
     }
 
-    static OrganizationMannequinsFilter organizationMannequinsFilter() {
-        return OrganizationMannequinsFilterBuilder.builder().build();
-    }
-
-    static OrganizationMemberStatusesFilter organizationMemberStatusesFilter() {
-        return OrganizationMemberStatusesFilterBuilder.builder().build();
-    }
-
-    static OrganizationOrder organizationOrder() {
-        return OrganizationOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(OrganizationOrderField.CREATED_AT)
+    static GitHubOrganizationInnersourceVulnerabilitiesFilter organizationInnersourceVulnerabilitiesFilter() {
+        return GitHubOrganizationInnersourceVulnerabilitiesFilterBuilder.builder()
                 .build();
     }
 
-    static OrganizationPackagesFilter organizationPackagesFilter() {
-        return OrganizationPackagesFilterBuilder.builder().build();
+    static GitHubOrganizationIpAllowListEntriesFilter organizationIpAllowListEntriesFilter() {
+        return GitHubOrganizationIpAllowListEntriesFilterBuilder.builder().build();
     }
 
-    static OrganizationPinnableItemsFilter organizationPinnableItemsFilter() {
-        return OrganizationPinnableItemsFilterBuilder.builder().build();
+    static GitHubOrganizationIssueFieldsFilter organizationIssueFieldsFilter() {
+        return GitHubOrganizationIssueFieldsFilterBuilder.builder().build();
     }
 
-    static OrganizationPinnedIssueFieldsFilter organizationPinnedIssueFieldsFilter() {
-        return OrganizationPinnedIssueFieldsFilterBuilder.builder().build();
+    static GitHubOrganizationIssueTypesFilter organizationIssueTypesFilter() {
+        return GitHubOrganizationIssueTypesFilterBuilder.builder().build();
     }
 
-    static OrganizationPinnedItemsFilter organizationPinnedItemsFilter() {
-        return OrganizationPinnedItemsFilterBuilder.builder().build();
+    static GitHubOrganizationLifetimeReceivedSponsorshipValuesFilter
+            organizationLifetimeReceivedSponsorshipValuesFilter() {
+        return GitHubOrganizationLifetimeReceivedSponsorshipValuesFilterBuilder.builder()
+                .build();
     }
 
-    static OrganizationProjectsFilter organizationProjectsFilter() {
-        return OrganizationProjectsFilterBuilder.builder().build();
+    static GitHubOrganizationMannequinsFilter organizationMannequinsFilter() {
+        return GitHubOrganizationMannequinsFilterBuilder.builder().build();
     }
 
-    static OrganizationProjectsV2Filter organizationProjectsV2Filter() {
-        return OrganizationProjectsV2FilterBuilder.builder().build();
+    static GitHubOrganizationMemberStatusesFilter organizationMemberStatusesFilter() {
+        return GitHubOrganizationMemberStatusesFilterBuilder.builder().build();
     }
 
-    static OrganizationPropertyConditionTargetInput organizationPropertyConditionTargetInput() {
-        return OrganizationPropertyConditionTargetInputBuilder.builder()
-                .exclude(List.of(OrganizationPropertyTargetDefinitionInputBuilder.builder()
+    static GitHubOrganizationOrder organizationOrder() {
+        return GitHubOrganizationOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubOrganizationOrderField.CREATED_AT)
+                .build();
+    }
+
+    static GitHubOrganizationPackagesFilter organizationPackagesFilter() {
+        return GitHubOrganizationPackagesFilterBuilder.builder().build();
+    }
+
+    static GitHubOrganizationPinnableItemsFilter organizationPinnableItemsFilter() {
+        return GitHubOrganizationPinnableItemsFilterBuilder.builder().build();
+    }
+
+    static GitHubOrganizationPinnedIssueFieldsFilter organizationPinnedIssueFieldsFilter() {
+        return GitHubOrganizationPinnedIssueFieldsFilterBuilder.builder().build();
+    }
+
+    static GitHubOrganizationPinnedItemsFilter organizationPinnedItemsFilter() {
+        return GitHubOrganizationPinnedItemsFilterBuilder.builder().build();
+    }
+
+    static GitHubOrganizationProjectsFilter organizationProjectsFilter() {
+        return GitHubOrganizationProjectsFilterBuilder.builder().build();
+    }
+
+    static GitHubOrganizationProjectsV2Filter organizationProjectsV2Filter() {
+        return GitHubOrganizationProjectsV2FilterBuilder.builder().build();
+    }
+
+    static GitHubOrganizationPropertyConditionTargetInput organizationPropertyConditionTargetInput() {
+        return GitHubOrganizationPropertyConditionTargetInputBuilder.builder()
+                .exclude(List.of(GitHubOrganizationPropertyTargetDefinitionInputBuilder.builder()
                         .name("x")
                         .propertyValues(List.of("x"))
                         .build()))
-                .include(List.of(OrganizationPropertyTargetDefinitionInputBuilder.builder()
+                .include(List.of(GitHubOrganizationPropertyTargetDefinitionInputBuilder.builder()
                         .name("x")
                         .propertyValues(List.of("x"))
                         .build()))
                 .build();
     }
 
-    static OrganizationPropertyTargetDefinitionInput organizationPropertyTargetDefinitionInput() {
-        return OrganizationPropertyTargetDefinitionInputBuilder.builder()
+    static GitHubOrganizationPropertyTargetDefinitionInput organizationPropertyTargetDefinitionInput() {
+        return GitHubOrganizationPropertyTargetDefinitionInputBuilder.builder()
                 .name("x")
                 .propertyValues(List.of("x"))
                 .build();
     }
 
-    static OrganizationRepositoriesFilter organizationRepositoriesFilter() {
-        return OrganizationRepositoriesFilterBuilder.builder().build();
+    static GitHubOrganizationRepositoriesFilter organizationRepositoriesFilter() {
+        return GitHubOrganizationRepositoriesFilterBuilder.builder().build();
     }
 
-    static OrganizationRepositoryDiscussionCommentsFilter organizationRepositoryDiscussionCommentsFilter() {
-        return OrganizationRepositoryDiscussionCommentsFilterBuilder.builder().build();
-    }
-
-    static OrganizationRepositoryDiscussionsFilter organizationRepositoryDiscussionsFilter() {
-        return OrganizationRepositoryDiscussionsFilterBuilder.builder().build();
-    }
-
-    static OrganizationRepositoryFilter organizationRepositoryFilter() {
-        return OrganizationRepositoryFilterBuilder.builder().build();
-    }
-
-    static OrganizationRepositoryMigrationsFilter organizationRepositoryMigrationsFilter() {
-        return OrganizationRepositoryMigrationsFilterBuilder.builder().build();
-    }
-
-    static OrganizationRulesetFilter organizationRulesetFilter() {
-        return OrganizationRulesetFilterBuilder.builder().build();
-    }
-
-    static OrganizationRulesetsFilter organizationRulesetsFilter() {
-        return OrganizationRulesetsFilterBuilder.builder().build();
-    }
-
-    static OrganizationSponsoringFilter organizationSponsoringFilter() {
-        return OrganizationSponsoringFilterBuilder.builder().build();
-    }
-
-    static OrganizationSponsorsActivitiesFilter organizationSponsorsActivitiesFilter() {
-        return OrganizationSponsorsActivitiesFilterBuilder.builder().build();
-    }
-
-    static OrganizationSponsorsFilter organizationSponsorsFilter() {
-        return OrganizationSponsorsFilterBuilder.builder().build();
-    }
-
-    static OrganizationSponsorshipForViewerAsSponsorFilter organizationSponsorshipForViewerAsSponsorFilter() {
-        return OrganizationSponsorshipForViewerAsSponsorFilterBuilder.builder().build();
-    }
-
-    static OrganizationSponsorshipForViewerAsSponsorableFilter organizationSponsorshipForViewerAsSponsorableFilter() {
-        return OrganizationSponsorshipForViewerAsSponsorableFilterBuilder.builder()
+    static GitHubOrganizationRepositoryDiscussionCommentsFilter organizationRepositoryDiscussionCommentsFilter() {
+        return GitHubOrganizationRepositoryDiscussionCommentsFilterBuilder.builder()
                 .build();
     }
 
-    static OrganizationSponsorshipNewslettersFilter organizationSponsorshipNewslettersFilter() {
-        return OrganizationSponsorshipNewslettersFilterBuilder.builder().build();
+    static GitHubOrganizationRepositoryDiscussionsFilter organizationRepositoryDiscussionsFilter() {
+        return GitHubOrganizationRepositoryDiscussionsFilterBuilder.builder().build();
     }
 
-    static OrganizationSponsorshipsAsMaintainerFilter organizationSponsorshipsAsMaintainerFilter() {
-        return OrganizationSponsorshipsAsMaintainerFilterBuilder.builder().build();
+    static GitHubOrganizationRepositoryFilter organizationRepositoryFilter() {
+        return GitHubOrganizationRepositoryFilterBuilder.builder().build();
     }
 
-    static OrganizationSponsorshipsAsSponsorFilter organizationSponsorshipsAsSponsorFilter() {
-        return OrganizationSponsorshipsAsSponsorFilterBuilder.builder().build();
+    static GitHubOrganizationRepositoryMigrationsFilter organizationRepositoryMigrationsFilter() {
+        return GitHubOrganizationRepositoryMigrationsFilterBuilder.builder().build();
     }
 
-    static OrganizationTeamsFilter organizationTeamsFilter() {
-        return OrganizationTeamsFilterBuilder.builder().build();
+    static GitHubOrganizationRulesetFilter organizationRulesetFilter() {
+        return GitHubOrganizationRulesetFilterBuilder.builder().build();
     }
 
-    static OrganizationTotalSponsorshipAmountAsSponsorInCentsFilter
+    static GitHubOrganizationRulesetsFilter organizationRulesetsFilter() {
+        return GitHubOrganizationRulesetsFilterBuilder.builder().build();
+    }
+
+    static GitHubOrganizationSponsoringFilter organizationSponsoringFilter() {
+        return GitHubOrganizationSponsoringFilterBuilder.builder().build();
+    }
+
+    static GitHubOrganizationSponsorsActivitiesFilter organizationSponsorsActivitiesFilter() {
+        return GitHubOrganizationSponsorsActivitiesFilterBuilder.builder().build();
+    }
+
+    static GitHubOrganizationSponsorsFilter organizationSponsorsFilter() {
+        return GitHubOrganizationSponsorsFilterBuilder.builder().build();
+    }
+
+    static GitHubOrganizationSponsorshipForViewerAsSponsorFilter organizationSponsorshipForViewerAsSponsorFilter() {
+        return GitHubOrganizationSponsorshipForViewerAsSponsorFilterBuilder.builder()
+                .build();
+    }
+
+    static GitHubOrganizationSponsorshipForViewerAsSponsorableFilter
+            organizationSponsorshipForViewerAsSponsorableFilter() {
+        return GitHubOrganizationSponsorshipForViewerAsSponsorableFilterBuilder.builder()
+                .build();
+    }
+
+    static GitHubOrganizationSponsorshipNewslettersFilter organizationSponsorshipNewslettersFilter() {
+        return GitHubOrganizationSponsorshipNewslettersFilterBuilder.builder().build();
+    }
+
+    static GitHubOrganizationSponsorshipsAsMaintainerFilter organizationSponsorshipsAsMaintainerFilter() {
+        return GitHubOrganizationSponsorshipsAsMaintainerFilterBuilder.builder().build();
+    }
+
+    static GitHubOrganizationSponsorshipsAsSponsorFilter organizationSponsorshipsAsSponsorFilter() {
+        return GitHubOrganizationSponsorshipsAsSponsorFilterBuilder.builder().build();
+    }
+
+    static GitHubOrganizationTeamsFilter organizationTeamsFilter() {
+        return GitHubOrganizationTeamsFilterBuilder.builder().build();
+    }
+
+    static GitHubOrganizationTotalSponsorshipAmountAsSponsorInCentsFilter
             organizationTotalSponsorshipAmountAsSponsorInCentsFilter() {
-        return OrganizationTotalSponsorshipAmountAsSponsorInCentsFilterBuilder.builder()
+        return GitHubOrganizationTotalSponsorshipAmountAsSponsorInCentsFilterBuilder.builder()
                 .build();
     }
 
-    static OrganizationsHovercardContextRelevantOrganizationsFilter
+    static GitHubOrganizationsHovercardContextRelevantOrganizationsFilter
             organizationsHovercardContextRelevantOrganizationsFilter() {
-        return OrganizationsHovercardContextRelevantOrganizationsFilterBuilder.builder()
+        return GitHubOrganizationsHovercardContextRelevantOrganizationsFilterBuilder.builder()
                 .build();
     }
 
-    static PackageFileOrder packageFileOrder() {
-        return PackageFileOrderBuilder.builder().build();
+    static GitHubPackageFileOrder packageFileOrder() {
+        return GitHubPackageFileOrderBuilder.builder().build();
     }
 
-    static PackageOrder packageOrder() {
-        return PackageOrderBuilder.builder().build();
+    static GitHubPackageOrder packageOrder() {
+        return GitHubPackageOrderBuilder.builder().build();
     }
 
-    static PackageVersionFilesFilter packageVersionFilesFilter() {
-        return PackageVersionFilesFilterBuilder.builder().build();
+    static GitHubPackageVersionFilesFilter packageVersionFilesFilter() {
+        return GitHubPackageVersionFilesFilterBuilder.builder().build();
     }
 
-    static PackageVersionOrder packageVersionOrder() {
-        return PackageVersionOrderBuilder.builder().build();
+    static GitHubPackageVersionOrder packageVersionOrder() {
+        return GitHubPackageVersionOrderBuilder.builder().build();
     }
 
-    static PackageVersionsFilter packageVersionsFilter() {
-        return PackageVersionsFilterBuilder.builder().build();
+    static GitHubPackageVersionsFilter packageVersionsFilter() {
+        return GitHubPackageVersionsFilterBuilder.builder().build();
     }
 
-    static PendingIssueSuggestionRef pendingIssueSuggestionRef() {
-        return PendingIssueSuggestionRefBuilder.builder()
-                .kind(PendingIssueSuggestionKind.ASSIGNEE)
+    static GitHubPendingIssueSuggestionRef pendingIssueSuggestionRef() {
+        return GitHubPendingIssueSuggestionRefBuilder.builder()
+                .kind(GitHubPendingIssueSuggestionKind.ASSIGNEE)
                 .build();
     }
 
-    static PinEnvironmentPayload pinEnvironmentPayload() {
-        return PinEnvironmentPayloadBuilder.builder()
+    static GitHubPinEnvironmentInput pinEnvironmentInput() {
+        return GitHubPinEnvironmentInputBuilder.builder()
                 .environmentId("x")
                 .pinned(true)
                 .build();
     }
 
-    static PinIssueCommentPayload pinIssueCommentPayload() {
-        return PinIssueCommentPayloadBuilder.builder().issueCommentId("x").build();
+    static GitHubPinIssueCommentInput pinIssueCommentInput() {
+        return GitHubPinIssueCommentInputBuilder.builder().issueCommentId("x").build();
     }
 
-    static PinIssuePayload pinIssuePayload() {
-        return PinIssuePayloadBuilder.builder().issueId("x").build();
+    static GitHubPinIssueInput pinIssueInput() {
+        return GitHubPinIssueInputBuilder.builder().issueId("x").build();
     }
 
-    static PinnedEnvironmentOrder pinnedEnvironmentOrder() {
-        return PinnedEnvironmentOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(PinnedEnvironmentOrderField.POSITION)
+    static GitHubPinnedEnvironmentOrder pinnedEnvironmentOrder() {
+        return GitHubPinnedEnvironmentOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubPinnedEnvironmentOrderField.POSITION)
                 .build();
     }
 
-    static PinnedIssueFieldOrder pinnedIssueFieldOrder() {
-        return PinnedIssueFieldOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(PinnedIssueFieldOrderField.POSITION)
+    static GitHubPinnedIssueFieldOrder pinnedIssueFieldOrder() {
+        return GitHubPinnedIssueFieldOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubPinnedIssueFieldOrderField.POSITION)
                 .build();
     }
 
-    static ProjectCardImport projectCardImport() {
-        return ProjectCardImportBuilder.builder().number(1).repository("x").build();
-    }
-
-    static ProjectColumnCardsFilter projectColumnCardsFilter() {
-        return ProjectColumnCardsFilterBuilder.builder().build();
-    }
-
-    static ProjectColumnImport projectColumnImport() {
-        return ProjectColumnImportBuilder.builder().columnName("x").position(1).build();
-    }
-
-    static ProjectOrder projectOrder() {
-        return ProjectOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(ProjectOrderField.CREATED_AT)
+    static GitHubProjectCardImport projectCardImport() {
+        return GitHubProjectCardImportBuilder.builder()
+                .number(1)
+                .repository("x")
                 .build();
     }
 
-    static ProjectOwnerProjectsFilter projectOwnerProjectsFilter() {
-        return ProjectOwnerProjectsFilterBuilder.builder().build();
+    static GitHubProjectColumnCardsFilter projectColumnCardsFilter() {
+        return GitHubProjectColumnCardsFilterBuilder.builder().build();
     }
 
-    static ProjectPendingCardsFilter projectPendingCardsFilter() {
-        return ProjectPendingCardsFilterBuilder.builder().build();
-    }
-
-    static ProjectV2Collaborator projectV2Collaborator() {
-        return ProjectV2CollaboratorBuilder.builder().role(ProjectV2Roles.ADMIN).build();
-    }
-
-    static ProjectV2FieldOrder projectV2FieldOrder() {
-        return ProjectV2FieldOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(ProjectV2FieldOrderField.CREATED_AT)
+    static GitHubProjectColumnImport projectColumnImport() {
+        return GitHubProjectColumnImportBuilder.builder()
+                .columnName("x")
+                .position(1)
                 .build();
     }
 
-    static ProjectV2FieldValue projectV2FieldValue() {
-        return ProjectV2FieldValueBuilder.builder().build();
-    }
-
-    static ProjectV2FieldsFilter projectV2FieldsFilter() {
-        return ProjectV2FieldsFilterBuilder.builder().build();
-    }
-
-    static ProjectV2Filters projectV2Filters() {
-        return ProjectV2FiltersBuilder.builder().build();
-    }
-
-    static ProjectV2ItemFieldPullRequestValuePullRequestsFilter projectV2ItemFieldPullRequestValuePullRequestsFilter() {
-        return ProjectV2ItemFieldPullRequestValuePullRequestsFilterBuilder.builder()
+    static GitHubProjectOrder projectOrder() {
+        return GitHubProjectOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubProjectOrderField.CREATED_AT)
                 .build();
     }
 
-    static ProjectV2ItemFieldValueOrder projectV2ItemFieldValueOrder() {
-        return ProjectV2ItemFieldValueOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(ProjectV2ItemFieldValueOrderField.POSITION)
+    static GitHubProjectOwnerProjectsFilter projectOwnerProjectsFilter() {
+        return GitHubProjectOwnerProjectsFilterBuilder.builder().build();
+    }
+
+    static GitHubProjectPendingCardsFilter projectPendingCardsFilter() {
+        return GitHubProjectPendingCardsFilterBuilder.builder().build();
+    }
+
+    static GitHubProjectV2Collaborator projectV2Collaborator() {
+        return GitHubProjectV2CollaboratorBuilder.builder()
+                .role(GitHubProjectV2Roles.ADMIN)
                 .build();
     }
 
-    static ProjectV2ItemFieldValuesFilter projectV2ItemFieldValuesFilter() {
-        return ProjectV2ItemFieldValuesFilterBuilder.builder().build();
-    }
-
-    static ProjectV2ItemOrder projectV2ItemOrder() {
-        return ProjectV2ItemOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(ProjectV2ItemOrderField.POSITION)
+    static GitHubProjectV2FieldOrder projectV2FieldOrder() {
+        return GitHubProjectV2FieldOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubProjectV2FieldOrderField.CREATED_AT)
                 .build();
     }
 
-    static ProjectV2ItemsFilter projectV2ItemsFilter() {
-        return ProjectV2ItemsFilterBuilder.builder().build();
+    static GitHubProjectV2FieldValue projectV2FieldValue() {
+        return GitHubProjectV2FieldValueBuilder.builder().build();
     }
 
-    static ProjectV2Iteration projectV2Iteration() {
-        return ProjectV2IterationBuilder.builder()
+    static GitHubProjectV2FieldsFilter projectV2FieldsFilter() {
+        return GitHubProjectV2FieldsFilterBuilder.builder().build();
+    }
+
+    static GitHubProjectV2Filters projectV2Filters() {
+        return GitHubProjectV2FiltersBuilder.builder().build();
+    }
+
+    static GitHubProjectV2ItemFieldPullRequestValuePullRequestsFilter
+            projectV2ItemFieldPullRequestValuePullRequestsFilter() {
+        return GitHubProjectV2ItemFieldPullRequestValuePullRequestsFilterBuilder.builder()
+                .build();
+    }
+
+    static GitHubProjectV2ItemFieldValueOrder projectV2ItemFieldValueOrder() {
+        return GitHubProjectV2ItemFieldValueOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubProjectV2ItemFieldValueOrderField.POSITION)
+                .build();
+    }
+
+    static GitHubProjectV2ItemFieldValuesFilter projectV2ItemFieldValuesFilter() {
+        return GitHubProjectV2ItemFieldValuesFilterBuilder.builder().build();
+    }
+
+    static GitHubProjectV2ItemOrder projectV2ItemOrder() {
+        return GitHubProjectV2ItemOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubProjectV2ItemOrderField.POSITION)
+                .build();
+    }
+
+    static GitHubProjectV2ItemsFilter projectV2ItemsFilter() {
+        return GitHubProjectV2ItemsFilterBuilder.builder().build();
+    }
+
+    static GitHubProjectV2Iteration projectV2Iteration() {
+        return GitHubProjectV2IterationBuilder.builder()
                 .duration(1)
                 .startDate(LocalDate.of(2024, 5, 1))
                 .title("x")
                 .build();
     }
 
-    static ProjectV2IterationFieldConfigurationInput projectV2IterationFieldConfigurationInput() {
-        return ProjectV2IterationFieldConfigurationInputBuilder.builder()
+    static GitHubProjectV2IterationFieldConfigurationInput projectV2IterationFieldConfigurationInput() {
+        return GitHubProjectV2IterationFieldConfigurationInputBuilder.builder()
                 .duration(1)
-                .iterations(List.of(ProjectV2IterationBuilder.builder()
+                .iterations(List.of(GitHubProjectV2IterationBuilder.builder()
                         .duration(1)
                         .startDate(LocalDate.of(2024, 5, 1))
                         .title("x")
@@ -2099,167 +2172,167 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
-    static ProjectV2MultiSelectFieldMultiSelectOptionsFilter projectV2MultiSelectFieldMultiSelectOptionsFilter() {
-        return ProjectV2MultiSelectFieldMultiSelectOptionsFilterBuilder.builder()
+    static GitHubProjectV2MultiSelectFieldMultiSelectOptionsFilter projectV2MultiSelectFieldMultiSelectOptionsFilter() {
+        return GitHubProjectV2MultiSelectFieldMultiSelectOptionsFilterBuilder.builder()
                 .build();
     }
 
-    static ProjectV2MultiSelectFieldOptionInput projectV2MultiSelectFieldOptionInput() {
-        return ProjectV2MultiSelectFieldOptionInputBuilder.builder()
-                .color(ProjectV2SingleSelectFieldOptionColor.BLUE)
+    static GitHubProjectV2MultiSelectFieldOptionInput projectV2MultiSelectFieldOptionInput() {
+        return GitHubProjectV2MultiSelectFieldOptionInputBuilder.builder()
+                .color(GitHubProjectV2SingleSelectFieldOptionColor.BLUE)
                 .description("x")
                 .name("x")
                 .build();
     }
 
-    static ProjectV2Order projectV2Order() {
-        return ProjectV2OrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(ProjectV2OrderField.CREATED_AT)
+    static GitHubProjectV2Order projectV2Order() {
+        return GitHubProjectV2OrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubProjectV2OrderField.CREATED_AT)
                 .build();
     }
 
-    static ProjectV2OwnerProjectsV2Filter projectV2OwnerProjectsV2Filter() {
-        return ProjectV2OwnerProjectsV2FilterBuilder.builder().build();
+    static GitHubProjectV2OwnerProjectsV2Filter projectV2OwnerProjectsV2Filter() {
+        return GitHubProjectV2OwnerProjectsV2FilterBuilder.builder().build();
     }
 
-    static ProjectV2RepositoriesFilter projectV2RepositoriesFilter() {
-        return ProjectV2RepositoriesFilterBuilder.builder().build();
+    static GitHubProjectV2RepositoriesFilter projectV2RepositoriesFilter() {
+        return GitHubProjectV2RepositoriesFilterBuilder.builder().build();
     }
 
-    static ProjectV2SingleSelectFieldOptionInput projectV2SingleSelectFieldOptionInput() {
-        return ProjectV2SingleSelectFieldOptionInputBuilder.builder()
-                .color(ProjectV2SingleSelectFieldOptionColor.BLUE)
+    static GitHubProjectV2SingleSelectFieldOptionInput projectV2SingleSelectFieldOptionInput() {
+        return GitHubProjectV2SingleSelectFieldOptionInputBuilder.builder()
+                .color(GitHubProjectV2SingleSelectFieldOptionColor.BLUE)
                 .description("x")
                 .name("x")
                 .build();
     }
 
-    static ProjectV2SingleSelectFieldOptionsFilter projectV2SingleSelectFieldOptionsFilter() {
-        return ProjectV2SingleSelectFieldOptionsFilterBuilder.builder().build();
+    static GitHubProjectV2SingleSelectFieldOptionsFilter projectV2SingleSelectFieldOptionsFilter() {
+        return GitHubProjectV2SingleSelectFieldOptionsFilterBuilder.builder().build();
     }
 
-    static ProjectV2StatusOrder projectV2StatusOrder() {
-        return ProjectV2StatusOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(ProjectV2StatusUpdateOrderField.CREATED_AT)
+    static GitHubProjectV2StatusOrder projectV2StatusOrder() {
+        return GitHubProjectV2StatusOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubProjectV2StatusUpdateOrderField.CREATED_AT)
                 .build();
     }
 
-    static ProjectV2StatusUpdatesFilter projectV2StatusUpdatesFilter() {
-        return ProjectV2StatusUpdatesFilterBuilder.builder().build();
+    static GitHubProjectV2StatusUpdatesFilter projectV2StatusUpdatesFilter() {
+        return GitHubProjectV2StatusUpdatesFilterBuilder.builder().build();
     }
 
-    static ProjectV2TeamsFilter projectV2TeamsFilter() {
-        return ProjectV2TeamsFilterBuilder.builder().build();
+    static GitHubProjectV2TeamsFilter projectV2TeamsFilter() {
+        return GitHubProjectV2TeamsFilterBuilder.builder().build();
     }
 
-    static ProjectV2ViewConfigurationInput projectV2ViewConfigurationInput() {
-        return ProjectV2ViewConfigurationInputBuilder.builder().build();
+    static GitHubProjectV2ViewConfigurationInput projectV2ViewConfigurationInput() {
+        return GitHubProjectV2ViewConfigurationInputBuilder.builder().build();
     }
 
-    static ProjectV2ViewFieldsFilter projectV2ViewFieldsFilter() {
-        return ProjectV2ViewFieldsFilterBuilder.builder().build();
+    static GitHubProjectV2ViewFieldsFilter projectV2ViewFieldsFilter() {
+        return GitHubProjectV2ViewFieldsFilterBuilder.builder().build();
     }
 
-    static ProjectV2ViewGroupByFieldsFilter projectV2ViewGroupByFieldsFilter() {
-        return ProjectV2ViewGroupByFieldsFilterBuilder.builder().build();
+    static GitHubProjectV2ViewGroupByFieldsFilter projectV2ViewGroupByFieldsFilter() {
+        return GitHubProjectV2ViewGroupByFieldsFilterBuilder.builder().build();
     }
 
-    static ProjectV2ViewGroupByFilter projectV2ViewGroupByFilter() {
-        return ProjectV2ViewGroupByFilterBuilder.builder().build();
+    static GitHubProjectV2ViewGroupByFilter projectV2ViewGroupByFilter() {
+        return GitHubProjectV2ViewGroupByFilterBuilder.builder().build();
     }
 
-    static ProjectV2ViewOrder projectV2ViewOrder() {
-        return ProjectV2ViewOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(ProjectV2ViewOrderField.CREATED_AT)
+    static GitHubProjectV2ViewOrder projectV2ViewOrder() {
+        return GitHubProjectV2ViewOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubProjectV2ViewOrderField.CREATED_AT)
                 .build();
     }
 
-    static ProjectV2ViewVerticalGroupByFieldsFilter projectV2ViewVerticalGroupByFieldsFilter() {
-        return ProjectV2ViewVerticalGroupByFieldsFilterBuilder.builder().build();
+    static GitHubProjectV2ViewVerticalGroupByFieldsFilter projectV2ViewVerticalGroupByFieldsFilter() {
+        return GitHubProjectV2ViewVerticalGroupByFieldsFilterBuilder.builder().build();
     }
 
-    static ProjectV2ViewVerticalGroupByFilter projectV2ViewVerticalGroupByFilter() {
-        return ProjectV2ViewVerticalGroupByFilterBuilder.builder().build();
+    static GitHubProjectV2ViewVerticalGroupByFilter projectV2ViewVerticalGroupByFilter() {
+        return GitHubProjectV2ViewVerticalGroupByFilterBuilder.builder().build();
     }
 
-    static ProjectV2ViewVisibleFieldsFilter projectV2ViewVisibleFieldsFilter() {
-        return ProjectV2ViewVisibleFieldsFilterBuilder.builder().build();
+    static GitHubProjectV2ViewVisibleFieldsFilter projectV2ViewVisibleFieldsFilter() {
+        return GitHubProjectV2ViewVisibleFieldsFilterBuilder.builder().build();
     }
 
-    static ProjectV2ViewsFilter projectV2ViewsFilter() {
-        return ProjectV2ViewsFilterBuilder.builder().build();
+    static GitHubProjectV2ViewsFilter projectV2ViewsFilter() {
+        return GitHubProjectV2ViewsFilterBuilder.builder().build();
     }
 
-    static ProjectV2WorkflowOrder projectV2WorkflowOrder() {
-        return ProjectV2WorkflowOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(ProjectV2WorkflowsOrderField.CREATED_AT)
+    static GitHubProjectV2WorkflowOrder projectV2WorkflowOrder() {
+        return GitHubProjectV2WorkflowOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubProjectV2WorkflowsOrderField.CREATED_AT)
                 .build();
     }
 
-    static ProjectV2WorkflowsFilter projectV2WorkflowsFilter() {
-        return ProjectV2WorkflowsFilterBuilder.builder().build();
+    static GitHubProjectV2WorkflowsFilter projectV2WorkflowsFilter() {
+        return GitHubProjectV2WorkflowsFilterBuilder.builder().build();
     }
 
-    static PromoteRepositoryCustomPropertyPayload promoteRepositoryCustomPropertyPayload() {
-        return PromoteRepositoryCustomPropertyPayloadBuilder.builder()
+    static GitHubPromoteRepositoryCustomPropertyInput promoteRepositoryCustomPropertyInput() {
+        return GitHubPromoteRepositoryCustomPropertyInputBuilder.builder()
                 .repositoryCustomPropertyId("x")
                 .build();
     }
 
-    static PropertyTargetDefinitionInput propertyTargetDefinitionInput() {
-        return PropertyTargetDefinitionInputBuilder.builder()
+    static GitHubPropertyTargetDefinitionInput propertyTargetDefinitionInput() {
+        return GitHubPropertyTargetDefinitionInputBuilder.builder()
                 .name("x")
                 .propertyValues(List.of("x"))
                 .build();
     }
 
-    static PublishSponsorsTierPayload publishSponsorsTierPayload() {
-        return PublishSponsorsTierPayloadBuilder.builder().tierId("x").build();
+    static GitHubPublishSponsorsTierInput publishSponsorsTierInput() {
+        return GitHubPublishSponsorsTierInputBuilder.builder().tierId("x").build();
     }
 
-    static PullRequestAutoMergeRequestFilter pullRequestAutoMergeRequestFilter() {
-        return PullRequestAutoMergeRequestFilterBuilder.builder().build();
+    static GitHubPullRequestAutoMergeRequestFilter pullRequestAutoMergeRequestFilter() {
+        return GitHubPullRequestAutoMergeRequestFilterBuilder.builder().build();
     }
 
-    static PullRequestClosingIssuesReferencesFilter pullRequestClosingIssuesReferencesFilter() {
-        return PullRequestClosingIssuesReferencesFilterBuilder.builder().build();
+    static GitHubPullRequestClosingIssuesReferencesFilter pullRequestClosingIssuesReferencesFilter() {
+        return GitHubPullRequestClosingIssuesReferencesFilterBuilder.builder().build();
     }
 
-    static PullRequestCommentsFilter pullRequestCommentsFilter() {
-        return PullRequestCommentsFilterBuilder.builder().build();
+    static GitHubPullRequestCommentsFilter pullRequestCommentsFilter() {
+        return GitHubPullRequestCommentsFilterBuilder.builder().build();
     }
 
-    static PullRequestContributionsByRepositoryContributionsFilter
+    static GitHubPullRequestContributionsByRepositoryContributionsFilter
             pullRequestContributionsByRepositoryContributionsFilter() {
-        return PullRequestContributionsByRepositoryContributionsFilterBuilder.builder()
+        return GitHubPullRequestContributionsByRepositoryContributionsFilterBuilder.builder()
                 .build();
     }
 
-    static PullRequestHovercardFilter pullRequestHovercardFilter() {
-        return PullRequestHovercardFilterBuilder.builder().build();
+    static GitHubPullRequestHovercardFilter pullRequestHovercardFilter() {
+        return GitHubPullRequestHovercardFilterBuilder.builder().build();
     }
 
-    static PullRequestLabelsFilter pullRequestLabelsFilter() {
-        return PullRequestLabelsFilterBuilder.builder().build();
+    static GitHubPullRequestLabelsFilter pullRequestLabelsFilter() {
+        return GitHubPullRequestLabelsFilterBuilder.builder().build();
     }
 
-    static PullRequestLatestOpinionatedReviewsFilter pullRequestLatestOpinionatedReviewsFilter() {
-        return PullRequestLatestOpinionatedReviewsFilterBuilder.builder().build();
+    static GitHubPullRequestLatestOpinionatedReviewsFilter pullRequestLatestOpinionatedReviewsFilter() {
+        return GitHubPullRequestLatestOpinionatedReviewsFilterBuilder.builder().build();
     }
 
-    static PullRequestOrder pullRequestOrder() {
-        return PullRequestOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(PullRequestOrderField.CREATED_AT)
+    static GitHubPullRequestOrder pullRequestOrder() {
+        return GitHubPullRequestOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubPullRequestOrderField.CREATED_AT)
                 .build();
     }
 
-    static PullRequestParametersInput pullRequestParametersInput() {
-        return PullRequestParametersInputBuilder.builder()
+    static GitHubPullRequestParametersInput pullRequestParametersInput() {
+        return GitHubPullRequestParametersInputBuilder.builder()
                 .dismissStaleReviewsOnPush(true)
                 .requireCodeOwnerReview(true)
                 .requireLastPushApproval(true)
@@ -2268,841 +2341,851 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
-    static PullRequestProjectCardsFilter pullRequestProjectCardsFilter() {
-        return PullRequestProjectCardsFilterBuilder.builder().build();
+    static GitHubPullRequestProjectCardsFilter pullRequestProjectCardsFilter() {
+        return GitHubPullRequestProjectCardsFilterBuilder.builder().build();
     }
 
-    static PullRequestProjectItemsFilter pullRequestProjectItemsFilter() {
-        return PullRequestProjectItemsFilterBuilder.builder().build();
+    static GitHubPullRequestProjectItemsFilter pullRequestProjectItemsFilter() {
+        return GitHubPullRequestProjectItemsFilterBuilder.builder().build();
     }
 
-    static PullRequestProjectsV2Filter pullRequestProjectsV2Filter() {
-        return PullRequestProjectsV2FilterBuilder.builder().build();
+    static GitHubPullRequestProjectsV2Filter pullRequestProjectsV2Filter() {
+        return GitHubPullRequestProjectsV2FilterBuilder.builder().build();
     }
 
-    static PullRequestReactionsFilter pullRequestReactionsFilter() {
-        return PullRequestReactionsFilterBuilder.builder().build();
+    static GitHubPullRequestReactionsFilter pullRequestReactionsFilter() {
+        return GitHubPullRequestReactionsFilterBuilder.builder().build();
     }
 
-    static PullRequestReviewCommentReactionsFilter pullRequestReviewCommentReactionsFilter() {
-        return PullRequestReviewCommentReactionsFilterBuilder.builder().build();
+    static GitHubPullRequestReviewCommentReactionsFilter pullRequestReviewCommentReactionsFilter() {
+        return GitHubPullRequestReviewCommentReactionsFilterBuilder.builder().build();
     }
 
-    static PullRequestReviewContributionsByRepositoryContributionsFilter
+    static GitHubPullRequestReviewContributionsByRepositoryContributionsFilter
             pullRequestReviewContributionsByRepositoryContributionsFilter() {
-        return PullRequestReviewContributionsByRepositoryContributionsFilterBuilder.builder()
+        return GitHubPullRequestReviewContributionsByRepositoryContributionsFilterBuilder.builder()
                 .build();
     }
 
-    static PullRequestReviewReactionsFilter pullRequestReviewReactionsFilter() {
-        return PullRequestReviewReactionsFilterBuilder.builder().build();
+    static GitHubPullRequestReviewReactionsFilter pullRequestReviewReactionsFilter() {
+        return GitHubPullRequestReviewReactionsFilterBuilder.builder().build();
     }
 
-    static PullRequestReviewThreadCommentsFilter pullRequestReviewThreadCommentsFilter() {
-        return PullRequestReviewThreadCommentsFilterBuilder.builder().build();
+    static GitHubPullRequestReviewThreadCommentsFilter pullRequestReviewThreadCommentsFilter() {
+        return GitHubPullRequestReviewThreadCommentsFilterBuilder.builder().build();
     }
 
-    static PullRequestReviewsFilter pullRequestReviewsFilter() {
-        return PullRequestReviewsFilterBuilder.builder().build();
+    static GitHubPullRequestReviewsFilter pullRequestReviewsFilter() {
+        return GitHubPullRequestReviewsFilterBuilder.builder().build();
     }
 
-    static PullRequestSuggestedActorsFilter pullRequestSuggestedActorsFilter() {
-        return PullRequestSuggestedActorsFilterBuilder.builder().build();
+    static GitHubPullRequestSuggestedActorsFilter pullRequestSuggestedActorsFilter() {
+        return GitHubPullRequestSuggestedActorsFilterBuilder.builder().build();
     }
 
-    static PullRequestSuggestedReviewerActorsFilter pullRequestSuggestedReviewerActorsFilter() {
-        return PullRequestSuggestedReviewerActorsFilterBuilder.builder().build();
+    static GitHubPullRequestSuggestedReviewerActorsFilter pullRequestSuggestedReviewerActorsFilter() {
+        return GitHubPullRequestSuggestedReviewerActorsFilterBuilder.builder().build();
     }
 
-    static PullRequestThreadCommentsFilter pullRequestThreadCommentsFilter() {
-        return PullRequestThreadCommentsFilterBuilder.builder().build();
+    static GitHubPullRequestThreadCommentsFilter pullRequestThreadCommentsFilter() {
+        return GitHubPullRequestThreadCommentsFilterBuilder.builder().build();
     }
 
-    static PullRequestTimelineFilter pullRequestTimelineFilter() {
-        return PullRequestTimelineFilterBuilder.builder().build();
+    static GitHubPullRequestTimelineFilter pullRequestTimelineFilter() {
+        return GitHubPullRequestTimelineFilterBuilder.builder().build();
     }
 
-    static PullRequestTimelineItemsFilter pullRequestTimelineItemsFilter() {
-        return PullRequestTimelineItemsFilterBuilder.builder().build();
+    static GitHubPullRequestTimelineItemsFilter pullRequestTimelineItemsFilter() {
+        return GitHubPullRequestTimelineItemsFilterBuilder.builder().build();
     }
 
-    static PullRequestViewerCanDisableAutoMergeFilter pullRequestViewerCanDisableAutoMergeFilter() {
-        return PullRequestViewerCanDisableAutoMergeFilterBuilder.builder().build();
+    static GitHubPullRequestViewerCanDisableAutoMergeFilter pullRequestViewerCanDisableAutoMergeFilter() {
+        return GitHubPullRequestViewerCanDisableAutoMergeFilterBuilder.builder().build();
     }
 
-    static PullRequestViewerCanEnableAutoMergeFilter pullRequestViewerCanEnableAutoMergeFilter() {
-        return PullRequestViewerCanEnableAutoMergeFilterBuilder.builder().build();
+    static GitHubPullRequestViewerCanEnableAutoMergeFilter pullRequestViewerCanEnableAutoMergeFilter() {
+        return GitHubPullRequestViewerCanEnableAutoMergeFilterBuilder.builder().build();
     }
 
-    static PullRequestViewerMergeBodyTextFilter pullRequestViewerMergeBodyTextFilter() {
-        return PullRequestViewerMergeBodyTextFilterBuilder.builder().build();
+    static GitHubPullRequestViewerMergeBodyTextFilter pullRequestViewerMergeBodyTextFilter() {
+        return GitHubPullRequestViewerMergeBodyTextFilterBuilder.builder().build();
     }
 
-    static PullRequestViewerMergeHeadlineTextFilter pullRequestViewerMergeHeadlineTextFilter() {
-        return PullRequestViewerMergeHeadlineTextFilterBuilder.builder().build();
+    static GitHubPullRequestViewerMergeHeadlineTextFilter pullRequestViewerMergeHeadlineTextFilter() {
+        return GitHubPullRequestViewerMergeHeadlineTextFilterBuilder.builder().build();
     }
 
-    static QueryEnterpriseFilter queryEnterpriseFilter() {
-        return QueryEnterpriseFilterBuilder.builder().build();
+    static GitHubQueryEnterpriseFilter queryEnterpriseFilter() {
+        return GitHubQueryEnterpriseFilterBuilder.builder().build();
     }
 
-    static QueryMarketplaceCategoriesFilter queryMarketplaceCategoriesFilter() {
-        return QueryMarketplaceCategoriesFilterBuilder.builder().build();
+    static GitHubQueryMarketplaceCategoriesFilter queryMarketplaceCategoriesFilter() {
+        return GitHubQueryMarketplaceCategoriesFilterBuilder.builder().build();
     }
 
-    static QueryMarketplaceCategoryFilter queryMarketplaceCategoryFilter() {
-        return QueryMarketplaceCategoryFilterBuilder.builder().build();
+    static GitHubQueryMarketplaceCategoryFilter queryMarketplaceCategoryFilter() {
+        return GitHubQueryMarketplaceCategoryFilterBuilder.builder().build();
     }
 
-    static QueryMarketplaceListingsFilter queryMarketplaceListingsFilter() {
-        return QueryMarketplaceListingsFilterBuilder.builder().build();
+    static GitHubQueryMarketplaceListingsFilter queryMarketplaceListingsFilter() {
+        return GitHubQueryMarketplaceListingsFilterBuilder.builder().build();
     }
 
-    static QueryRateLimitFilter queryRateLimitFilter() {
-        return QueryRateLimitFilterBuilder.builder().build();
+    static GitHubQueryRateLimitFilter queryRateLimitFilter() {
+        return GitHubQueryRateLimitFilterBuilder.builder().build();
     }
 
-    static QueryRepositoryFilter queryRepositoryFilter() {
-        return QueryRepositoryFilterBuilder.builder().build();
+    static GitHubQueryRepositoryFilter queryRepositoryFilter() {
+        return GitHubQueryRepositoryFilterBuilder.builder().build();
     }
 
-    static QuerySecurityAdvisoriesFilter querySecurityAdvisoriesFilter() {
-        return QuerySecurityAdvisoriesFilterBuilder.builder().build();
+    static GitHubQuerySecurityAdvisoriesFilter querySecurityAdvisoriesFilter() {
+        return GitHubQuerySecurityAdvisoriesFilterBuilder.builder().build();
     }
 
-    static QuerySecurityVulnerabilitiesFilter querySecurityVulnerabilitiesFilter() {
-        return QuerySecurityVulnerabilitiesFilterBuilder.builder().build();
+    static GitHubQuerySecurityVulnerabilitiesFilter querySecurityVulnerabilitiesFilter() {
+        return GitHubQuerySecurityVulnerabilitiesFilterBuilder.builder().build();
     }
 
-    static QuerySponsorablesFilter querySponsorablesFilter() {
-        return QuerySponsorablesFilterBuilder.builder().build();
+    static GitHubQuerySponsorablesFilter querySponsorablesFilter() {
+        return GitHubQuerySponsorablesFilterBuilder.builder().build();
     }
 
-    static ReactableReactionsFilter reactableReactionsFilter() {
-        return ReactableReactionsFilterBuilder.builder().build();
+    static GitHubReactableReactionsFilter reactableReactionsFilter() {
+        return GitHubReactableReactionsFilterBuilder.builder().build();
     }
 
-    static ReactionOrder reactionOrder() {
-        return ReactionOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(ReactionOrderField.CREATED_AT)
+    static GitHubReactionOrder reactionOrder() {
+        return GitHubReactionOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubReactionOrderField.CREATED_AT)
                 .build();
     }
 
-    static RefAssociatedPullRequestsFilter refAssociatedPullRequestsFilter() {
-        return RefAssociatedPullRequestsFilterBuilder.builder().build();
+    static GitHubRefAssociatedPullRequestsFilter refAssociatedPullRequestsFilter() {
+        return GitHubRefAssociatedPullRequestsFilterBuilder.builder().build();
     }
 
-    static RefNameConditionTargetInput refNameConditionTargetInput() {
-        return RefNameConditionTargetInputBuilder.builder()
+    static GitHubRefNameConditionTargetInput refNameConditionTargetInput() {
+        return GitHubRefNameConditionTargetInputBuilder.builder()
                 .exclude(List.of("x"))
                 .include(List.of("x"))
                 .build();
     }
 
-    static RefOrder refOrder() {
-        return RefOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(RefOrderField.ALPHABETICAL)
+    static GitHubRefOrder refOrder() {
+        return GitHubRefOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubRefOrderField.ALPHABETICAL)
                 .build();
     }
 
-    static RefRulesFilter refRulesFilter() {
-        return RefRulesFilterBuilder.builder().build();
+    static GitHubRefRulesFilter refRulesFilter() {
+        return GitHubRefRulesFilterBuilder.builder().build();
     }
 
-    static RefUpdate refUpdate() {
-        return RefUpdateBuilder.builder().afterOid("x").name("x").build();
+    static GitHubRefUpdate refUpdate() {
+        return GitHubRefUpdateBuilder.builder().afterOid("x").name("x").build();
     }
 
-    static RegenerateEnterpriseIdentityProviderRecoveryCodesPayload
-            regenerateEnterpriseIdentityProviderRecoveryCodesPayload() {
-        return RegenerateEnterpriseIdentityProviderRecoveryCodesPayloadBuilder.builder()
+    static GitHubRegenerateEnterpriseIdentityProviderRecoveryCodesInput
+            regenerateEnterpriseIdentityProviderRecoveryCodesInput() {
+        return GitHubRegenerateEnterpriseIdentityProviderRecoveryCodesInputBuilder.builder()
                 .enterpriseId("x")
                 .build();
     }
 
-    static RegenerateVerifiableDomainTokenPayload regenerateVerifiableDomainTokenPayload() {
-        return RegenerateVerifiableDomainTokenPayloadBuilder.builder().id("x").build();
+    static GitHubRegenerateVerifiableDomainTokenInput regenerateVerifiableDomainTokenInput() {
+        return GitHubRegenerateVerifiableDomainTokenInputBuilder.builder()
+                .id("x")
+                .build();
     }
 
-    static RejectDeploymentsPayload rejectDeploymentsPayload() {
-        return RejectDeploymentsPayloadBuilder.builder()
+    static GitHubRejectDeploymentsInput rejectDeploymentsInput() {
+        return GitHubRejectDeploymentsInputBuilder.builder()
                 .environmentIds(List.of("x"))
                 .workflowRunId("x")
                 .build();
     }
 
-    static RejectPendingIssueSuggestionsPayload rejectPendingIssueSuggestionsPayload() {
-        return RejectPendingIssueSuggestionsPayloadBuilder.builder()
+    static GitHubRejectPendingIssueSuggestionsInput rejectPendingIssueSuggestionsInput() {
+        return GitHubRejectPendingIssueSuggestionsInputBuilder.builder()
                 .actorId("x")
                 .issueId("x")
-                .suggestions(List.of(PendingIssueSuggestionRefBuilder.builder()
-                        .kind(PendingIssueSuggestionKind.ASSIGNEE)
+                .suggestions(List.of(GitHubPendingIssueSuggestionRefBuilder.builder()
+                        .kind(GitHubPendingIssueSuggestionKind.ASSIGNEE)
                         .build()))
                 .build();
     }
 
-    static ReleaseOrder releaseOrder() {
-        return ReleaseOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(ReleaseOrderField.CREATED_AT)
+    static GitHubReleaseOrder releaseOrder() {
+        return GitHubReleaseOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubReleaseOrderField.CREATED_AT)
                 .build();
     }
 
-    static ReleaseReactionsFilter releaseReactionsFilter() {
-        return ReleaseReactionsFilterBuilder.builder().build();
+    static GitHubReleaseReactionsFilter releaseReactionsFilter() {
+        return GitHubReleaseReactionsFilterBuilder.builder().build();
     }
 
-    static ReleaseReleaseAssetsFilter releaseReleaseAssetsFilter() {
-        return ReleaseReleaseAssetsFilterBuilder.builder().build();
+    static GitHubReleaseReleaseAssetsFilter releaseReleaseAssetsFilter() {
+        return GitHubReleaseReleaseAssetsFilterBuilder.builder().build();
     }
 
-    static ReleaseShortDescriptionHTMLFilter releaseShortDescriptionHTMLFilter() {
-        return ReleaseShortDescriptionHTMLFilterBuilder.builder().build();
+    static GitHubReleaseShortDescriptionHTMLFilter releaseShortDescriptionHTMLFilter() {
+        return GitHubReleaseShortDescriptionHTMLFilterBuilder.builder().build();
     }
 
-    static RemoveAssigneesFromAssignablePayload removeAssigneesFromAssignablePayload() {
-        return RemoveAssigneesFromAssignablePayloadBuilder.builder()
+    static GitHubRemoveAssigneesFromAssignableInput removeAssigneesFromAssignableInput() {
+        return GitHubRemoveAssigneesFromAssignableInputBuilder.builder()
                 .assignableId("x")
                 .assigneeIds(List.of("x"))
                 .build();
     }
 
-    static RemoveBlockedByPayload removeBlockedByPayload() {
-        return RemoveBlockedByPayloadBuilder.builder()
+    static GitHubRemoveBlockedByInput removeBlockedByInput() {
+        return GitHubRemoveBlockedByInputBuilder.builder()
                 .blockingIssueId("x")
                 .issueId("x")
                 .build();
     }
 
-    static RemoveCloseIssueReferencesPayload removeCloseIssueReferencesPayload() {
-        return RemoveCloseIssueReferencesPayloadBuilder.builder()
+    static GitHubRemoveCloseIssueReferencesInput removeCloseIssueReferencesInput() {
+        return GitHubRemoveCloseIssueReferencesInputBuilder.builder()
                 .issueId("x")
                 .pullRequestIds(List.of("x"))
                 .build();
     }
 
-    static RemoveEnterpriseAdminPayload removeEnterpriseAdminPayload() {
-        return RemoveEnterpriseAdminPayloadBuilder.builder()
+    static GitHubRemoveEnterpriseAdminInput removeEnterpriseAdminInput() {
+        return GitHubRemoveEnterpriseAdminInputBuilder.builder()
                 .enterpriseId("x")
                 .login("x")
                 .build();
     }
 
-    static RemoveEnterpriseIdentityProviderPayload removeEnterpriseIdentityProviderPayload() {
-        return RemoveEnterpriseIdentityProviderPayloadBuilder.builder()
+    static GitHubRemoveEnterpriseIdentityProviderInput removeEnterpriseIdentityProviderInput() {
+        return GitHubRemoveEnterpriseIdentityProviderInputBuilder.builder()
                 .enterpriseId("x")
                 .build();
     }
 
-    static RemoveEnterpriseMemberPayload removeEnterpriseMemberPayload() {
-        return RemoveEnterpriseMemberPayloadBuilder.builder()
+    static GitHubRemoveEnterpriseMemberInput removeEnterpriseMemberInput() {
+        return GitHubRemoveEnterpriseMemberInputBuilder.builder()
                 .enterpriseId("x")
                 .userId("x")
                 .build();
     }
 
-    static RemoveEnterpriseOrganizationPayload removeEnterpriseOrganizationPayload() {
-        return RemoveEnterpriseOrganizationPayloadBuilder.builder()
+    static GitHubRemoveEnterpriseOrganizationInput removeEnterpriseOrganizationInput() {
+        return GitHubRemoveEnterpriseOrganizationInputBuilder.builder()
                 .enterpriseId("x")
                 .organizationId("x")
                 .build();
     }
 
-    static RemoveEnterpriseSupportEntitlementPayload removeEnterpriseSupportEntitlementPayload() {
-        return RemoveEnterpriseSupportEntitlementPayloadBuilder.builder()
+    static GitHubRemoveEnterpriseSupportEntitlementInput removeEnterpriseSupportEntitlementInput() {
+        return GitHubRemoveEnterpriseSupportEntitlementInputBuilder.builder()
                 .enterpriseId("x")
                 .login("x")
                 .build();
     }
 
-    static RemoveLabelsFromLabelablePayload removeLabelsFromLabelablePayload() {
-        return RemoveLabelsFromLabelablePayloadBuilder.builder()
+    static GitHubRemoveLabelsFromLabelableInput removeLabelsFromLabelableInput() {
+        return GitHubRemoveLabelsFromLabelableInputBuilder.builder()
                 .labelIds(List.of("x"))
                 .labelableId("x")
                 .build();
     }
 
-    static RemoveOutsideCollaboratorPayload removeOutsideCollaboratorPayload() {
-        return RemoveOutsideCollaboratorPayloadBuilder.builder()
+    static GitHubRemoveOutsideCollaboratorInput removeOutsideCollaboratorInput() {
+        return GitHubRemoveOutsideCollaboratorInputBuilder.builder()
                 .organizationId("x")
                 .userId("x")
                 .build();
     }
 
-    static RemovePullRequestCreationCapBypassUsersPayload removePullRequestCreationCapBypassUsersPayload() {
-        return RemovePullRequestCreationCapBypassUsersPayloadBuilder.builder()
+    static GitHubRemovePullRequestCreationCapBypassUsersInput removePullRequestCreationCapBypassUsersInput() {
+        return GitHubRemovePullRequestCreationCapBypassUsersInputBuilder.builder()
                 .repositoryId("x")
                 .userIds(List.of("x"))
                 .build();
     }
 
-    static RemoveReactionPayload removeReactionPayload() {
-        return RemoveReactionPayloadBuilder.builder()
-                .content(ReactionContent.CONFUSED)
+    static GitHubRemoveReactionInput removeReactionInput() {
+        return GitHubRemoveReactionInputBuilder.builder()
+                .content(GitHubReactionContent.CONFUSED)
                 .subjectId("x")
                 .build();
     }
 
-    static RemoveRelatesToPayload removeRelatesToPayload() {
-        return RemoveRelatesToPayloadBuilder.builder()
+    static GitHubRemoveRelatesToInput removeRelatesToInput() {
+        return GitHubRemoveRelatesToInputBuilder.builder()
                 .issueId("x")
                 .relatedIssueId("x")
                 .build();
     }
 
-    static RemoveStarPayload removeStarPayload() {
-        return RemoveStarPayloadBuilder.builder().starrableId("x").build();
+    static GitHubRemoveStarInput removeStarInput() {
+        return GitHubRemoveStarInputBuilder.builder().starrableId("x").build();
     }
 
-    static RemoveSubIssuePayload removeSubIssuePayload() {
-        return RemoveSubIssuePayloadBuilder.builder()
+    static GitHubRemoveSubIssueInput removeSubIssueInput() {
+        return GitHubRemoveSubIssueInputBuilder.builder()
                 .issueId("x")
                 .subIssueId("x")
                 .build();
     }
 
-    static RemoveUpvotePayload removeUpvotePayload() {
-        return RemoveUpvotePayloadBuilder.builder().subjectId("x").build();
+    static GitHubRemoveUpvoteInput removeUpvoteInput() {
+        return GitHubRemoveUpvoteInputBuilder.builder().subjectId("x").build();
     }
 
-    static ReopenDiscussionPayload reopenDiscussionPayload() {
-        return ReopenDiscussionPayloadBuilder.builder().discussionId("x").build();
+    static GitHubReopenDiscussionInput reopenDiscussionInput() {
+        return GitHubReopenDiscussionInputBuilder.builder().discussionId("x").build();
     }
 
-    static ReopenIssuePayload reopenIssuePayload() {
-        return ReopenIssuePayloadBuilder.builder().issueId("x").build();
+    static GitHubReopenIssueInput reopenIssueInput() {
+        return GitHubReopenIssueInputBuilder.builder().issueId("x").build();
     }
 
-    static ReopenPullRequestPayload reopenPullRequestPayload() {
-        return ReopenPullRequestPayloadBuilder.builder().pullRequestId("x").build();
+    static GitHubReopenPullRequestInput reopenPullRequestInput() {
+        return GitHubReopenPullRequestInputBuilder.builder().pullRequestId("x").build();
     }
 
-    static ReorderEnvironmentPayload reorderEnvironmentPayload() {
-        return ReorderEnvironmentPayloadBuilder.builder()
+    static GitHubReorderEnvironmentInput reorderEnvironmentInput() {
+        return GitHubReorderEnvironmentInputBuilder.builder()
                 .environmentId("x")
                 .position(1)
                 .build();
     }
 
-    static ReplaceActorsForAssignablePayload replaceActorsForAssignablePayload() {
-        return ReplaceActorsForAssignablePayloadBuilder.builder()
+    static GitHubReplaceActorsForAssignableInput replaceActorsForAssignableInput() {
+        return GitHubReplaceActorsForAssignableInputBuilder.builder()
                 .assignableId("x")
                 .build();
     }
 
-    static RepositoryAssignableUsersFilter repositoryAssignableUsersFilter() {
-        return RepositoryAssignableUsersFilterBuilder.builder().build();
+    static GitHubRepositoryAssignableUsersFilter repositoryAssignableUsersFilter() {
+        return GitHubRepositoryAssignableUsersFilterBuilder.builder().build();
     }
 
-    static RepositoryCodeownersFilter repositoryCodeownersFilter() {
-        return RepositoryCodeownersFilterBuilder.builder().build();
+    static GitHubRepositoryCodeownersFilter repositoryCodeownersFilter() {
+        return GitHubRepositoryCodeownersFilterBuilder.builder().build();
     }
 
-    static RepositoryCollaboratorsFilter repositoryCollaboratorsFilter() {
-        return RepositoryCollaboratorsFilterBuilder.builder().build();
+    static GitHubRepositoryCollaboratorsFilter repositoryCollaboratorsFilter() {
+        return GitHubRepositoryCollaboratorsFilterBuilder.builder().build();
     }
 
-    static RepositoryDependencyGraphManifestsFilter repositoryDependencyGraphManifestsFilter() {
-        return RepositoryDependencyGraphManifestsFilterBuilder.builder().build();
+    static GitHubRepositoryDependencyGraphManifestsFilter repositoryDependencyGraphManifestsFilter() {
+        return GitHubRepositoryDependencyGraphManifestsFilterBuilder.builder().build();
     }
 
-    static RepositoryDeploymentsFilter repositoryDeploymentsFilter() {
-        return RepositoryDeploymentsFilterBuilder.builder().build();
+    static GitHubRepositoryDeploymentsFilter repositoryDeploymentsFilter() {
+        return GitHubRepositoryDeploymentsFilterBuilder.builder().build();
     }
 
-    static RepositoryDiscussionCategoriesFilter repositoryDiscussionCategoriesFilter() {
-        return RepositoryDiscussionCategoriesFilterBuilder.builder().build();
+    static GitHubRepositoryDiscussionCategoriesFilter repositoryDiscussionCategoriesFilter() {
+        return GitHubRepositoryDiscussionCategoriesFilterBuilder.builder().build();
     }
 
-    static RepositoryDiscussionsFilter repositoryDiscussionsFilter() {
-        return RepositoryDiscussionsFilterBuilder.builder().build();
+    static GitHubRepositoryDiscussionsFilter repositoryDiscussionsFilter() {
+        return GitHubRepositoryDiscussionsFilterBuilder.builder().build();
     }
 
-    static RepositoryEnvironmentsFilter repositoryEnvironmentsFilter() {
-        return RepositoryEnvironmentsFilterBuilder.builder().build();
+    static GitHubRepositoryEnvironmentsFilter repositoryEnvironmentsFilter() {
+        return GitHubRepositoryEnvironmentsFilterBuilder.builder().build();
     }
 
-    static RepositoryForksFilter repositoryForksFilter() {
-        return RepositoryForksFilterBuilder.builder().build();
+    static GitHubRepositoryForksFilter repositoryForksFilter() {
+        return GitHubRepositoryForksFilterBuilder.builder().build();
     }
 
-    static RepositoryIdConditionTargetInput repositoryIdConditionTargetInput() {
-        return RepositoryIdConditionTargetInputBuilder.builder()
+    static GitHubRepositoryIdConditionTargetInput repositoryIdConditionTargetInput() {
+        return GitHubRepositoryIdConditionTargetInputBuilder.builder()
                 .repositoryIds(List.of("x"))
                 .build();
     }
 
-    static RepositoryInfoShortDescriptionHTMLFilter repositoryInfoShortDescriptionHTMLFilter() {
-        return RepositoryInfoShortDescriptionHTMLFilterBuilder.builder().build();
+    static GitHubRepositoryInfoShortDescriptionHTMLFilter repositoryInfoShortDescriptionHTMLFilter() {
+        return GitHubRepositoryInfoShortDescriptionHTMLFilterBuilder.builder().build();
     }
 
-    static RepositoryInvitationOrder repositoryInvitationOrder() {
-        return RepositoryInvitationOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(RepositoryInvitationOrderField.CREATED_AT)
+    static GitHubRepositoryInvitationOrder repositoryInvitationOrder() {
+        return GitHubRepositoryInvitationOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubRepositoryInvitationOrderField.CREATED_AT)
                 .build();
     }
 
-    static RepositoryIssueFieldsFilter repositoryIssueFieldsFilter() {
-        return RepositoryIssueFieldsFilterBuilder.builder().build();
+    static GitHubRepositoryIssueFieldsFilter repositoryIssueFieldsFilter() {
+        return GitHubRepositoryIssueFieldsFilterBuilder.builder().build();
     }
 
-    static RepositoryIssueTypesFilter repositoryIssueTypesFilter() {
-        return RepositoryIssueTypesFilterBuilder.builder().build();
+    static GitHubRepositoryIssueTypesFilter repositoryIssueTypesFilter() {
+        return GitHubRepositoryIssueTypesFilterBuilder.builder().build();
     }
 
-    static RepositoryIssuesFilter repositoryIssuesFilter() {
-        return RepositoryIssuesFilterBuilder.builder().build();
+    static GitHubRepositoryIssuesFilter repositoryIssuesFilter() {
+        return GitHubRepositoryIssuesFilterBuilder.builder().build();
     }
 
-    static RepositoryLabelsFilter repositoryLabelsFilter() {
-        return RepositoryLabelsFilterBuilder.builder().build();
+    static GitHubRepositoryLabelsFilter repositoryLabelsFilter() {
+        return GitHubRepositoryLabelsFilterBuilder.builder().build();
     }
 
-    static RepositoryLanguagesFilter repositoryLanguagesFilter() {
-        return RepositoryLanguagesFilterBuilder.builder().build();
+    static GitHubRepositoryLanguagesFilter repositoryLanguagesFilter() {
+        return GitHubRepositoryLanguagesFilterBuilder.builder().build();
     }
 
-    static RepositoryMentionableUsersFilter repositoryMentionableUsersFilter() {
-        return RepositoryMentionableUsersFilterBuilder.builder().build();
+    static GitHubRepositoryMentionableUsersFilter repositoryMentionableUsersFilter() {
+        return GitHubRepositoryMentionableUsersFilterBuilder.builder().build();
     }
 
-    static RepositoryMergeQueueFilter repositoryMergeQueueFilter() {
-        return RepositoryMergeQueueFilterBuilder.builder().build();
+    static GitHubRepositoryMergeQueueFilter repositoryMergeQueueFilter() {
+        return GitHubRepositoryMergeQueueFilterBuilder.builder().build();
     }
 
-    static RepositoryMigrationOrder repositoryMigrationOrder() {
-        return RepositoryMigrationOrderBuilder.builder()
-                .direction(RepositoryMigrationOrderDirection.ASC)
-                .field(RepositoryMigrationOrderField.CREATED_AT)
+    static GitHubRepositoryMigrationOrder repositoryMigrationOrder() {
+        return GitHubRepositoryMigrationOrderBuilder.builder()
+                .direction(GitHubRepositoryMigrationOrderDirection.ASC)
+                .field(GitHubRepositoryMigrationOrderField.CREATED_AT)
                 .build();
     }
 
-    static RepositoryMilestonesFilter repositoryMilestonesFilter() {
-        return RepositoryMilestonesFilterBuilder.builder().build();
+    static GitHubRepositoryMilestonesFilter repositoryMilestonesFilter() {
+        return GitHubRepositoryMilestonesFilterBuilder.builder().build();
     }
 
-    static RepositoryNameConditionTargetInput repositoryNameConditionTargetInput() {
-        return RepositoryNameConditionTargetInputBuilder.builder()
+    static GitHubRepositoryNameConditionTargetInput repositoryNameConditionTargetInput() {
+        return GitHubRepositoryNameConditionTargetInputBuilder.builder()
                 .exclude(List.of("x"))
                 .include(List.of("x"))
                 .build();
     }
 
-    static RepositoryObjectFilter repositoryObjectFilter() {
-        return RepositoryObjectFilterBuilder.builder().build();
+    static GitHubRepositoryObjectFilter repositoryObjectFilter() {
+        return GitHubRepositoryObjectFilterBuilder.builder().build();
     }
 
-    static RepositoryOrder repositoryOrder() {
-        return RepositoryOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(RepositoryOrderField.CREATED_AT)
+    static GitHubRepositoryOrder repositoryOrder() {
+        return GitHubRepositoryOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubRepositoryOrderField.CREATED_AT)
                 .build();
     }
 
-    static RepositoryOwnerAvatarUrlFilter repositoryOwnerAvatarUrlFilter() {
-        return RepositoryOwnerAvatarUrlFilterBuilder.builder().build();
+    static GitHubRepositoryOwnerAvatarUrlFilter repositoryOwnerAvatarUrlFilter() {
+        return GitHubRepositoryOwnerAvatarUrlFilterBuilder.builder().build();
     }
 
-    static RepositoryOwnerRepositoriesFilter repositoryOwnerRepositoriesFilter() {
-        return RepositoryOwnerRepositoriesFilterBuilder.builder().build();
+    static GitHubRepositoryOwnerRepositoriesFilter repositoryOwnerRepositoriesFilter() {
+        return GitHubRepositoryOwnerRepositoriesFilterBuilder.builder().build();
     }
 
-    static RepositoryOwnerRepositoryFilter repositoryOwnerRepositoryFilter() {
-        return RepositoryOwnerRepositoryFilterBuilder.builder().build();
+    static GitHubRepositoryOwnerRepositoryFilter repositoryOwnerRepositoryFilter() {
+        return GitHubRepositoryOwnerRepositoryFilterBuilder.builder().build();
     }
 
-    static RepositoryPackagesFilter repositoryPackagesFilter() {
-        return RepositoryPackagesFilterBuilder.builder().build();
+    static GitHubRepositoryPackagesFilter repositoryPackagesFilter() {
+        return GitHubRepositoryPackagesFilterBuilder.builder().build();
     }
 
-    static RepositoryPinnedEnvironmentsFilter repositoryPinnedEnvironmentsFilter() {
-        return RepositoryPinnedEnvironmentsFilterBuilder.builder().build();
+    static GitHubRepositoryPinnedEnvironmentsFilter repositoryPinnedEnvironmentsFilter() {
+        return GitHubRepositoryPinnedEnvironmentsFilterBuilder.builder().build();
     }
 
-    static RepositoryPinnedIssueFieldsFilter repositoryPinnedIssueFieldsFilter() {
-        return RepositoryPinnedIssueFieldsFilterBuilder.builder().build();
+    static GitHubRepositoryPinnedIssueFieldsFilter repositoryPinnedIssueFieldsFilter() {
+        return GitHubRepositoryPinnedIssueFieldsFilterBuilder.builder().build();
     }
 
-    static RepositoryProjectsFilter repositoryProjectsFilter() {
-        return RepositoryProjectsFilterBuilder.builder().build();
+    static GitHubRepositoryProjectsFilter repositoryProjectsFilter() {
+        return GitHubRepositoryProjectsFilterBuilder.builder().build();
     }
 
-    static RepositoryProjectsV2Filter repositoryProjectsV2Filter() {
-        return RepositoryProjectsV2FilterBuilder.builder().build();
+    static GitHubRepositoryProjectsV2Filter repositoryProjectsV2Filter() {
+        return GitHubRepositoryProjectsV2FilterBuilder.builder().build();
     }
 
-    static RepositoryPropertyConditionTargetInput repositoryPropertyConditionTargetInput() {
-        return RepositoryPropertyConditionTargetInputBuilder.builder()
-                .exclude(List.of(PropertyTargetDefinitionInputBuilder.builder()
+    static GitHubRepositoryPropertyConditionTargetInput repositoryPropertyConditionTargetInput() {
+        return GitHubRepositoryPropertyConditionTargetInputBuilder.builder()
+                .exclude(List.of(GitHubPropertyTargetDefinitionInputBuilder.builder()
                         .name("x")
                         .propertyValues(List.of("x"))
                         .build()))
-                .include(List.of(PropertyTargetDefinitionInputBuilder.builder()
+                .include(List.of(GitHubPropertyTargetDefinitionInputBuilder.builder()
                         .name("x")
                         .propertyValues(List.of("x"))
                         .build()))
                 .build();
     }
 
-    static RepositoryPullRequestsFilter repositoryPullRequestsFilter() {
-        return RepositoryPullRequestsFilterBuilder.builder().build();
+    static GitHubRepositoryPullRequestsFilter repositoryPullRequestsFilter() {
+        return GitHubRepositoryPullRequestsFilterBuilder.builder().build();
     }
 
-    static RepositoryRefsFilter repositoryRefsFilter() {
-        return RepositoryRefsFilterBuilder.builder().build();
+    static GitHubRepositoryRefsFilter repositoryRefsFilter() {
+        return GitHubRepositoryRefsFilterBuilder.builder().build();
     }
 
-    static RepositoryReleasesFilter repositoryReleasesFilter() {
-        return RepositoryReleasesFilterBuilder.builder().build();
+    static GitHubRepositoryReleasesFilter repositoryReleasesFilter() {
+        return GitHubRepositoryReleasesFilterBuilder.builder().build();
     }
 
-    static RepositoryRuleConditionsInput repositoryRuleConditionsInput() {
-        return RepositoryRuleConditionsInputBuilder.builder().build();
+    static GitHubRepositoryRuleConditionsInput repositoryRuleConditionsInput() {
+        return GitHubRepositoryRuleConditionsInputBuilder.builder().build();
     }
 
-    static RepositoryRuleInput repositoryRuleInput() {
-        return RepositoryRuleInputBuilder.builder()
-                .type(RepositoryRuleType.AUTHORIZATION)
+    static GitHubRepositoryRuleInput repositoryRuleInput() {
+        return GitHubRepositoryRuleInputBuilder.builder()
+                .type(GitHubRepositoryRuleType.AUTHORIZATION)
                 .build();
     }
 
-    static RepositoryRuleOrder repositoryRuleOrder() {
-        return RepositoryRuleOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(RepositoryRuleOrderField.CREATED_AT)
+    static GitHubRepositoryRuleOrder repositoryRuleOrder() {
+        return GitHubRepositoryRuleOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubRepositoryRuleOrderField.CREATED_AT)
                 .build();
     }
 
-    static RepositoryRulesetBypassActorInput repositoryRulesetBypassActorInput() {
-        return RepositoryRulesetBypassActorInputBuilder.builder()
-                .bypassMode(RepositoryRulesetBypassActorBypassMode.ALWAYS)
+    static GitHubRepositoryRulesetBypassActorInput repositoryRulesetBypassActorInput() {
+        return GitHubRepositoryRulesetBypassActorInputBuilder.builder()
+                .bypassMode(GitHubRepositoryRulesetBypassActorBypassMode.ALWAYS)
                 .build();
     }
 
-    static RepositoryRulesetFilter repositoryRulesetFilter() {
-        return RepositoryRulesetFilterBuilder.builder().build();
+    static GitHubRepositoryRulesetFilter repositoryRulesetFilter() {
+        return GitHubRepositoryRulesetFilterBuilder.builder().build();
     }
 
-    static RepositoryRulesetRulesFilter repositoryRulesetRulesFilter() {
-        return RepositoryRulesetRulesFilterBuilder.builder().build();
+    static GitHubRepositoryRulesetRulesFilter repositoryRulesetRulesFilter() {
+        return GitHubRepositoryRulesetRulesFilterBuilder.builder().build();
     }
 
-    static RepositoryRulesetsFilter repositoryRulesetsFilter() {
-        return RepositoryRulesetsFilterBuilder.builder().build();
+    static GitHubRepositoryRulesetsFilter repositoryRulesetsFilter() {
+        return GitHubRepositoryRulesetsFilterBuilder.builder().build();
     }
 
-    static RepositoryShortDescriptionHTMLFilter repositoryShortDescriptionHTMLFilter() {
-        return RepositoryShortDescriptionHTMLFilterBuilder.builder().build();
+    static GitHubRepositoryShortDescriptionHTMLFilter repositoryShortDescriptionHTMLFilter() {
+        return GitHubRepositoryShortDescriptionHTMLFilterBuilder.builder().build();
     }
 
-    static RepositoryStargazersFilter repositoryStargazersFilter() {
-        return RepositoryStargazersFilterBuilder.builder().build();
+    static GitHubRepositoryStargazersFilter repositoryStargazersFilter() {
+        return GitHubRepositoryStargazersFilterBuilder.builder().build();
     }
 
-    static RepositorySuggestedActorsFilter repositorySuggestedActorsFilter() {
-        return RepositorySuggestedActorsFilterBuilder.builder().build();
+    static GitHubRepositorySuggestedActorsFilter repositorySuggestedActorsFilter() {
+        return GitHubRepositorySuggestedActorsFilterBuilder.builder().build();
     }
 
-    static RepositoryVulnerabilityAlertsFilter repositoryVulnerabilityAlertsFilter() {
-        return RepositoryVulnerabilityAlertsFilterBuilder.builder().build();
+    static GitHubRepositoryVulnerabilityAlertsFilter repositoryVulnerabilityAlertsFilter() {
+        return GitHubRepositoryVulnerabilityAlertsFilterBuilder.builder().build();
     }
 
-    static ReprioritizeSubIssuePayload reprioritizeSubIssuePayload() {
-        return ReprioritizeSubIssuePayloadBuilder.builder()
+    static GitHubReprioritizeSubIssueInput reprioritizeSubIssueInput() {
+        return GitHubReprioritizeSubIssueInputBuilder.builder()
                 .issueId("x")
                 .subIssueId("x")
                 .build();
     }
 
-    static RequestCopilotCodeReviewPayload requestCopilotCodeReviewPayload() {
-        return RequestCopilotCodeReviewPayloadBuilder.builder()
+    static GitHubRequestCopilotCodeReviewInput requestCopilotCodeReviewInput() {
+        return GitHubRequestCopilotCodeReviewInputBuilder.builder()
                 .pullRequestId("x")
                 .build();
     }
 
-    static RequestReviewsByLoginPayload requestReviewsByLoginPayload() {
-        return RequestReviewsByLoginPayloadBuilder.builder().pullRequestId("x").build();
+    static GitHubRequestReviewsByLoginInput requestReviewsByLoginInput() {
+        return GitHubRequestReviewsByLoginInputBuilder.builder()
+                .pullRequestId("x")
+                .build();
     }
 
-    static RequestReviewsPayload requestReviewsPayload() {
-        return RequestReviewsPayloadBuilder.builder().pullRequestId("x").build();
+    static GitHubRequestReviewsInput requestReviewsInput() {
+        return GitHubRequestReviewsInputBuilder.builder().pullRequestId("x").build();
     }
 
-    static RequiredDeploymentsParametersInput requiredDeploymentsParametersInput() {
-        return RequiredDeploymentsParametersInputBuilder.builder()
+    static GitHubRequiredDeploymentsParametersInput requiredDeploymentsParametersInput() {
+        return GitHubRequiredDeploymentsParametersInputBuilder.builder()
                 .requiredDeploymentEnvironments(List.of("x"))
                 .build();
     }
 
-    static RequiredReviewerConfigurationInput requiredReviewerConfigurationInput() {
-        return RequiredReviewerConfigurationInputBuilder.builder()
+    static GitHubRequiredReviewerConfigurationInput requiredReviewerConfigurationInput() {
+        return GitHubRequiredReviewerConfigurationInputBuilder.builder()
                 .filePatterns(List.of("x"))
                 .minimumApprovals(1)
                 .reviewerId("x")
                 .build();
     }
 
-    static RequiredStatusCheckInput requiredStatusCheckInput() {
-        return RequiredStatusCheckInputBuilder.builder().context("x").build();
+    static GitHubRequiredStatusCheckInput requiredStatusCheckInput() {
+        return GitHubRequiredStatusCheckInputBuilder.builder().context("x").build();
     }
 
-    static RequiredStatusChecksParametersInput requiredStatusChecksParametersInput() {
-        return RequiredStatusChecksParametersInputBuilder.builder()
-                .requiredStatusChecks(List.of(StatusCheckConfigurationInputBuilder.builder()
+    static GitHubRequiredStatusChecksParametersInput requiredStatusChecksParametersInput() {
+        return GitHubRequiredStatusChecksParametersInputBuilder.builder()
+                .requiredStatusChecks(List.of(GitHubStatusCheckConfigurationInputBuilder.builder()
                         .context("x")
                         .build()))
                 .strictRequiredStatusChecksPolicy(true)
                 .build();
     }
 
-    static RerequestCheckSuitePayload rerequestCheckSuitePayload() {
-        return RerequestCheckSuitePayloadBuilder.builder()
+    static GitHubRerequestCheckSuiteInput rerequestCheckSuiteInput() {
+        return GitHubRerequestCheckSuiteInputBuilder.builder()
                 .checkSuiteId("x")
                 .repositoryId("x")
                 .build();
     }
 
-    static RerequestReviewsPayload rerequestReviewsPayload() {
-        return RerequestReviewsPayloadBuilder.builder().pullRequestId("x").build();
+    static GitHubRerequestReviewsInput rerequestReviewsInput() {
+        return GitHubRerequestReviewsInputBuilder.builder().pullRequestId("x").build();
     }
 
-    static ResolveReviewThreadPayload resolveReviewThreadPayload() {
-        return ResolveReviewThreadPayloadBuilder.builder().threadId("x").build();
+    static GitHubResolveReviewThreadInput resolveReviewThreadInput() {
+        return GitHubResolveReviewThreadInputBuilder.builder().threadId("x").build();
     }
 
-    static RetireSponsorsTierPayload retireSponsorsTierPayload() {
-        return RetireSponsorsTierPayloadBuilder.builder().tierId("x").build();
+    static GitHubRetireSponsorsTierInput retireSponsorsTierInput() {
+        return GitHubRetireSponsorsTierInputBuilder.builder().tierId("x").build();
     }
 
-    static RevertPullRequestPayload revertPullRequestPayload() {
-        return RevertPullRequestPayloadBuilder.builder().pullRequestId("x").build();
+    static GitHubRevertPullRequestInput revertPullRequestInput() {
+        return GitHubRevertPullRequestInputBuilder.builder().pullRequestId("x").build();
     }
 
-    static RevokeEnterpriseOrganizationsMigratorRolePayload revokeEnterpriseOrganizationsMigratorRolePayload() {
-        return RevokeEnterpriseOrganizationsMigratorRolePayloadBuilder.builder()
+    static GitHubRevokeEnterpriseOrganizationsMigratorRoleInput revokeEnterpriseOrganizationsMigratorRoleInput() {
+        return GitHubRevokeEnterpriseOrganizationsMigratorRoleInputBuilder.builder()
                 .enterpriseId("x")
                 .login("x")
                 .build();
     }
 
-    static RevokeMigratorRolePayload revokeMigratorRolePayload() {
-        return RevokeMigratorRolePayloadBuilder.builder()
+    static GitHubRevokeMigratorRoleInput revokeMigratorRoleInput() {
+        return GitHubRevokeMigratorRoleInputBuilder.builder()
                 .actor("x")
-                .actorType(ActorType.TEAM)
+                .actorType(GitHubActorType.TEAM)
                 .organizationId("x")
                 .build();
     }
 
-    static RuleParametersInput ruleParametersInput() {
-        return RuleParametersInputBuilder.builder().build();
+    static GitHubRuleParametersInput ruleParametersInput() {
+        return GitHubRuleParametersInputBuilder.builder().build();
     }
 
-    static SavedReplyOrder savedReplyOrder() {
-        return SavedReplyOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(SavedReplyOrderField.UPDATED_AT)
+    static GitHubSavedReplyOrder savedReplyOrder() {
+        return GitHubSavedReplyOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubSavedReplyOrderField.UPDATED_AT)
                 .build();
     }
 
-    static SecurityAdvisoryIdentifierFilter securityAdvisoryIdentifierFilter() {
-        return SecurityAdvisoryIdentifierFilterBuilder.builder()
-                .type(SecurityAdvisoryIdentifierType.CVE)
+    static GitHubSecurityAdvisoryIdentifierFilter securityAdvisoryIdentifierFilter() {
+        return GitHubSecurityAdvisoryIdentifierFilterBuilder.builder()
+                .type(GitHubSecurityAdvisoryIdentifierType.CVE)
                 .value("x")
                 .build();
     }
 
-    static SecurityAdvisoryOrder securityAdvisoryOrder() {
-        return SecurityAdvisoryOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(SecurityAdvisoryOrderField.EPSS_PERCENTAGE)
+    static GitHubSecurityAdvisoryOrder securityAdvisoryOrder() {
+        return GitHubSecurityAdvisoryOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubSecurityAdvisoryOrderField.EPSS_PERCENTAGE)
                 .build();
     }
 
-    static SecurityAdvisoryVulnerabilitiesFilter securityAdvisoryVulnerabilitiesFilter() {
-        return SecurityAdvisoryVulnerabilitiesFilterBuilder.builder().build();
+    static GitHubSecurityAdvisoryVulnerabilitiesFilter securityAdvisoryVulnerabilitiesFilter() {
+        return GitHubSecurityAdvisoryVulnerabilitiesFilterBuilder.builder().build();
     }
 
-    static SecurityVulnerabilityOrder securityVulnerabilityOrder() {
-        return SecurityVulnerabilityOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(SecurityVulnerabilityOrderField.UPDATED_AT)
+    static GitHubSecurityVulnerabilityOrder securityVulnerabilityOrder() {
+        return GitHubSecurityVulnerabilityOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubSecurityVulnerabilityOrderField.UPDATED_AT)
                 .build();
     }
 
-    static SetEnterpriseIdentityProviderPayload setEnterpriseIdentityProviderPayload() {
-        return SetEnterpriseIdentityProviderPayloadBuilder.builder()
-                .digestMethod(SamlDigestAlgorithm.SHA1)
+    static GitHubSetEnterpriseIdentityProviderInput setEnterpriseIdentityProviderInput() {
+        return GitHubSetEnterpriseIdentityProviderInputBuilder.builder()
+                .digestMethod(GitHubSamlDigestAlgorithm.SHA1)
                 .enterpriseId("x")
                 .idpCertificate("x")
-                .signatureMethod(SamlSignatureAlgorithm.RSA_SHA1)
+                .signatureMethod(GitHubSamlSignatureAlgorithm.RSA_SHA1)
                 .ssoUrl("x")
                 .build();
     }
 
-    static SetIssueFieldValuePayload setIssueFieldValuePayload() {
-        return SetIssueFieldValuePayloadBuilder.builder()
-                .issueFields(List.of(IssueFieldCreateOrUpdateInputBuilder.builder()
+    static GitHubSetIssueFieldValueInput setIssueFieldValueInput() {
+        return GitHubSetIssueFieldValueInputBuilder.builder()
+                .issueFields(List.of(GitHubIssueFieldCreateOrUpdateInputBuilder.builder()
                         .fieldId("x")
                         .build()))
                 .issueId("x")
                 .build();
     }
 
-    static SetIssueStatusPayload setIssueStatusPayload() {
-        return SetIssueStatusPayloadBuilder.builder().issueId("x").statusId("x").build();
+    static GitHubSetIssueStatusInput setIssueStatusInput() {
+        return GitHubSetIssueStatusInputBuilder.builder()
+                .issueId("x")
+                .statusId("x")
+                .build();
     }
 
-    static SetOrganizationInteractionLimitPayload setOrganizationInteractionLimitPayload() {
-        return SetOrganizationInteractionLimitPayloadBuilder.builder()
-                .limit(RepositoryInteractionLimit.COLLABORATORS_ONLY)
+    static GitHubSetOrganizationInteractionLimitInput setOrganizationInteractionLimitInput() {
+        return GitHubSetOrganizationInteractionLimitInputBuilder.builder()
+                .limit(GitHubRepositoryInteractionLimit.COLLABORATORS_ONLY)
                 .organizationId("x")
                 .build();
     }
 
-    static SetRepositoryCustomPropertyValuesPayload setRepositoryCustomPropertyValuesPayload() {
-        return SetRepositoryCustomPropertyValuesPayloadBuilder.builder()
-                .properties(List.of(CustomPropertyValueInputBuilder.builder()
+    static GitHubSetRepositoryCustomPropertyValuesInput setRepositoryCustomPropertyValuesInput() {
+        return GitHubSetRepositoryCustomPropertyValuesInputBuilder.builder()
+                .properties(List.of(GitHubCustomPropertyValueInputBuilder.builder()
                         .propertyName("x")
                         .build()))
                 .repositoryId("x")
                 .build();
     }
 
-    static SetRepositoryInteractionLimitPayload setRepositoryInteractionLimitPayload() {
-        return SetRepositoryInteractionLimitPayloadBuilder.builder()
-                .limit(RepositoryInteractionLimit.COLLABORATORS_ONLY)
+    static GitHubSetRepositoryInteractionLimitInput setRepositoryInteractionLimitInput() {
+        return GitHubSetRepositoryInteractionLimitInputBuilder.builder()
+                .limit(GitHubRepositoryInteractionLimit.COLLABORATORS_ONLY)
                 .repositoryId("x")
                 .build();
     }
 
-    static SetUserInteractionLimitPayload setUserInteractionLimitPayload() {
-        return SetUserInteractionLimitPayloadBuilder.builder()
-                .limit(RepositoryInteractionLimit.COLLABORATORS_ONLY)
+    static GitHubSetUserInteractionLimitInput setUserInteractionLimitInput() {
+        return GitHubSetUserInteractionLimitInputBuilder.builder()
+                .limit(GitHubRepositoryInteractionLimit.COLLABORATORS_ONLY)
                 .userId("x")
                 .build();
     }
 
-    static SponsorAndLifetimeValueOrder sponsorAndLifetimeValueOrder() {
-        return SponsorAndLifetimeValueOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(SponsorAndLifetimeValueOrderField.LIFETIME_VALUE)
+    static GitHubSponsorAndLifetimeValueOrder sponsorAndLifetimeValueOrder() {
+        return GitHubSponsorAndLifetimeValueOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubSponsorAndLifetimeValueOrderField.LIFETIME_VALUE)
                 .build();
     }
 
-    static SponsorOrder sponsorOrder() {
-        return SponsorOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(SponsorOrderField.LOGIN)
+    static GitHubSponsorOrder sponsorOrder() {
+        return GitHubSponsorOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubSponsorOrderField.LOGIN)
                 .build();
     }
 
-    static SponsorableLifetimeReceivedSponsorshipValuesFilter sponsorableLifetimeReceivedSponsorshipValuesFilter() {
-        return SponsorableLifetimeReceivedSponsorshipValuesFilterBuilder.builder()
+    static GitHubSponsorableLifetimeReceivedSponsorshipValuesFilter
+            sponsorableLifetimeReceivedSponsorshipValuesFilter() {
+        return GitHubSponsorableLifetimeReceivedSponsorshipValuesFilterBuilder.builder()
                 .build();
     }
 
-    static SponsorableOrder sponsorableOrder() {
-        return SponsorableOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(SponsorableOrderField.LOGIN)
+    static GitHubSponsorableOrder sponsorableOrder() {
+        return GitHubSponsorableOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubSponsorableOrderField.LOGIN)
                 .build();
     }
 
-    static SponsorableSponsoringFilter sponsorableSponsoringFilter() {
-        return SponsorableSponsoringFilterBuilder.builder().build();
+    static GitHubSponsorableSponsoringFilter sponsorableSponsoringFilter() {
+        return GitHubSponsorableSponsoringFilterBuilder.builder().build();
     }
 
-    static SponsorableSponsorsActivitiesFilter sponsorableSponsorsActivitiesFilter() {
-        return SponsorableSponsorsActivitiesFilterBuilder.builder().build();
+    static GitHubSponsorableSponsorsActivitiesFilter sponsorableSponsorsActivitiesFilter() {
+        return GitHubSponsorableSponsorsActivitiesFilterBuilder.builder().build();
     }
 
-    static SponsorableSponsorsFilter sponsorableSponsorsFilter() {
-        return SponsorableSponsorsFilterBuilder.builder().build();
+    static GitHubSponsorableSponsorsFilter sponsorableSponsorsFilter() {
+        return GitHubSponsorableSponsorsFilterBuilder.builder().build();
     }
 
-    static SponsorableSponsorshipForViewerAsSponsorFilter sponsorableSponsorshipForViewerAsSponsorFilter() {
-        return SponsorableSponsorshipForViewerAsSponsorFilterBuilder.builder().build();
-    }
-
-    static SponsorableSponsorshipForViewerAsSponsorableFilter sponsorableSponsorshipForViewerAsSponsorableFilter() {
-        return SponsorableSponsorshipForViewerAsSponsorableFilterBuilder.builder()
+    static GitHubSponsorableSponsorshipForViewerAsSponsorFilter sponsorableSponsorshipForViewerAsSponsorFilter() {
+        return GitHubSponsorableSponsorshipForViewerAsSponsorFilterBuilder.builder()
                 .build();
     }
 
-    static SponsorableSponsorshipNewslettersFilter sponsorableSponsorshipNewslettersFilter() {
-        return SponsorableSponsorshipNewslettersFilterBuilder.builder().build();
+    static GitHubSponsorableSponsorshipForViewerAsSponsorableFilter
+            sponsorableSponsorshipForViewerAsSponsorableFilter() {
+        return GitHubSponsorableSponsorshipForViewerAsSponsorableFilterBuilder.builder()
+                .build();
     }
 
-    static SponsorableSponsorshipsAsMaintainerFilter sponsorableSponsorshipsAsMaintainerFilter() {
-        return SponsorableSponsorshipsAsMaintainerFilterBuilder.builder().build();
+    static GitHubSponsorableSponsorshipNewslettersFilter sponsorableSponsorshipNewslettersFilter() {
+        return GitHubSponsorableSponsorshipNewslettersFilterBuilder.builder().build();
     }
 
-    static SponsorableSponsorshipsAsSponsorFilter sponsorableSponsorshipsAsSponsorFilter() {
-        return SponsorableSponsorshipsAsSponsorFilterBuilder.builder().build();
+    static GitHubSponsorableSponsorshipsAsMaintainerFilter sponsorableSponsorshipsAsMaintainerFilter() {
+        return GitHubSponsorableSponsorshipsAsMaintainerFilterBuilder.builder().build();
     }
 
-    static SponsorableTotalSponsorshipAmountAsSponsorInCentsFilter
+    static GitHubSponsorableSponsorshipsAsSponsorFilter sponsorableSponsorshipsAsSponsorFilter() {
+        return GitHubSponsorableSponsorshipsAsSponsorFilterBuilder.builder().build();
+    }
+
+    static GitHubSponsorableTotalSponsorshipAmountAsSponsorInCentsFilter
             sponsorableTotalSponsorshipAmountAsSponsorInCentsFilter() {
-        return SponsorableTotalSponsorshipAmountAsSponsorInCentsFilterBuilder.builder()
+        return GitHubSponsorableTotalSponsorshipAmountAsSponsorInCentsFilterBuilder.builder()
                 .build();
     }
 
-    static SponsorsActivityOrder sponsorsActivityOrder() {
-        return SponsorsActivityOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(SponsorsActivityOrderField.TIMESTAMP)
+    static GitHubSponsorsActivityOrder sponsorsActivityOrder() {
+        return GitHubSponsorsActivityOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubSponsorsActivityOrderField.TIMESTAMP)
                 .build();
     }
 
-    static SponsorsListingFeaturedItemsFilter sponsorsListingFeaturedItemsFilter() {
-        return SponsorsListingFeaturedItemsFilterBuilder.builder().build();
+    static GitHubSponsorsListingFeaturedItemsFilter sponsorsListingFeaturedItemsFilter() {
+        return GitHubSponsorsListingFeaturedItemsFilterBuilder.builder().build();
     }
 
-    static SponsorsListingTiersFilter sponsorsListingTiersFilter() {
-        return SponsorsListingTiersFilterBuilder.builder().build();
+    static GitHubSponsorsListingTiersFilter sponsorsListingTiersFilter() {
+        return GitHubSponsorsListingTiersFilterBuilder.builder().build();
     }
 
-    static SponsorsTierAdminInfoSponsorshipsFilter sponsorsTierAdminInfoSponsorshipsFilter() {
-        return SponsorsTierAdminInfoSponsorshipsFilterBuilder.builder().build();
+    static GitHubSponsorsTierAdminInfoSponsorshipsFilter sponsorsTierAdminInfoSponsorshipsFilter() {
+        return GitHubSponsorsTierAdminInfoSponsorshipsFilterBuilder.builder().build();
     }
 
-    static SponsorsTierOrder sponsorsTierOrder() {
-        return SponsorsTierOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(SponsorsTierOrderField.CREATED_AT)
+    static GitHubSponsorsTierOrder sponsorsTierOrder() {
+        return GitHubSponsorsTierOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubSponsorsTierOrderField.CREATED_AT)
                 .build();
     }
 
-    static SponsorshipNewsletterOrder sponsorshipNewsletterOrder() {
-        return SponsorshipNewsletterOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(SponsorshipNewsletterOrderField.CREATED_AT)
+    static GitHubSponsorshipNewsletterOrder sponsorshipNewsletterOrder() {
+        return GitHubSponsorshipNewsletterOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubSponsorshipNewsletterOrderField.CREATED_AT)
                 .build();
     }
 
-    static SponsorshipOrder sponsorshipOrder() {
-        return SponsorshipOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(SponsorshipOrderField.CREATED_AT)
+    static GitHubSponsorshipOrder sponsorshipOrder() {
+        return GitHubSponsorshipOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubSponsorshipOrderField.CREATED_AT)
                 .build();
     }
 
-    static StarOrder starOrder() {
-        return StarOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(StarOrderField.STARRED_AT)
+    static GitHubStarOrder starOrder() {
+        return GitHubStarOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubStarOrderField.STARRED_AT)
                 .build();
     }
 
-    static StarrableStargazersFilter starrableStargazersFilter() {
-        return StarrableStargazersFilterBuilder.builder().build();
+    static GitHubStarrableStargazersFilter starrableStargazersFilter() {
+        return GitHubStarrableStargazersFilterBuilder.builder().build();
     }
 
-    static StartOrganizationMigrationPayload startOrganizationMigrationPayload() {
-        return StartOrganizationMigrationPayloadBuilder.builder()
+    static GitHubStartOrganizationMigrationInput startOrganizationMigrationInput() {
+        return GitHubStartOrganizationMigrationInputBuilder.builder()
                 .sourceAccessToken("x")
                 .sourceOrgUrl("x")
                 .targetEnterpriseId("x")
@@ -3110,8 +3193,8 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
-    static StartRepositoryMigrationPayload startRepositoryMigrationPayload() {
-        return StartRepositoryMigrationPayloadBuilder.builder()
+    static GitHubStartRepositoryMigrationInput startRepositoryMigrationInput() {
+        return GitHubStartRepositoryMigrationInputBuilder.builder()
                 .ownerId("x")
                 .repositoryName("x")
                 .sourceId("x")
@@ -3119,204 +3202,212 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
-    static StatusCheckConfigurationInput statusCheckConfigurationInput() {
-        return StatusCheckConfigurationInputBuilder.builder().context("x").build();
+    static GitHubStatusCheckConfigurationInput statusCheckConfigurationInput() {
+        return GitHubStatusCheckConfigurationInputBuilder.builder().context("x").build();
     }
 
-    static StatusContextAvatarUrlFilter statusContextAvatarUrlFilter() {
-        return StatusContextAvatarUrlFilterBuilder.builder().build();
+    static GitHubStatusContextAvatarUrlFilter statusContextAvatarUrlFilter() {
+        return GitHubStatusContextAvatarUrlFilterBuilder.builder().build();
     }
 
-    static StatusContextIsRequiredFilter statusContextIsRequiredFilter() {
-        return StatusContextIsRequiredFilterBuilder.builder().build();
+    static GitHubStatusContextIsRequiredFilter statusContextIsRequiredFilter() {
+        return GitHubStatusContextIsRequiredFilterBuilder.builder().build();
     }
 
-    static SubmitPullRequestReviewPayload submitPullRequestReviewPayload() {
-        return SubmitPullRequestReviewPayloadBuilder.builder()
-                .event(PullRequestReviewEvent.APPROVE)
+    static GitHubSubmitPullRequestReviewInput submitPullRequestReviewInput() {
+        return GitHubSubmitPullRequestReviewInputBuilder.builder()
+                .event(GitHubPullRequestReviewEvent.APPROVE)
                 .build();
     }
 
-    static TagNamePatternParametersInput tagNamePatternParametersInput() {
-        return TagNamePatternParametersInputBuilder.builder()
+    static GitHubTagNamePatternParametersInput tagNamePatternParametersInput() {
+        return GitHubTagNamePatternParametersInputBuilder.builder()
                 .operator("x")
                 .pattern("x")
                 .build();
     }
 
-    static TeamAvatarUrlFilter teamAvatarUrlFilter() {
-        return TeamAvatarUrlFilterBuilder.builder().build();
+    static GitHubTeamAvatarUrlFilter teamAvatarUrlFilter() {
+        return GitHubTeamAvatarUrlFilterBuilder.builder().build();
     }
 
-    static TeamChildTeamsFilter teamChildTeamsFilter() {
-        return TeamChildTeamsFilterBuilder.builder().build();
+    static GitHubTeamChildTeamsFilter teamChildTeamsFilter() {
+        return GitHubTeamChildTeamsFilterBuilder.builder().build();
     }
 
-    static TeamMemberOrder teamMemberOrder() {
-        return TeamMemberOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(TeamMemberOrderField.CREATED_AT)
+    static GitHubTeamMemberOrder teamMemberOrder() {
+        return GitHubTeamMemberOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubTeamMemberOrderField.CREATED_AT)
                 .build();
     }
 
-    static TeamMemberStatusesFilter teamMemberStatusesFilter() {
-        return TeamMemberStatusesFilterBuilder.builder().build();
+    static GitHubTeamMemberStatusesFilter teamMemberStatusesFilter() {
+        return GitHubTeamMemberStatusesFilterBuilder.builder().build();
     }
 
-    static TeamMembersFilter teamMembersFilter() {
-        return TeamMembersFilterBuilder.builder().build();
+    static GitHubTeamMembersFilter teamMembersFilter() {
+        return GitHubTeamMembersFilterBuilder.builder().build();
     }
 
-    static TeamOrder teamOrder() {
-        return TeamOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(TeamOrderField.NAME)
+    static GitHubTeamOrder teamOrder() {
+        return GitHubTeamOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubTeamOrderField.NAME)
                 .build();
     }
 
-    static TeamProjectsV2Filter teamProjectsV2Filter() {
-        return TeamProjectsV2FilterBuilder.builder().build();
+    static GitHubTeamProjectsV2Filter teamProjectsV2Filter() {
+        return GitHubTeamProjectsV2FilterBuilder.builder().build();
     }
 
-    static TeamRepositoriesFilter teamRepositoriesFilter() {
-        return TeamRepositoriesFilterBuilder.builder().build();
+    static GitHubTeamRepositoriesFilter teamRepositoriesFilter() {
+        return GitHubTeamRepositoriesFilterBuilder.builder().build();
     }
 
-    static TeamRepositoryOrder teamRepositoryOrder() {
-        return TeamRepositoryOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(TeamRepositoryOrderField.CREATED_AT)
+    static GitHubTeamRepositoryOrder teamRepositoryOrder() {
+        return GitHubTeamRepositoryOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubTeamRepositoryOrderField.CREATED_AT)
                 .build();
     }
 
-    static TopicRelatedTopicsFilter topicRelatedTopicsFilter() {
-        return TopicRelatedTopicsFilterBuilder.builder().build();
+    static GitHubTopicRelatedTopicsFilter topicRelatedTopicsFilter() {
+        return GitHubTopicRelatedTopicsFilterBuilder.builder().build();
     }
 
-    static TopicRepositoriesFilter topicRepositoriesFilter() {
-        return TopicRepositoriesFilterBuilder.builder().build();
+    static GitHubTopicRepositoriesFilter topicRepositoriesFilter() {
+        return GitHubTopicRepositoriesFilterBuilder.builder().build();
     }
 
-    static TopicStargazersFilter topicStargazersFilter() {
-        return TopicStargazersFilterBuilder.builder().build();
+    static GitHubTopicStargazersFilter topicStargazersFilter() {
+        return GitHubTopicStargazersFilterBuilder.builder().build();
     }
 
-    static TransferEnterpriseOrganizationPayload transferEnterpriseOrganizationPayload() {
-        return TransferEnterpriseOrganizationPayloadBuilder.builder()
+    static GitHubTransferEnterpriseOrganizationInput transferEnterpriseOrganizationInput() {
+        return GitHubTransferEnterpriseOrganizationInputBuilder.builder()
                 .destinationEnterpriseId("x")
                 .organizationId("x")
                 .build();
     }
 
-    static TransferIssuePayload transferIssuePayload() {
-        return TransferIssuePayloadBuilder.builder()
+    static GitHubTransferIssueInput transferIssueInput() {
+        return GitHubTransferIssueInputBuilder.builder()
                 .issueId("x")
                 .repositoryId("x")
                 .build();
     }
 
-    static UnarchiveProjectV2ItemPayload unarchiveProjectV2ItemPayload() {
-        return UnarchiveProjectV2ItemPayloadBuilder.builder()
+    static GitHubUnarchiveProjectV2ItemInput unarchiveProjectV2ItemInput() {
+        return GitHubUnarchiveProjectV2ItemInputBuilder.builder()
                 .itemId("x")
                 .projectId("x")
                 .build();
     }
 
-    static UnarchivePullRequestPayload unarchivePullRequestPayload() {
-        return UnarchivePullRequestPayloadBuilder.builder().pullRequestId("x").build();
+    static GitHubUnarchivePullRequestInput unarchivePullRequestInput() {
+        return GitHubUnarchivePullRequestInputBuilder.builder()
+                .pullRequestId("x")
+                .build();
     }
 
-    static UnarchiveRepositoryPayload unarchiveRepositoryPayload() {
-        return UnarchiveRepositoryPayloadBuilder.builder().repositoryId("x").build();
+    static GitHubUnarchiveRepositoryInput unarchiveRepositoryInput() {
+        return GitHubUnarchiveRepositoryInputBuilder.builder().repositoryId("x").build();
     }
 
-    static UnfollowOrganizationPayload unfollowOrganizationPayload() {
-        return UnfollowOrganizationPayloadBuilder.builder().organizationId("x").build();
+    static GitHubUnfollowOrganizationInput unfollowOrganizationInput() {
+        return GitHubUnfollowOrganizationInputBuilder.builder()
+                .organizationId("x")
+                .build();
     }
 
-    static UnfollowUserPayload unfollowUserPayload() {
-        return UnfollowUserPayloadBuilder.builder().userId("x").build();
+    static GitHubUnfollowUserInput unfollowUserInput() {
+        return GitHubUnfollowUserInputBuilder.builder().userId("x").build();
     }
 
-    static UnlinkProjectV2FromRepositoryPayload unlinkProjectV2FromRepositoryPayload() {
-        return UnlinkProjectV2FromRepositoryPayloadBuilder.builder()
+    static GitHubUnlinkProjectV2FromRepositoryInput unlinkProjectV2FromRepositoryInput() {
+        return GitHubUnlinkProjectV2FromRepositoryInputBuilder.builder()
                 .projectId("x")
                 .repositoryId("x")
                 .build();
     }
 
-    static UnlinkProjectV2FromTeamPayload unlinkProjectV2FromTeamPayload() {
-        return UnlinkProjectV2FromTeamPayloadBuilder.builder()
+    static GitHubUnlinkProjectV2FromTeamInput unlinkProjectV2FromTeamInput() {
+        return GitHubUnlinkProjectV2FromTeamInputBuilder.builder()
                 .projectId("x")
                 .teamId("x")
                 .build();
     }
 
-    static UnlinkRepositoryFromProjectPayload unlinkRepositoryFromProjectPayload() {
-        return UnlinkRepositoryFromProjectPayloadBuilder.builder()
+    static GitHubUnlinkRepositoryFromProjectInput unlinkRepositoryFromProjectInput() {
+        return GitHubUnlinkRepositoryFromProjectInputBuilder.builder()
                 .projectId("x")
                 .repositoryId("x")
                 .build();
     }
 
-    static UnlockLockablePayload unlockLockablePayload() {
-        return UnlockLockablePayloadBuilder.builder().lockableId("x").build();
+    static GitHubUnlockLockableInput unlockLockableInput() {
+        return GitHubUnlockLockableInputBuilder.builder().lockableId("x").build();
     }
 
-    static UnmarkDiscussionCommentAsAnswerPayload unmarkDiscussionCommentAsAnswerPayload() {
-        return UnmarkDiscussionCommentAsAnswerPayloadBuilder.builder().id("x").build();
+    static GitHubUnmarkDiscussionCommentAsAnswerInput unmarkDiscussionCommentAsAnswerInput() {
+        return GitHubUnmarkDiscussionCommentAsAnswerInputBuilder.builder()
+                .id("x")
+                .build();
     }
 
-    static UnmarkFileAsViewedPayload unmarkFileAsViewedPayload() {
-        return UnmarkFileAsViewedPayloadBuilder.builder()
+    static GitHubUnmarkFileAsViewedInput unmarkFileAsViewedInput() {
+        return GitHubUnmarkFileAsViewedInputBuilder.builder()
                 .path("x")
                 .pullRequestId("x")
                 .build();
     }
 
-    static UnmarkIssueAsDuplicatePayload unmarkIssueAsDuplicatePayload() {
-        return UnmarkIssueAsDuplicatePayloadBuilder.builder()
+    static GitHubUnmarkIssueAsDuplicateInput unmarkIssueAsDuplicateInput() {
+        return GitHubUnmarkIssueAsDuplicateInputBuilder.builder()
                 .canonicalId("x")
                 .duplicateId("x")
                 .build();
     }
 
-    static UnmarkProjectV2AsTemplatePayload unmarkProjectV2AsTemplatePayload() {
-        return UnmarkProjectV2AsTemplatePayloadBuilder.builder().projectId("x").build();
+    static GitHubUnmarkProjectV2AsTemplateInput unmarkProjectV2AsTemplateInput() {
+        return GitHubUnmarkProjectV2AsTemplateInputBuilder.builder()
+                .projectId("x")
+                .build();
     }
 
-    static UnminimizeCommentPayload unminimizeCommentPayload() {
-        return UnminimizeCommentPayloadBuilder.builder().subjectId("x").build();
+    static GitHubUnminimizeCommentInput unminimizeCommentInput() {
+        return GitHubUnminimizeCommentInputBuilder.builder().subjectId("x").build();
     }
 
-    static UnpinIssueCommentPayload unpinIssueCommentPayload() {
-        return UnpinIssueCommentPayloadBuilder.builder().issueCommentId("x").build();
+    static GitHubUnpinIssueCommentInput unpinIssueCommentInput() {
+        return GitHubUnpinIssueCommentInputBuilder.builder().issueCommentId("x").build();
     }
 
-    static UnpinIssuePayload unpinIssuePayload() {
-        return UnpinIssuePayloadBuilder.builder().issueId("x").build();
+    static GitHubUnpinIssueInput unpinIssueInput() {
+        return GitHubUnpinIssueInputBuilder.builder().issueId("x").build();
     }
 
-    static UnresolveReviewThreadPayload unresolveReviewThreadPayload() {
-        return UnresolveReviewThreadPayloadBuilder.builder().threadId("x").build();
+    static GitHubUnresolveReviewThreadInput unresolveReviewThreadInput() {
+        return GitHubUnresolveReviewThreadInputBuilder.builder().threadId("x").build();
     }
 
-    static UpdateBranchProtectionRulePayload updateBranchProtectionRulePayload() {
-        return UpdateBranchProtectionRulePayloadBuilder.builder()
+    static GitHubUpdateBranchProtectionRuleInput updateBranchProtectionRuleInput() {
+        return GitHubUpdateBranchProtectionRuleInputBuilder.builder()
                 .branchProtectionRuleId("x")
                 .build();
     }
 
-    static UpdateCheckRunPayload updateCheckRunPayload() {
-        return UpdateCheckRunPayloadBuilder.builder()
+    static GitHubUpdateCheckRunInput updateCheckRunInput() {
+        return GitHubUpdateCheckRunInputBuilder.builder()
                 .checkRunId("x")
                 .repositoryId("x")
                 .build();
     }
 
-    static UpdateCheckSuitePreferencesPayload updateCheckSuitePreferencesPayload() {
-        return UpdateCheckSuitePreferencesPayloadBuilder.builder()
-                .autoTriggerPreferences(List.of(CheckSuiteAutoTriggerPreferenceBuilder.builder()
+    static GitHubUpdateCheckSuitePreferencesInput updateCheckSuitePreferencesInput() {
+        return GitHubUpdateCheckSuitePreferencesInputBuilder.builder()
+                .autoTriggerPreferences(List.of(GitHubCheckSuiteAutoTriggerPreferenceBuilder.builder()
                         .appId("x")
                         .setting(true)
                         .build()))
@@ -3324,642 +3415,648 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
-    static UpdateDiscussionCommentPayload updateDiscussionCommentPayload() {
-        return UpdateDiscussionCommentPayloadBuilder.builder()
+    static GitHubUpdateDiscussionCommentInput updateDiscussionCommentInput() {
+        return GitHubUpdateDiscussionCommentInputBuilder.builder()
                 .body("x")
                 .commentId("x")
                 .build();
     }
 
-    static UpdateDiscussionPayload updateDiscussionPayload() {
-        return UpdateDiscussionPayloadBuilder.builder().discussionId("x").build();
+    static GitHubUpdateDiscussionInput updateDiscussionInput() {
+        return GitHubUpdateDiscussionInputBuilder.builder().discussionId("x").build();
     }
 
-    static UpdateEnterpriseAdministratorRolePayload updateEnterpriseAdministratorRolePayload() {
-        return UpdateEnterpriseAdministratorRolePayloadBuilder.builder()
+    static GitHubUpdateEnterpriseAdministratorRoleInput updateEnterpriseAdministratorRoleInput() {
+        return GitHubUpdateEnterpriseAdministratorRoleInputBuilder.builder()
                 .enterpriseId("x")
                 .login("x")
-                .role(EnterpriseAdministratorRole.BILLING_MANAGER)
+                .role(GitHubEnterpriseAdministratorRole.BILLING_MANAGER)
                 .build();
     }
 
-    static UpdateEnterpriseAllowPrivateRepositoryForkingSettingPayload
-            updateEnterpriseAllowPrivateRepositoryForkingSettingPayload() {
-        return UpdateEnterpriseAllowPrivateRepositoryForkingSettingPayloadBuilder.builder()
+    static GitHubUpdateEnterpriseAllowPrivateRepositoryForkingSettingInput
+            updateEnterpriseAllowPrivateRepositoryForkingSettingInput() {
+        return GitHubUpdateEnterpriseAllowPrivateRepositoryForkingSettingInputBuilder.builder()
                 .enterpriseId("x")
-                .settingValue(EnterpriseEnabledDisabledSettingValue.DISABLED)
+                .settingValue(GitHubEnterpriseEnabledDisabledSettingValue.DISABLED)
                 .build();
     }
 
-    static UpdateEnterpriseCopilotCodeReviewPolicyPayload updateEnterpriseCopilotCodeReviewPolicyPayload() {
-        return UpdateEnterpriseCopilotCodeReviewPolicyPayloadBuilder.builder()
+    static GitHubUpdateEnterpriseCopilotCodeReviewPolicyInput updateEnterpriseCopilotCodeReviewPolicyInput() {
+        return GitHubUpdateEnterpriseCopilotCodeReviewPolicyInputBuilder.builder()
                 .enterpriseId("x")
-                .policyState(EnterpriseCopilotCodeReviewPolicyState.CONFIGURED_BY_ORGANIZATION_ADMINS)
+                .policyState(GitHubEnterpriseCopilotCodeReviewPolicyState.CONFIGURED_BY_ORGANIZATION_ADMINS)
                 .build();
     }
 
-    static UpdateEnterpriseDefaultRepositoryPermissionSettingPayload
-            updateEnterpriseDefaultRepositoryPermissionSettingPayload() {
-        return UpdateEnterpriseDefaultRepositoryPermissionSettingPayloadBuilder.builder()
+    static GitHubUpdateEnterpriseDefaultRepositoryPermissionSettingInput
+            updateEnterpriseDefaultRepositoryPermissionSettingInput() {
+        return GitHubUpdateEnterpriseDefaultRepositoryPermissionSettingInputBuilder.builder()
                 .enterpriseId("x")
-                .settingValue(EnterpriseDefaultRepositoryPermissionSettingValue.ADMIN)
+                .settingValue(GitHubEnterpriseDefaultRepositoryPermissionSettingValue.ADMIN)
                 .build();
     }
 
-    static UpdateEnterpriseDeployKeySettingPayload updateEnterpriseDeployKeySettingPayload() {
-        return UpdateEnterpriseDeployKeySettingPayloadBuilder.builder()
+    static GitHubUpdateEnterpriseDeployKeySettingInput updateEnterpriseDeployKeySettingInput() {
+        return GitHubUpdateEnterpriseDeployKeySettingInputBuilder.builder()
                 .enterpriseId("x")
-                .settingValue(EnterpriseEnabledDisabledSettingValue.DISABLED)
+                .settingValue(GitHubEnterpriseEnabledDisabledSettingValue.DISABLED)
                 .build();
     }
 
-    static UpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayload
-            updateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayload() {
-        return UpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayloadBuilder.builder()
+    static GitHubUpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingInput
+            updateEnterpriseMembersCanChangeRepositoryVisibilitySettingInput() {
+        return GitHubUpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingInputBuilder.builder()
                 .enterpriseId("x")
-                .settingValue(EnterpriseEnabledDisabledSettingValue.DISABLED)
+                .settingValue(GitHubEnterpriseEnabledDisabledSettingValue.DISABLED)
                 .build();
     }
 
-    static UpdateEnterpriseMembersCanCreateRepositoriesSettingPayload
-            updateEnterpriseMembersCanCreateRepositoriesSettingPayload() {
-        return UpdateEnterpriseMembersCanCreateRepositoriesSettingPayloadBuilder.builder()
+    static GitHubUpdateEnterpriseMembersCanCreateRepositoriesSettingInput
+            updateEnterpriseMembersCanCreateRepositoriesSettingInput() {
+        return GitHubUpdateEnterpriseMembersCanCreateRepositoriesSettingInputBuilder.builder()
                 .enterpriseId("x")
                 .build();
     }
 
-    static UpdateEnterpriseMembersCanDeleteIssuesSettingPayload updateEnterpriseMembersCanDeleteIssuesSettingPayload() {
-        return UpdateEnterpriseMembersCanDeleteIssuesSettingPayloadBuilder.builder()
+    static GitHubUpdateEnterpriseMembersCanDeleteIssuesSettingInput
+            updateEnterpriseMembersCanDeleteIssuesSettingInput() {
+        return GitHubUpdateEnterpriseMembersCanDeleteIssuesSettingInputBuilder.builder()
                 .enterpriseId("x")
-                .settingValue(EnterpriseEnabledDisabledSettingValue.DISABLED)
+                .settingValue(GitHubEnterpriseEnabledDisabledSettingValue.DISABLED)
                 .build();
     }
 
-    static UpdateEnterpriseMembersCanDeleteRepositoriesSettingPayload
-            updateEnterpriseMembersCanDeleteRepositoriesSettingPayload() {
-        return UpdateEnterpriseMembersCanDeleteRepositoriesSettingPayloadBuilder.builder()
+    static GitHubUpdateEnterpriseMembersCanDeleteRepositoriesSettingInput
+            updateEnterpriseMembersCanDeleteRepositoriesSettingInput() {
+        return GitHubUpdateEnterpriseMembersCanDeleteRepositoriesSettingInputBuilder.builder()
                 .enterpriseId("x")
-                .settingValue(EnterpriseEnabledDisabledSettingValue.DISABLED)
+                .settingValue(GitHubEnterpriseEnabledDisabledSettingValue.DISABLED)
                 .build();
     }
 
-    static UpdateEnterpriseMembersCanInviteCollaboratorsSettingPayload
-            updateEnterpriseMembersCanInviteCollaboratorsSettingPayload() {
-        return UpdateEnterpriseMembersCanInviteCollaboratorsSettingPayloadBuilder.builder()
+    static GitHubUpdateEnterpriseMembersCanInviteCollaboratorsSettingInput
+            updateEnterpriseMembersCanInviteCollaboratorsSettingInput() {
+        return GitHubUpdateEnterpriseMembersCanInviteCollaboratorsSettingInputBuilder.builder()
                 .enterpriseId("x")
-                .settingValue(EnterpriseEnabledDisabledSettingValue.DISABLED)
+                .settingValue(GitHubEnterpriseEnabledDisabledSettingValue.DISABLED)
                 .build();
     }
 
-    static UpdateEnterpriseMembersCanMakePurchasesSettingPayload
-            updateEnterpriseMembersCanMakePurchasesSettingPayload() {
-        return UpdateEnterpriseMembersCanMakePurchasesSettingPayloadBuilder.builder()
+    static GitHubUpdateEnterpriseMembersCanMakePurchasesSettingInput
+            updateEnterpriseMembersCanMakePurchasesSettingInput() {
+        return GitHubUpdateEnterpriseMembersCanMakePurchasesSettingInputBuilder.builder()
                 .enterpriseId("x")
-                .settingValue(EnterpriseMembersCanMakePurchasesSettingValue.DISABLED)
+                .settingValue(GitHubEnterpriseMembersCanMakePurchasesSettingValue.DISABLED)
                 .build();
     }
 
-    static UpdateEnterpriseMembersCanUpdateProtectedBranchesSettingPayload
-            updateEnterpriseMembersCanUpdateProtectedBranchesSettingPayload() {
-        return UpdateEnterpriseMembersCanUpdateProtectedBranchesSettingPayloadBuilder.builder()
+    static GitHubUpdateEnterpriseMembersCanUpdateProtectedBranchesSettingInput
+            updateEnterpriseMembersCanUpdateProtectedBranchesSettingInput() {
+        return GitHubUpdateEnterpriseMembersCanUpdateProtectedBranchesSettingInputBuilder.builder()
                 .enterpriseId("x")
-                .settingValue(EnterpriseEnabledDisabledSettingValue.DISABLED)
+                .settingValue(GitHubEnterpriseEnabledDisabledSettingValue.DISABLED)
                 .build();
     }
 
-    static UpdateEnterpriseMembersCanViewDependencyInsightsSettingPayload
-            updateEnterpriseMembersCanViewDependencyInsightsSettingPayload() {
-        return UpdateEnterpriseMembersCanViewDependencyInsightsSettingPayloadBuilder.builder()
+    static GitHubUpdateEnterpriseMembersCanViewDependencyInsightsSettingInput
+            updateEnterpriseMembersCanViewDependencyInsightsSettingInput() {
+        return GitHubUpdateEnterpriseMembersCanViewDependencyInsightsSettingInputBuilder.builder()
                 .enterpriseId("x")
-                .settingValue(EnterpriseEnabledDisabledSettingValue.DISABLED)
+                .settingValue(GitHubEnterpriseEnabledDisabledSettingValue.DISABLED)
                 .build();
     }
 
-    static UpdateEnterpriseOrganizationProjectsSettingPayload updateEnterpriseOrganizationProjectsSettingPayload() {
-        return UpdateEnterpriseOrganizationProjectsSettingPayloadBuilder.builder()
+    static GitHubUpdateEnterpriseOrganizationProjectsSettingInput updateEnterpriseOrganizationProjectsSettingInput() {
+        return GitHubUpdateEnterpriseOrganizationProjectsSettingInputBuilder.builder()
                 .enterpriseId("x")
-                .settingValue(EnterpriseEnabledDisabledSettingValue.DISABLED)
+                .settingValue(GitHubEnterpriseEnabledDisabledSettingValue.DISABLED)
                 .build();
     }
 
-    static UpdateEnterpriseOwnerOrganizationRolePayload updateEnterpriseOwnerOrganizationRolePayload() {
-        return UpdateEnterpriseOwnerOrganizationRolePayloadBuilder.builder()
+    static GitHubUpdateEnterpriseOwnerOrganizationRoleInput updateEnterpriseOwnerOrganizationRoleInput() {
+        return GitHubUpdateEnterpriseOwnerOrganizationRoleInputBuilder.builder()
                 .enterpriseId("x")
                 .organizationId("x")
-                .organizationRole(RoleInOrganization.DIRECT_MEMBER)
+                .organizationRole(GitHubRoleInOrganization.DIRECT_MEMBER)
                 .build();
     }
 
-    static UpdateEnterpriseProfilePayload updateEnterpriseProfilePayload() {
-        return UpdateEnterpriseProfilePayloadBuilder.builder().enterpriseId("x").build();
-    }
-
-    static UpdateEnterpriseRepositoryProjectsSettingPayload updateEnterpriseRepositoryProjectsSettingPayload() {
-        return UpdateEnterpriseRepositoryProjectsSettingPayloadBuilder.builder()
+    static GitHubUpdateEnterpriseProfileInput updateEnterpriseProfileInput() {
+        return GitHubUpdateEnterpriseProfileInputBuilder.builder()
                 .enterpriseId("x")
-                .settingValue(EnterpriseEnabledDisabledSettingValue.DISABLED)
                 .build();
     }
 
-    static UpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingPayload
-            updateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingPayload() {
-        return UpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingPayloadBuilder.builder()
+    static GitHubUpdateEnterpriseRepositoryProjectsSettingInput updateEnterpriseRepositoryProjectsSettingInput() {
+        return GitHubUpdateEnterpriseRepositoryProjectsSettingInputBuilder.builder()
                 .enterpriseId("x")
-                .settingValue(EnterpriseDisallowedMethodsSettingValue.INSECURE)
+                .settingValue(GitHubEnterpriseEnabledDisabledSettingValue.DISABLED)
                 .build();
     }
 
-    static UpdateEnterpriseTwoFactorAuthenticationRequiredSettingPayload
-            updateEnterpriseTwoFactorAuthenticationRequiredSettingPayload() {
-        return UpdateEnterpriseTwoFactorAuthenticationRequiredSettingPayloadBuilder.builder()
+    static GitHubUpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingInput
+            updateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingInput() {
+        return GitHubUpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingInputBuilder.builder()
                 .enterpriseId("x")
-                .settingValue(EnterpriseEnabledSettingValue.ENABLED)
+                .settingValue(GitHubEnterpriseDisallowedMethodsSettingValue.INSECURE)
                 .build();
     }
 
-    static UpdateEnvironmentPayload updateEnvironmentPayload() {
-        return UpdateEnvironmentPayloadBuilder.builder().environmentId("x").build();
+    static GitHubUpdateEnterpriseTwoFactorAuthenticationRequiredSettingInput
+            updateEnterpriseTwoFactorAuthenticationRequiredSettingInput() {
+        return GitHubUpdateEnterpriseTwoFactorAuthenticationRequiredSettingInputBuilder.builder()
+                .enterpriseId("x")
+                .settingValue(GitHubEnterpriseEnabledSettingValue.ENABLED)
+                .build();
     }
 
-    static UpdateIpAllowListEnabledSettingPayload updateIpAllowListEnabledSettingPayload() {
-        return UpdateIpAllowListEnabledSettingPayloadBuilder.builder()
+    static GitHubUpdateEnvironmentInput updateEnvironmentInput() {
+        return GitHubUpdateEnvironmentInputBuilder.builder().environmentId("x").build();
+    }
+
+    static GitHubUpdateIpAllowListEnabledSettingInput updateIpAllowListEnabledSettingInput() {
+        return GitHubUpdateIpAllowListEnabledSettingInputBuilder.builder()
                 .ownerId("x")
-                .settingValue(IpAllowListEnabledSettingValue.DISABLED)
+                .settingValue(GitHubIpAllowListEnabledSettingValue.DISABLED)
                 .build();
     }
 
-    static UpdateIpAllowListEntryPayload updateIpAllowListEntryPayload() {
-        return UpdateIpAllowListEntryPayloadBuilder.builder()
+    static GitHubUpdateIpAllowListEntryInput updateIpAllowListEntryInput() {
+        return GitHubUpdateIpAllowListEntryInputBuilder.builder()
                 .allowListValue("x")
                 .ipAllowListEntryId("x")
                 .isActive(true)
                 .build();
     }
 
-    static UpdateIpAllowListForInstalledAppsEnabledSettingPayload
-            updateIpAllowListForInstalledAppsEnabledSettingPayload() {
-        return UpdateIpAllowListForInstalledAppsEnabledSettingPayloadBuilder.builder()
+    static GitHubUpdateIpAllowListForInstalledAppsEnabledSettingInput
+            updateIpAllowListForInstalledAppsEnabledSettingInput() {
+        return GitHubUpdateIpAllowListForInstalledAppsEnabledSettingInputBuilder.builder()
                 .ownerId("x")
-                .settingValue(IpAllowListForInstalledAppsEnabledSettingValue.DISABLED)
+                .settingValue(GitHubIpAllowListForInstalledAppsEnabledSettingValue.DISABLED)
                 .build();
     }
 
-    static UpdateIpAllowListUserLevelEnforcementEnabledSettingPayload
-            updateIpAllowListUserLevelEnforcementEnabledSettingPayload() {
-        return UpdateIpAllowListUserLevelEnforcementEnabledSettingPayloadBuilder.builder()
+    static GitHubUpdateIpAllowListUserLevelEnforcementEnabledSettingInput
+            updateIpAllowListUserLevelEnforcementEnabledSettingInput() {
+        return GitHubUpdateIpAllowListUserLevelEnforcementEnabledSettingInputBuilder.builder()
                 .ownerId("x")
-                .settingValue(IpAllowListUserLevelEnforcementEnabledSettingValue.DISABLED)
+                .settingValue(GitHubIpAllowListUserLevelEnforcementEnabledSettingValue.DISABLED)
                 .build();
     }
 
-    static UpdateIssueCommentPayload updateIssueCommentPayload() {
-        return UpdateIssueCommentPayloadBuilder.builder().body("x").id("x").build();
+    static GitHubUpdateIssueCommentInput updateIssueCommentInput() {
+        return GitHubUpdateIssueCommentInputBuilder.builder().body("x").id("x").build();
     }
 
-    static UpdateIssueFieldPayload updateIssueFieldPayload() {
-        return UpdateIssueFieldPayloadBuilder.builder().id("x").build();
+    static GitHubUpdateIssueFieldInput updateIssueFieldInput() {
+        return GitHubUpdateIssueFieldInputBuilder.builder().id("x").build();
     }
 
-    static UpdateIssueFieldValuePayload updateIssueFieldValuePayload() {
-        return UpdateIssueFieldValuePayloadBuilder.builder()
-                .issueField(IssueFieldCreateOrUpdateInputBuilder.builder()
+    static GitHubUpdateIssueFieldValueInput updateIssueFieldValueInput() {
+        return GitHubUpdateIssueFieldValueInputBuilder.builder()
+                .issueField(GitHubIssueFieldCreateOrUpdateInputBuilder.builder()
                         .fieldId("x")
                         .build())
                 .issueId("x")
                 .build();
     }
 
-    static UpdateIssueIssueTypePayload updateIssueIssueTypePayload() {
-        return UpdateIssueIssueTypePayloadBuilder.builder().issueId("x").build();
+    static GitHubUpdateIssueInput updateIssueInput() {
+        return GitHubUpdateIssueInputBuilder.builder().id("x").build();
     }
 
-    static UpdateIssuePayload updateIssuePayload() {
-        return UpdateIssuePayloadBuilder.builder().id("x").build();
+    static GitHubUpdateIssueIssueTypeInput updateIssueIssueTypeInput() {
+        return GitHubUpdateIssueIssueTypeInputBuilder.builder().issueId("x").build();
     }
 
-    static UpdateIssueTypePayload updateIssueTypePayload() {
-        return UpdateIssueTypePayloadBuilder.builder().issueTypeId("x").build();
+    static GitHubUpdateIssueTypeInput updateIssueTypeInput() {
+        return GitHubUpdateIssueTypeInputBuilder.builder().issueTypeId("x").build();
     }
 
-    static UpdateLabelPayload updateLabelPayload() {
-        return UpdateLabelPayloadBuilder.builder().id("x").build();
+    static GitHubUpdateLabelInput updateLabelInput() {
+        return GitHubUpdateLabelInputBuilder.builder().id("x").build();
     }
 
-    static UpdateNotificationRestrictionSettingPayload updateNotificationRestrictionSettingPayload() {
-        return UpdateNotificationRestrictionSettingPayloadBuilder.builder()
+    static GitHubUpdateNotificationRestrictionSettingInput updateNotificationRestrictionSettingInput() {
+        return GitHubUpdateNotificationRestrictionSettingInputBuilder.builder()
                 .ownerId("x")
-                .settingValue(NotificationRestrictionSettingValue.DISABLED)
+                .settingValue(GitHubNotificationRestrictionSettingValue.DISABLED)
                 .build();
     }
 
-    static UpdateOrganizationAllowPrivateRepositoryForkingSettingPayload
-            updateOrganizationAllowPrivateRepositoryForkingSettingPayload() {
-        return UpdateOrganizationAllowPrivateRepositoryForkingSettingPayloadBuilder.builder()
+    static GitHubUpdateOrganizationAllowPrivateRepositoryForkingSettingInput
+            updateOrganizationAllowPrivateRepositoryForkingSettingInput() {
+        return GitHubUpdateOrganizationAllowPrivateRepositoryForkingSettingInputBuilder.builder()
                 .forkingEnabled(true)
                 .organizationId("x")
                 .build();
     }
 
-    static UpdateOrganizationCopilotCodeReviewPolicyPayload updateOrganizationCopilotCodeReviewPolicyPayload() {
-        return UpdateOrganizationCopilotCodeReviewPolicyPayloadBuilder.builder()
+    static GitHubUpdateOrganizationCopilotCodeReviewPolicyInput updateOrganizationCopilotCodeReviewPolicyInput() {
+        return GitHubUpdateOrganizationCopilotCodeReviewPolicyInputBuilder.builder()
                 .organizationId("x")
-                .state(OrganizationCopilotCodeReviewPolicyState.DISABLED)
+                .state(GitHubOrganizationCopilotCodeReviewPolicyState.DISABLED)
                 .build();
     }
 
-    static UpdateOrganizationCopilotCodeReviewRunnerConfigurationPayload
-            updateOrganizationCopilotCodeReviewRunnerConfigurationPayload() {
-        return UpdateOrganizationCopilotCodeReviewRunnerConfigurationPayloadBuilder.builder()
+    static GitHubUpdateOrganizationCopilotCodeReviewRunnerConfigurationInput
+            updateOrganizationCopilotCodeReviewRunnerConfigurationInput() {
+        return GitHubUpdateOrganizationCopilotCodeReviewRunnerConfigurationInputBuilder.builder()
                 .organizationId("x")
-                .runnerType(CopilotCodeReviewRunnerType.LABELED)
+                .runnerType(GitHubCopilotCodeReviewRunnerType.LABELED)
                 .build();
     }
 
-    static UpdateOrganizationCopilotCodeReviewSettingsPayload updateOrganizationCopilotCodeReviewSettingsPayload() {
-        return UpdateOrganizationCopilotCodeReviewSettingsPayloadBuilder.builder()
+    static GitHubUpdateOrganizationCopilotCodeReviewSettingsInput updateOrganizationCopilotCodeReviewSettingsInput() {
+        return GitHubUpdateOrganizationCopilotCodeReviewSettingsInputBuilder.builder()
                 .organizationId("x")
                 .build();
     }
 
-    static UpdateOrganizationWebCommitSignoffSettingPayload updateOrganizationWebCommitSignoffSettingPayload() {
-        return UpdateOrganizationWebCommitSignoffSettingPayloadBuilder.builder()
+    static GitHubUpdateOrganizationWebCommitSignoffSettingInput updateOrganizationWebCommitSignoffSettingInput() {
+        return GitHubUpdateOrganizationWebCommitSignoffSettingInputBuilder.builder()
                 .organizationId("x")
                 .webCommitSignoffRequired(true)
                 .build();
     }
 
-    static UpdateParametersInput updateParametersInput() {
-        return UpdateParametersInputBuilder.builder()
+    static GitHubUpdateParametersInput updateParametersInput() {
+        return GitHubUpdateParametersInputBuilder.builder()
                 .updateAllowsFetchAndMerge(true)
                 .build();
     }
 
-    static UpdatePatreonSponsorabilityPayload updatePatreonSponsorabilityPayload() {
-        return UpdatePatreonSponsorabilityPayloadBuilder.builder()
+    static GitHubUpdatePatreonSponsorabilityInput updatePatreonSponsorabilityInput() {
+        return GitHubUpdatePatreonSponsorabilityInputBuilder.builder()
                 .enablePatreonSponsorships(true)
                 .build();
     }
 
-    static UpdateProjectCardPayload updateProjectCardPayload() {
-        return UpdateProjectCardPayloadBuilder.builder().projectCardId("x").build();
+    static GitHubUpdateProjectCardInput updateProjectCardInput() {
+        return GitHubUpdateProjectCardInputBuilder.builder().projectCardId("x").build();
     }
 
-    static UpdateProjectColumnPayload updateProjectColumnPayload() {
-        return UpdateProjectColumnPayloadBuilder.builder()
+    static GitHubUpdateProjectColumnInput updateProjectColumnInput() {
+        return GitHubUpdateProjectColumnInputBuilder.builder()
                 .name("x")
                 .projectColumnId("x")
                 .build();
     }
 
-    static UpdateProjectPayload updateProjectPayload() {
-        return UpdateProjectPayloadBuilder.builder().projectId("x").build();
+    static GitHubUpdateProjectInput updateProjectInput() {
+        return GitHubUpdateProjectInputBuilder.builder().projectId("x").build();
     }
 
-    static UpdateProjectV2CollaboratorsPayload updateProjectV2CollaboratorsPayload() {
-        return UpdateProjectV2CollaboratorsPayloadBuilder.builder()
-                .collaborators(List.of(ProjectV2CollaboratorBuilder.builder()
-                        .role(ProjectV2Roles.ADMIN)
+    static GitHubUpdateProjectV2CollaboratorsInput updateProjectV2CollaboratorsInput() {
+        return GitHubUpdateProjectV2CollaboratorsInputBuilder.builder()
+                .collaborators(List.of(GitHubProjectV2CollaboratorBuilder.builder()
+                        .role(GitHubProjectV2Roles.ADMIN)
                         .build()))
                 .projectId("x")
                 .build();
     }
 
-    static UpdateProjectV2DraftIssuePayload updateProjectV2DraftIssuePayload() {
-        return UpdateProjectV2DraftIssuePayloadBuilder.builder()
+    static GitHubUpdateProjectV2DraftIssueInput updateProjectV2DraftIssueInput() {
+        return GitHubUpdateProjectV2DraftIssueInputBuilder.builder()
                 .draftIssueId("x")
                 .build();
     }
 
-    static UpdateProjectV2FieldPayload updateProjectV2FieldPayload() {
-        return UpdateProjectV2FieldPayloadBuilder.builder().fieldId("x").build();
+    static GitHubUpdateProjectV2FieldInput updateProjectV2FieldInput() {
+        return GitHubUpdateProjectV2FieldInputBuilder.builder().fieldId("x").build();
     }
 
-    static UpdateProjectV2ItemFieldValuePayload updateProjectV2ItemFieldValuePayload() {
-        return UpdateProjectV2ItemFieldValuePayloadBuilder.builder()
+    static GitHubUpdateProjectV2Input updateProjectV2Input() {
+        return GitHubUpdateProjectV2InputBuilder.builder().projectId("x").build();
+    }
+
+    static GitHubUpdateProjectV2ItemFieldValueInput updateProjectV2ItemFieldValueInput() {
+        return GitHubUpdateProjectV2ItemFieldValueInputBuilder.builder()
                 .fieldId("x")
                 .itemId("x")
                 .projectId("x")
-                .value(ProjectV2FieldValueBuilder.builder().build())
+                .value(GitHubProjectV2FieldValueBuilder.builder().build())
                 .build();
     }
 
-    static UpdateProjectV2ItemPositionPayload updateProjectV2ItemPositionPayload() {
-        return UpdateProjectV2ItemPositionPayloadBuilder.builder()
+    static GitHubUpdateProjectV2ItemPositionInput updateProjectV2ItemPositionInput() {
+        return GitHubUpdateProjectV2ItemPositionInputBuilder.builder()
                 .itemId("x")
                 .projectId("x")
                 .build();
     }
 
-    static UpdateProjectV2Payload updateProjectV2Payload() {
-        return UpdateProjectV2PayloadBuilder.builder().projectId("x").build();
-    }
-
-    static UpdateProjectV2StatusUpdatePayload updateProjectV2StatusUpdatePayload() {
-        return UpdateProjectV2StatusUpdatePayloadBuilder.builder()
+    static GitHubUpdateProjectV2StatusUpdateInput updateProjectV2StatusUpdateInput() {
+        return GitHubUpdateProjectV2StatusUpdateInputBuilder.builder()
                 .statusUpdateId("x")
                 .build();
     }
 
-    static UpdateProjectV2ViewPayload updateProjectV2ViewPayload() {
-        return UpdateProjectV2ViewPayloadBuilder.builder().viewId("x").build();
+    static GitHubUpdateProjectV2ViewInput updateProjectV2ViewInput() {
+        return GitHubUpdateProjectV2ViewInputBuilder.builder().viewId("x").build();
     }
 
-    static UpdatePullRequestBranchPayload updatePullRequestBranchPayload() {
-        return UpdatePullRequestBranchPayloadBuilder.builder()
+    static GitHubUpdatePullRequestBranchInput updatePullRequestBranchInput() {
+        return GitHubUpdatePullRequestBranchInputBuilder.builder()
                 .pullRequestId("x")
                 .build();
     }
 
-    static UpdatePullRequestPayload updatePullRequestPayload() {
-        return UpdatePullRequestPayloadBuilder.builder().pullRequestId("x").build();
+    static GitHubUpdatePullRequestInput updatePullRequestInput() {
+        return GitHubUpdatePullRequestInputBuilder.builder().pullRequestId("x").build();
     }
 
-    static UpdatePullRequestReviewCommentPayload updatePullRequestReviewCommentPayload() {
-        return UpdatePullRequestReviewCommentPayloadBuilder.builder()
+    static GitHubUpdatePullRequestReviewCommentInput updatePullRequestReviewCommentInput() {
+        return GitHubUpdatePullRequestReviewCommentInputBuilder.builder()
                 .body("x")
                 .pullRequestReviewCommentId("x")
                 .build();
     }
 
-    static UpdatePullRequestReviewPayload updatePullRequestReviewPayload() {
-        return UpdatePullRequestReviewPayloadBuilder.builder()
+    static GitHubUpdatePullRequestReviewInput updatePullRequestReviewInput() {
+        return GitHubUpdatePullRequestReviewInputBuilder.builder()
                 .body("x")
                 .pullRequestReviewId("x")
                 .build();
     }
 
-    static UpdateRefPayload updateRefPayload() {
-        return UpdateRefPayloadBuilder.builder().oid("x").refId("x").build();
+    static GitHubUpdateRefInput updateRefInput() {
+        return GitHubUpdateRefInputBuilder.builder().oid("x").refId("x").build();
     }
 
-    static UpdateRefsPayload updateRefsPayload() {
-        return UpdateRefsPayloadBuilder.builder()
+    static GitHubUpdateRefsInput updateRefsInput() {
+        return GitHubUpdateRefsInputBuilder.builder()
                 .refUpdates(List.of(
-                        RefUpdateBuilder.builder().afterOid("x").name("x").build()))
+                        GitHubRefUpdateBuilder.builder().afterOid("x").name("x").build()))
                 .repositoryId("x")
                 .build();
     }
 
-    static UpdateRepositoryCopilotCodeReviewSettingsPayload updateRepositoryCopilotCodeReviewSettingsPayload() {
-        return UpdateRepositoryCopilotCodeReviewSettingsPayloadBuilder.builder()
+    static GitHubUpdateRepositoryCopilotCodeReviewSettingsInput updateRepositoryCopilotCodeReviewSettingsInput() {
+        return GitHubUpdateRepositoryCopilotCodeReviewSettingsInputBuilder.builder()
                 .repositoryId("x")
                 .build();
     }
 
-    static UpdateRepositoryCustomPropertyPayload updateRepositoryCustomPropertyPayload() {
-        return UpdateRepositoryCustomPropertyPayloadBuilder.builder()
+    static GitHubUpdateRepositoryCustomPropertyInput updateRepositoryCustomPropertyInput() {
+        return GitHubUpdateRepositoryCustomPropertyInputBuilder.builder()
                 .repositoryCustomPropertyId("x")
                 .build();
     }
 
-    static UpdateRepositoryPayload updateRepositoryPayload() {
-        return UpdateRepositoryPayloadBuilder.builder().repositoryId("x").build();
+    static GitHubUpdateRepositoryInput updateRepositoryInput() {
+        return GitHubUpdateRepositoryInputBuilder.builder().repositoryId("x").build();
     }
 
-    static UpdateRepositoryRulesetPayload updateRepositoryRulesetPayload() {
-        return UpdateRepositoryRulesetPayloadBuilder.builder()
+    static GitHubUpdateRepositoryRulesetInput updateRepositoryRulesetInput() {
+        return GitHubUpdateRepositoryRulesetInputBuilder.builder()
                 .repositoryRulesetId("x")
                 .build();
     }
 
-    static UpdateRepositoryWebCommitSignoffSettingPayload updateRepositoryWebCommitSignoffSettingPayload() {
-        return UpdateRepositoryWebCommitSignoffSettingPayloadBuilder.builder()
+    static GitHubUpdateRepositoryWebCommitSignoffSettingInput updateRepositoryWebCommitSignoffSettingInput() {
+        return GitHubUpdateRepositoryWebCommitSignoffSettingInputBuilder.builder()
                 .repositoryId("x")
                 .webCommitSignoffRequired(true)
                 .build();
     }
 
-    static UpdateSponsorshipPreferencesPayload updateSponsorshipPreferencesPayload() {
-        return UpdateSponsorshipPreferencesPayloadBuilder.builder().build();
+    static GitHubUpdateSponsorshipPreferencesInput updateSponsorshipPreferencesInput() {
+        return GitHubUpdateSponsorshipPreferencesInputBuilder.builder().build();
     }
 
-    static UpdateSubscriptionPayload updateSubscriptionPayload() {
-        return UpdateSubscriptionPayloadBuilder.builder()
-                .state(SubscriptionState.IGNORED)
+    static GitHubUpdateSubscriptionInput updateSubscriptionInput() {
+        return GitHubUpdateSubscriptionInputBuilder.builder()
+                .state(GitHubSubscriptionState.IGNORED)
                 .subscribableId("x")
                 .build();
     }
 
-    static UpdateTeamReviewAssignmentPayload updateTeamReviewAssignmentPayload() {
-        return UpdateTeamReviewAssignmentPayloadBuilder.builder()
+    static GitHubUpdateTeamReviewAssignmentInput updateTeamReviewAssignmentInput() {
+        return GitHubUpdateTeamReviewAssignmentInputBuilder.builder()
                 .enabled(true)
                 .id("x")
                 .build();
     }
 
-    static UpdateTeamsRepositoryPayload updateTeamsRepositoryPayload() {
-        return UpdateTeamsRepositoryPayloadBuilder.builder()
-                .permission(RepositoryPermission.ADMIN)
+    static GitHubUpdateTeamsRepositoryInput updateTeamsRepositoryInput() {
+        return GitHubUpdateTeamsRepositoryInputBuilder.builder()
+                .permission(GitHubRepositoryPermission.ADMIN)
                 .repositoryId("x")
                 .teamIds(List.of("x"))
                 .build();
     }
 
-    static UpdateTopicsPayload updateTopicsPayload() {
-        return UpdateTopicsPayloadBuilder.builder()
+    static GitHubUpdateTopicsInput updateTopicsInput() {
+        return GitHubUpdateTopicsInputBuilder.builder()
                 .repositoryId("x")
                 .topicNames(List.of("x"))
                 .build();
     }
 
-    static UpdateUserListPayload updateUserListPayload() {
-        return UpdateUserListPayloadBuilder.builder().listId("x").build();
+    static GitHubUpdateUserListInput updateUserListInput() {
+        return GitHubUpdateUserListInputBuilder.builder().listId("x").build();
     }
 
-    static UpdateUserListsForItemPayload updateUserListsForItemPayload() {
-        return UpdateUserListsForItemPayloadBuilder.builder()
+    static GitHubUpdateUserListsForItemInput updateUserListsForItemInput() {
+        return GitHubUpdateUserListsForItemInputBuilder.builder()
                 .itemId("x")
                 .listIds(List.of("x"))
                 .build();
     }
 
-    static UserAnyPinnableItemsFilter userAnyPinnableItemsFilter() {
-        return UserAnyPinnableItemsFilterBuilder.builder().build();
+    static GitHubUserAnyPinnableItemsFilter userAnyPinnableItemsFilter() {
+        return GitHubUserAnyPinnableItemsFilterBuilder.builder().build();
     }
 
-    static UserAvatarUrlFilter userAvatarUrlFilter() {
-        return UserAvatarUrlFilterBuilder.builder().build();
+    static GitHubUserAvatarUrlFilter userAvatarUrlFilter() {
+        return GitHubUserAvatarUrlFilterBuilder.builder().build();
     }
 
-    static UserContributionsCollectionFilter userContributionsCollectionFilter() {
-        return UserContributionsCollectionFilterBuilder.builder().build();
+    static GitHubUserContributionsCollectionFilter userContributionsCollectionFilter() {
+        return GitHubUserContributionsCollectionFilterBuilder.builder().build();
     }
 
-    static UserEnterprisesFilter userEnterprisesFilter() {
-        return UserEnterprisesFilterBuilder.builder().build();
+    static GitHubUserEnterprisesFilter userEnterprisesFilter() {
+        return GitHubUserEnterprisesFilterBuilder.builder().build();
     }
 
-    static UserGistsFilter userGistsFilter() {
-        return UserGistsFilterBuilder.builder().build();
+    static GitHubUserGistsFilter userGistsFilter() {
+        return GitHubUserGistsFilterBuilder.builder().build();
     }
 
-    static UserHovercardFilter userHovercardFilter() {
-        return UserHovercardFilterBuilder.builder().build();
+    static GitHubUserHovercardFilter userHovercardFilter() {
+        return GitHubUserHovercardFilterBuilder.builder().build();
     }
 
-    static UserIssueCommentsFilter userIssueCommentsFilter() {
-        return UserIssueCommentsFilterBuilder.builder().build();
+    static GitHubUserIssueCommentsFilter userIssueCommentsFilter() {
+        return GitHubUserIssueCommentsFilterBuilder.builder().build();
     }
 
-    static UserIssueFieldsFilter userIssueFieldsFilter() {
-        return UserIssueFieldsFilterBuilder.builder().build();
+    static GitHubUserIssueFieldsFilter userIssueFieldsFilter() {
+        return GitHubUserIssueFieldsFilterBuilder.builder().build();
     }
 
-    static UserIssueTypesFilter userIssueTypesFilter() {
-        return UserIssueTypesFilterBuilder.builder().build();
+    static GitHubUserIssueTypesFilter userIssueTypesFilter() {
+        return GitHubUserIssueTypesFilterBuilder.builder().build();
     }
 
-    static UserIssuesFilter userIssuesFilter() {
-        return UserIssuesFilterBuilder.builder().build();
+    static GitHubUserIssuesFilter userIssuesFilter() {
+        return GitHubUserIssuesFilterBuilder.builder().build();
     }
 
-    static UserLifetimeReceivedSponsorshipValuesFilter userLifetimeReceivedSponsorshipValuesFilter() {
-        return UserLifetimeReceivedSponsorshipValuesFilterBuilder.builder().build();
-    }
-
-    static UserOrganizationsFilter userOrganizationsFilter() {
-        return UserOrganizationsFilterBuilder.builder().build();
-    }
-
-    static UserPackagesFilter userPackagesFilter() {
-        return UserPackagesFilterBuilder.builder().build();
-    }
-
-    static UserPinnableItemsFilter userPinnableItemsFilter() {
-        return UserPinnableItemsFilterBuilder.builder().build();
-    }
-
-    static UserPinnedIssueFieldsFilter userPinnedIssueFieldsFilter() {
-        return UserPinnedIssueFieldsFilterBuilder.builder().build();
-    }
-
-    static UserPinnedItemsFilter userPinnedItemsFilter() {
-        return UserPinnedItemsFilterBuilder.builder().build();
-    }
-
-    static UserProjectsFilter userProjectsFilter() {
-        return UserProjectsFilterBuilder.builder().build();
-    }
-
-    static UserProjectsV2Filter userProjectsV2Filter() {
-        return UserProjectsV2FilterBuilder.builder().build();
-    }
-
-    static UserPullRequestsFilter userPullRequestsFilter() {
-        return UserPullRequestsFilterBuilder.builder().build();
-    }
-
-    static UserRepositoriesContributedToFilter userRepositoriesContributedToFilter() {
-        return UserRepositoriesContributedToFilterBuilder.builder().build();
-    }
-
-    static UserRepositoriesFilter userRepositoriesFilter() {
-        return UserRepositoriesFilterBuilder.builder().build();
-    }
-
-    static UserRepositoryDiscussionCommentsFilter userRepositoryDiscussionCommentsFilter() {
-        return UserRepositoryDiscussionCommentsFilterBuilder.builder().build();
-    }
-
-    static UserRepositoryDiscussionsFilter userRepositoryDiscussionsFilter() {
-        return UserRepositoryDiscussionsFilterBuilder.builder().build();
-    }
-
-    static UserRepositoryFilter userRepositoryFilter() {
-        return UserRepositoryFilterBuilder.builder().build();
-    }
-
-    static UserSavedRepliesFilter userSavedRepliesFilter() {
-        return UserSavedRepliesFilterBuilder.builder().build();
-    }
-
-    static UserSponsoringFilter userSponsoringFilter() {
-        return UserSponsoringFilterBuilder.builder().build();
-    }
-
-    static UserSponsorsActivitiesFilter userSponsorsActivitiesFilter() {
-        return UserSponsorsActivitiesFilterBuilder.builder().build();
-    }
-
-    static UserSponsorsFilter userSponsorsFilter() {
-        return UserSponsorsFilterBuilder.builder().build();
-    }
-
-    static UserSponsorshipForViewerAsSponsorFilter userSponsorshipForViewerAsSponsorFilter() {
-        return UserSponsorshipForViewerAsSponsorFilterBuilder.builder().build();
-    }
-
-    static UserSponsorshipForViewerAsSponsorableFilter userSponsorshipForViewerAsSponsorableFilter() {
-        return UserSponsorshipForViewerAsSponsorableFilterBuilder.builder().build();
-    }
-
-    static UserSponsorshipNewslettersFilter userSponsorshipNewslettersFilter() {
-        return UserSponsorshipNewslettersFilterBuilder.builder().build();
-    }
-
-    static UserSponsorshipsAsMaintainerFilter userSponsorshipsAsMaintainerFilter() {
-        return UserSponsorshipsAsMaintainerFilterBuilder.builder().build();
-    }
-
-    static UserSponsorshipsAsSponsorFilter userSponsorshipsAsSponsorFilter() {
-        return UserSponsorshipsAsSponsorFilterBuilder.builder().build();
-    }
-
-    static UserStarredRepositoriesFilter userStarredRepositoriesFilter() {
-        return UserStarredRepositoriesFilterBuilder.builder().build();
-    }
-
-    static UserStatusOrder userStatusOrder() {
-        return UserStatusOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(UserStatusOrderField.UPDATED_AT)
+    static GitHubUserLifetimeReceivedSponsorshipValuesFilter userLifetimeReceivedSponsorshipValuesFilter() {
+        return GitHubUserLifetimeReceivedSponsorshipValuesFilterBuilder.builder()
                 .build();
     }
 
-    static UserTopRepositoriesFilter userTopRepositoriesFilter() {
-        return UserTopRepositoriesFilterBuilder.builder().build();
+    static GitHubUserOrganizationsFilter userOrganizationsFilter() {
+        return GitHubUserOrganizationsFilterBuilder.builder().build();
     }
 
-    static UserTotalSponsorshipAmountAsSponsorInCentsFilter userTotalSponsorshipAmountAsSponsorInCentsFilter() {
-        return UserTotalSponsorshipAmountAsSponsorInCentsFilterBuilder.builder().build();
+    static GitHubUserPackagesFilter userPackagesFilter() {
+        return GitHubUserPackagesFilterBuilder.builder().build();
     }
 
-    static UserWatchingFilter userWatchingFilter() {
-        return UserWatchingFilterBuilder.builder().build();
+    static GitHubUserPinnableItemsFilter userPinnableItemsFilter() {
+        return GitHubUserPinnableItemsFilterBuilder.builder().build();
     }
 
-    static VerifiableDomainOrder verifiableDomainOrder() {
-        return VerifiableDomainOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(VerifiableDomainOrderField.CREATED_AT)
+    static GitHubUserPinnedIssueFieldsFilter userPinnedIssueFieldsFilter() {
+        return GitHubUserPinnedIssueFieldsFilterBuilder.builder().build();
+    }
+
+    static GitHubUserPinnedItemsFilter userPinnedItemsFilter() {
+        return GitHubUserPinnedItemsFilterBuilder.builder().build();
+    }
+
+    static GitHubUserProjectsFilter userProjectsFilter() {
+        return GitHubUserProjectsFilterBuilder.builder().build();
+    }
+
+    static GitHubUserProjectsV2Filter userProjectsV2Filter() {
+        return GitHubUserProjectsV2FilterBuilder.builder().build();
+    }
+
+    static GitHubUserPullRequestsFilter userPullRequestsFilter() {
+        return GitHubUserPullRequestsFilterBuilder.builder().build();
+    }
+
+    static GitHubUserRepositoriesContributedToFilter userRepositoriesContributedToFilter() {
+        return GitHubUserRepositoriesContributedToFilterBuilder.builder().build();
+    }
+
+    static GitHubUserRepositoriesFilter userRepositoriesFilter() {
+        return GitHubUserRepositoriesFilterBuilder.builder().build();
+    }
+
+    static GitHubUserRepositoryDiscussionCommentsFilter userRepositoryDiscussionCommentsFilter() {
+        return GitHubUserRepositoryDiscussionCommentsFilterBuilder.builder().build();
+    }
+
+    static GitHubUserRepositoryDiscussionsFilter userRepositoryDiscussionsFilter() {
+        return GitHubUserRepositoryDiscussionsFilterBuilder.builder().build();
+    }
+
+    static GitHubUserRepositoryFilter userRepositoryFilter() {
+        return GitHubUserRepositoryFilterBuilder.builder().build();
+    }
+
+    static GitHubUserSavedRepliesFilter userSavedRepliesFilter() {
+        return GitHubUserSavedRepliesFilterBuilder.builder().build();
+    }
+
+    static GitHubUserSponsoringFilter userSponsoringFilter() {
+        return GitHubUserSponsoringFilterBuilder.builder().build();
+    }
+
+    static GitHubUserSponsorsActivitiesFilter userSponsorsActivitiesFilter() {
+        return GitHubUserSponsorsActivitiesFilterBuilder.builder().build();
+    }
+
+    static GitHubUserSponsorsFilter userSponsorsFilter() {
+        return GitHubUserSponsorsFilterBuilder.builder().build();
+    }
+
+    static GitHubUserSponsorshipForViewerAsSponsorFilter userSponsorshipForViewerAsSponsorFilter() {
+        return GitHubUserSponsorshipForViewerAsSponsorFilterBuilder.builder().build();
+    }
+
+    static GitHubUserSponsorshipForViewerAsSponsorableFilter userSponsorshipForViewerAsSponsorableFilter() {
+        return GitHubUserSponsorshipForViewerAsSponsorableFilterBuilder.builder()
                 .build();
     }
 
-    static VerifyVerifiableDomainPayload verifyVerifiableDomainPayload() {
-        return VerifyVerifiableDomainPayloadBuilder.builder().id("x").build();
+    static GitHubUserSponsorshipNewslettersFilter userSponsorshipNewslettersFilter() {
+        return GitHubUserSponsorshipNewslettersFilterBuilder.builder().build();
     }
 
-    static WorkflowFileReferenceInput workflowFileReferenceInput() {
-        return WorkflowFileReferenceInputBuilder.builder()
+    static GitHubUserSponsorshipsAsMaintainerFilter userSponsorshipsAsMaintainerFilter() {
+        return GitHubUserSponsorshipsAsMaintainerFilterBuilder.builder().build();
+    }
+
+    static GitHubUserSponsorshipsAsSponsorFilter userSponsorshipsAsSponsorFilter() {
+        return GitHubUserSponsorshipsAsSponsorFilterBuilder.builder().build();
+    }
+
+    static GitHubUserStarredRepositoriesFilter userStarredRepositoriesFilter() {
+        return GitHubUserStarredRepositoriesFilterBuilder.builder().build();
+    }
+
+    static GitHubUserStatusOrder userStatusOrder() {
+        return GitHubUserStatusOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubUserStatusOrderField.UPDATED_AT)
+                .build();
+    }
+
+    static GitHubUserTopRepositoriesFilter userTopRepositoriesFilter() {
+        return GitHubUserTopRepositoriesFilterBuilder.builder().build();
+    }
+
+    static GitHubUserTotalSponsorshipAmountAsSponsorInCentsFilter userTotalSponsorshipAmountAsSponsorInCentsFilter() {
+        return GitHubUserTotalSponsorshipAmountAsSponsorInCentsFilterBuilder.builder()
+                .build();
+    }
+
+    static GitHubUserWatchingFilter userWatchingFilter() {
+        return GitHubUserWatchingFilterBuilder.builder().build();
+    }
+
+    static GitHubVerifiableDomainOrder verifiableDomainOrder() {
+        return GitHubVerifiableDomainOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubVerifiableDomainOrderField.CREATED_AT)
+                .build();
+    }
+
+    static GitHubVerifyVerifiableDomainInput verifyVerifiableDomainInput() {
+        return GitHubVerifyVerifiableDomainInputBuilder.builder().id("x").build();
+    }
+
+    static GitHubWorkflowFileReferenceInput workflowFileReferenceInput() {
+        return GitHubWorkflowFileReferenceInputBuilder.builder()
                 .path("x")
                 .repositoryId(1)
                 .build();
     }
 
-    static WorkflowRunOrder workflowRunOrder() {
-        return WorkflowRunOrderBuilder.builder()
-                .direction(OrderDirection.ASC)
-                .field(WorkflowRunOrderField.CREATED_AT)
+    static GitHubWorkflowRunOrder workflowRunOrder() {
+        return GitHubWorkflowRunOrderBuilder.builder()
+                .direction(GitHubOrderDirection.ASC)
+                .field(GitHubWorkflowRunOrderField.CREATED_AT)
                 .build();
     }
 
-    static WorkflowRunsFilter workflowRunsFilter() {
-        return WorkflowRunsFilterBuilder.builder().build();
+    static GitHubWorkflowRunsFilter workflowRunsFilter() {
+        return GitHubWorkflowRunsFilterBuilder.builder().build();
     }
 
-    static WorkflowsParametersInput workflowsParametersInput() {
-        return WorkflowsParametersInputBuilder.builder()
-                .workflows(List.of(WorkflowFileReferenceInputBuilder.builder()
+    static GitHubWorkflowsParametersInput workflowsParametersInput() {
+        return GitHubWorkflowsParametersInputBuilder.builder()
+                .workflows(List.of(GitHubWorkflowFileReferenceInputBuilder.builder()
                         .path("x")
                         .repositoryId(1)
                         .build()))

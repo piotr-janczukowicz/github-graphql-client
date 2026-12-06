@@ -1,8 +1,7 @@
-module io.github.piotr_janczukowicz.graphqlclient {
+module io.github.piotr_janczukowicz.githubgraphqlclient {
     requires transitive io.github.piotr_janczukowicz.githubclient;
     requires transitive common.core;
     requires static org.jspecify;
-    requires static io.soabase.recordbuilder.core;
     requires static java.compiler;
 
     exports io.github.piotr_janczukowicz.github.graphql;

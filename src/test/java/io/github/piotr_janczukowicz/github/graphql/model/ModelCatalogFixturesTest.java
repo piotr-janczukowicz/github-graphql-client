@@ -10,5835 +10,6142 @@ import org.junit.jupiter.api.Test;
 class ModelCatalogFixturesTest {
 
     @Test
-    void abortQueuedMigrationsPayload_shouldEqualItsBuilderCopy() {
-        final AbortQueuedMigrationsPayload fixture = ModelCatalogFixtures.abortQueuedMigrationsPayload();
+    void builder_shouldEqualTheFixture_whenAbortQueuedMigrationsInputIsCopied() {
+        final GitHubAbortQueuedMigrationsInput fixture = ModelCatalogFixtures.abortQueuedMigrationsInput();
 
-        assertThat(AbortQueuedMigrationsPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void abortRepositoryMigrationPayload_shouldEqualItsBuilderCopy() {
-        final AbortRepositoryMigrationPayload fixture = ModelCatalogFixtures.abortRepositoryMigrationPayload();
-
-        assertThat(AbortRepositoryMigrationPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubAbortQueuedMigrationsInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void acceptEnterpriseAdministratorInvitationPayload_shouldEqualItsBuilderCopy() {
-        final AcceptEnterpriseAdministratorInvitationPayload fixture =
-                ModelCatalogFixtures.acceptEnterpriseAdministratorInvitationPayload();
+    void builder_shouldEqualTheFixture_whenAbortRepositoryMigrationInputIsCopied() {
+        final GitHubAbortRepositoryMigrationInput fixture = ModelCatalogFixtures.abortRepositoryMigrationInput();
 
-        assertThat(AcceptEnterpriseAdministratorInvitationPayloadBuilder.builder(fixture)
+        assertThat(GitHubAbortRepositoryMigrationInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenAcceptEnterpriseAdministratorInvitationInputIsCopied() {
+        final GitHubAcceptEnterpriseAdministratorInvitationInput fixture =
+                ModelCatalogFixtures.acceptEnterpriseAdministratorInvitationInput();
+
+        assertThat(GitHubAcceptEnterpriseAdministratorInvitationInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void acceptEnterpriseMemberInvitationPayload_shouldEqualItsBuilderCopy() {
-        final AcceptEnterpriseMemberInvitationPayload fixture =
-                ModelCatalogFixtures.acceptEnterpriseMemberInvitationPayload();
+    void builder_shouldEqualTheFixture_whenAcceptEnterpriseMemberInvitationInputIsCopied() {
+        final GitHubAcceptEnterpriseMemberInvitationInput fixture =
+                ModelCatalogFixtures.acceptEnterpriseMemberInvitationInput();
 
-        assertThat(AcceptEnterpriseMemberInvitationPayloadBuilder.builder(fixture)
+        assertThat(GitHubAcceptEnterpriseMemberInvitationInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void acceptTopicSuggestionPayload_shouldEqualItsBuilderCopy() {
-        final AcceptTopicSuggestionPayload fixture = ModelCatalogFixtures.acceptTopicSuggestionPayload();
+    void builder_shouldEqualTheFixture_whenAcceptTopicSuggestionInputIsCopied() {
+        final GitHubAcceptTopicSuggestionInput fixture = ModelCatalogFixtures.acceptTopicSuggestionInput();
 
-        assertThat(AcceptTopicSuggestionPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void accessUserNamespaceRepositoryPayload_shouldEqualItsBuilderCopy() {
-        final AccessUserNamespaceRepositoryPayload fixture =
-                ModelCatalogFixtures.accessUserNamespaceRepositoryPayload();
-
-        assertThat(AccessUserNamespaceRepositoryPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubAcceptTopicSuggestionInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void actorAvatarUrlFilter_shouldEqualItsBuilderCopy() {
-        final ActorAvatarUrlFilter fixture = ModelCatalogFixtures.actorAvatarUrlFilter();
+    void builder_shouldEqualTheFixture_whenAccessUserNamespaceRepositoryInputIsCopied() {
+        final GitHubAccessUserNamespaceRepositoryInput fixture =
+                ModelCatalogFixtures.accessUserNamespaceRepositoryInput();
 
-        assertThat(ActorAvatarUrlFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void addAssigneesToAssignablePayload_shouldEqualItsBuilderCopy() {
-        final AddAssigneesToAssignablePayload fixture = ModelCatalogFixtures.addAssigneesToAssignablePayload();
-
-        assertThat(AddAssigneesToAssignablePayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void addBlockedByPayload_shouldEqualItsBuilderCopy() {
-        final AddBlockedByPayload fixture = ModelCatalogFixtures.addBlockedByPayload();
-
-        assertThat(AddBlockedByPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void addCloseIssueReferencesPayload_shouldEqualItsBuilderCopy() {
-        final AddCloseIssueReferencesPayload fixture = ModelCatalogFixtures.addCloseIssueReferencesPayload();
-
-        assertThat(AddCloseIssueReferencesPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void addCommentPayload_shouldEqualItsBuilderCopy() {
-        final AddCommentPayload fixture = ModelCatalogFixtures.addCommentPayload();
-
-        assertThat(AddCommentPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void addDiscussionCommentPayload_shouldEqualItsBuilderCopy() {
-        final AddDiscussionCommentPayload fixture = ModelCatalogFixtures.addDiscussionCommentPayload();
-
-        assertThat(AddDiscussionCommentPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void addDiscussionPollVotePayload_shouldEqualItsBuilderCopy() {
-        final AddDiscussionPollVotePayload fixture = ModelCatalogFixtures.addDiscussionPollVotePayload();
-
-        assertThat(AddDiscussionPollVotePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void addEnterpriseOrganizationMemberPayload_shouldEqualItsBuilderCopy() {
-        final AddEnterpriseOrganizationMemberPayload fixture =
-                ModelCatalogFixtures.addEnterpriseOrganizationMemberPayload();
-
-        assertThat(AddEnterpriseOrganizationMemberPayloadBuilder.builder(fixture)
+        assertThat(GitHubAccessUserNamespaceRepositoryInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void addEnterpriseSupportEntitlementPayload_shouldEqualItsBuilderCopy() {
-        final AddEnterpriseSupportEntitlementPayload fixture =
-                ModelCatalogFixtures.addEnterpriseSupportEntitlementPayload();
+    void builder_shouldEqualTheFixture_whenActorAvatarUrlFilterIsCopied() {
+        final GitHubActorAvatarUrlFilter fixture = ModelCatalogFixtures.actorAvatarUrlFilter();
 
-        assertThat(AddEnterpriseSupportEntitlementPayloadBuilder.builder(fixture)
+        assertThat(GitHubActorAvatarUrlFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenAddAssigneesToAssignableInputIsCopied() {
+        final GitHubAddAssigneesToAssignableInput fixture = ModelCatalogFixtures.addAssigneesToAssignableInput();
+
+        assertThat(GitHubAddAssigneesToAssignableInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenAddBlockedByInputIsCopied() {
+        final GitHubAddBlockedByInput fixture = ModelCatalogFixtures.addBlockedByInput();
+
+        assertThat(GitHubAddBlockedByInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenAddCloseIssueReferencesInputIsCopied() {
+        final GitHubAddCloseIssueReferencesInput fixture = ModelCatalogFixtures.addCloseIssueReferencesInput();
+
+        assertThat(GitHubAddCloseIssueReferencesInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenAddCommentInputIsCopied() {
+        final GitHubAddCommentInput fixture = ModelCatalogFixtures.addCommentInput();
+
+        assertThat(GitHubAddCommentInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenAddDiscussionCommentInputIsCopied() {
+        final GitHubAddDiscussionCommentInput fixture = ModelCatalogFixtures.addDiscussionCommentInput();
+
+        assertThat(GitHubAddDiscussionCommentInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenAddDiscussionPollVoteInputIsCopied() {
+        final GitHubAddDiscussionPollVoteInput fixture = ModelCatalogFixtures.addDiscussionPollVoteInput();
+
+        assertThat(GitHubAddDiscussionPollVoteInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenAddEnterpriseOrganizationMemberInputIsCopied() {
+        final GitHubAddEnterpriseOrganizationMemberInput fixture =
+                ModelCatalogFixtures.addEnterpriseOrganizationMemberInput();
+
+        assertThat(GitHubAddEnterpriseOrganizationMemberInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void addLabelsToLabelablePayload_shouldEqualItsBuilderCopy() {
-        final AddLabelsToLabelablePayload fixture = ModelCatalogFixtures.addLabelsToLabelablePayload();
+    void builder_shouldEqualTheFixture_whenAddEnterpriseSupportEntitlementInputIsCopied() {
+        final GitHubAddEnterpriseSupportEntitlementInput fixture =
+                ModelCatalogFixtures.addEnterpriseSupportEntitlementInput();
 
-        assertThat(AddLabelsToLabelablePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void addProjectCardPayload_shouldEqualItsBuilderCopy() {
-        final AddProjectCardPayload fixture = ModelCatalogFixtures.addProjectCardPayload();
-
-        assertThat(AddProjectCardPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void addProjectColumnPayload_shouldEqualItsBuilderCopy() {
-        final AddProjectColumnPayload fixture = ModelCatalogFixtures.addProjectColumnPayload();
-
-        assertThat(AddProjectColumnPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void addProjectV2DraftIssuePayload_shouldEqualItsBuilderCopy() {
-        final AddProjectV2DraftIssuePayload fixture = ModelCatalogFixtures.addProjectV2DraftIssuePayload();
-
-        assertThat(AddProjectV2DraftIssuePayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void addProjectV2ItemByIdPayload_shouldEqualItsBuilderCopy() {
-        final AddProjectV2ItemByIdPayload fixture = ModelCatalogFixtures.addProjectV2ItemByIdPayload();
-
-        assertThat(AddProjectV2ItemByIdPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void addPullRequestCreationCapBypassUsersPayload_shouldEqualItsBuilderCopy() {
-        final AddPullRequestCreationCapBypassUsersPayload fixture =
-                ModelCatalogFixtures.addPullRequestCreationCapBypassUsersPayload();
-
-        assertThat(AddPullRequestCreationCapBypassUsersPayloadBuilder.builder(fixture)
+        assertThat(GitHubAddEnterpriseSupportEntitlementInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void addPullRequestReviewCommentPayload_shouldEqualItsBuilderCopy() {
-        final AddPullRequestReviewCommentPayload fixture = ModelCatalogFixtures.addPullRequestReviewCommentPayload();
+    void builder_shouldEqualTheFixture_whenAddLabelsToLabelableInputIsCopied() {
+        final GitHubAddLabelsToLabelableInput fixture = ModelCatalogFixtures.addLabelsToLabelableInput();
 
-        assertThat(AddPullRequestReviewCommentPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubAddLabelsToLabelableInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void addPullRequestReviewPayload_shouldEqualItsBuilderCopy() {
-        final AddPullRequestReviewPayload fixture = ModelCatalogFixtures.addPullRequestReviewPayload();
+    void builder_shouldEqualTheFixture_whenAddProjectCardInputIsCopied() {
+        final GitHubAddProjectCardInput fixture = ModelCatalogFixtures.addProjectCardInput();
 
-        assertThat(AddPullRequestReviewPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubAddProjectCardInputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void addPullRequestReviewThreadPayload_shouldEqualItsBuilderCopy() {
-        final AddPullRequestReviewThreadPayload fixture = ModelCatalogFixtures.addPullRequestReviewThreadPayload();
+    void builder_shouldEqualTheFixture_whenAddProjectColumnInputIsCopied() {
+        final GitHubAddProjectColumnInput fixture = ModelCatalogFixtures.addProjectColumnInput();
 
-        assertThat(AddPullRequestReviewThreadPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubAddProjectColumnInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenAddProjectV2DraftIssueInputIsCopied() {
+        final GitHubAddProjectV2DraftIssueInput fixture = ModelCatalogFixtures.addProjectV2DraftIssueInput();
+
+        assertThat(GitHubAddProjectV2DraftIssueInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void addPullRequestReviewThreadReplyPayload_shouldEqualItsBuilderCopy() {
-        final AddPullRequestReviewThreadReplyPayload fixture =
-                ModelCatalogFixtures.addPullRequestReviewThreadReplyPayload();
+    void builder_shouldEqualTheFixture_whenAddProjectV2ItemByIdInputIsCopied() {
+        final GitHubAddProjectV2ItemByIdInput fixture = ModelCatalogFixtures.addProjectV2ItemByIdInput();
 
-        assertThat(AddPullRequestReviewThreadReplyPayloadBuilder.builder(fixture)
+        assertThat(GitHubAddProjectV2ItemByIdInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenAddPullRequestCreationCapBypassUsersInputIsCopied() {
+        final GitHubAddPullRequestCreationCapBypassUsersInput fixture =
+                ModelCatalogFixtures.addPullRequestCreationCapBypassUsersInput();
+
+        assertThat(GitHubAddPullRequestCreationCapBypassUsersInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void addReactionPayload_shouldEqualItsBuilderCopy() {
-        final AddReactionPayload fixture = ModelCatalogFixtures.addReactionPayload();
+    void builder_shouldEqualTheFixture_whenAddPullRequestReviewCommentInputIsCopied() {
+        final GitHubAddPullRequestReviewCommentInput fixture = ModelCatalogFixtures.addPullRequestReviewCommentInput();
 
-        assertThat(AddReactionPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void addRelatesToPayload_shouldEqualItsBuilderCopy() {
-        final AddRelatesToPayload fixture = ModelCatalogFixtures.addRelatesToPayload();
-
-        assertThat(AddRelatesToPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void addStarPayload_shouldEqualItsBuilderCopy() {
-        final AddStarPayload fixture = ModelCatalogFixtures.addStarPayload();
-
-        assertThat(AddStarPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void addSubIssuePayload_shouldEqualItsBuilderCopy() {
-        final AddSubIssuePayload fixture = ModelCatalogFixtures.addSubIssuePayload();
-
-        assertThat(AddSubIssuePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void addUpvotePayload_shouldEqualItsBuilderCopy() {
-        final AddUpvotePayload fixture = ModelCatalogFixtures.addUpvotePayload();
-
-        assertThat(AddUpvotePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void addVerifiableDomainPayload_shouldEqualItsBuilderCopy() {
-        final AddVerifiableDomainPayload fixture = ModelCatalogFixtures.addVerifiableDomainPayload();
-
-        assertThat(AddVerifiableDomainPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void agentAssignmentInput_shouldEqualItsBuilderCopy() {
-        final AgentAssignmentInput fixture = ModelCatalogFixtures.agentAssignmentInput();
-
-        assertThat(AgentAssignmentInputBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void appIpAllowListEntriesFilter_shouldEqualItsBuilderCopy() {
-        final AppIpAllowListEntriesFilter fixture = ModelCatalogFixtures.appIpAllowListEntriesFilter();
-
-        assertThat(AppIpAllowListEntriesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void appLogoUrlFilter_shouldEqualItsBuilderCopy() {
-        final AppLogoUrlFilter fixture = ModelCatalogFixtures.appLogoUrlFilter();
-
-        assertThat(AppLogoUrlFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void applyPendingIssueSuggestionsPayload_shouldEqualItsBuilderCopy() {
-        final ApplyPendingIssueSuggestionsPayload fixture = ModelCatalogFixtures.applyPendingIssueSuggestionsPayload();
-
-        assertThat(ApplyPendingIssueSuggestionsPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubAddPullRequestReviewCommentInputBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void approveDeploymentsPayload_shouldEqualItsBuilderCopy() {
-        final ApproveDeploymentsPayload fixture = ModelCatalogFixtures.approveDeploymentsPayload();
+    void builder_shouldEqualTheFixture_whenAddPullRequestReviewInputIsCopied() {
+        final GitHubAddPullRequestReviewInput fixture = ModelCatalogFixtures.addPullRequestReviewInput();
 
-        assertThat(ApproveDeploymentsPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void approveVerifiableDomainPayload_shouldEqualItsBuilderCopy() {
-        final ApproveVerifiableDomainPayload fixture = ModelCatalogFixtures.approveVerifiableDomainPayload();
-
-        assertThat(ApproveVerifiableDomainPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubAddPullRequestReviewInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void archiveProjectV2ItemPayload_shouldEqualItsBuilderCopy() {
-        final ArchiveProjectV2ItemPayload fixture = ModelCatalogFixtures.archiveProjectV2ItemPayload();
+    void builder_shouldEqualTheFixture_whenAddPullRequestReviewThreadInputIsCopied() {
+        final GitHubAddPullRequestReviewThreadInput fixture = ModelCatalogFixtures.addPullRequestReviewThreadInput();
 
-        assertThat(ArchiveProjectV2ItemPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void archivePullRequestPayload_shouldEqualItsBuilderCopy() {
-        final ArchivePullRequestPayload fixture = ModelCatalogFixtures.archivePullRequestPayload();
-
-        assertThat(ArchivePullRequestPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void archiveRepositoryPayload_shouldEqualItsBuilderCopy() {
-        final ArchiveRepositoryPayload fixture = ModelCatalogFixtures.archiveRepositoryPayload();
-
-        assertThat(ArchiveRepositoryPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void assignableSuggestedActorsFilter_shouldEqualItsBuilderCopy() {
-        final AssignableSuggestedActorsFilter fixture = ModelCatalogFixtures.assignableSuggestedActorsFilter();
-
-        assertThat(AssignableSuggestedActorsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubAddPullRequestReviewThreadInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void assigneeUpdateInput_shouldEqualItsBuilderCopy() {
-        final AssigneeUpdateInput fixture = ModelCatalogFixtures.assigneeUpdateInput();
+    void builder_shouldEqualTheFixture_whenAddPullRequestReviewThreadReplyInputIsCopied() {
+        final GitHubAddPullRequestReviewThreadReplyInput fixture =
+                ModelCatalogFixtures.addPullRequestReviewThreadReplyInput();
 
-        assertThat(AssigneeUpdateInputBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void auditLogOrder_shouldEqualItsBuilderCopy() {
-        final AuditLogOrder fixture = ModelCatalogFixtures.auditLogOrder();
-
-        assertThat(AuditLogOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void botAvatarUrlFilter_shouldEqualItsBuilderCopy() {
-        final BotAvatarUrlFilter fixture = ModelCatalogFixtures.botAvatarUrlFilter();
-
-        assertThat(BotAvatarUrlFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void branchNamePatternParametersInput_shouldEqualItsBuilderCopy() {
-        final BranchNamePatternParametersInput fixture = ModelCatalogFixtures.branchNamePatternParametersInput();
-
-        assertThat(BranchNamePatternParametersInputBuilder.builder(fixture).build())
+        assertThat(GitHubAddPullRequestReviewThreadReplyInputBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void branchProtectionRuleMatchingRefsFilter_shouldEqualItsBuilderCopy() {
-        final BranchProtectionRuleMatchingRefsFilter fixture =
+    void builder_shouldEqualTheFixture_whenAddReactionInputIsCopied() {
+        final GitHubAddReactionInput fixture = ModelCatalogFixtures.addReactionInput();
+
+        assertThat(GitHubAddReactionInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenAddRelatesToInputIsCopied() {
+        final GitHubAddRelatesToInput fixture = ModelCatalogFixtures.addRelatesToInput();
+
+        assertThat(GitHubAddRelatesToInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenAddStarInputIsCopied() {
+        final GitHubAddStarInput fixture = ModelCatalogFixtures.addStarInput();
+
+        assertThat(GitHubAddStarInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenAddSubIssueInputIsCopied() {
+        final GitHubAddSubIssueInput fixture = ModelCatalogFixtures.addSubIssueInput();
+
+        assertThat(GitHubAddSubIssueInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenAddUpvoteInputIsCopied() {
+        final GitHubAddUpvoteInput fixture = ModelCatalogFixtures.addUpvoteInput();
+
+        assertThat(GitHubAddUpvoteInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenAddVerifiableDomainInputIsCopied() {
+        final GitHubAddVerifiableDomainInput fixture = ModelCatalogFixtures.addVerifiableDomainInput();
+
+        assertThat(GitHubAddVerifiableDomainInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenAgentAssignmentInputIsCopied() {
+        final GitHubAgentAssignmentInput fixture = ModelCatalogFixtures.agentAssignmentInput();
+
+        assertThat(GitHubAgentAssignmentInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenAppIpAllowListEntriesFilterIsCopied() {
+        final GitHubAppIpAllowListEntriesFilter fixture = ModelCatalogFixtures.appIpAllowListEntriesFilter();
+
+        assertThat(GitHubAppIpAllowListEntriesFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenAppLogoUrlFilterIsCopied() {
+        final GitHubAppLogoUrlFilter fixture = ModelCatalogFixtures.appLogoUrlFilter();
+
+        assertThat(GitHubAppLogoUrlFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenApplyPendingIssueSuggestionsInputIsCopied() {
+        final GitHubApplyPendingIssueSuggestionsInput fixture =
+                ModelCatalogFixtures.applyPendingIssueSuggestionsInput();
+
+        assertThat(GitHubApplyPendingIssueSuggestionsInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenApproveDeploymentsInputIsCopied() {
+        final GitHubApproveDeploymentsInput fixture = ModelCatalogFixtures.approveDeploymentsInput();
+
+        assertThat(GitHubApproveDeploymentsInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenApproveVerifiableDomainInputIsCopied() {
+        final GitHubApproveVerifiableDomainInput fixture = ModelCatalogFixtures.approveVerifiableDomainInput();
+
+        assertThat(GitHubApproveVerifiableDomainInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArchiveProjectV2ItemInputIsCopied() {
+        final GitHubArchiveProjectV2ItemInput fixture = ModelCatalogFixtures.archiveProjectV2ItemInput();
+
+        assertThat(GitHubArchiveProjectV2ItemInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArchivePullRequestInputIsCopied() {
+        final GitHubArchivePullRequestInput fixture = ModelCatalogFixtures.archivePullRequestInput();
+
+        assertThat(GitHubArchivePullRequestInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArchiveRepositoryInputIsCopied() {
+        final GitHubArchiveRepositoryInput fixture = ModelCatalogFixtures.archiveRepositoryInput();
+
+        assertThat(GitHubArchiveRepositoryInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenAssignableSuggestedActorsFilterIsCopied() {
+        final GitHubAssignableSuggestedActorsFilter fixture = ModelCatalogFixtures.assignableSuggestedActorsFilter();
+
+        assertThat(GitHubAssignableSuggestedActorsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenAssigneeUpdateInputIsCopied() {
+        final GitHubAssigneeUpdateInput fixture = ModelCatalogFixtures.assigneeUpdateInput();
+
+        assertThat(GitHubAssigneeUpdateInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenAuditLogOrderIsCopied() {
+        final GitHubAuditLogOrder fixture = ModelCatalogFixtures.auditLogOrder();
+
+        assertThat(GitHubAuditLogOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenBotAvatarUrlFilterIsCopied() {
+        final GitHubBotAvatarUrlFilter fixture = ModelCatalogFixtures.botAvatarUrlFilter();
+
+        assertThat(GitHubBotAvatarUrlFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenBranchNamePatternParametersInputIsCopied() {
+        final GitHubBranchNamePatternParametersInput fixture = ModelCatalogFixtures.branchNamePatternParametersInput();
+
+        assertThat(GitHubBranchNamePatternParametersInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenBranchProtectionRuleMatchingRefsFilterIsCopied() {
+        final GitHubBranchProtectionRuleMatchingRefsFilter fixture =
                 ModelCatalogFixtures.branchProtectionRuleMatchingRefsFilter();
 
-        assertThat(BranchProtectionRuleMatchingRefsFilterBuilder.builder(fixture)
+        assertThat(GitHubBranchProtectionRuleMatchingRefsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void bulkSponsorship_shouldEqualItsBuilderCopy() {
-        final BulkSponsorship fixture = ModelCatalogFixtures.bulkSponsorship();
+    void builder_shouldEqualTheFixture_whenBulkSponsorshipIsCopied() {
+        final GitHubBulkSponsorship fixture = ModelCatalogFixtures.bulkSponsorship();
 
-        assertThat(BulkSponsorshipBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubBulkSponsorshipBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void cancelEnterpriseAdminInvitationPayload_shouldEqualItsBuilderCopy() {
-        final CancelEnterpriseAdminInvitationPayload fixture =
-                ModelCatalogFixtures.cancelEnterpriseAdminInvitationPayload();
+    void builder_shouldEqualTheFixture_whenCancelEnterpriseAdminInvitationInputIsCopied() {
+        final GitHubCancelEnterpriseAdminInvitationInput fixture =
+                ModelCatalogFixtures.cancelEnterpriseAdminInvitationInput();
 
-        assertThat(CancelEnterpriseAdminInvitationPayloadBuilder.builder(fixture)
+        assertThat(GitHubCancelEnterpriseAdminInvitationInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void cancelEnterpriseMemberInvitationPayload_shouldEqualItsBuilderCopy() {
-        final CancelEnterpriseMemberInvitationPayload fixture =
-                ModelCatalogFixtures.cancelEnterpriseMemberInvitationPayload();
+    void builder_shouldEqualTheFixture_whenCancelEnterpriseMemberInvitationInputIsCopied() {
+        final GitHubCancelEnterpriseMemberInvitationInput fixture =
+                ModelCatalogFixtures.cancelEnterpriseMemberInvitationInput();
 
-        assertThat(CancelEnterpriseMemberInvitationPayloadBuilder.builder(fixture)
+        assertThat(GitHubCancelEnterpriseMemberInvitationInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void cancelSponsorshipPayload_shouldEqualItsBuilderCopy() {
-        final CancelSponsorshipPayload fixture = ModelCatalogFixtures.cancelSponsorshipPayload();
+    void builder_shouldEqualTheFixture_whenCancelSponsorshipInputIsCopied() {
+        final GitHubCancelSponsorshipInput fixture = ModelCatalogFixtures.cancelSponsorshipInput();
 
-        assertThat(CancelSponsorshipPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubCancelSponsorshipInputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void changeUserStatusPayload_shouldEqualItsBuilderCopy() {
-        final ChangeUserStatusPayload fixture = ModelCatalogFixtures.changeUserStatusPayload();
+    void builder_shouldEqualTheFixture_whenChangeUserStatusInputIsCopied() {
+        final GitHubChangeUserStatusInput fixture = ModelCatalogFixtures.changeUserStatusInput();
 
-        assertThat(ChangeUserStatusPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubChangeUserStatusInputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void checkAnnotationData_shouldEqualItsBuilderCopy() {
-        final CheckAnnotationData fixture = ModelCatalogFixtures.checkAnnotationData();
+    void builder_shouldEqualTheFixture_whenCheckAnnotationDataIsCopied() {
+        final GitHubCheckAnnotationData fixture = ModelCatalogFixtures.checkAnnotationData();
 
-        assertThat(CheckAnnotationDataBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubCheckAnnotationDataBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void checkAnnotationRange_shouldEqualItsBuilderCopy() {
-        final CheckAnnotationRange fixture = ModelCatalogFixtures.checkAnnotationRange();
+    void builder_shouldEqualTheFixture_whenCheckAnnotationRangeIsCopied() {
+        final GitHubCheckAnnotationRange fixture = ModelCatalogFixtures.checkAnnotationRange();
 
-        assertThat(CheckAnnotationRangeBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubCheckAnnotationRangeBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void checkRunAction_shouldEqualItsBuilderCopy() {
-        final CheckRunAction fixture = ModelCatalogFixtures.checkRunAction();
+    void builder_shouldEqualTheFixture_whenCheckRunActionIsCopied() {
+        final GitHubCheckRunAction fixture = ModelCatalogFixtures.checkRunAction();
 
-        assertThat(CheckRunActionBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubCheckRunActionBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void checkRunFilter_shouldEqualItsBuilderCopy() {
-        final CheckRunFilter fixture = ModelCatalogFixtures.checkRunFilter();
+    void builder_shouldEqualTheFixture_whenCheckRunFilterIsCopied() {
+        final GitHubCheckRunFilter fixture = ModelCatalogFixtures.checkRunFilter();
 
-        assertThat(CheckRunFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubCheckRunFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void checkRunIsRequiredFilter_shouldEqualItsBuilderCopy() {
-        final CheckRunIsRequiredFilter fixture = ModelCatalogFixtures.checkRunIsRequiredFilter();
+    void builder_shouldEqualTheFixture_whenCheckRunIsRequiredFilterIsCopied() {
+        final GitHubCheckRunIsRequiredFilter fixture = ModelCatalogFixtures.checkRunIsRequiredFilter();
 
-        assertThat(CheckRunIsRequiredFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void checkRunOutput_shouldEqualItsBuilderCopy() {
-        final CheckRunOutput fixture = ModelCatalogFixtures.checkRunOutput();
-
-        assertThat(CheckRunOutputBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void checkRunOutputImage_shouldEqualItsBuilderCopy() {
-        final CheckRunOutputImage fixture = ModelCatalogFixtures.checkRunOutputImage();
-
-        assertThat(CheckRunOutputImageBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void checkRunStepsFilter_shouldEqualItsBuilderCopy() {
-        final CheckRunStepsFilter fixture = ModelCatalogFixtures.checkRunStepsFilter();
-
-        assertThat(CheckRunStepsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void checkSuiteAutoTriggerPreference_shouldEqualItsBuilderCopy() {
-        final CheckSuiteAutoTriggerPreference fixture = ModelCatalogFixtures.checkSuiteAutoTriggerPreference();
-
-        assertThat(CheckSuiteAutoTriggerPreferenceBuilder.builder(fixture).build())
+        assertThat(GitHubCheckRunIsRequiredFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void checkSuiteCheckRunsFilter_shouldEqualItsBuilderCopy() {
-        final CheckSuiteCheckRunsFilter fixture = ModelCatalogFixtures.checkSuiteCheckRunsFilter();
+    void builder_shouldEqualTheFixture_whenCheckRunOutputIsCopied() {
+        final GitHubCheckRunOutput fixture = ModelCatalogFixtures.checkRunOutput();
 
-        assertThat(CheckSuiteCheckRunsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubCheckRunOutputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void checkSuiteFilter_shouldEqualItsBuilderCopy() {
-        final CheckSuiteFilter fixture = ModelCatalogFixtures.checkSuiteFilter();
+    void builder_shouldEqualTheFixture_whenCheckRunOutputImageIsCopied() {
+        final GitHubCheckRunOutputImage fixture = ModelCatalogFixtures.checkRunOutputImage();
 
-        assertThat(CheckSuiteFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubCheckRunOutputImageBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void checkSuiteMatchingPullRequestsFilter_shouldEqualItsBuilderCopy() {
-        final CheckSuiteMatchingPullRequestsFilter fixture =
+    void builder_shouldEqualTheFixture_whenCheckRunStepsFilterIsCopied() {
+        final GitHubCheckRunStepsFilter fixture = ModelCatalogFixtures.checkRunStepsFilter();
+
+        assertThat(GitHubCheckRunStepsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCheckSuiteAutoTriggerPreferenceIsCopied() {
+        final GitHubCheckSuiteAutoTriggerPreference fixture = ModelCatalogFixtures.checkSuiteAutoTriggerPreference();
+
+        assertThat(GitHubCheckSuiteAutoTriggerPreferenceBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCheckSuiteCheckRunsFilterIsCopied() {
+        final GitHubCheckSuiteCheckRunsFilter fixture = ModelCatalogFixtures.checkSuiteCheckRunsFilter();
+
+        assertThat(GitHubCheckSuiteCheckRunsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCheckSuiteFilterIsCopied() {
+        final GitHubCheckSuiteFilter fixture = ModelCatalogFixtures.checkSuiteFilter();
+
+        assertThat(GitHubCheckSuiteFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCheckSuiteMatchingPullRequestsFilterIsCopied() {
+        final GitHubCheckSuiteMatchingPullRequestsFilter fixture =
                 ModelCatalogFixtures.checkSuiteMatchingPullRequestsFilter();
 
-        assertThat(CheckSuiteMatchingPullRequestsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubCheckSuiteMatchingPullRequestsFilterBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void clearLabelsFromLabelablePayload_shouldEqualItsBuilderCopy() {
-        final ClearLabelsFromLabelablePayload fixture = ModelCatalogFixtures.clearLabelsFromLabelablePayload();
+    void builder_shouldEqualTheFixture_whenClearLabelsFromLabelableInputIsCopied() {
+        final GitHubClearLabelsFromLabelableInput fixture = ModelCatalogFixtures.clearLabelsFromLabelableInput();
 
-        assertThat(ClearLabelsFromLabelablePayloadBuilder.builder(fixture).build())
+        assertThat(GitHubClearLabelsFromLabelableInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void clearProjectV2ItemFieldValuePayload_shouldEqualItsBuilderCopy() {
-        final ClearProjectV2ItemFieldValuePayload fixture = ModelCatalogFixtures.clearProjectV2ItemFieldValuePayload();
+    void builder_shouldEqualTheFixture_whenClearProjectV2ItemFieldValueInputIsCopied() {
+        final GitHubClearProjectV2ItemFieldValueInput fixture =
+                ModelCatalogFixtures.clearProjectV2ItemFieldValueInput();
 
-        assertThat(ClearProjectV2ItemFieldValuePayloadBuilder.builder(fixture).build())
+        assertThat(GitHubClearProjectV2ItemFieldValueInputBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void cloneProjectPayload_shouldEqualItsBuilderCopy() {
-        final CloneProjectPayload fixture = ModelCatalogFixtures.cloneProjectPayload();
+    void builder_shouldEqualTheFixture_whenCloneProjectInputIsCopied() {
+        final GitHubCloneProjectInput fixture = ModelCatalogFixtures.cloneProjectInput();
 
-        assertThat(CloneProjectPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubCloneProjectInputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void cloneTemplateRepositoryPayload_shouldEqualItsBuilderCopy() {
-        final CloneTemplateRepositoryPayload fixture = ModelCatalogFixtures.cloneTemplateRepositoryPayload();
+    void builder_shouldEqualTheFixture_whenCloneTemplateRepositoryInputIsCopied() {
+        final GitHubCloneTemplateRepositoryInput fixture = ModelCatalogFixtures.cloneTemplateRepositoryInput();
 
-        assertThat(CloneTemplateRepositoryPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubCloneTemplateRepositoryInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void closeDiscussionPayload_shouldEqualItsBuilderCopy() {
-        final CloseDiscussionPayload fixture = ModelCatalogFixtures.closeDiscussionPayload();
+    void builder_shouldEqualTheFixture_whenCloseDiscussionInputIsCopied() {
+        final GitHubCloseDiscussionInput fixture = ModelCatalogFixtures.closeDiscussionInput();
 
-        assertThat(CloseDiscussionPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubCloseDiscussionInputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void closeIssuePayload_shouldEqualItsBuilderCopy() {
-        final CloseIssuePayload fixture = ModelCatalogFixtures.closeIssuePayload();
+    void builder_shouldEqualTheFixture_whenCloseIssueInputIsCopied() {
+        final GitHubCloseIssueInput fixture = ModelCatalogFixtures.closeIssueInput();
 
-        assertThat(CloseIssuePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubCloseIssueInputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void closePullRequestPayload_shouldEqualItsBuilderCopy() {
-        final ClosePullRequestPayload fixture = ModelCatalogFixtures.closePullRequestPayload();
+    void builder_shouldEqualTheFixture_whenClosePullRequestInputIsCopied() {
+        final GitHubClosePullRequestInput fixture = ModelCatalogFixtures.closePullRequestInput();
 
-        assertThat(ClosePullRequestPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubClosePullRequestInputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void codeCoverageParametersInput_shouldEqualItsBuilderCopy() {
-        final CodeCoverageParametersInput fixture = ModelCatalogFixtures.codeCoverageParametersInput();
+    void builder_shouldEqualTheFixture_whenCodeCoverageParametersInputIsCopied() {
+        final GitHubCodeCoverageParametersInput fixture = ModelCatalogFixtures.codeCoverageParametersInput();
 
-        assertThat(CodeCoverageParametersInputBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void codeQualityParametersInput_shouldEqualItsBuilderCopy() {
-        final CodeQualityParametersInput fixture = ModelCatalogFixtures.codeQualityParametersInput();
-
-        assertThat(CodeQualityParametersInputBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void codeScanningParametersInput_shouldEqualItsBuilderCopy() {
-        final CodeScanningParametersInput fixture = ModelCatalogFixtures.codeScanningParametersInput();
-
-        assertThat(CodeScanningParametersInputBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void codeScanningToolInput_shouldEqualItsBuilderCopy() {
-        final CodeScanningToolInput fixture = ModelCatalogFixtures.codeScanningToolInput();
-
-        assertThat(CodeScanningToolInputBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void commitAssociatedPullRequestsFilter_shouldEqualItsBuilderCopy() {
-        final CommitAssociatedPullRequestsFilter fixture = ModelCatalogFixtures.commitAssociatedPullRequestsFilter();
-
-        assertThat(CommitAssociatedPullRequestsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubCodeCoverageParametersInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void commitAuthor_shouldEqualItsBuilderCopy() {
-        final CommitAuthor fixture = ModelCatalogFixtures.commitAuthor();
+    void builder_shouldEqualTheFixture_whenCodeQualityParametersInputIsCopied() {
+        final GitHubCodeQualityParametersInput fixture = ModelCatalogFixtures.codeQualityParametersInput();
 
-        assertThat(CommitAuthorBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubCodeQualityParametersInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void commitAuthorEmailPatternParametersInput_shouldEqualItsBuilderCopy() {
-        final CommitAuthorEmailPatternParametersInput fixture =
+    void builder_shouldEqualTheFixture_whenCodeScanningParametersInputIsCopied() {
+        final GitHubCodeScanningParametersInput fixture = ModelCatalogFixtures.codeScanningParametersInput();
+
+        assertThat(GitHubCodeScanningParametersInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCodeScanningToolInputIsCopied() {
+        final GitHubCodeScanningToolInput fixture = ModelCatalogFixtures.codeScanningToolInput();
+
+        assertThat(GitHubCodeScanningToolInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCommitAssociatedPullRequestsFilterIsCopied() {
+        final GitHubCommitAssociatedPullRequestsFilter fixture =
+                ModelCatalogFixtures.commitAssociatedPullRequestsFilter();
+
+        assertThat(GitHubCommitAssociatedPullRequestsFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCommitAuthorIsCopied() {
+        final GitHubCommitAuthor fixture = ModelCatalogFixtures.commitAuthor();
+
+        assertThat(GitHubCommitAuthorBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCommitAuthorEmailPatternParametersInputIsCopied() {
+        final GitHubCommitAuthorEmailPatternParametersInput fixture =
                 ModelCatalogFixtures.commitAuthorEmailPatternParametersInput();
 
-        assertThat(CommitAuthorEmailPatternParametersInputBuilder.builder(fixture)
+        assertThat(GitHubCommitAuthorEmailPatternParametersInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void commitCheckSuitesFilter_shouldEqualItsBuilderCopy() {
-        final CommitCheckSuitesFilter fixture = ModelCatalogFixtures.commitCheckSuitesFilter();
+    void builder_shouldEqualTheFixture_whenCommitCheckSuitesFilterIsCopied() {
+        final GitHubCommitCheckSuitesFilter fixture = ModelCatalogFixtures.commitCheckSuitesFilter();
 
-        assertThat(CommitCheckSuitesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubCommitCheckSuitesFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void commitCommentReactionsFilter_shouldEqualItsBuilderCopy() {
-        final CommitCommentReactionsFilter fixture = ModelCatalogFixtures.commitCommentReactionsFilter();
+    void builder_shouldEqualTheFixture_whenCommitCommentReactionsFilterIsCopied() {
+        final GitHubCommitCommentReactionsFilter fixture = ModelCatalogFixtures.commitCommentReactionsFilter();
 
-        assertThat(CommitCommentReactionsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubCommitCommentReactionsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void commitContributionOrder_shouldEqualItsBuilderCopy() {
-        final CommitContributionOrder fixture = ModelCatalogFixtures.commitContributionOrder();
+    void builder_shouldEqualTheFixture_whenCommitContributionOrderIsCopied() {
+        final GitHubCommitContributionOrder fixture = ModelCatalogFixtures.commitContributionOrder();
 
-        assertThat(CommitContributionOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubCommitContributionOrderBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void commitContributionsByRepositoryContributionsFilter_shouldEqualItsBuilderCopy() {
-        final CommitContributionsByRepositoryContributionsFilter fixture =
+    void builder_shouldEqualTheFixture_whenCommitContributionsByRepositoryContributionsFilterIsCopied() {
+        final GitHubCommitContributionsByRepositoryContributionsFilter fixture =
                 ModelCatalogFixtures.commitContributionsByRepositoryContributionsFilter();
 
-        assertThat(CommitContributionsByRepositoryContributionsFilterBuilder.builder(fixture)
+        assertThat(GitHubCommitContributionsByRepositoryContributionsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void commitDeploymentsFilter_shouldEqualItsBuilderCopy() {
-        final CommitDeploymentsFilter fixture = ModelCatalogFixtures.commitDeploymentsFilter();
+    void builder_shouldEqualTheFixture_whenCommitDeploymentsFilterIsCopied() {
+        final GitHubCommitDeploymentsFilter fixture = ModelCatalogFixtures.commitDeploymentsFilter();
 
-        assertThat(CommitDeploymentsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void commitHistoryFilter_shouldEqualItsBuilderCopy() {
-        final CommitHistoryFilter fixture = ModelCatalogFixtures.commitHistoryFilter();
-
-        assertThat(CommitHistoryFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void commitMessage_shouldEqualItsBuilderCopy() {
-        final CommitMessage fixture = ModelCatalogFixtures.commitMessage();
-
-        assertThat(CommitMessageBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void commitMessagePatternParametersInput_shouldEqualItsBuilderCopy() {
-        final CommitMessagePatternParametersInput fixture = ModelCatalogFixtures.commitMessagePatternParametersInput();
-
-        assertThat(CommitMessagePatternParametersInputBuilder.builder(fixture).build())
+        assertThat(GitHubCommitDeploymentsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void committableBranch_shouldEqualItsBuilderCopy() {
-        final CommittableBranch fixture = ModelCatalogFixtures.committableBranch();
+    void builder_shouldEqualTheFixture_whenCommitHistoryFilterIsCopied() {
+        final GitHubCommitHistoryFilter fixture = ModelCatalogFixtures.commitHistoryFilter();
 
-        assertThat(CommittableBranchBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubCommitHistoryFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void committerEmailPatternParametersInput_shouldEqualItsBuilderCopy() {
-        final CommitterEmailPatternParametersInput fixture =
+    void builder_shouldEqualTheFixture_whenCommitMessageIsCopied() {
+        final GitHubCommitMessage fixture = ModelCatalogFixtures.commitMessage();
+
+        assertThat(GitHubCommitMessageBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCommitMessagePatternParametersInputIsCopied() {
+        final GitHubCommitMessagePatternParametersInput fixture =
+                ModelCatalogFixtures.commitMessagePatternParametersInput();
+
+        assertThat(GitHubCommitMessagePatternParametersInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCommittableBranchIsCopied() {
+        final GitHubCommittableBranch fixture = ModelCatalogFixtures.committableBranch();
+
+        assertThat(GitHubCommittableBranchBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCommitterEmailPatternParametersInputIsCopied() {
+        final GitHubCommitterEmailPatternParametersInput fixture =
                 ModelCatalogFixtures.committerEmailPatternParametersInput();
 
-        assertThat(CommitterEmailPatternParametersInputBuilder.builder(fixture).build())
+        assertThat(GitHubCommitterEmailPatternParametersInputBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void contributionOrder_shouldEqualItsBuilderCopy() {
-        final ContributionOrder fixture = ModelCatalogFixtures.contributionOrder();
+    void builder_shouldEqualTheFixture_whenContributionOrderIsCopied() {
+        final GitHubContributionOrder fixture = ModelCatalogFixtures.contributionOrder();
 
-        assertThat(ContributionOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubContributionOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void contributionsCollectionCommitContributionsByRepositoryFilter_shouldEqualItsBuilderCopy() {
-        final ContributionsCollectionCommitContributionsByRepositoryFilter fixture =
+    void builder_shouldEqualTheFixture_whenContributionsCollectionCommitContributionsByRepositoryFilterIsCopied() {
+        final GitHubContributionsCollectionCommitContributionsByRepositoryFilter fixture =
                 ModelCatalogFixtures.contributionsCollectionCommitContributionsByRepositoryFilter();
 
-        assertThat(ContributionsCollectionCommitContributionsByRepositoryFilterBuilder.builder(fixture)
+        assertThat(GitHubContributionsCollectionCommitContributionsByRepositoryFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void contributionsCollectionIssueContributionsByRepositoryFilter_shouldEqualItsBuilderCopy() {
-        final ContributionsCollectionIssueContributionsByRepositoryFilter fixture =
+    void builder_shouldEqualTheFixture_whenContributionsCollectionIssueContributionsByRepositoryFilterIsCopied() {
+        final GitHubContributionsCollectionIssueContributionsByRepositoryFilter fixture =
                 ModelCatalogFixtures.contributionsCollectionIssueContributionsByRepositoryFilter();
 
-        assertThat(ContributionsCollectionIssueContributionsByRepositoryFilterBuilder.builder(fixture)
+        assertThat(GitHubContributionsCollectionIssueContributionsByRepositoryFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void contributionsCollectionIssueContributionsFilter_shouldEqualItsBuilderCopy() {
-        final ContributionsCollectionIssueContributionsFilter fixture =
+    void builder_shouldEqualTheFixture_whenContributionsCollectionIssueContributionsFilterIsCopied() {
+        final GitHubContributionsCollectionIssueContributionsFilter fixture =
                 ModelCatalogFixtures.contributionsCollectionIssueContributionsFilter();
 
-        assertThat(ContributionsCollectionIssueContributionsFilterBuilder.builder(fixture)
+        assertThat(GitHubContributionsCollectionIssueContributionsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void contributionsCollectionPullRequestContributionsByRepositoryFilter_shouldEqualItsBuilderCopy() {
-        final ContributionsCollectionPullRequestContributionsByRepositoryFilter fixture =
+    void builder_shouldEqualTheFixture_whenContributionsCollectionPullRequestContributionsByRepositoryFilterIsCopied() {
+        final GitHubContributionsCollectionPullRequestContributionsByRepositoryFilter fixture =
                 ModelCatalogFixtures.contributionsCollectionPullRequestContributionsByRepositoryFilter();
 
-        assertThat(ContributionsCollectionPullRequestContributionsByRepositoryFilterBuilder.builder(fixture)
+        assertThat(GitHubContributionsCollectionPullRequestContributionsByRepositoryFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void contributionsCollectionPullRequestContributionsFilter_shouldEqualItsBuilderCopy() {
-        final ContributionsCollectionPullRequestContributionsFilter fixture =
+    void builder_shouldEqualTheFixture_whenContributionsCollectionPullRequestContributionsFilterIsCopied() {
+        final GitHubContributionsCollectionPullRequestContributionsFilter fixture =
                 ModelCatalogFixtures.contributionsCollectionPullRequestContributionsFilter();
 
-        assertThat(ContributionsCollectionPullRequestContributionsFilterBuilder.builder(fixture)
+        assertThat(GitHubContributionsCollectionPullRequestContributionsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void contributionsCollectionPullRequestReviewContributionsByRepositoryFilter_shouldEqualItsBuilderCopy() {
-        final ContributionsCollectionPullRequestReviewContributionsByRepositoryFilter fixture =
+    void
+            builder_shouldEqualTheFixture_whenContributionsCollectionPullRequestReviewContributionsByRepositoryFilterIsCopied() {
+        final GitHubContributionsCollectionPullRequestReviewContributionsByRepositoryFilter fixture =
                 ModelCatalogFixtures.contributionsCollectionPullRequestReviewContributionsByRepositoryFilter();
 
-        assertThat(ContributionsCollectionPullRequestReviewContributionsByRepositoryFilterBuilder.builder(fixture)
+        assertThat(GitHubContributionsCollectionPullRequestReviewContributionsByRepositoryFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void contributionsCollectionPullRequestReviewContributionsFilter_shouldEqualItsBuilderCopy() {
-        final ContributionsCollectionPullRequestReviewContributionsFilter fixture =
+    void builder_shouldEqualTheFixture_whenContributionsCollectionPullRequestReviewContributionsFilterIsCopied() {
+        final GitHubContributionsCollectionPullRequestReviewContributionsFilter fixture =
                 ModelCatalogFixtures.contributionsCollectionPullRequestReviewContributionsFilter();
 
-        assertThat(ContributionsCollectionPullRequestReviewContributionsFilterBuilder.builder(fixture)
+        assertThat(GitHubContributionsCollectionPullRequestReviewContributionsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void contributionsCollectionRepositoryContributionsFilter_shouldEqualItsBuilderCopy() {
-        final ContributionsCollectionRepositoryContributionsFilter fixture =
+    void builder_shouldEqualTheFixture_whenContributionsCollectionRepositoryContributionsFilterIsCopied() {
+        final GitHubContributionsCollectionRepositoryContributionsFilter fixture =
                 ModelCatalogFixtures.contributionsCollectionRepositoryContributionsFilter();
 
-        assertThat(ContributionsCollectionRepositoryContributionsFilterBuilder.builder(fixture)
+        assertThat(GitHubContributionsCollectionRepositoryContributionsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void contributionsCollectionTotalIssueContributionsFilter_shouldEqualItsBuilderCopy() {
-        final ContributionsCollectionTotalIssueContributionsFilter fixture =
+    void builder_shouldEqualTheFixture_whenContributionsCollectionTotalIssueContributionsFilterIsCopied() {
+        final GitHubContributionsCollectionTotalIssueContributionsFilter fixture =
                 ModelCatalogFixtures.contributionsCollectionTotalIssueContributionsFilter();
 
-        assertThat(ContributionsCollectionTotalIssueContributionsFilterBuilder.builder(fixture)
+        assertThat(GitHubContributionsCollectionTotalIssueContributionsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void contributionsCollectionTotalPullRequestContributionsFilter_shouldEqualItsBuilderCopy() {
-        final ContributionsCollectionTotalPullRequestContributionsFilter fixture =
+    void builder_shouldEqualTheFixture_whenContributionsCollectionTotalPullRequestContributionsFilterIsCopied() {
+        final GitHubContributionsCollectionTotalPullRequestContributionsFilter fixture =
                 ModelCatalogFixtures.contributionsCollectionTotalPullRequestContributionsFilter();
 
-        assertThat(ContributionsCollectionTotalPullRequestContributionsFilterBuilder.builder(fixture)
+        assertThat(GitHubContributionsCollectionTotalPullRequestContributionsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void contributionsCollectionTotalRepositoriesWithContributedIssuesFilter_shouldEqualItsBuilderCopy() {
-        final ContributionsCollectionTotalRepositoriesWithContributedIssuesFilter fixture =
+    void
+            builder_shouldEqualTheFixture_whenContributionsCollectionTotalRepositoriesWithContributedIssuesFilterIsCopied() {
+        final GitHubContributionsCollectionTotalRepositoriesWithContributedIssuesFilter fixture =
                 ModelCatalogFixtures.contributionsCollectionTotalRepositoriesWithContributedIssuesFilter();
 
-        assertThat(ContributionsCollectionTotalRepositoriesWithContributedIssuesFilterBuilder.builder(fixture)
+        assertThat(GitHubContributionsCollectionTotalRepositoriesWithContributedIssuesFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void contributionsCollectionTotalRepositoriesWithContributedPullRequestsFilter_shouldEqualItsBuilderCopy() {
-        final ContributionsCollectionTotalRepositoriesWithContributedPullRequestsFilter fixture =
+    void
+            builder_shouldEqualTheFixture_whenContributionsCollectionTotalRepositoriesWithContributedPullRequestsFilterIsCopied() {
+        final GitHubContributionsCollectionTotalRepositoriesWithContributedPullRequestsFilter fixture =
                 ModelCatalogFixtures.contributionsCollectionTotalRepositoriesWithContributedPullRequestsFilter();
 
-        assertThat(ContributionsCollectionTotalRepositoriesWithContributedPullRequestsFilterBuilder.builder(fixture)
+        assertThat(GitHubContributionsCollectionTotalRepositoriesWithContributedPullRequestsFilterBuilder.builder(
+                                fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void contributionsCollectionTotalRepositoryContributionsFilter_shouldEqualItsBuilderCopy() {
-        final ContributionsCollectionTotalRepositoryContributionsFilter fixture =
+    void builder_shouldEqualTheFixture_whenContributionsCollectionTotalRepositoryContributionsFilterIsCopied() {
+        final GitHubContributionsCollectionTotalRepositoryContributionsFilter fixture =
                 ModelCatalogFixtures.contributionsCollectionTotalRepositoryContributionsFilter();
 
-        assertThat(ContributionsCollectionTotalRepositoryContributionsFilterBuilder.builder(fixture)
+        assertThat(GitHubContributionsCollectionTotalRepositoryContributionsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void convertProjectCardNoteToIssuePayload_shouldEqualItsBuilderCopy() {
-        final ConvertProjectCardNoteToIssuePayload fixture =
-                ModelCatalogFixtures.convertProjectCardNoteToIssuePayload();
+    void builder_shouldEqualTheFixture_whenConvertProjectCardNoteToIssueInputIsCopied() {
+        final GitHubConvertProjectCardNoteToIssueInput fixture =
+                ModelCatalogFixtures.convertProjectCardNoteToIssueInput();
 
-        assertThat(ConvertProjectCardNoteToIssuePayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void convertProjectV2DraftIssueItemToIssuePayload_shouldEqualItsBuilderCopy() {
-        final ConvertProjectV2DraftIssueItemToIssuePayload fixture =
-                ModelCatalogFixtures.convertProjectV2DraftIssueItemToIssuePayload();
-
-        assertThat(ConvertProjectV2DraftIssueItemToIssuePayloadBuilder.builder(fixture)
+        assertThat(GitHubConvertProjectCardNoteToIssueInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void convertPullRequestToDraftPayload_shouldEqualItsBuilderCopy() {
-        final ConvertPullRequestToDraftPayload fixture = ModelCatalogFixtures.convertPullRequestToDraftPayload();
-
-        assertThat(ConvertPullRequestToDraftPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void copilotCodeReviewParametersInput_shouldEqualItsBuilderCopy() {
-        final CopilotCodeReviewParametersInput fixture = ModelCatalogFixtures.copilotCodeReviewParametersInput();
-
-        assertThat(CopilotCodeReviewParametersInputBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void copyProjectV2Payload_shouldEqualItsBuilderCopy() {
-        final CopyProjectV2Payload fixture = ModelCatalogFixtures.copyProjectV2Payload();
-
-        assertThat(CopyProjectV2PayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createAttributionInvitationPayload_shouldEqualItsBuilderCopy() {
-        final CreateAttributionInvitationPayload fixture = ModelCatalogFixtures.createAttributionInvitationPayload();
-
-        assertThat(CreateAttributionInvitationPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void createBranchProtectionRulePayload_shouldEqualItsBuilderCopy() {
-        final CreateBranchProtectionRulePayload fixture = ModelCatalogFixtures.createBranchProtectionRulePayload();
-
-        assertThat(CreateBranchProtectionRulePayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void createCheckRunPayload_shouldEqualItsBuilderCopy() {
-        final CreateCheckRunPayload fixture = ModelCatalogFixtures.createCheckRunPayload();
-
-        assertThat(CreateCheckRunPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createCheckSuitePayload_shouldEqualItsBuilderCopy() {
-        final CreateCheckSuitePayload fixture = ModelCatalogFixtures.createCheckSuitePayload();
-
-        assertThat(CreateCheckSuitePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createCommitOnBranchPayload_shouldEqualItsBuilderCopy() {
-        final CreateCommitOnBranchPayload fixture = ModelCatalogFixtures.createCommitOnBranchPayload();
-
-        assertThat(CreateCommitOnBranchPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createDeploymentPayload_shouldEqualItsBuilderCopy() {
-        final CreateDeploymentPayload fixture = ModelCatalogFixtures.createDeploymentPayload();
-
-        assertThat(CreateDeploymentPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createDeploymentStatusPayload_shouldEqualItsBuilderCopy() {
-        final CreateDeploymentStatusPayload fixture = ModelCatalogFixtures.createDeploymentStatusPayload();
-
-        assertThat(CreateDeploymentStatusPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void createDiscussionPayload_shouldEqualItsBuilderCopy() {
-        final CreateDiscussionPayload fixture = ModelCatalogFixtures.createDiscussionPayload();
-
-        assertThat(CreateDiscussionPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createEnterpriseOrganizationPayload_shouldEqualItsBuilderCopy() {
-        final CreateEnterpriseOrganizationPayload fixture = ModelCatalogFixtures.createEnterpriseOrganizationPayload();
-
-        assertThat(CreateEnterpriseOrganizationPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void createEnvironmentPayload_shouldEqualItsBuilderCopy() {
-        final CreateEnvironmentPayload fixture = ModelCatalogFixtures.createEnvironmentPayload();
-
-        assertThat(CreateEnvironmentPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createIpAllowListEntryPayload_shouldEqualItsBuilderCopy() {
-        final CreateIpAllowListEntryPayload fixture = ModelCatalogFixtures.createIpAllowListEntryPayload();
-
-        assertThat(CreateIpAllowListEntryPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void createIssueFieldPayload_shouldEqualItsBuilderCopy() {
-        final CreateIssueFieldPayload fixture = ModelCatalogFixtures.createIssueFieldPayload();
-
-        assertThat(CreateIssueFieldPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createIssueFieldValuePayload_shouldEqualItsBuilderCopy() {
-        final CreateIssueFieldValuePayload fixture = ModelCatalogFixtures.createIssueFieldValuePayload();
-
-        assertThat(CreateIssueFieldValuePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createIssuePayload_shouldEqualItsBuilderCopy() {
-        final CreateIssuePayload fixture = ModelCatalogFixtures.createIssuePayload();
-
-        assertThat(CreateIssuePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createIssueTypePayload_shouldEqualItsBuilderCopy() {
-        final CreateIssueTypePayload fixture = ModelCatalogFixtures.createIssueTypePayload();
-
-        assertThat(CreateIssueTypePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createLabelPayload_shouldEqualItsBuilderCopy() {
-        final CreateLabelPayload fixture = ModelCatalogFixtures.createLabelPayload();
-
-        assertThat(CreateLabelPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createLinkedBranchPayload_shouldEqualItsBuilderCopy() {
-        final CreateLinkedBranchPayload fixture = ModelCatalogFixtures.createLinkedBranchPayload();
-
-        assertThat(CreateLinkedBranchPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createMigrationSourcePayload_shouldEqualItsBuilderCopy() {
-        final CreateMigrationSourcePayload fixture = ModelCatalogFixtures.createMigrationSourcePayload();
-
-        assertThat(CreateMigrationSourcePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createProjectPayload_shouldEqualItsBuilderCopy() {
-        final CreateProjectPayload fixture = ModelCatalogFixtures.createProjectPayload();
-
-        assertThat(CreateProjectPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createProjectV2FieldPayload_shouldEqualItsBuilderCopy() {
-        final CreateProjectV2FieldPayload fixture = ModelCatalogFixtures.createProjectV2FieldPayload();
-
-        assertThat(CreateProjectV2FieldPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createProjectV2IssueFieldPayload_shouldEqualItsBuilderCopy() {
-        final CreateProjectV2IssueFieldPayload fixture = ModelCatalogFixtures.createProjectV2IssueFieldPayload();
-
-        assertThat(CreateProjectV2IssueFieldPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void createProjectV2Payload_shouldEqualItsBuilderCopy() {
-        final CreateProjectV2Payload fixture = ModelCatalogFixtures.createProjectV2Payload();
-
-        assertThat(CreateProjectV2PayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createProjectV2StatusUpdatePayload_shouldEqualItsBuilderCopy() {
-        final CreateProjectV2StatusUpdatePayload fixture = ModelCatalogFixtures.createProjectV2StatusUpdatePayload();
-
-        assertThat(CreateProjectV2StatusUpdatePayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void createProjectV2ViewPayload_shouldEqualItsBuilderCopy() {
-        final CreateProjectV2ViewPayload fixture = ModelCatalogFixtures.createProjectV2ViewPayload();
-
-        assertThat(CreateProjectV2ViewPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createPullRequestPayload_shouldEqualItsBuilderCopy() {
-        final CreatePullRequestPayload fixture = ModelCatalogFixtures.createPullRequestPayload();
-
-        assertThat(CreatePullRequestPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createRefPayload_shouldEqualItsBuilderCopy() {
-        final CreateRefPayload fixture = ModelCatalogFixtures.createRefPayload();
-
-        assertThat(CreateRefPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createRepositoryCustomPropertyPayload_shouldEqualItsBuilderCopy() {
-        final CreateRepositoryCustomPropertyPayload fixture =
-                ModelCatalogFixtures.createRepositoryCustomPropertyPayload();
-
-        assertThat(CreateRepositoryCustomPropertyPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void createRepositoryPayload_shouldEqualItsBuilderCopy() {
-        final CreateRepositoryPayload fixture = ModelCatalogFixtures.createRepositoryPayload();
-
-        assertThat(CreateRepositoryPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createRepositoryRulesetPayload_shouldEqualItsBuilderCopy() {
-        final CreateRepositoryRulesetPayload fixture = ModelCatalogFixtures.createRepositoryRulesetPayload();
-
-        assertThat(CreateRepositoryRulesetPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void createSponsorsListingPayload_shouldEqualItsBuilderCopy() {
-        final CreateSponsorsListingPayload fixture = ModelCatalogFixtures.createSponsorsListingPayload();
-
-        assertThat(CreateSponsorsListingPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createSponsorsTierPayload_shouldEqualItsBuilderCopy() {
-        final CreateSponsorsTierPayload fixture = ModelCatalogFixtures.createSponsorsTierPayload();
-
-        assertThat(CreateSponsorsTierPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createSponsorshipPayload_shouldEqualItsBuilderCopy() {
-        final CreateSponsorshipPayload fixture = ModelCatalogFixtures.createSponsorshipPayload();
-
-        assertThat(CreateSponsorshipPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createSponsorshipsPayload_shouldEqualItsBuilderCopy() {
-        final CreateSponsorshipsPayload fixture = ModelCatalogFixtures.createSponsorshipsPayload();
-
-        assertThat(CreateSponsorshipsPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void createUserListPayload_shouldEqualItsBuilderCopy() {
-        final CreateUserListPayload fixture = ModelCatalogFixtures.createUserListPayload();
-
-        assertThat(CreateUserListPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void customPropertyValueInput_shouldEqualItsBuilderCopy() {
-        final CustomPropertyValueInput fixture = ModelCatalogFixtures.customPropertyValueInput();
-
-        assertThat(CustomPropertyValueInputBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void declineTopicSuggestionPayload_shouldEqualItsBuilderCopy() {
-        final DeclineTopicSuggestionPayload fixture = ModelCatalogFixtures.declineTopicSuggestionPayload();
-
-        assertThat(DeclineTopicSuggestionPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteBranchProtectionRulePayload_shouldEqualItsBuilderCopy() {
-        final DeleteBranchProtectionRulePayload fixture = ModelCatalogFixtures.deleteBranchProtectionRulePayload();
-
-        assertThat(DeleteBranchProtectionRulePayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteDeploymentPayload_shouldEqualItsBuilderCopy() {
-        final DeleteDeploymentPayload fixture = ModelCatalogFixtures.deleteDeploymentPayload();
-
-        assertThat(DeleteDeploymentPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteDiscussionCommentPayload_shouldEqualItsBuilderCopy() {
-        final DeleteDiscussionCommentPayload fixture = ModelCatalogFixtures.deleteDiscussionCommentPayload();
-
-        assertThat(DeleteDiscussionCommentPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteDiscussionPayload_shouldEqualItsBuilderCopy() {
-        final DeleteDiscussionPayload fixture = ModelCatalogFixtures.deleteDiscussionPayload();
-
-        assertThat(DeleteDiscussionPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteEnvironmentPayload_shouldEqualItsBuilderCopy() {
-        final DeleteEnvironmentPayload fixture = ModelCatalogFixtures.deleteEnvironmentPayload();
-
-        assertThat(DeleteEnvironmentPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteIpAllowListEntryPayload_shouldEqualItsBuilderCopy() {
-        final DeleteIpAllowListEntryPayload fixture = ModelCatalogFixtures.deleteIpAllowListEntryPayload();
-
-        assertThat(DeleteIpAllowListEntryPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteIssueCommentPayload_shouldEqualItsBuilderCopy() {
-        final DeleteIssueCommentPayload fixture = ModelCatalogFixtures.deleteIssueCommentPayload();
-
-        assertThat(DeleteIssueCommentPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteIssueFieldPayload_shouldEqualItsBuilderCopy() {
-        final DeleteIssueFieldPayload fixture = ModelCatalogFixtures.deleteIssueFieldPayload();
-
-        assertThat(DeleteIssueFieldPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteIssueFieldValuePayload_shouldEqualItsBuilderCopy() {
-        final DeleteIssueFieldValuePayload fixture = ModelCatalogFixtures.deleteIssueFieldValuePayload();
-
-        assertThat(DeleteIssueFieldValuePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteIssuePayload_shouldEqualItsBuilderCopy() {
-        final DeleteIssuePayload fixture = ModelCatalogFixtures.deleteIssuePayload();
-
-        assertThat(DeleteIssuePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteIssueTypePayload_shouldEqualItsBuilderCopy() {
-        final DeleteIssueTypePayload fixture = ModelCatalogFixtures.deleteIssueTypePayload();
-
-        assertThat(DeleteIssueTypePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteLabelPayload_shouldEqualItsBuilderCopy() {
-        final DeleteLabelPayload fixture = ModelCatalogFixtures.deleteLabelPayload();
-
-        assertThat(DeleteLabelPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteLinkedBranchPayload_shouldEqualItsBuilderCopy() {
-        final DeleteLinkedBranchPayload fixture = ModelCatalogFixtures.deleteLinkedBranchPayload();
-
-        assertThat(DeleteLinkedBranchPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void deletePackageVersionPayload_shouldEqualItsBuilderCopy() {
-        final DeletePackageVersionPayload fixture = ModelCatalogFixtures.deletePackageVersionPayload();
-
-        assertThat(DeletePackageVersionPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteProjectCardPayload_shouldEqualItsBuilderCopy() {
-        final DeleteProjectCardPayload fixture = ModelCatalogFixtures.deleteProjectCardPayload();
-
-        assertThat(DeleteProjectCardPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteProjectColumnPayload_shouldEqualItsBuilderCopy() {
-        final DeleteProjectColumnPayload fixture = ModelCatalogFixtures.deleteProjectColumnPayload();
-
-        assertThat(DeleteProjectColumnPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteProjectPayload_shouldEqualItsBuilderCopy() {
-        final DeleteProjectPayload fixture = ModelCatalogFixtures.deleteProjectPayload();
-
-        assertThat(DeleteProjectPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteProjectV2FieldPayload_shouldEqualItsBuilderCopy() {
-        final DeleteProjectV2FieldPayload fixture = ModelCatalogFixtures.deleteProjectV2FieldPayload();
-
-        assertThat(DeleteProjectV2FieldPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteProjectV2ItemPayload_shouldEqualItsBuilderCopy() {
-        final DeleteProjectV2ItemPayload fixture = ModelCatalogFixtures.deleteProjectV2ItemPayload();
-
-        assertThat(DeleteProjectV2ItemPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteProjectV2Payload_shouldEqualItsBuilderCopy() {
-        final DeleteProjectV2Payload fixture = ModelCatalogFixtures.deleteProjectV2Payload();
-
-        assertThat(DeleteProjectV2PayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteProjectV2StatusUpdatePayload_shouldEqualItsBuilderCopy() {
-        final DeleteProjectV2StatusUpdatePayload fixture = ModelCatalogFixtures.deleteProjectV2StatusUpdatePayload();
-
-        assertThat(DeleteProjectV2StatusUpdatePayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteProjectV2ViewPayload_shouldEqualItsBuilderCopy() {
-        final DeleteProjectV2ViewPayload fixture = ModelCatalogFixtures.deleteProjectV2ViewPayload();
-
-        assertThat(DeleteProjectV2ViewPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteProjectV2WorkflowPayload_shouldEqualItsBuilderCopy() {
-        final DeleteProjectV2WorkflowPayload fixture = ModelCatalogFixtures.deleteProjectV2WorkflowPayload();
-
-        assertThat(DeleteProjectV2WorkflowPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void deletePullRequestReviewCommentPayload_shouldEqualItsBuilderCopy() {
-        final DeletePullRequestReviewCommentPayload fixture =
-                ModelCatalogFixtures.deletePullRequestReviewCommentPayload();
-
-        assertThat(DeletePullRequestReviewCommentPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void deletePullRequestReviewPayload_shouldEqualItsBuilderCopy() {
-        final DeletePullRequestReviewPayload fixture = ModelCatalogFixtures.deletePullRequestReviewPayload();
-
-        assertThat(DeletePullRequestReviewPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteRefPayload_shouldEqualItsBuilderCopy() {
-        final DeleteRefPayload fixture = ModelCatalogFixtures.deleteRefPayload();
-
-        assertThat(DeleteRefPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteRepositoryCustomPropertyPayload_shouldEqualItsBuilderCopy() {
-        final DeleteRepositoryCustomPropertyPayload fixture =
-                ModelCatalogFixtures.deleteRepositoryCustomPropertyPayload();
-
-        assertThat(DeleteRepositoryCustomPropertyPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteRepositoryRulesetPayload_shouldEqualItsBuilderCopy() {
-        final DeleteRepositoryRulesetPayload fixture = ModelCatalogFixtures.deleteRepositoryRulesetPayload();
-
-        assertThat(DeleteRepositoryRulesetPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteUserListPayload_shouldEqualItsBuilderCopy() {
-        final DeleteUserListPayload fixture = ModelCatalogFixtures.deleteUserListPayload();
-
-        assertThat(DeleteUserListPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void deleteVerifiableDomainPayload_shouldEqualItsBuilderCopy() {
-        final DeleteVerifiableDomainPayload fixture = ModelCatalogFixtures.deleteVerifiableDomainPayload();
-
-        assertThat(DeleteVerifiableDomainPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void deploymentOrder_shouldEqualItsBuilderCopy() {
-        final DeploymentOrder fixture = ModelCatalogFixtures.deploymentOrder();
-
-        assertThat(DeploymentOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void dequeuePullRequestPayload_shouldEqualItsBuilderCopy() {
-        final DequeuePullRequestPayload fixture = ModelCatalogFixtures.dequeuePullRequestPayload();
-
-        assertThat(DequeuePullRequestPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void disablePullRequestAutoMergePayload_shouldEqualItsBuilderCopy() {
-        final DisablePullRequestAutoMergePayload fixture = ModelCatalogFixtures.disablePullRequestAutoMergePayload();
-
-        assertThat(DisablePullRequestAutoMergePayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void discussionCommentReactionsFilter_shouldEqualItsBuilderCopy() {
-        final DiscussionCommentReactionsFilter fixture = ModelCatalogFixtures.discussionCommentReactionsFilter();
-
-        assertThat(DiscussionCommentReactionsFilterBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void discussionLabelsFilter_shouldEqualItsBuilderCopy() {
-        final DiscussionLabelsFilter fixture = ModelCatalogFixtures.discussionLabelsFilter();
-
-        assertThat(DiscussionLabelsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void discussionOrder_shouldEqualItsBuilderCopy() {
-        final DiscussionOrder fixture = ModelCatalogFixtures.discussionOrder();
-
-        assertThat(DiscussionOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void discussionPollOptionOrder_shouldEqualItsBuilderCopy() {
-        final DiscussionPollOptionOrder fixture = ModelCatalogFixtures.discussionPollOptionOrder();
-
-        assertThat(DiscussionPollOptionOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void discussionPollOptionsFilter_shouldEqualItsBuilderCopy() {
-        final DiscussionPollOptionsFilter fixture = ModelCatalogFixtures.discussionPollOptionsFilter();
-
-        assertThat(DiscussionPollOptionsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void discussionReactionsFilter_shouldEqualItsBuilderCopy() {
-        final DiscussionReactionsFilter fixture = ModelCatalogFixtures.discussionReactionsFilter();
-
-        assertThat(DiscussionReactionsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void dismissPullRequestReviewPayload_shouldEqualItsBuilderCopy() {
-        final DismissPullRequestReviewPayload fixture = ModelCatalogFixtures.dismissPullRequestReviewPayload();
-
-        assertThat(DismissPullRequestReviewPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void dismissRepositoryVulnerabilityAlertPayload_shouldEqualItsBuilderCopy() {
-        final DismissRepositoryVulnerabilityAlertPayload fixture =
-                ModelCatalogFixtures.dismissRepositoryVulnerabilityAlertPayload();
-
-        assertThat(DismissRepositoryVulnerabilityAlertPayloadBuilder.builder(fixture)
+    void builder_shouldEqualTheFixture_whenConvertProjectV2DraftIssueItemToIssueInputIsCopied() {
+        final GitHubConvertProjectV2DraftIssueItemToIssueInput fixture =
+                ModelCatalogFixtures.convertProjectV2DraftIssueItemToIssueInput();
+
+        assertThat(GitHubConvertProjectV2DraftIssueItemToIssueInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void dismissalRestrictionInput_shouldEqualItsBuilderCopy() {
-        final DismissalRestrictionInput fixture = ModelCatalogFixtures.dismissalRestrictionInput();
+    void builder_shouldEqualTheFixture_whenConvertPullRequestToDraftInputIsCopied() {
+        final GitHubConvertPullRequestToDraftInput fixture = ModelCatalogFixtures.convertPullRequestToDraftInput();
 
-        assertThat(DismissalRestrictionInputBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void draftPullRequestReviewComment_shouldEqualItsBuilderCopy() {
-        final DraftPullRequestReviewComment fixture = ModelCatalogFixtures.draftPullRequestReviewComment();
-
-        assertThat(DraftPullRequestReviewCommentBuilder.builder(fixture).build())
+        assertThat(GitHubConvertPullRequestToDraftInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void draftPullRequestReviewThread_shouldEqualItsBuilderCopy() {
-        final DraftPullRequestReviewThread fixture = ModelCatalogFixtures.draftPullRequestReviewThread();
+    void builder_shouldEqualTheFixture_whenCopilotCodeReviewParametersInputIsCopied() {
+        final GitHubCopilotCodeReviewParametersInput fixture = ModelCatalogFixtures.copilotCodeReviewParametersInput();
 
-        assertThat(DraftPullRequestReviewThreadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void enablePullRequestAutoMergePayload_shouldEqualItsBuilderCopy() {
-        final EnablePullRequestAutoMergePayload fixture = ModelCatalogFixtures.enablePullRequestAutoMergePayload();
-
-        assertThat(EnablePullRequestAutoMergePayloadBuilder.builder(fixture).build())
+        assertThat(GitHubCopilotCodeReviewParametersInputBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enqueuePullRequestPayload_shouldEqualItsBuilderCopy() {
-        final EnqueuePullRequestPayload fixture = ModelCatalogFixtures.enqueuePullRequestPayload();
+    void builder_shouldEqualTheFixture_whenCopyProjectV2InputIsCopied() {
+        final GitHubCopyProjectV2Input fixture = ModelCatalogFixtures.copyProjectV2Input();
 
-        assertThat(EnqueuePullRequestPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubCopyProjectV2InputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseAdministratorInvitationOrder_shouldEqualItsBuilderCopy() {
-        final EnterpriseAdministratorInvitationOrder fixture =
+    void builder_shouldEqualTheFixture_whenCreateAttributionInvitationInputIsCopied() {
+        final GitHubCreateAttributionInvitationInput fixture = ModelCatalogFixtures.createAttributionInvitationInput();
+
+        assertThat(GitHubCreateAttributionInvitationInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateBranchProtectionRuleInputIsCopied() {
+        final GitHubCreateBranchProtectionRuleInput fixture = ModelCatalogFixtures.createBranchProtectionRuleInput();
+
+        assertThat(GitHubCreateBranchProtectionRuleInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateCheckRunInputIsCopied() {
+        final GitHubCreateCheckRunInput fixture = ModelCatalogFixtures.createCheckRunInput();
+
+        assertThat(GitHubCreateCheckRunInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateCheckSuiteInputIsCopied() {
+        final GitHubCreateCheckSuiteInput fixture = ModelCatalogFixtures.createCheckSuiteInput();
+
+        assertThat(GitHubCreateCheckSuiteInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateCommitOnBranchInputIsCopied() {
+        final GitHubCreateCommitOnBranchInput fixture = ModelCatalogFixtures.createCommitOnBranchInput();
+
+        assertThat(GitHubCreateCommitOnBranchInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateDeploymentInputIsCopied() {
+        final GitHubCreateDeploymentInput fixture = ModelCatalogFixtures.createDeploymentInput();
+
+        assertThat(GitHubCreateDeploymentInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateDeploymentStatusInputIsCopied() {
+        final GitHubCreateDeploymentStatusInput fixture = ModelCatalogFixtures.createDeploymentStatusInput();
+
+        assertThat(GitHubCreateDeploymentStatusInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateDiscussionInputIsCopied() {
+        final GitHubCreateDiscussionInput fixture = ModelCatalogFixtures.createDiscussionInput();
+
+        assertThat(GitHubCreateDiscussionInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateEnterpriseOrganizationInputIsCopied() {
+        final GitHubCreateEnterpriseOrganizationInput fixture =
+                ModelCatalogFixtures.createEnterpriseOrganizationInput();
+
+        assertThat(GitHubCreateEnterpriseOrganizationInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateEnvironmentInputIsCopied() {
+        final GitHubCreateEnvironmentInput fixture = ModelCatalogFixtures.createEnvironmentInput();
+
+        assertThat(GitHubCreateEnvironmentInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateIpAllowListEntryInputIsCopied() {
+        final GitHubCreateIpAllowListEntryInput fixture = ModelCatalogFixtures.createIpAllowListEntryInput();
+
+        assertThat(GitHubCreateIpAllowListEntryInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateIssueFieldInputIsCopied() {
+        final GitHubCreateIssueFieldInput fixture = ModelCatalogFixtures.createIssueFieldInput();
+
+        assertThat(GitHubCreateIssueFieldInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateIssueFieldValueInputIsCopied() {
+        final GitHubCreateIssueFieldValueInput fixture = ModelCatalogFixtures.createIssueFieldValueInput();
+
+        assertThat(GitHubCreateIssueFieldValueInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateIssueInputIsCopied() {
+        final GitHubCreateIssueInput fixture = ModelCatalogFixtures.createIssueInput();
+
+        assertThat(GitHubCreateIssueInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateIssueTypeInputIsCopied() {
+        final GitHubCreateIssueTypeInput fixture = ModelCatalogFixtures.createIssueTypeInput();
+
+        assertThat(GitHubCreateIssueTypeInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateLabelInputIsCopied() {
+        final GitHubCreateLabelInput fixture = ModelCatalogFixtures.createLabelInput();
+
+        assertThat(GitHubCreateLabelInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateLinkedBranchInputIsCopied() {
+        final GitHubCreateLinkedBranchInput fixture = ModelCatalogFixtures.createLinkedBranchInput();
+
+        assertThat(GitHubCreateLinkedBranchInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateMigrationSourceInputIsCopied() {
+        final GitHubCreateMigrationSourceInput fixture = ModelCatalogFixtures.createMigrationSourceInput();
+
+        assertThat(GitHubCreateMigrationSourceInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateProjectInputIsCopied() {
+        final GitHubCreateProjectInput fixture = ModelCatalogFixtures.createProjectInput();
+
+        assertThat(GitHubCreateProjectInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateProjectV2FieldInputIsCopied() {
+        final GitHubCreateProjectV2FieldInput fixture = ModelCatalogFixtures.createProjectV2FieldInput();
+
+        assertThat(GitHubCreateProjectV2FieldInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateProjectV2InputIsCopied() {
+        final GitHubCreateProjectV2Input fixture = ModelCatalogFixtures.createProjectV2Input();
+
+        assertThat(GitHubCreateProjectV2InputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateProjectV2IssueFieldInputIsCopied() {
+        final GitHubCreateProjectV2IssueFieldInput fixture = ModelCatalogFixtures.createProjectV2IssueFieldInput();
+
+        assertThat(GitHubCreateProjectV2IssueFieldInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateProjectV2StatusUpdateInputIsCopied() {
+        final GitHubCreateProjectV2StatusUpdateInput fixture = ModelCatalogFixtures.createProjectV2StatusUpdateInput();
+
+        assertThat(GitHubCreateProjectV2StatusUpdateInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateProjectV2ViewInputIsCopied() {
+        final GitHubCreateProjectV2ViewInput fixture = ModelCatalogFixtures.createProjectV2ViewInput();
+
+        assertThat(GitHubCreateProjectV2ViewInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreatePullRequestInputIsCopied() {
+        final GitHubCreatePullRequestInput fixture = ModelCatalogFixtures.createPullRequestInput();
+
+        assertThat(GitHubCreatePullRequestInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateRefInputIsCopied() {
+        final GitHubCreateRefInput fixture = ModelCatalogFixtures.createRefInput();
+
+        assertThat(GitHubCreateRefInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateRepositoryCustomPropertyInputIsCopied() {
+        final GitHubCreateRepositoryCustomPropertyInput fixture =
+                ModelCatalogFixtures.createRepositoryCustomPropertyInput();
+
+        assertThat(GitHubCreateRepositoryCustomPropertyInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateRepositoryInputIsCopied() {
+        final GitHubCreateRepositoryInput fixture = ModelCatalogFixtures.createRepositoryInput();
+
+        assertThat(GitHubCreateRepositoryInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateRepositoryRulesetInputIsCopied() {
+        final GitHubCreateRepositoryRulesetInput fixture = ModelCatalogFixtures.createRepositoryRulesetInput();
+
+        assertThat(GitHubCreateRepositoryRulesetInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateSponsorsListingInputIsCopied() {
+        final GitHubCreateSponsorsListingInput fixture = ModelCatalogFixtures.createSponsorsListingInput();
+
+        assertThat(GitHubCreateSponsorsListingInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateSponsorsTierInputIsCopied() {
+        final GitHubCreateSponsorsTierInput fixture = ModelCatalogFixtures.createSponsorsTierInput();
+
+        assertThat(GitHubCreateSponsorsTierInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateSponsorshipInputIsCopied() {
+        final GitHubCreateSponsorshipInput fixture = ModelCatalogFixtures.createSponsorshipInput();
+
+        assertThat(GitHubCreateSponsorshipInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateSponsorshipsInputIsCopied() {
+        final GitHubCreateSponsorshipsInput fixture = ModelCatalogFixtures.createSponsorshipsInput();
+
+        assertThat(GitHubCreateSponsorshipsInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCreateUserListInputIsCopied() {
+        final GitHubCreateUserListInput fixture = ModelCatalogFixtures.createUserListInput();
+
+        assertThat(GitHubCreateUserListInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCustomPropertyValueInputIsCopied() {
+        final GitHubCustomPropertyValueInput fixture = ModelCatalogFixtures.customPropertyValueInput();
+
+        assertThat(GitHubCustomPropertyValueInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeclineTopicSuggestionInputIsCopied() {
+        final GitHubDeclineTopicSuggestionInput fixture = ModelCatalogFixtures.declineTopicSuggestionInput();
+
+        assertThat(GitHubDeclineTopicSuggestionInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteBranchProtectionRuleInputIsCopied() {
+        final GitHubDeleteBranchProtectionRuleInput fixture = ModelCatalogFixtures.deleteBranchProtectionRuleInput();
+
+        assertThat(GitHubDeleteBranchProtectionRuleInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteDeploymentInputIsCopied() {
+        final GitHubDeleteDeploymentInput fixture = ModelCatalogFixtures.deleteDeploymentInput();
+
+        assertThat(GitHubDeleteDeploymentInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteDiscussionCommentInputIsCopied() {
+        final GitHubDeleteDiscussionCommentInput fixture = ModelCatalogFixtures.deleteDiscussionCommentInput();
+
+        assertThat(GitHubDeleteDiscussionCommentInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteDiscussionInputIsCopied() {
+        final GitHubDeleteDiscussionInput fixture = ModelCatalogFixtures.deleteDiscussionInput();
+
+        assertThat(GitHubDeleteDiscussionInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteEnvironmentInputIsCopied() {
+        final GitHubDeleteEnvironmentInput fixture = ModelCatalogFixtures.deleteEnvironmentInput();
+
+        assertThat(GitHubDeleteEnvironmentInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteIpAllowListEntryInputIsCopied() {
+        final GitHubDeleteIpAllowListEntryInput fixture = ModelCatalogFixtures.deleteIpAllowListEntryInput();
+
+        assertThat(GitHubDeleteIpAllowListEntryInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteIssueCommentInputIsCopied() {
+        final GitHubDeleteIssueCommentInput fixture = ModelCatalogFixtures.deleteIssueCommentInput();
+
+        assertThat(GitHubDeleteIssueCommentInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteIssueFieldInputIsCopied() {
+        final GitHubDeleteIssueFieldInput fixture = ModelCatalogFixtures.deleteIssueFieldInput();
+
+        assertThat(GitHubDeleteIssueFieldInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteIssueFieldValueInputIsCopied() {
+        final GitHubDeleteIssueFieldValueInput fixture = ModelCatalogFixtures.deleteIssueFieldValueInput();
+
+        assertThat(GitHubDeleteIssueFieldValueInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteIssueInputIsCopied() {
+        final GitHubDeleteIssueInput fixture = ModelCatalogFixtures.deleteIssueInput();
+
+        assertThat(GitHubDeleteIssueInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteIssueTypeInputIsCopied() {
+        final GitHubDeleteIssueTypeInput fixture = ModelCatalogFixtures.deleteIssueTypeInput();
+
+        assertThat(GitHubDeleteIssueTypeInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteLabelInputIsCopied() {
+        final GitHubDeleteLabelInput fixture = ModelCatalogFixtures.deleteLabelInput();
+
+        assertThat(GitHubDeleteLabelInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteLinkedBranchInputIsCopied() {
+        final GitHubDeleteLinkedBranchInput fixture = ModelCatalogFixtures.deleteLinkedBranchInput();
+
+        assertThat(GitHubDeleteLinkedBranchInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeletePackageVersionInputIsCopied() {
+        final GitHubDeletePackageVersionInput fixture = ModelCatalogFixtures.deletePackageVersionInput();
+
+        assertThat(GitHubDeletePackageVersionInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteProjectCardInputIsCopied() {
+        final GitHubDeleteProjectCardInput fixture = ModelCatalogFixtures.deleteProjectCardInput();
+
+        assertThat(GitHubDeleteProjectCardInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteProjectColumnInputIsCopied() {
+        final GitHubDeleteProjectColumnInput fixture = ModelCatalogFixtures.deleteProjectColumnInput();
+
+        assertThat(GitHubDeleteProjectColumnInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteProjectInputIsCopied() {
+        final GitHubDeleteProjectInput fixture = ModelCatalogFixtures.deleteProjectInput();
+
+        assertThat(GitHubDeleteProjectInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteProjectV2FieldInputIsCopied() {
+        final GitHubDeleteProjectV2FieldInput fixture = ModelCatalogFixtures.deleteProjectV2FieldInput();
+
+        assertThat(GitHubDeleteProjectV2FieldInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteProjectV2InputIsCopied() {
+        final GitHubDeleteProjectV2Input fixture = ModelCatalogFixtures.deleteProjectV2Input();
+
+        assertThat(GitHubDeleteProjectV2InputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteProjectV2ItemInputIsCopied() {
+        final GitHubDeleteProjectV2ItemInput fixture = ModelCatalogFixtures.deleteProjectV2ItemInput();
+
+        assertThat(GitHubDeleteProjectV2ItemInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteProjectV2StatusUpdateInputIsCopied() {
+        final GitHubDeleteProjectV2StatusUpdateInput fixture = ModelCatalogFixtures.deleteProjectV2StatusUpdateInput();
+
+        assertThat(GitHubDeleteProjectV2StatusUpdateInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteProjectV2ViewInputIsCopied() {
+        final GitHubDeleteProjectV2ViewInput fixture = ModelCatalogFixtures.deleteProjectV2ViewInput();
+
+        assertThat(GitHubDeleteProjectV2ViewInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteProjectV2WorkflowInputIsCopied() {
+        final GitHubDeleteProjectV2WorkflowInput fixture = ModelCatalogFixtures.deleteProjectV2WorkflowInput();
+
+        assertThat(GitHubDeleteProjectV2WorkflowInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeletePullRequestReviewCommentInputIsCopied() {
+        final GitHubDeletePullRequestReviewCommentInput fixture =
+                ModelCatalogFixtures.deletePullRequestReviewCommentInput();
+
+        assertThat(GitHubDeletePullRequestReviewCommentInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeletePullRequestReviewInputIsCopied() {
+        final GitHubDeletePullRequestReviewInput fixture = ModelCatalogFixtures.deletePullRequestReviewInput();
+
+        assertThat(GitHubDeletePullRequestReviewInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteRefInputIsCopied() {
+        final GitHubDeleteRefInput fixture = ModelCatalogFixtures.deleteRefInput();
+
+        assertThat(GitHubDeleteRefInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteRepositoryCustomPropertyInputIsCopied() {
+        final GitHubDeleteRepositoryCustomPropertyInput fixture =
+                ModelCatalogFixtures.deleteRepositoryCustomPropertyInput();
+
+        assertThat(GitHubDeleteRepositoryCustomPropertyInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteRepositoryRulesetInputIsCopied() {
+        final GitHubDeleteRepositoryRulesetInput fixture = ModelCatalogFixtures.deleteRepositoryRulesetInput();
+
+        assertThat(GitHubDeleteRepositoryRulesetInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteUserListInputIsCopied() {
+        final GitHubDeleteUserListInput fixture = ModelCatalogFixtures.deleteUserListInput();
+
+        assertThat(GitHubDeleteUserListInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeleteVerifiableDomainInputIsCopied() {
+        final GitHubDeleteVerifiableDomainInput fixture = ModelCatalogFixtures.deleteVerifiableDomainInput();
+
+        assertThat(GitHubDeleteVerifiableDomainInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDeploymentOrderIsCopied() {
+        final GitHubDeploymentOrder fixture = ModelCatalogFixtures.deploymentOrder();
+
+        assertThat(GitHubDeploymentOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDequeuePullRequestInputIsCopied() {
+        final GitHubDequeuePullRequestInput fixture = ModelCatalogFixtures.dequeuePullRequestInput();
+
+        assertThat(GitHubDequeuePullRequestInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDisablePullRequestAutoMergeInputIsCopied() {
+        final GitHubDisablePullRequestAutoMergeInput fixture = ModelCatalogFixtures.disablePullRequestAutoMergeInput();
+
+        assertThat(GitHubDisablePullRequestAutoMergeInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDiscussionCommentReactionsFilterIsCopied() {
+        final GitHubDiscussionCommentReactionsFilter fixture = ModelCatalogFixtures.discussionCommentReactionsFilter();
+
+        assertThat(GitHubDiscussionCommentReactionsFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDiscussionLabelsFilterIsCopied() {
+        final GitHubDiscussionLabelsFilter fixture = ModelCatalogFixtures.discussionLabelsFilter();
+
+        assertThat(GitHubDiscussionLabelsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDiscussionOrderIsCopied() {
+        final GitHubDiscussionOrder fixture = ModelCatalogFixtures.discussionOrder();
+
+        assertThat(GitHubDiscussionOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDiscussionPollOptionOrderIsCopied() {
+        final GitHubDiscussionPollOptionOrder fixture = ModelCatalogFixtures.discussionPollOptionOrder();
+
+        assertThat(GitHubDiscussionPollOptionOrderBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDiscussionPollOptionsFilterIsCopied() {
+        final GitHubDiscussionPollOptionsFilter fixture = ModelCatalogFixtures.discussionPollOptionsFilter();
+
+        assertThat(GitHubDiscussionPollOptionsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDiscussionReactionsFilterIsCopied() {
+        final GitHubDiscussionReactionsFilter fixture = ModelCatalogFixtures.discussionReactionsFilter();
+
+        assertThat(GitHubDiscussionReactionsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDismissPullRequestReviewInputIsCopied() {
+        final GitHubDismissPullRequestReviewInput fixture = ModelCatalogFixtures.dismissPullRequestReviewInput();
+
+        assertThat(GitHubDismissPullRequestReviewInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDismissRepositoryVulnerabilityAlertInputIsCopied() {
+        final GitHubDismissRepositoryVulnerabilityAlertInput fixture =
+                ModelCatalogFixtures.dismissRepositoryVulnerabilityAlertInput();
+
+        assertThat(GitHubDismissRepositoryVulnerabilityAlertInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDismissalRestrictionInputIsCopied() {
+        final GitHubDismissalRestrictionInput fixture = ModelCatalogFixtures.dismissalRestrictionInput();
+
+        assertThat(GitHubDismissalRestrictionInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDraftPullRequestReviewCommentIsCopied() {
+        final GitHubDraftPullRequestReviewComment fixture = ModelCatalogFixtures.draftPullRequestReviewComment();
+
+        assertThat(GitHubDraftPullRequestReviewCommentBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDraftPullRequestReviewThreadIsCopied() {
+        final GitHubDraftPullRequestReviewThread fixture = ModelCatalogFixtures.draftPullRequestReviewThread();
+
+        assertThat(GitHubDraftPullRequestReviewThreadBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenEnablePullRequestAutoMergeInputIsCopied() {
+        final GitHubEnablePullRequestAutoMergeInput fixture = ModelCatalogFixtures.enablePullRequestAutoMergeInput();
+
+        assertThat(GitHubEnablePullRequestAutoMergeInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenEnqueuePullRequestInputIsCopied() {
+        final GitHubEnqueuePullRequestInput fixture = ModelCatalogFixtures.enqueuePullRequestInput();
+
+        assertThat(GitHubEnqueuePullRequestInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenEnterpriseAdministratorInvitationOrderIsCopied() {
+        final GitHubEnterpriseAdministratorInvitationOrder fixture =
                 ModelCatalogFixtures.enterpriseAdministratorInvitationOrder();
 
-        assertThat(EnterpriseAdministratorInvitationOrderBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseAdministratorInvitationOrderBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseAvatarUrlFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseAvatarUrlFilter fixture = ModelCatalogFixtures.enterpriseAvatarUrlFilter();
+    void builder_shouldEqualTheFixture_whenEnterpriseAvatarUrlFilterIsCopied() {
+        final GitHubEnterpriseAvatarUrlFilter fixture = ModelCatalogFixtures.enterpriseAvatarUrlFilter();
 
-        assertThat(EnterpriseAvatarUrlFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void enterpriseEnterpriseTeamsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseEnterpriseTeamsFilter fixture = ModelCatalogFixtures.enterpriseEnterpriseTeamsFilter();
-
-        assertThat(EnterpriseEnterpriseTeamsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubEnterpriseAvatarUrlFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseIdentityProviderExternalIdentitiesFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseIdentityProviderExternalIdentitiesFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseEnterpriseTeamsFilterIsCopied() {
+        final GitHubEnterpriseEnterpriseTeamsFilter fixture = ModelCatalogFixtures.enterpriseEnterpriseTeamsFilter();
+
+        assertThat(GitHubEnterpriseEnterpriseTeamsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenEnterpriseIdentityProviderExternalIdentitiesFilterIsCopied() {
+        final GitHubEnterpriseIdentityProviderExternalIdentitiesFilter fixture =
                 ModelCatalogFixtures.enterpriseIdentityProviderExternalIdentitiesFilter();
 
-        assertThat(EnterpriseIdentityProviderExternalIdentitiesFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseIdentityProviderExternalIdentitiesFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseInnersourceVulnerabilitiesFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseInnersourceVulnerabilitiesFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseInnersourceVulnerabilitiesFilterIsCopied() {
+        final GitHubEnterpriseInnersourceVulnerabilitiesFilter fixture =
                 ModelCatalogFixtures.enterpriseInnersourceVulnerabilitiesFilter();
 
-        assertThat(EnterpriseInnersourceVulnerabilitiesFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseInnersourceVulnerabilitiesFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseMemberInvitationOrder_shouldEqualItsBuilderCopy() {
-        final EnterpriseMemberInvitationOrder fixture = ModelCatalogFixtures.enterpriseMemberInvitationOrder();
+    void builder_shouldEqualTheFixture_whenEnterpriseMemberInvitationOrderIsCopied() {
+        final GitHubEnterpriseMemberInvitationOrder fixture = ModelCatalogFixtures.enterpriseMemberInvitationOrder();
 
-        assertThat(EnterpriseMemberInvitationOrderBuilder.builder(fixture).build())
+        assertThat(GitHubEnterpriseMemberInvitationOrderBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseMemberOrder_shouldEqualItsBuilderCopy() {
-        final EnterpriseMemberOrder fixture = ModelCatalogFixtures.enterpriseMemberOrder();
+    void builder_shouldEqualTheFixture_whenEnterpriseMemberOrderIsCopied() {
+        final GitHubEnterpriseMemberOrder fixture = ModelCatalogFixtures.enterpriseMemberOrder();
 
-        assertThat(EnterpriseMemberOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubEnterpriseMemberOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseMembersFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseMembersFilter fixture = ModelCatalogFixtures.enterpriseMembersFilter();
+    void builder_shouldEqualTheFixture_whenEnterpriseMembersFilterIsCopied() {
+        final GitHubEnterpriseMembersFilter fixture = ModelCatalogFixtures.enterpriseMembersFilter();
 
-        assertThat(EnterpriseMembersFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void enterpriseOrder_shouldEqualItsBuilderCopy() {
-        final EnterpriseOrder fixture = ModelCatalogFixtures.enterpriseOrder();
-
-        assertThat(EnterpriseOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void enterpriseOrganizationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOrganizationsFilter fixture = ModelCatalogFixtures.enterpriseOrganizationsFilter();
-
-        assertThat(EnterpriseOrganizationsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubEnterpriseMembersFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseOwnerInfoAdminsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoAdminsFilter fixture = ModelCatalogFixtures.enterpriseOwnerInfoAdminsFilter();
+    void builder_shouldEqualTheFixture_whenEnterpriseOrderIsCopied() {
+        final GitHubEnterpriseOrder fixture = ModelCatalogFixtures.enterpriseOrder();
 
-        assertThat(EnterpriseOwnerInfoAdminsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubEnterpriseOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenEnterpriseOrganizationsFilterIsCopied() {
+        final GitHubEnterpriseOrganizationsFilter fixture = ModelCatalogFixtures.enterpriseOrganizationsFilter();
+
+        assertThat(GitHubEnterpriseOrganizationsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseOwnerInfoAllowPrivateRepositoryForkingSettingOrganizationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoAllowPrivateRepositoryForkingSettingOrganizationsFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoAdminsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoAdminsFilter fixture = ModelCatalogFixtures.enterpriseOwnerInfoAdminsFilter();
+
+        assertThat(GitHubEnterpriseOwnerInfoAdminsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void
+            builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoAllowPrivateRepositoryForkingSettingOrganizationsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoAllowPrivateRepositoryForkingSettingOrganizationsFilter fixture =
                 ModelCatalogFixtures.enterpriseOwnerInfoAllowPrivateRepositoryForkingSettingOrganizationsFilter();
 
-        assertThat(EnterpriseOwnerInfoAllowPrivateRepositoryForkingSettingOrganizationsFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseOwnerInfoAllowPrivateRepositoryForkingSettingOrganizationsFilterBuilder.builder(
+                                fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseOwnerInfoDefaultRepositoryPermissionSettingOrganizationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoDefaultRepositoryPermissionSettingOrganizationsFilter fixture =
+    void
+            builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoDefaultRepositoryPermissionSettingOrganizationsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoDefaultRepositoryPermissionSettingOrganizationsFilter fixture =
                 ModelCatalogFixtures.enterpriseOwnerInfoDefaultRepositoryPermissionSettingOrganizationsFilter();
 
-        assertThat(EnterpriseOwnerInfoDefaultRepositoryPermissionSettingOrganizationsFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseOwnerInfoDefaultRepositoryPermissionSettingOrganizationsFilterBuilder.builder(
+                                fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseOwnerInfoDomainsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoDomainsFilter fixture = ModelCatalogFixtures.enterpriseOwnerInfoDomainsFilter();
+    void builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoDomainsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoDomainsFilter fixture = ModelCatalogFixtures.enterpriseOwnerInfoDomainsFilter();
 
-        assertThat(EnterpriseOwnerInfoDomainsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubEnterpriseOwnerInfoDomainsFilterBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseOwnerInfoEnterpriseServerInstallationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoEnterpriseServerInstallationsFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoEnterpriseServerInstallationsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoEnterpriseServerInstallationsFilter fixture =
                 ModelCatalogFixtures.enterpriseOwnerInfoEnterpriseServerInstallationsFilter();
 
-        assertThat(EnterpriseOwnerInfoEnterpriseServerInstallationsFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseOwnerInfoEnterpriseServerInstallationsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseOwnerInfoFailedInvitationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoFailedInvitationsFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoFailedInvitationsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoFailedInvitationsFilter fixture =
                 ModelCatalogFixtures.enterpriseOwnerInfoFailedInvitationsFilter();
 
-        assertThat(EnterpriseOwnerInfoFailedInvitationsFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseOwnerInfoFailedInvitationsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseOwnerInfoIpAllowListEntriesFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoIpAllowListEntriesFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoIpAllowListEntriesFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoIpAllowListEntriesFilter fixture =
                 ModelCatalogFixtures.enterpriseOwnerInfoIpAllowListEntriesFilter();
 
-        assertThat(EnterpriseOwnerInfoIpAllowListEntriesFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseOwnerInfoIpAllowListEntriesFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseOwnerInfoMembersCanChangeRepositoryVisibilitySettingOrganizationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoMembersCanChangeRepositoryVisibilitySettingOrganizationsFilter fixture =
+    void
+            builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoMembersCanChangeRepositoryVisibilitySettingOrganizationsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoMembersCanChangeRepositoryVisibilitySettingOrganizationsFilter fixture =
                 ModelCatalogFixtures
                         .enterpriseOwnerInfoMembersCanChangeRepositoryVisibilitySettingOrganizationsFilter();
 
-        assertThat(EnterpriseOwnerInfoMembersCanChangeRepositoryVisibilitySettingOrganizationsFilterBuilder.builder(
-                                fixture)
-                        .build())
+        assertThat(
+                        GitHubEnterpriseOwnerInfoMembersCanChangeRepositoryVisibilitySettingOrganizationsFilterBuilder
+                                .builder(fixture)
+                                .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseOwnerInfoMembersCanCreateRepositoriesSettingOrganizationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoMembersCanCreateRepositoriesSettingOrganizationsFilter fixture =
+    void
+            builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoMembersCanCreateRepositoriesSettingOrganizationsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoMembersCanCreateRepositoriesSettingOrganizationsFilter fixture =
                 ModelCatalogFixtures.enterpriseOwnerInfoMembersCanCreateRepositoriesSettingOrganizationsFilter();
 
-        assertThat(EnterpriseOwnerInfoMembersCanCreateRepositoriesSettingOrganizationsFilterBuilder.builder(fixture)
-                        .build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void enterpriseOwnerInfoMembersCanDeleteIssuesSettingOrganizationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoMembersCanDeleteIssuesSettingOrganizationsFilter fixture =
-                ModelCatalogFixtures.enterpriseOwnerInfoMembersCanDeleteIssuesSettingOrganizationsFilter();
-
-        assertThat(EnterpriseOwnerInfoMembersCanDeleteIssuesSettingOrganizationsFilterBuilder.builder(fixture)
-                        .build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void enterpriseOwnerInfoMembersCanDeleteRepositoriesSettingOrganizationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoMembersCanDeleteRepositoriesSettingOrganizationsFilter fixture =
-                ModelCatalogFixtures.enterpriseOwnerInfoMembersCanDeleteRepositoriesSettingOrganizationsFilter();
-
-        assertThat(EnterpriseOwnerInfoMembersCanDeleteRepositoriesSettingOrganizationsFilterBuilder.builder(fixture)
-                        .build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void enterpriseOwnerInfoMembersCanInviteCollaboratorsSettingOrganizationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoMembersCanInviteCollaboratorsSettingOrganizationsFilter fixture =
-                ModelCatalogFixtures.enterpriseOwnerInfoMembersCanInviteCollaboratorsSettingOrganizationsFilter();
-
-        assertThat(EnterpriseOwnerInfoMembersCanInviteCollaboratorsSettingOrganizationsFilterBuilder.builder(fixture)
-                        .build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void enterpriseOwnerInfoMembersCanUpdateProtectedBranchesSettingOrganizationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoMembersCanUpdateProtectedBranchesSettingOrganizationsFilter fixture =
-                ModelCatalogFixtures.enterpriseOwnerInfoMembersCanUpdateProtectedBranchesSettingOrganizationsFilter();
-
-        assertThat(EnterpriseOwnerInfoMembersCanUpdateProtectedBranchesSettingOrganizationsFilterBuilder.builder(
+        assertThat(GitHubEnterpriseOwnerInfoMembersCanCreateRepositoriesSettingOrganizationsFilterBuilder.builder(
                                 fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseOwnerInfoMembersCanViewDependencyInsightsSettingOrganizationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoMembersCanViewDependencyInsightsSettingOrganizationsFilter fixture =
+    void
+            builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoMembersCanDeleteIssuesSettingOrganizationsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoMembersCanDeleteIssuesSettingOrganizationsFilter fixture =
+                ModelCatalogFixtures.enterpriseOwnerInfoMembersCanDeleteIssuesSettingOrganizationsFilter();
+
+        assertThat(GitHubEnterpriseOwnerInfoMembersCanDeleteIssuesSettingOrganizationsFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void
+            builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoMembersCanDeleteRepositoriesSettingOrganizationsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoMembersCanDeleteRepositoriesSettingOrganizationsFilter fixture =
+                ModelCatalogFixtures.enterpriseOwnerInfoMembersCanDeleteRepositoriesSettingOrganizationsFilter();
+
+        assertThat(GitHubEnterpriseOwnerInfoMembersCanDeleteRepositoriesSettingOrganizationsFilterBuilder.builder(
+                                fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void
+            builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoMembersCanInviteCollaboratorsSettingOrganizationsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoMembersCanInviteCollaboratorsSettingOrganizationsFilter fixture =
+                ModelCatalogFixtures.enterpriseOwnerInfoMembersCanInviteCollaboratorsSettingOrganizationsFilter();
+
+        assertThat(GitHubEnterpriseOwnerInfoMembersCanInviteCollaboratorsSettingOrganizationsFilterBuilder.builder(
+                                fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void
+            builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoMembersCanUpdateProtectedBranchesSettingOrganizationsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoMembersCanUpdateProtectedBranchesSettingOrganizationsFilter fixture =
+                ModelCatalogFixtures.enterpriseOwnerInfoMembersCanUpdateProtectedBranchesSettingOrganizationsFilter();
+
+        assertThat(GitHubEnterpriseOwnerInfoMembersCanUpdateProtectedBranchesSettingOrganizationsFilterBuilder.builder(
+                                fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void
+            builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoMembersCanViewDependencyInsightsSettingOrganizationsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoMembersCanViewDependencyInsightsSettingOrganizationsFilter fixture =
                 ModelCatalogFixtures.enterpriseOwnerInfoMembersCanViewDependencyInsightsSettingOrganizationsFilter();
 
-        assertThat(EnterpriseOwnerInfoMembersCanViewDependencyInsightsSettingOrganizationsFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseOwnerInfoMembersCanViewDependencyInsightsSettingOrganizationsFilterBuilder.builder(
+                                fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseOwnerInfoOrganizationProjectsSettingOrganizationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoOrganizationProjectsSettingOrganizationsFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoOrganizationProjectsSettingOrganizationsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoOrganizationProjectsSettingOrganizationsFilter fixture =
                 ModelCatalogFixtures.enterpriseOwnerInfoOrganizationProjectsSettingOrganizationsFilter();
 
-        assertThat(EnterpriseOwnerInfoOrganizationProjectsSettingOrganizationsFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseOwnerInfoOrganizationProjectsSettingOrganizationsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseOwnerInfoOutsideCollaboratorsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoOutsideCollaboratorsFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoOutsideCollaboratorsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoOutsideCollaboratorsFilter fixture =
                 ModelCatalogFixtures.enterpriseOwnerInfoOutsideCollaboratorsFilter();
 
-        assertThat(EnterpriseOwnerInfoOutsideCollaboratorsFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseOwnerInfoOutsideCollaboratorsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseOwnerInfoPendingAdminInvitationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoPendingAdminInvitationsFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoPendingAdminInvitationsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoPendingAdminInvitationsFilter fixture =
                 ModelCatalogFixtures.enterpriseOwnerInfoPendingAdminInvitationsFilter();
 
-        assertThat(EnterpriseOwnerInfoPendingAdminInvitationsFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseOwnerInfoPendingAdminInvitationsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseOwnerInfoPendingCollaboratorInvitationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoPendingCollaboratorInvitationsFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoPendingCollaboratorInvitationsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoPendingCollaboratorInvitationsFilter fixture =
                 ModelCatalogFixtures.enterpriseOwnerInfoPendingCollaboratorInvitationsFilter();
 
-        assertThat(EnterpriseOwnerInfoPendingCollaboratorInvitationsFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseOwnerInfoPendingCollaboratorInvitationsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseOwnerInfoPendingMemberInvitationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoPendingMemberInvitationsFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoPendingMemberInvitationsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoPendingMemberInvitationsFilter fixture =
                 ModelCatalogFixtures.enterpriseOwnerInfoPendingMemberInvitationsFilter();
 
-        assertThat(EnterpriseOwnerInfoPendingMemberInvitationsFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseOwnerInfoPendingMemberInvitationsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseOwnerInfoPendingUnaffiliatedMemberInvitationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoPendingUnaffiliatedMemberInvitationsFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoPendingUnaffiliatedMemberInvitationsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoPendingUnaffiliatedMemberInvitationsFilter fixture =
                 ModelCatalogFixtures.enterpriseOwnerInfoPendingUnaffiliatedMemberInvitationsFilter();
 
-        assertThat(EnterpriseOwnerInfoPendingUnaffiliatedMemberInvitationsFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseOwnerInfoPendingUnaffiliatedMemberInvitationsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseOwnerInfoRepositoryDeployKeySettingOrganizationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoRepositoryDeployKeySettingOrganizationsFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoRepositoryDeployKeySettingOrganizationsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoRepositoryDeployKeySettingOrganizationsFilter fixture =
                 ModelCatalogFixtures.enterpriseOwnerInfoRepositoryDeployKeySettingOrganizationsFilter();
 
-        assertThat(EnterpriseOwnerInfoRepositoryDeployKeySettingOrganizationsFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseOwnerInfoRepositoryDeployKeySettingOrganizationsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseOwnerInfoRepositoryProjectsSettingOrganizationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoRepositoryProjectsSettingOrganizationsFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoRepositoryProjectsSettingOrganizationsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoRepositoryProjectsSettingOrganizationsFilter fixture =
                 ModelCatalogFixtures.enterpriseOwnerInfoRepositoryProjectsSettingOrganizationsFilter();
 
-        assertThat(EnterpriseOwnerInfoRepositoryProjectsSettingOrganizationsFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseOwnerInfoRepositoryProjectsSettingOrganizationsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseOwnerInfoSamlIdentityProviderSettingOrganizationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoSamlIdentityProviderSettingOrganizationsFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoSamlIdentityProviderSettingOrganizationsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoSamlIdentityProviderSettingOrganizationsFilter fixture =
                 ModelCatalogFixtures.enterpriseOwnerInfoSamlIdentityProviderSettingOrganizationsFilter();
 
-        assertThat(EnterpriseOwnerInfoSamlIdentityProviderSettingOrganizationsFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseOwnerInfoSamlIdentityProviderSettingOrganizationsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseOwnerInfoSupportEntitlementsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoSupportEntitlementsFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoSupportEntitlementsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoSupportEntitlementsFilter fixture =
                 ModelCatalogFixtures.enterpriseOwnerInfoSupportEntitlementsFilter();
 
-        assertThat(EnterpriseOwnerInfoSupportEntitlementsFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseOwnerInfoSupportEntitlementsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseOwnerInfoTwoFactorRequiredSettingOrganizationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseOwnerInfoTwoFactorRequiredSettingOrganizationsFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseOwnerInfoTwoFactorRequiredSettingOrganizationsFilterIsCopied() {
+        final GitHubEnterpriseOwnerInfoTwoFactorRequiredSettingOrganizationsFilter fixture =
                 ModelCatalogFixtures.enterpriseOwnerInfoTwoFactorRequiredSettingOrganizationsFilter();
 
-        assertThat(EnterpriseOwnerInfoTwoFactorRequiredSettingOrganizationsFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseOwnerInfoTwoFactorRequiredSettingOrganizationsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseServerInstallationOrder_shouldEqualItsBuilderCopy() {
-        final EnterpriseServerInstallationOrder fixture = ModelCatalogFixtures.enterpriseServerInstallationOrder();
+    void builder_shouldEqualTheFixture_whenEnterpriseServerInstallationOrderIsCopied() {
+        final GitHubEnterpriseServerInstallationOrder fixture =
+                ModelCatalogFixtures.enterpriseServerInstallationOrder();
 
-        assertThat(EnterpriseServerInstallationOrderBuilder.builder(fixture).build())
+        assertThat(GitHubEnterpriseServerInstallationOrderBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseServerInstallationUserAccountsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseServerInstallationUserAccountsFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseServerInstallationUserAccountsFilterIsCopied() {
+        final GitHubEnterpriseServerInstallationUserAccountsFilter fixture =
                 ModelCatalogFixtures.enterpriseServerInstallationUserAccountsFilter();
 
-        assertThat(EnterpriseServerInstallationUserAccountsFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseServerInstallationUserAccountsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseServerInstallationUserAccountsUploadsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseServerInstallationUserAccountsUploadsFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseServerInstallationUserAccountsUploadsFilterIsCopied() {
+        final GitHubEnterpriseServerInstallationUserAccountsUploadsFilter fixture =
                 ModelCatalogFixtures.enterpriseServerInstallationUserAccountsUploadsFilter();
 
-        assertThat(EnterpriseServerInstallationUserAccountsUploadsFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseServerInstallationUserAccountsUploadsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseServerUserAccountEmailOrder_shouldEqualItsBuilderCopy() {
-        final EnterpriseServerUserAccountEmailOrder fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseServerUserAccountEmailOrderIsCopied() {
+        final GitHubEnterpriseServerUserAccountEmailOrder fixture =
                 ModelCatalogFixtures.enterpriseServerUserAccountEmailOrder();
 
-        assertThat(EnterpriseServerUserAccountEmailOrderBuilder.builder(fixture).build())
+        assertThat(GitHubEnterpriseServerUserAccountEmailOrderBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseServerUserAccountEmailsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseServerUserAccountEmailsFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseServerUserAccountEmailsFilterIsCopied() {
+        final GitHubEnterpriseServerUserAccountEmailsFilter fixture =
                 ModelCatalogFixtures.enterpriseServerUserAccountEmailsFilter();
 
-        assertThat(EnterpriseServerUserAccountEmailsFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseServerUserAccountEmailsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseServerUserAccountOrder_shouldEqualItsBuilderCopy() {
-        final EnterpriseServerUserAccountOrder fixture = ModelCatalogFixtures.enterpriseServerUserAccountOrder();
+    void builder_shouldEqualTheFixture_whenEnterpriseServerUserAccountOrderIsCopied() {
+        final GitHubEnterpriseServerUserAccountOrder fixture = ModelCatalogFixtures.enterpriseServerUserAccountOrder();
 
-        assertThat(EnterpriseServerUserAccountOrderBuilder.builder(fixture).build())
+        assertThat(GitHubEnterpriseServerUserAccountOrderBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseServerUserAccountsUploadOrder_shouldEqualItsBuilderCopy() {
-        final EnterpriseServerUserAccountsUploadOrder fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseServerUserAccountsUploadOrderIsCopied() {
+        final GitHubEnterpriseServerUserAccountsUploadOrder fixture =
                 ModelCatalogFixtures.enterpriseServerUserAccountsUploadOrder();
 
-        assertThat(EnterpriseServerUserAccountsUploadOrderBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseServerUserAccountsUploadOrderBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseTeamAssignedOrganizationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseTeamAssignedOrganizationsFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseTeamAssignedOrganizationsFilterIsCopied() {
+        final GitHubEnterpriseTeamAssignedOrganizationsFilter fixture =
                 ModelCatalogFixtures.enterpriseTeamAssignedOrganizationsFilter();
 
-        assertThat(EnterpriseTeamAssignedOrganizationsFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseTeamAssignedOrganizationsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseTeamEnterpriseTeamMembersFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseTeamEnterpriseTeamMembersFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseTeamEnterpriseTeamMembersFilterIsCopied() {
+        final GitHubEnterpriseTeamEnterpriseTeamMembersFilter fixture =
                 ModelCatalogFixtures.enterpriseTeamEnterpriseTeamMembersFilter();
 
-        assertThat(EnterpriseTeamEnterpriseTeamMembersFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseTeamEnterpriseTeamMembersFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseTeamMemberOrder_shouldEqualItsBuilderCopy() {
-        final EnterpriseTeamMemberOrder fixture = ModelCatalogFixtures.enterpriseTeamMemberOrder();
+    void builder_shouldEqualTheFixture_whenEnterpriseTeamMemberOrderIsCopied() {
+        final GitHubEnterpriseTeamMemberOrder fixture = ModelCatalogFixtures.enterpriseTeamMemberOrder();
 
-        assertThat(EnterpriseTeamMemberOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void enterpriseTeamOrder_shouldEqualItsBuilderCopy() {
-        final EnterpriseTeamOrder fixture = ModelCatalogFixtures.enterpriseTeamOrder();
-
-        assertThat(EnterpriseTeamOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void enterpriseTeamOrganizationOrder_shouldEqualItsBuilderCopy() {
-        final EnterpriseTeamOrganizationOrder fixture = ModelCatalogFixtures.enterpriseTeamOrganizationOrder();
-
-        assertThat(EnterpriseTeamOrganizationOrderBuilder.builder(fixture).build())
+        assertThat(GitHubEnterpriseTeamMemberOrderBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseUserAccountAvatarUrlFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseUserAccountAvatarUrlFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseTeamOrderIsCopied() {
+        final GitHubEnterpriseTeamOrder fixture = ModelCatalogFixtures.enterpriseTeamOrder();
+
+        assertThat(GitHubEnterpriseTeamOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenEnterpriseTeamOrganizationOrderIsCopied() {
+        final GitHubEnterpriseTeamOrganizationOrder fixture = ModelCatalogFixtures.enterpriseTeamOrganizationOrder();
+
+        assertThat(GitHubEnterpriseTeamOrganizationOrderBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenEnterpriseUserAccountAvatarUrlFilterIsCopied() {
+        final GitHubEnterpriseUserAccountAvatarUrlFilter fixture =
                 ModelCatalogFixtures.enterpriseUserAccountAvatarUrlFilter();
 
-        assertThat(EnterpriseUserAccountAvatarUrlFilterBuilder.builder(fixture).build())
+        assertThat(GitHubEnterpriseUserAccountAvatarUrlFilterBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseUserAccountEnterpriseInstallationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseUserAccountEnterpriseInstallationsFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseUserAccountEnterpriseInstallationsFilterIsCopied() {
+        final GitHubEnterpriseUserAccountEnterpriseInstallationsFilter fixture =
                 ModelCatalogFixtures.enterpriseUserAccountEnterpriseInstallationsFilter();
 
-        assertThat(EnterpriseUserAccountEnterpriseInstallationsFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseUserAccountEnterpriseInstallationsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseUserAccountOrganizationsFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseUserAccountOrganizationsFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseUserAccountOrganizationsFilterIsCopied() {
+        final GitHubEnterpriseUserAccountOrganizationsFilter fixture =
                 ModelCatalogFixtures.enterpriseUserAccountOrganizationsFilter();
 
-        assertThat(EnterpriseUserAccountOrganizationsFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseUserAccountOrganizationsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void enterpriseUserNamespaceRepositoriesFilter_shouldEqualItsBuilderCopy() {
-        final EnterpriseUserNamespaceRepositoriesFilter fixture =
+    void builder_shouldEqualTheFixture_whenEnterpriseUserNamespaceRepositoriesFilterIsCopied() {
+        final GitHubEnterpriseUserNamespaceRepositoriesFilter fixture =
                 ModelCatalogFixtures.enterpriseUserNamespaceRepositoriesFilter();
 
-        assertThat(EnterpriseUserNamespaceRepositoriesFilterBuilder.builder(fixture)
+        assertThat(GitHubEnterpriseUserNamespaceRepositoriesFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void environments_shouldEqualItsBuilderCopy() {
-        final Environments fixture = ModelCatalogFixtures.environments();
+    void builder_shouldEqualTheFixture_whenEnvironmentsIsCopied() {
+        final GitHubEnvironments fixture = ModelCatalogFixtures.environments();
 
-        assertThat(EnvironmentsBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubEnvironmentsBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void fileAddition_shouldEqualItsBuilderCopy() {
-        final FileAddition fixture = ModelCatalogFixtures.fileAddition();
+    void builder_shouldEqualTheFixture_whenFileAdditionIsCopied() {
+        final GitHubFileAddition fixture = ModelCatalogFixtures.fileAddition();
 
-        assertThat(FileAdditionBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubFileAdditionBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void fileChanges_shouldEqualItsBuilderCopy() {
-        final FileChanges fixture = ModelCatalogFixtures.fileChanges();
+    void builder_shouldEqualTheFixture_whenFileChangesIsCopied() {
+        final GitHubFileChanges fixture = ModelCatalogFixtures.fileChanges();
 
-        assertThat(FileChangesBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubFileChangesBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void fileDeletion_shouldEqualItsBuilderCopy() {
-        final FileDeletion fixture = ModelCatalogFixtures.fileDeletion();
+    void builder_shouldEqualTheFixture_whenFileDeletionIsCopied() {
+        final GitHubFileDeletion fixture = ModelCatalogFixtures.fileDeletion();
 
-        assertThat(FileDeletionBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubFileDeletionBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void fileExtensionRestrictionParametersInput_shouldEqualItsBuilderCopy() {
-        final FileExtensionRestrictionParametersInput fixture =
+    void builder_shouldEqualTheFixture_whenFileExtensionRestrictionParametersInputIsCopied() {
+        final GitHubFileExtensionRestrictionParametersInput fixture =
                 ModelCatalogFixtures.fileExtensionRestrictionParametersInput();
 
-        assertThat(FileExtensionRestrictionParametersInputBuilder.builder(fixture)
+        assertThat(GitHubFileExtensionRestrictionParametersInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void filePathRestrictionParametersInput_shouldEqualItsBuilderCopy() {
-        final FilePathRestrictionParametersInput fixture = ModelCatalogFixtures.filePathRestrictionParametersInput();
+    void builder_shouldEqualTheFixture_whenFilePathRestrictionParametersInputIsCopied() {
+        final GitHubFilePathRestrictionParametersInput fixture =
+                ModelCatalogFixtures.filePathRestrictionParametersInput();
 
-        assertThat(FilePathRestrictionParametersInputBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void followOrganizationPayload_shouldEqualItsBuilderCopy() {
-        final FollowOrganizationPayload fixture = ModelCatalogFixtures.followOrganizationPayload();
-
-        assertThat(FollowOrganizationPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void followUserPayload_shouldEqualItsBuilderCopy() {
-        final FollowUserPayload fixture = ModelCatalogFixtures.followUserPayload();
-
-        assertThat(FollowUserPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void gistFileTextFilter_shouldEqualItsBuilderCopy() {
-        final GistFileTextFilter fixture = ModelCatalogFixtures.gistFileTextFilter();
-
-        assertThat(GistFileTextFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void gistFilesFilter_shouldEqualItsBuilderCopy() {
-        final GistFilesFilter fixture = ModelCatalogFixtures.gistFilesFilter();
-
-        assertThat(GistFilesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void gistForksFilter_shouldEqualItsBuilderCopy() {
-        final GistForksFilter fixture = ModelCatalogFixtures.gistForksFilter();
-
-        assertThat(GistForksFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void gistOrder_shouldEqualItsBuilderCopy() {
-        final GistOrder fixture = ModelCatalogFixtures.gistOrder();
-
-        assertThat(GistOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void gistStargazersFilter_shouldEqualItsBuilderCopy() {
-        final GistStargazersFilter fixture = ModelCatalogFixtures.gistStargazersFilter();
-
-        assertThat(GistStargazersFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void gitActorAvatarUrlFilter_shouldEqualItsBuilderCopy() {
-        final GitActorAvatarUrlFilter fixture = ModelCatalogFixtures.gitActorAvatarUrlFilter();
-
-        assertThat(GitActorAvatarUrlFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void grantEnterpriseOrganizationsMigratorRolePayload_shouldEqualItsBuilderCopy() {
-        final GrantEnterpriseOrganizationsMigratorRolePayload fixture =
-                ModelCatalogFixtures.grantEnterpriseOrganizationsMigratorRolePayload();
-
-        assertThat(GrantEnterpriseOrganizationsMigratorRolePayloadBuilder.builder(fixture)
+        assertThat(GitHubFilePathRestrictionParametersInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void grantMigratorRolePayload_shouldEqualItsBuilderCopy() {
-        final GrantMigratorRolePayload fixture = ModelCatalogFixtures.grantMigratorRolePayload();
+    void builder_shouldEqualTheFixture_whenFollowOrganizationInputIsCopied() {
+        final GitHubFollowOrganizationInput fixture = ModelCatalogFixtures.followOrganizationInput();
 
-        assertThat(GrantMigratorRolePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void importProjectPayload_shouldEqualItsBuilderCopy() {
-        final ImportProjectPayload fixture = ModelCatalogFixtures.importProjectPayload();
-
-        assertThat(ImportProjectPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void inviteEnterpriseAdminPayload_shouldEqualItsBuilderCopy() {
-        final InviteEnterpriseAdminPayload fixture = ModelCatalogFixtures.inviteEnterpriseAdminPayload();
-
-        assertThat(InviteEnterpriseAdminPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void inviteEnterpriseMemberPayload_shouldEqualItsBuilderCopy() {
-        final InviteEnterpriseMemberPayload fixture = ModelCatalogFixtures.inviteEnterpriseMemberPayload();
-
-        assertThat(InviteEnterpriseMemberPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubFollowOrganizationInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void ipAllowListEntryOrder_shouldEqualItsBuilderCopy() {
-        final IpAllowListEntryOrder fixture = ModelCatalogFixtures.ipAllowListEntryOrder();
+    void builder_shouldEqualTheFixture_whenFollowUserInputIsCopied() {
+        final GitHubFollowUserInput fixture = ModelCatalogFixtures.followUserInput();
 
-        assertThat(IpAllowListEntryOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubFollowUserInputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void issueBlockedByFilter_shouldEqualItsBuilderCopy() {
-        final IssueBlockedByFilter fixture = ModelCatalogFixtures.issueBlockedByFilter();
+    void builder_shouldEqualTheFixture_whenGistFileTextFilterIsCopied() {
+        final GitHubGistFileTextFilter fixture = ModelCatalogFixtures.gistFileTextFilter();
 
-        assertThat(IssueBlockedByFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubGistFileTextFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void issueBlockingFilter_shouldEqualItsBuilderCopy() {
-        final IssueBlockingFilter fixture = ModelCatalogFixtures.issueBlockingFilter();
+    void builder_shouldEqualTheFixture_whenGistFilesFilterIsCopied() {
+        final GitHubGistFilesFilter fixture = ModelCatalogFixtures.gistFilesFilter();
 
-        assertThat(IssueBlockingFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubGistFilesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void issueClosedByPullRequestsReferencesFilter_shouldEqualItsBuilderCopy() {
-        final IssueClosedByPullRequestsReferencesFilter fixture =
+    void builder_shouldEqualTheFixture_whenGistForksFilterIsCopied() {
+        final GitHubGistForksFilter fixture = ModelCatalogFixtures.gistForksFilter();
+
+        assertThat(GitHubGistForksFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenGistOrderIsCopied() {
+        final GitHubGistOrder fixture = ModelCatalogFixtures.gistOrder();
+
+        assertThat(GitHubGistOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenGistStargazersFilterIsCopied() {
+        final GitHubGistStargazersFilter fixture = ModelCatalogFixtures.gistStargazersFilter();
+
+        assertThat(GitHubGistStargazersFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenGitActorAvatarUrlFilterIsCopied() {
+        final GitHubGitActorAvatarUrlFilter fixture = ModelCatalogFixtures.gitActorAvatarUrlFilter();
+
+        assertThat(GitHubGitActorAvatarUrlFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenGrantEnterpriseOrganizationsMigratorRoleInputIsCopied() {
+        final GitHubGrantEnterpriseOrganizationsMigratorRoleInput fixture =
+                ModelCatalogFixtures.grantEnterpriseOrganizationsMigratorRoleInput();
+
+        assertThat(GitHubGrantEnterpriseOrganizationsMigratorRoleInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenGrantMigratorRoleInputIsCopied() {
+        final GitHubGrantMigratorRoleInput fixture = ModelCatalogFixtures.grantMigratorRoleInput();
+
+        assertThat(GitHubGrantMigratorRoleInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenImportProjectInputIsCopied() {
+        final GitHubImportProjectInput fixture = ModelCatalogFixtures.importProjectInput();
+
+        assertThat(GitHubImportProjectInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenInviteEnterpriseAdminInputIsCopied() {
+        final GitHubInviteEnterpriseAdminInput fixture = ModelCatalogFixtures.inviteEnterpriseAdminInput();
+
+        assertThat(GitHubInviteEnterpriseAdminInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenInviteEnterpriseMemberInputIsCopied() {
+        final GitHubInviteEnterpriseMemberInput fixture = ModelCatalogFixtures.inviteEnterpriseMemberInput();
+
+        assertThat(GitHubInviteEnterpriseMemberInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenIpAllowListEntryOrderIsCopied() {
+        final GitHubIpAllowListEntryOrder fixture = ModelCatalogFixtures.ipAllowListEntryOrder();
+
+        assertThat(GitHubIpAllowListEntryOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenIssueBlockedByFilterIsCopied() {
+        final GitHubIssueBlockedByFilter fixture = ModelCatalogFixtures.issueBlockedByFilter();
+
+        assertThat(GitHubIssueBlockedByFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenIssueBlockingFilterIsCopied() {
+        final GitHubIssueBlockingFilter fixture = ModelCatalogFixtures.issueBlockingFilter();
+
+        assertThat(GitHubIssueBlockingFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenIssueClosedByPullRequestsReferencesFilterIsCopied() {
+        final GitHubIssueClosedByPullRequestsReferencesFilter fixture =
                 ModelCatalogFixtures.issueClosedByPullRequestsReferencesFilter();
 
-        assertThat(IssueClosedByPullRequestsReferencesFilterBuilder.builder(fixture)
+        assertThat(GitHubIssueClosedByPullRequestsReferencesFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void issueCommentOrder_shouldEqualItsBuilderCopy() {
-        final IssueCommentOrder fixture = ModelCatalogFixtures.issueCommentOrder();
+    void builder_shouldEqualTheFixture_whenIssueCommentOrderIsCopied() {
+        final GitHubIssueCommentOrder fixture = ModelCatalogFixtures.issueCommentOrder();
 
-        assertThat(IssueCommentOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubIssueCommentOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void issueCommentReactionsFilter_shouldEqualItsBuilderCopy() {
-        final IssueCommentReactionsFilter fixture = ModelCatalogFixtures.issueCommentReactionsFilter();
+    void builder_shouldEqualTheFixture_whenIssueCommentReactionsFilterIsCopied() {
+        final GitHubIssueCommentReactionsFilter fixture = ModelCatalogFixtures.issueCommentReactionsFilter();
 
-        assertThat(IssueCommentReactionsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubIssueCommentReactionsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void issueCommentsFilter_shouldEqualItsBuilderCopy() {
-        final IssueCommentsFilter fixture = ModelCatalogFixtures.issueCommentsFilter();
+    void builder_shouldEqualTheFixture_whenIssueCommentsFilterIsCopied() {
+        final GitHubIssueCommentsFilter fixture = ModelCatalogFixtures.issueCommentsFilter();
 
-        assertThat(IssueCommentsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubIssueCommentsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void issueContributionsByRepositoryContributionsFilter_shouldEqualItsBuilderCopy() {
-        final IssueContributionsByRepositoryContributionsFilter fixture =
+    void builder_shouldEqualTheFixture_whenIssueContributionsByRepositoryContributionsFilterIsCopied() {
+        final GitHubIssueContributionsByRepositoryContributionsFilter fixture =
                 ModelCatalogFixtures.issueContributionsByRepositoryContributionsFilter();
 
-        assertThat(IssueContributionsByRepositoryContributionsFilterBuilder.builder(fixture)
+        assertThat(GitHubIssueContributionsByRepositoryContributionsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void issueDependencyOrder_shouldEqualItsBuilderCopy() {
-        final IssueDependencyOrder fixture = ModelCatalogFixtures.issueDependencyOrder();
+    void builder_shouldEqualTheFixture_whenIssueDependencyOrderIsCopied() {
+        final GitHubIssueDependencyOrder fixture = ModelCatalogFixtures.issueDependencyOrder();
 
-        assertThat(IssueDependencyOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubIssueDependencyOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void issueFieldCreateOrUpdateInput_shouldEqualItsBuilderCopy() {
-        final IssueFieldCreateOrUpdateInput fixture = ModelCatalogFixtures.issueFieldCreateOrUpdateInput();
+    void builder_shouldEqualTheFixture_whenIssueFieldCreateOrUpdateInputIsCopied() {
+        final GitHubIssueFieldCreateOrUpdateInput fixture = ModelCatalogFixtures.issueFieldCreateOrUpdateInput();
 
-        assertThat(IssueFieldCreateOrUpdateInputBuilder.builder(fixture).build())
+        assertThat(GitHubIssueFieldCreateOrUpdateInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void issueFieldOrder_shouldEqualItsBuilderCopy() {
-        final IssueFieldOrder fixture = ModelCatalogFixtures.issueFieldOrder();
+    void builder_shouldEqualTheFixture_whenIssueFieldOrderIsCopied() {
+        final GitHubIssueFieldOrder fixture = ModelCatalogFixtures.issueFieldOrder();
 
-        assertThat(IssueFieldOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubIssueFieldOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void issueFieldSingleSelectOptionInput_shouldEqualItsBuilderCopy() {
-        final IssueFieldSingleSelectOptionInput fixture = ModelCatalogFixtures.issueFieldSingleSelectOptionInput();
+    void builder_shouldEqualTheFixture_whenIssueFieldSingleSelectOptionInputIsCopied() {
+        final GitHubIssueFieldSingleSelectOptionInput fixture =
+                ModelCatalogFixtures.issueFieldSingleSelectOptionInput();
 
-        assertThat(IssueFieldSingleSelectOptionInputBuilder.builder(fixture).build())
+        assertThat(GitHubIssueFieldSingleSelectOptionInputBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void issueFieldUpdateInput_shouldEqualItsBuilderCopy() {
-        final IssueFieldUpdateInput fixture = ModelCatalogFixtures.issueFieldUpdateInput();
+    void builder_shouldEqualTheFixture_whenIssueFieldUpdateInputIsCopied() {
+        final GitHubIssueFieldUpdateInput fixture = ModelCatalogFixtures.issueFieldUpdateInput();
 
-        assertThat(IssueFieldUpdateInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubIssueFieldUpdateInputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void issueFieldValueFilter_shouldEqualItsBuilderCopy() {
-        final IssueFieldValueFilter fixture = ModelCatalogFixtures.issueFieldValueFilter();
+    void builder_shouldEqualTheFixture_whenIssueFieldValueFilterIsCopied() {
+        final GitHubIssueFieldValueFilter fixture = ModelCatalogFixtures.issueFieldValueFilter();
 
-        assertThat(IssueFieldValueFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubIssueFieldValueFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void issueFilters_shouldEqualItsBuilderCopy() {
-        final IssueFilters fixture = ModelCatalogFixtures.issueFilters();
+    void builder_shouldEqualTheFixture_whenIssueFiltersIsCopied() {
+        final GitHubIssueFilters fixture = ModelCatalogFixtures.issueFilters();
 
-        assertThat(IssueFiltersBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubIssueFiltersBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void issueHovercardFilter_shouldEqualItsBuilderCopy() {
-        final IssueHovercardFilter fixture = ModelCatalogFixtures.issueHovercardFilter();
+    void builder_shouldEqualTheFixture_whenIssueHovercardFilterIsCopied() {
+        final GitHubIssueHovercardFilter fixture = ModelCatalogFixtures.issueHovercardFilter();
 
-        assertThat(IssueHovercardFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubIssueHovercardFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void issueLabelsFilter_shouldEqualItsBuilderCopy() {
-        final IssueLabelsFilter fixture = ModelCatalogFixtures.issueLabelsFilter();
+    void builder_shouldEqualTheFixture_whenIssueLabelsFilterIsCopied() {
+        final GitHubIssueLabelsFilter fixture = ModelCatalogFixtures.issueLabelsFilter();
 
-        assertThat(IssueLabelsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubIssueLabelsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void issueOrder_shouldEqualItsBuilderCopy() {
-        final IssueOrder fixture = ModelCatalogFixtures.issueOrder();
+    void builder_shouldEqualTheFixture_whenIssueOrderIsCopied() {
+        final GitHubIssueOrder fixture = ModelCatalogFixtures.issueOrder();
 
-        assertThat(IssueOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubIssueOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void issueProjectCardsFilter_shouldEqualItsBuilderCopy() {
-        final IssueProjectCardsFilter fixture = ModelCatalogFixtures.issueProjectCardsFilter();
+    void builder_shouldEqualTheFixture_whenIssueProjectCardsFilterIsCopied() {
+        final GitHubIssueProjectCardsFilter fixture = ModelCatalogFixtures.issueProjectCardsFilter();
 
-        assertThat(IssueProjectCardsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void issueProjectItemsFilter_shouldEqualItsBuilderCopy() {
-        final IssueProjectItemsFilter fixture = ModelCatalogFixtures.issueProjectItemsFilter();
-
-        assertThat(IssueProjectItemsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void issueProjectsV2Filter_shouldEqualItsBuilderCopy() {
-        final IssueProjectsV2Filter fixture = ModelCatalogFixtures.issueProjectsV2Filter();
-
-        assertThat(IssueProjectsV2FilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void issueReactionsFilter_shouldEqualItsBuilderCopy() {
-        final IssueReactionsFilter fixture = ModelCatalogFixtures.issueReactionsFilter();
-
-        assertThat(IssueReactionsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void issueRelatesToFilter_shouldEqualItsBuilderCopy() {
-        final IssueRelatesToFilter fixture = ModelCatalogFixtures.issueRelatesToFilter();
-
-        assertThat(IssueRelatesToFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void issueRelatesToOrder_shouldEqualItsBuilderCopy() {
-        final IssueRelatesToOrder fixture = ModelCatalogFixtures.issueRelatesToOrder();
-
-        assertThat(IssueRelatesToOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void issueStateReasonFilter_shouldEqualItsBuilderCopy() {
-        final IssueStateReasonFilter fixture = ModelCatalogFixtures.issueStateReasonFilter();
-
-        assertThat(IssueStateReasonFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void issueStateUpdateInput_shouldEqualItsBuilderCopy() {
-        final IssueStateUpdateInput fixture = ModelCatalogFixtures.issueStateUpdateInput();
-
-        assertThat(IssueStateUpdateInputBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void issueSuggestedActorsFilter_shouldEqualItsBuilderCopy() {
-        final IssueSuggestedActorsFilter fixture = ModelCatalogFixtures.issueSuggestedActorsFilter();
-
-        assertThat(IssueSuggestedActorsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void issueTemplateLabelsFilter_shouldEqualItsBuilderCopy() {
-        final IssueTemplateLabelsFilter fixture = ModelCatalogFixtures.issueTemplateLabelsFilter();
-
-        assertThat(IssueTemplateLabelsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void issueTimelineFilter_shouldEqualItsBuilderCopy() {
-        final IssueTimelineFilter fixture = ModelCatalogFixtures.issueTimelineFilter();
-
-        assertThat(IssueTimelineFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void issueTimelineItemsFilter_shouldEqualItsBuilderCopy() {
-        final IssueTimelineItemsFilter fixture = ModelCatalogFixtures.issueTimelineItemsFilter();
-
-        assertThat(IssueTimelineItemsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void issueTrackedIssuesCountFilter_shouldEqualItsBuilderCopy() {
-        final IssueTrackedIssuesCountFilter fixture = ModelCatalogFixtures.issueTrackedIssuesCountFilter();
-
-        assertThat(IssueTrackedIssuesCountFilterBuilder.builder(fixture).build())
+        assertThat(GitHubIssueProjectCardsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void issueTypeIssuesFilter_shouldEqualItsBuilderCopy() {
-        final IssueTypeIssuesFilter fixture = ModelCatalogFixtures.issueTypeIssuesFilter();
+    void builder_shouldEqualTheFixture_whenIssueProjectItemsFilterIsCopied() {
+        final GitHubIssueProjectItemsFilter fixture = ModelCatalogFixtures.issueProjectItemsFilter();
 
-        assertThat(IssueTypeIssuesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void issueTypeOrder_shouldEqualItsBuilderCopy() {
-        final IssueTypeOrder fixture = ModelCatalogFixtures.issueTypeOrder();
-
-        assertThat(IssueTypeOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void issueTypeUpdateInput_shouldEqualItsBuilderCopy() {
-        final IssueTypeUpdateInput fixture = ModelCatalogFixtures.issueTypeUpdateInput();
-
-        assertThat(IssueTypeUpdateInputBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void labelIssuesFilter_shouldEqualItsBuilderCopy() {
-        final LabelIssuesFilter fixture = ModelCatalogFixtures.labelIssuesFilter();
-
-        assertThat(LabelIssuesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void labelOrder_shouldEqualItsBuilderCopy() {
-        final LabelOrder fixture = ModelCatalogFixtures.labelOrder();
-
-        assertThat(LabelOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void labelPullRequestsFilter_shouldEqualItsBuilderCopy() {
-        final LabelPullRequestsFilter fixture = ModelCatalogFixtures.labelPullRequestsFilter();
-
-        assertThat(LabelPullRequestsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void labelUpdateInput_shouldEqualItsBuilderCopy() {
-        final LabelUpdateInput fixture = ModelCatalogFixtures.labelUpdateInput();
-
-        assertThat(LabelUpdateInputBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void labelableLabelsFilter_shouldEqualItsBuilderCopy() {
-        final LabelableLabelsFilter fixture = ModelCatalogFixtures.labelableLabelsFilter();
-
-        assertThat(LabelableLabelsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void languageOrder_shouldEqualItsBuilderCopy() {
-        final LanguageOrder fixture = ModelCatalogFixtures.languageOrder();
-
-        assertThat(LanguageOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void linkProjectV2ToRepositoryPayload_shouldEqualItsBuilderCopy() {
-        final LinkProjectV2ToRepositoryPayload fixture = ModelCatalogFixtures.linkProjectV2ToRepositoryPayload();
-
-        assertThat(LinkProjectV2ToRepositoryPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubIssueProjectItemsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void linkProjectV2ToTeamPayload_shouldEqualItsBuilderCopy() {
-        final LinkProjectV2ToTeamPayload fixture = ModelCatalogFixtures.linkProjectV2ToTeamPayload();
+    void builder_shouldEqualTheFixture_whenIssueProjectsV2FilterIsCopied() {
+        final GitHubIssueProjectsV2Filter fixture = ModelCatalogFixtures.issueProjectsV2Filter();
 
-        assertThat(LinkProjectV2ToTeamPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubIssueProjectsV2FilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void linkRepositoryToProjectPayload_shouldEqualItsBuilderCopy() {
-        final LinkRepositoryToProjectPayload fixture = ModelCatalogFixtures.linkRepositoryToProjectPayload();
+    void builder_shouldEqualTheFixture_whenIssueReactionsFilterIsCopied() {
+        final GitHubIssueReactionsFilter fixture = ModelCatalogFixtures.issueReactionsFilter();
 
-        assertThat(LinkRepositoryToProjectPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubIssueReactionsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenIssueRelatesToFilterIsCopied() {
+        final GitHubIssueRelatesToFilter fixture = ModelCatalogFixtures.issueRelatesToFilter();
+
+        assertThat(GitHubIssueRelatesToFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenIssueRelatesToOrderIsCopied() {
+        final GitHubIssueRelatesToOrder fixture = ModelCatalogFixtures.issueRelatesToOrder();
+
+        assertThat(GitHubIssueRelatesToOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenIssueStateReasonFilterIsCopied() {
+        final GitHubIssueStateReasonFilter fixture = ModelCatalogFixtures.issueStateReasonFilter();
+
+        assertThat(GitHubIssueStateReasonFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenIssueStateUpdateInputIsCopied() {
+        final GitHubIssueStateUpdateInput fixture = ModelCatalogFixtures.issueStateUpdateInput();
+
+        assertThat(GitHubIssueStateUpdateInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenIssueSuggestedActorsFilterIsCopied() {
+        final GitHubIssueSuggestedActorsFilter fixture = ModelCatalogFixtures.issueSuggestedActorsFilter();
+
+        assertThat(GitHubIssueSuggestedActorsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void lockLockablePayload_shouldEqualItsBuilderCopy() {
-        final LockLockablePayload fixture = ModelCatalogFixtures.lockLockablePayload();
+    void builder_shouldEqualTheFixture_whenIssueTemplateLabelsFilterIsCopied() {
+        final GitHubIssueTemplateLabelsFilter fixture = ModelCatalogFixtures.issueTemplateLabelsFilter();
 
-        assertThat(LockLockablePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void mannequinAvatarUrlFilter_shouldEqualItsBuilderCopy() {
-        final MannequinAvatarUrlFilter fixture = ModelCatalogFixtures.mannequinAvatarUrlFilter();
-
-        assertThat(MannequinAvatarUrlFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void mannequinOrder_shouldEqualItsBuilderCopy() {
-        final MannequinOrder fixture = ModelCatalogFixtures.mannequinOrder();
-
-        assertThat(MannequinOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void markDiscussionCommentAsAnswerPayload_shouldEqualItsBuilderCopy() {
-        final MarkDiscussionCommentAsAnswerPayload fixture =
-                ModelCatalogFixtures.markDiscussionCommentAsAnswerPayload();
-
-        assertThat(MarkDiscussionCommentAsAnswerPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubIssueTemplateLabelsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void markFileAsViewedPayload_shouldEqualItsBuilderCopy() {
-        final MarkFileAsViewedPayload fixture = ModelCatalogFixtures.markFileAsViewedPayload();
+    void builder_shouldEqualTheFixture_whenIssueTimelineFilterIsCopied() {
+        final GitHubIssueTimelineFilter fixture = ModelCatalogFixtures.issueTimelineFilter();
 
-        assertThat(MarkFileAsViewedPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubIssueTimelineFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void markProjectV2AsTemplatePayload_shouldEqualItsBuilderCopy() {
-        final MarkProjectV2AsTemplatePayload fixture = ModelCatalogFixtures.markProjectV2AsTemplatePayload();
+    void builder_shouldEqualTheFixture_whenIssueTimelineItemsFilterIsCopied() {
+        final GitHubIssueTimelineItemsFilter fixture = ModelCatalogFixtures.issueTimelineItemsFilter();
 
-        assertThat(MarkProjectV2AsTemplatePayloadBuilder.builder(fixture).build())
+        assertThat(GitHubIssueTimelineItemsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void markPullRequestReadyForReviewPayload_shouldEqualItsBuilderCopy() {
-        final MarkPullRequestReadyForReviewPayload fixture =
-                ModelCatalogFixtures.markPullRequestReadyForReviewPayload();
+    void builder_shouldEqualTheFixture_whenIssueTrackedIssuesCountFilterIsCopied() {
+        final GitHubIssueTrackedIssuesCountFilter fixture = ModelCatalogFixtures.issueTrackedIssuesCountFilter();
 
-        assertThat(MarkPullRequestReadyForReviewPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubIssueTrackedIssuesCountFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void marketplaceListingLogoUrlFilter_shouldEqualItsBuilderCopy() {
-        final MarketplaceListingLogoUrlFilter fixture = ModelCatalogFixtures.marketplaceListingLogoUrlFilter();
+    void builder_shouldEqualTheFixture_whenIssueTypeIssuesFilterIsCopied() {
+        final GitHubIssueTypeIssuesFilter fixture = ModelCatalogFixtures.issueTypeIssuesFilter();
 
-        assertThat(MarketplaceListingLogoUrlFilterBuilder.builder(fixture).build())
+        assertThat(GitHubIssueTypeIssuesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenIssueTypeOrderIsCopied() {
+        final GitHubIssueTypeOrder fixture = ModelCatalogFixtures.issueTypeOrder();
+
+        assertThat(GitHubIssueTypeOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenIssueTypeUpdateInputIsCopied() {
+        final GitHubIssueTypeUpdateInput fixture = ModelCatalogFixtures.issueTypeUpdateInput();
+
+        assertThat(GitHubIssueTypeUpdateInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenLabelIssuesFilterIsCopied() {
+        final GitHubLabelIssuesFilter fixture = ModelCatalogFixtures.labelIssuesFilter();
+
+        assertThat(GitHubLabelIssuesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenLabelOrderIsCopied() {
+        final GitHubLabelOrder fixture = ModelCatalogFixtures.labelOrder();
+
+        assertThat(GitHubLabelOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenLabelPullRequestsFilterIsCopied() {
+        final GitHubLabelPullRequestsFilter fixture = ModelCatalogFixtures.labelPullRequestsFilter();
+
+        assertThat(GitHubLabelPullRequestsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void maxFilePathLengthParametersInput_shouldEqualItsBuilderCopy() {
-        final MaxFilePathLengthParametersInput fixture = ModelCatalogFixtures.maxFilePathLengthParametersInput();
+    void builder_shouldEqualTheFixture_whenLabelUpdateInputIsCopied() {
+        final GitHubLabelUpdateInput fixture = ModelCatalogFixtures.labelUpdateInput();
 
-        assertThat(MaxFilePathLengthParametersInputBuilder.builder(fixture).build())
+        assertThat(GitHubLabelUpdateInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenLabelableLabelsFilterIsCopied() {
+        final GitHubLabelableLabelsFilter fixture = ModelCatalogFixtures.labelableLabelsFilter();
+
+        assertThat(GitHubLabelableLabelsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenLanguageOrderIsCopied() {
+        final GitHubLanguageOrder fixture = ModelCatalogFixtures.languageOrder();
+
+        assertThat(GitHubLanguageOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenLinkProjectV2ToRepositoryInputIsCopied() {
+        final GitHubLinkProjectV2ToRepositoryInput fixture = ModelCatalogFixtures.linkProjectV2ToRepositoryInput();
+
+        assertThat(GitHubLinkProjectV2ToRepositoryInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void maxFileSizeParametersInput_shouldEqualItsBuilderCopy() {
-        final MaxFileSizeParametersInput fixture = ModelCatalogFixtures.maxFileSizeParametersInput();
+    void builder_shouldEqualTheFixture_whenLinkProjectV2ToTeamInputIsCopied() {
+        final GitHubLinkProjectV2ToTeamInput fixture = ModelCatalogFixtures.linkProjectV2ToTeamInput();
 
-        assertThat(MaxFileSizeParametersInputBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void mergeBranchPayload_shouldEqualItsBuilderCopy() {
-        final MergeBranchPayload fixture = ModelCatalogFixtures.mergeBranchPayload();
-
-        assertThat(MergeBranchPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void mergePullRequestPayload_shouldEqualItsBuilderCopy() {
-        final MergePullRequestPayload fixture = ModelCatalogFixtures.mergePullRequestPayload();
-
-        assertThat(MergePullRequestPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void mergeQueueParametersInput_shouldEqualItsBuilderCopy() {
-        final MergeQueueParametersInput fixture = ModelCatalogFixtures.mergeQueueParametersInput();
-
-        assertThat(MergeQueueParametersInputBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void milestoneIssuesFilter_shouldEqualItsBuilderCopy() {
-        final MilestoneIssuesFilter fixture = ModelCatalogFixtures.milestoneIssuesFilter();
-
-        assertThat(MilestoneIssuesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void milestoneOrder_shouldEqualItsBuilderCopy() {
-        final MilestoneOrder fixture = ModelCatalogFixtures.milestoneOrder();
-
-        assertThat(MilestoneOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void milestonePullRequestsFilter_shouldEqualItsBuilderCopy() {
-        final MilestonePullRequestsFilter fixture = ModelCatalogFixtures.milestonePullRequestsFilter();
-
-        assertThat(MilestonePullRequestsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void minimizeCommentPayload_shouldEqualItsBuilderCopy() {
-        final MinimizeCommentPayload fixture = ModelCatalogFixtures.minimizeCommentPayload();
-
-        assertThat(MinimizeCommentPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void moveProjectCardPayload_shouldEqualItsBuilderCopy() {
-        final MoveProjectCardPayload fixture = ModelCatalogFixtures.moveProjectCardPayload();
-
-        assertThat(MoveProjectCardPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void moveProjectColumnPayload_shouldEqualItsBuilderCopy() {
-        final MoveProjectColumnPayload fixture = ModelCatalogFixtures.moveProjectColumnPayload();
-
-        assertThat(MoveProjectColumnPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void oIDCProviderExternalIdentitiesFilter_shouldEqualItsBuilderCopy() {
-        final OIDCProviderExternalIdentitiesFilter fixture =
-                ModelCatalogFixtures.oIDCProviderExternalIdentitiesFilter();
-
-        assertThat(OIDCProviderExternalIdentitiesFilterBuilder.builder(fixture).build())
+        assertThat(GitHubLinkProjectV2ToTeamInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void orgEnterpriseOwnerOrder_shouldEqualItsBuilderCopy() {
-        final OrgEnterpriseOwnerOrder fixture = ModelCatalogFixtures.orgEnterpriseOwnerOrder();
+    void builder_shouldEqualTheFixture_whenLinkRepositoryToProjectInputIsCopied() {
+        final GitHubLinkRepositoryToProjectInput fixture = ModelCatalogFixtures.linkRepositoryToProjectInput();
 
-        assertThat(OrgEnterpriseOwnerOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void organizationAnyPinnableItemsFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationAnyPinnableItemsFilter fixture = ModelCatalogFixtures.organizationAnyPinnableItemsFilter();
-
-        assertThat(OrganizationAnyPinnableItemsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubLinkRepositoryToProjectInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationAuditLogFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationAuditLogFilter fixture = ModelCatalogFixtures.organizationAuditLogFilter();
+    void builder_shouldEqualTheFixture_whenLockLockableInputIsCopied() {
+        final GitHubLockLockableInput fixture = ModelCatalogFixtures.lockLockableInput();
 
-        assertThat(OrganizationAuditLogFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubLockLockableInputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void organizationAvatarUrlFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationAvatarUrlFilter fixture = ModelCatalogFixtures.organizationAvatarUrlFilter();
+    void builder_shouldEqualTheFixture_whenMannequinAvatarUrlFilterIsCopied() {
+        final GitHubMannequinAvatarUrlFilter fixture = ModelCatalogFixtures.mannequinAvatarUrlFilter();
 
-        assertThat(OrganizationAvatarUrlFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void organizationDomainsFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationDomainsFilter fixture = ModelCatalogFixtures.organizationDomainsFilter();
-
-        assertThat(OrganizationDomainsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void organizationEnterpriseOwnersFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationEnterpriseOwnersFilter fixture = ModelCatalogFixtures.organizationEnterpriseOwnersFilter();
-
-        assertThat(OrganizationEnterpriseOwnersFilterBuilder.builder(fixture).build())
+        assertThat(GitHubMannequinAvatarUrlFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationIdentityProviderExternalIdentitiesFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationIdentityProviderExternalIdentitiesFilter fixture =
+    void builder_shouldEqualTheFixture_whenMannequinOrderIsCopied() {
+        final GitHubMannequinOrder fixture = ModelCatalogFixtures.mannequinOrder();
+
+        assertThat(GitHubMannequinOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenMarkDiscussionCommentAsAnswerInputIsCopied() {
+        final GitHubMarkDiscussionCommentAsAnswerInput fixture =
+                ModelCatalogFixtures.markDiscussionCommentAsAnswerInput();
+
+        assertThat(GitHubMarkDiscussionCommentAsAnswerInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenMarkFileAsViewedInputIsCopied() {
+        final GitHubMarkFileAsViewedInput fixture = ModelCatalogFixtures.markFileAsViewedInput();
+
+        assertThat(GitHubMarkFileAsViewedInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenMarkProjectV2AsTemplateInputIsCopied() {
+        final GitHubMarkProjectV2AsTemplateInput fixture = ModelCatalogFixtures.markProjectV2AsTemplateInput();
+
+        assertThat(GitHubMarkProjectV2AsTemplateInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenMarkPullRequestReadyForReviewInputIsCopied() {
+        final GitHubMarkPullRequestReadyForReviewInput fixture =
+                ModelCatalogFixtures.markPullRequestReadyForReviewInput();
+
+        assertThat(GitHubMarkPullRequestReadyForReviewInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenMarketplaceListingLogoUrlFilterIsCopied() {
+        final GitHubMarketplaceListingLogoUrlFilter fixture = ModelCatalogFixtures.marketplaceListingLogoUrlFilter();
+
+        assertThat(GitHubMarketplaceListingLogoUrlFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenMaxFilePathLengthParametersInputIsCopied() {
+        final GitHubMaxFilePathLengthParametersInput fixture = ModelCatalogFixtures.maxFilePathLengthParametersInput();
+
+        assertThat(GitHubMaxFilePathLengthParametersInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenMaxFileSizeParametersInputIsCopied() {
+        final GitHubMaxFileSizeParametersInput fixture = ModelCatalogFixtures.maxFileSizeParametersInput();
+
+        assertThat(GitHubMaxFileSizeParametersInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenMergeBranchInputIsCopied() {
+        final GitHubMergeBranchInput fixture = ModelCatalogFixtures.mergeBranchInput();
+
+        assertThat(GitHubMergeBranchInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenMergePullRequestInputIsCopied() {
+        final GitHubMergePullRequestInput fixture = ModelCatalogFixtures.mergePullRequestInput();
+
+        assertThat(GitHubMergePullRequestInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenMergeQueueParametersInputIsCopied() {
+        final GitHubMergeQueueParametersInput fixture = ModelCatalogFixtures.mergeQueueParametersInput();
+
+        assertThat(GitHubMergeQueueParametersInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenMilestoneIssuesFilterIsCopied() {
+        final GitHubMilestoneIssuesFilter fixture = ModelCatalogFixtures.milestoneIssuesFilter();
+
+        assertThat(GitHubMilestoneIssuesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenMilestoneOrderIsCopied() {
+        final GitHubMilestoneOrder fixture = ModelCatalogFixtures.milestoneOrder();
+
+        assertThat(GitHubMilestoneOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenMilestonePullRequestsFilterIsCopied() {
+        final GitHubMilestonePullRequestsFilter fixture = ModelCatalogFixtures.milestonePullRequestsFilter();
+
+        assertThat(GitHubMilestonePullRequestsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenMinimizeCommentInputIsCopied() {
+        final GitHubMinimizeCommentInput fixture = ModelCatalogFixtures.minimizeCommentInput();
+
+        assertThat(GitHubMinimizeCommentInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenMoveProjectCardInputIsCopied() {
+        final GitHubMoveProjectCardInput fixture = ModelCatalogFixtures.moveProjectCardInput();
+
+        assertThat(GitHubMoveProjectCardInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenMoveProjectColumnInputIsCopied() {
+        final GitHubMoveProjectColumnInput fixture = ModelCatalogFixtures.moveProjectColumnInput();
+
+        assertThat(GitHubMoveProjectColumnInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenOidcProviderExternalIdentitiesFilterIsCopied() {
+        final GitHubOidcProviderExternalIdentitiesFilter fixture =
+                ModelCatalogFixtures.oidcProviderExternalIdentitiesFilter();
+
+        assertThat(GitHubOidcProviderExternalIdentitiesFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenOrgEnterpriseOwnerOrderIsCopied() {
+        final GitHubOrgEnterpriseOwnerOrder fixture = ModelCatalogFixtures.orgEnterpriseOwnerOrder();
+
+        assertThat(GitHubOrgEnterpriseOwnerOrderBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenOrganizationAnyPinnableItemsFilterIsCopied() {
+        final GitHubOrganizationAnyPinnableItemsFilter fixture =
+                ModelCatalogFixtures.organizationAnyPinnableItemsFilter();
+
+        assertThat(GitHubOrganizationAnyPinnableItemsFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenOrganizationAuditLogFilterIsCopied() {
+        final GitHubOrganizationAuditLogFilter fixture = ModelCatalogFixtures.organizationAuditLogFilter();
+
+        assertThat(GitHubOrganizationAuditLogFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenOrganizationAvatarUrlFilterIsCopied() {
+        final GitHubOrganizationAvatarUrlFilter fixture = ModelCatalogFixtures.organizationAvatarUrlFilter();
+
+        assertThat(GitHubOrganizationAvatarUrlFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenOrganizationDomainsFilterIsCopied() {
+        final GitHubOrganizationDomainsFilter fixture = ModelCatalogFixtures.organizationDomainsFilter();
+
+        assertThat(GitHubOrganizationDomainsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenOrganizationEnterpriseOwnersFilterIsCopied() {
+        final GitHubOrganizationEnterpriseOwnersFilter fixture =
+                ModelCatalogFixtures.organizationEnterpriseOwnersFilter();
+
+        assertThat(GitHubOrganizationEnterpriseOwnersFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenOrganizationIdentityProviderExternalIdentitiesFilterIsCopied() {
+        final GitHubOrganizationIdentityProviderExternalIdentitiesFilter fixture =
                 ModelCatalogFixtures.organizationIdentityProviderExternalIdentitiesFilter();
 
-        assertThat(OrganizationIdentityProviderExternalIdentitiesFilterBuilder.builder(fixture)
+        assertThat(GitHubOrganizationIdentityProviderExternalIdentitiesFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationInnersourceVulnerabilitiesFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationInnersourceVulnerabilitiesFilter fixture =
+    void builder_shouldEqualTheFixture_whenOrganizationInnersourceVulnerabilitiesFilterIsCopied() {
+        final GitHubOrganizationInnersourceVulnerabilitiesFilter fixture =
                 ModelCatalogFixtures.organizationInnersourceVulnerabilitiesFilter();
 
-        assertThat(OrganizationInnersourceVulnerabilitiesFilterBuilder.builder(fixture)
+        assertThat(GitHubOrganizationInnersourceVulnerabilitiesFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationIpAllowListEntriesFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationIpAllowListEntriesFilter fixture =
+    void builder_shouldEqualTheFixture_whenOrganizationIpAllowListEntriesFilterIsCopied() {
+        final GitHubOrganizationIpAllowListEntriesFilter fixture =
                 ModelCatalogFixtures.organizationIpAllowListEntriesFilter();
 
-        assertThat(OrganizationIpAllowListEntriesFilterBuilder.builder(fixture).build())
+        assertThat(GitHubOrganizationIpAllowListEntriesFilterBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationIssueFieldsFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationIssueFieldsFilter fixture = ModelCatalogFixtures.organizationIssueFieldsFilter();
+    void builder_shouldEqualTheFixture_whenOrganizationIssueFieldsFilterIsCopied() {
+        final GitHubOrganizationIssueFieldsFilter fixture = ModelCatalogFixtures.organizationIssueFieldsFilter();
 
-        assertThat(OrganizationIssueFieldsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubOrganizationIssueFieldsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationIssueTypesFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationIssueTypesFilter fixture = ModelCatalogFixtures.organizationIssueTypesFilter();
+    void builder_shouldEqualTheFixture_whenOrganizationIssueTypesFilterIsCopied() {
+        final GitHubOrganizationIssueTypesFilter fixture = ModelCatalogFixtures.organizationIssueTypesFilter();
 
-        assertThat(OrganizationIssueTypesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubOrganizationIssueTypesFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void organizationLifetimeReceivedSponsorshipValuesFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationLifetimeReceivedSponsorshipValuesFilter fixture =
+    void builder_shouldEqualTheFixture_whenOrganizationLifetimeReceivedSponsorshipValuesFilterIsCopied() {
+        final GitHubOrganizationLifetimeReceivedSponsorshipValuesFilter fixture =
                 ModelCatalogFixtures.organizationLifetimeReceivedSponsorshipValuesFilter();
 
-        assertThat(OrganizationLifetimeReceivedSponsorshipValuesFilterBuilder.builder(fixture)
+        assertThat(GitHubOrganizationLifetimeReceivedSponsorshipValuesFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationMannequinsFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationMannequinsFilter fixture = ModelCatalogFixtures.organizationMannequinsFilter();
+    void builder_shouldEqualTheFixture_whenOrganizationMannequinsFilterIsCopied() {
+        final GitHubOrganizationMannequinsFilter fixture = ModelCatalogFixtures.organizationMannequinsFilter();
 
-        assertThat(OrganizationMannequinsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void organizationMemberStatusesFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationMemberStatusesFilter fixture = ModelCatalogFixtures.organizationMemberStatusesFilter();
-
-        assertThat(OrganizationMemberStatusesFilterBuilder.builder(fixture).build())
+        assertThat(GitHubOrganizationMannequinsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationOrder_shouldEqualItsBuilderCopy() {
-        final OrganizationOrder fixture = ModelCatalogFixtures.organizationOrder();
+    void builder_shouldEqualTheFixture_whenOrganizationMemberStatusesFilterIsCopied() {
+        final GitHubOrganizationMemberStatusesFilter fixture = ModelCatalogFixtures.organizationMemberStatusesFilter();
 
-        assertThat(OrganizationOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void organizationPackagesFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationPackagesFilter fixture = ModelCatalogFixtures.organizationPackagesFilter();
-
-        assertThat(OrganizationPackagesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void organizationPinnableItemsFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationPinnableItemsFilter fixture = ModelCatalogFixtures.organizationPinnableItemsFilter();
-
-        assertThat(OrganizationPinnableItemsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubOrganizationMemberStatusesFilterBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationPinnedIssueFieldsFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationPinnedIssueFieldsFilter fixture = ModelCatalogFixtures.organizationPinnedIssueFieldsFilter();
+    void builder_shouldEqualTheFixture_whenOrganizationOrderIsCopied() {
+        final GitHubOrganizationOrder fixture = ModelCatalogFixtures.organizationOrder();
 
-        assertThat(OrganizationPinnedIssueFieldsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubOrganizationOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenOrganizationPackagesFilterIsCopied() {
+        final GitHubOrganizationPackagesFilter fixture = ModelCatalogFixtures.organizationPackagesFilter();
+
+        assertThat(GitHubOrganizationPackagesFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationPinnedItemsFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationPinnedItemsFilter fixture = ModelCatalogFixtures.organizationPinnedItemsFilter();
+    void builder_shouldEqualTheFixture_whenOrganizationPinnableItemsFilterIsCopied() {
+        final GitHubOrganizationPinnableItemsFilter fixture = ModelCatalogFixtures.organizationPinnableItemsFilter();
 
-        assertThat(OrganizationPinnedItemsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubOrganizationPinnableItemsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationProjectsFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationProjectsFilter fixture = ModelCatalogFixtures.organizationProjectsFilter();
+    void builder_shouldEqualTheFixture_whenOrganizationPinnedIssueFieldsFilterIsCopied() {
+        final GitHubOrganizationPinnedIssueFieldsFilter fixture =
+                ModelCatalogFixtures.organizationPinnedIssueFieldsFilter();
 
-        assertThat(OrganizationProjectsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubOrganizationPinnedIssueFieldsFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void organizationProjectsV2Filter_shouldEqualItsBuilderCopy() {
-        final OrganizationProjectsV2Filter fixture = ModelCatalogFixtures.organizationProjectsV2Filter();
+    void builder_shouldEqualTheFixture_whenOrganizationPinnedItemsFilterIsCopied() {
+        final GitHubOrganizationPinnedItemsFilter fixture = ModelCatalogFixtures.organizationPinnedItemsFilter();
 
-        assertThat(OrganizationProjectsV2FilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubOrganizationPinnedItemsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void organizationPropertyConditionTargetInput_shouldEqualItsBuilderCopy() {
-        final OrganizationPropertyConditionTargetInput fixture =
+    void builder_shouldEqualTheFixture_whenOrganizationProjectsFilterIsCopied() {
+        final GitHubOrganizationProjectsFilter fixture = ModelCatalogFixtures.organizationProjectsFilter();
+
+        assertThat(GitHubOrganizationProjectsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenOrganizationProjectsV2FilterIsCopied() {
+        final GitHubOrganizationProjectsV2Filter fixture = ModelCatalogFixtures.organizationProjectsV2Filter();
+
+        assertThat(GitHubOrganizationProjectsV2FilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenOrganizationPropertyConditionTargetInputIsCopied() {
+        final GitHubOrganizationPropertyConditionTargetInput fixture =
                 ModelCatalogFixtures.organizationPropertyConditionTargetInput();
 
-        assertThat(OrganizationPropertyConditionTargetInputBuilder.builder(fixture)
+        assertThat(GitHubOrganizationPropertyConditionTargetInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationPropertyTargetDefinitionInput_shouldEqualItsBuilderCopy() {
-        final OrganizationPropertyTargetDefinitionInput fixture =
+    void builder_shouldEqualTheFixture_whenOrganizationPropertyTargetDefinitionInputIsCopied() {
+        final GitHubOrganizationPropertyTargetDefinitionInput fixture =
                 ModelCatalogFixtures.organizationPropertyTargetDefinitionInput();
 
-        assertThat(OrganizationPropertyTargetDefinitionInputBuilder.builder(fixture)
+        assertThat(GitHubOrganizationPropertyTargetDefinitionInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationRepositoriesFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationRepositoriesFilter fixture = ModelCatalogFixtures.organizationRepositoriesFilter();
+    void builder_shouldEqualTheFixture_whenOrganizationRepositoriesFilterIsCopied() {
+        final GitHubOrganizationRepositoriesFilter fixture = ModelCatalogFixtures.organizationRepositoriesFilter();
 
-        assertThat(OrganizationRepositoriesFilterBuilder.builder(fixture).build())
+        assertThat(GitHubOrganizationRepositoriesFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationRepositoryDiscussionCommentsFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationRepositoryDiscussionCommentsFilter fixture =
+    void builder_shouldEqualTheFixture_whenOrganizationRepositoryDiscussionCommentsFilterIsCopied() {
+        final GitHubOrganizationRepositoryDiscussionCommentsFilter fixture =
                 ModelCatalogFixtures.organizationRepositoryDiscussionCommentsFilter();
 
-        assertThat(OrganizationRepositoryDiscussionCommentsFilterBuilder.builder(fixture)
+        assertThat(GitHubOrganizationRepositoryDiscussionCommentsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationRepositoryDiscussionsFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationRepositoryDiscussionsFilter fixture =
+    void builder_shouldEqualTheFixture_whenOrganizationRepositoryDiscussionsFilterIsCopied() {
+        final GitHubOrganizationRepositoryDiscussionsFilter fixture =
                 ModelCatalogFixtures.organizationRepositoryDiscussionsFilter();
 
-        assertThat(OrganizationRepositoryDiscussionsFilterBuilder.builder(fixture)
+        assertThat(GitHubOrganizationRepositoryDiscussionsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationRepositoryFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationRepositoryFilter fixture = ModelCatalogFixtures.organizationRepositoryFilter();
+    void builder_shouldEqualTheFixture_whenOrganizationRepositoryFilterIsCopied() {
+        final GitHubOrganizationRepositoryFilter fixture = ModelCatalogFixtures.organizationRepositoryFilter();
 
-        assertThat(OrganizationRepositoryFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubOrganizationRepositoryFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void organizationRepositoryMigrationsFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationRepositoryMigrationsFilter fixture =
+    void builder_shouldEqualTheFixture_whenOrganizationRepositoryMigrationsFilterIsCopied() {
+        final GitHubOrganizationRepositoryMigrationsFilter fixture =
                 ModelCatalogFixtures.organizationRepositoryMigrationsFilter();
 
-        assertThat(OrganizationRepositoryMigrationsFilterBuilder.builder(fixture)
+        assertThat(GitHubOrganizationRepositoryMigrationsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationRulesetFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationRulesetFilter fixture = ModelCatalogFixtures.organizationRulesetFilter();
+    void builder_shouldEqualTheFixture_whenOrganizationRulesetFilterIsCopied() {
+        final GitHubOrganizationRulesetFilter fixture = ModelCatalogFixtures.organizationRulesetFilter();
 
-        assertThat(OrganizationRulesetFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubOrganizationRulesetFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void organizationRulesetsFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationRulesetsFilter fixture = ModelCatalogFixtures.organizationRulesetsFilter();
+    void builder_shouldEqualTheFixture_whenOrganizationRulesetsFilterIsCopied() {
+        final GitHubOrganizationRulesetsFilter fixture = ModelCatalogFixtures.organizationRulesetsFilter();
 
-        assertThat(OrganizationRulesetsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubOrganizationRulesetsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void organizationSponsoringFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationSponsoringFilter fixture = ModelCatalogFixtures.organizationSponsoringFilter();
+    void builder_shouldEqualTheFixture_whenOrganizationSponsoringFilterIsCopied() {
+        final GitHubOrganizationSponsoringFilter fixture = ModelCatalogFixtures.organizationSponsoringFilter();
 
-        assertThat(OrganizationSponsoringFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubOrganizationSponsoringFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void organizationSponsorsActivitiesFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationSponsorsActivitiesFilter fixture =
+    void builder_shouldEqualTheFixture_whenOrganizationSponsorsActivitiesFilterIsCopied() {
+        final GitHubOrganizationSponsorsActivitiesFilter fixture =
                 ModelCatalogFixtures.organizationSponsorsActivitiesFilter();
 
-        assertThat(OrganizationSponsorsActivitiesFilterBuilder.builder(fixture).build())
+        assertThat(GitHubOrganizationSponsorsActivitiesFilterBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationSponsorsFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationSponsorsFilter fixture = ModelCatalogFixtures.organizationSponsorsFilter();
+    void builder_shouldEqualTheFixture_whenOrganizationSponsorsFilterIsCopied() {
+        final GitHubOrganizationSponsorsFilter fixture = ModelCatalogFixtures.organizationSponsorsFilter();
 
-        assertThat(OrganizationSponsorsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubOrganizationSponsorsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void organizationSponsorshipForViewerAsSponsorFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationSponsorshipForViewerAsSponsorFilter fixture =
+    void builder_shouldEqualTheFixture_whenOrganizationSponsorshipForViewerAsSponsorFilterIsCopied() {
+        final GitHubOrganizationSponsorshipForViewerAsSponsorFilter fixture =
                 ModelCatalogFixtures.organizationSponsorshipForViewerAsSponsorFilter();
 
-        assertThat(OrganizationSponsorshipForViewerAsSponsorFilterBuilder.builder(fixture)
+        assertThat(GitHubOrganizationSponsorshipForViewerAsSponsorFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationSponsorshipForViewerAsSponsorableFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationSponsorshipForViewerAsSponsorableFilter fixture =
+    void builder_shouldEqualTheFixture_whenOrganizationSponsorshipForViewerAsSponsorableFilterIsCopied() {
+        final GitHubOrganizationSponsorshipForViewerAsSponsorableFilter fixture =
                 ModelCatalogFixtures.organizationSponsorshipForViewerAsSponsorableFilter();
 
-        assertThat(OrganizationSponsorshipForViewerAsSponsorableFilterBuilder.builder(fixture)
+        assertThat(GitHubOrganizationSponsorshipForViewerAsSponsorableFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationSponsorshipNewslettersFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationSponsorshipNewslettersFilter fixture =
+    void builder_shouldEqualTheFixture_whenOrganizationSponsorshipNewslettersFilterIsCopied() {
+        final GitHubOrganizationSponsorshipNewslettersFilter fixture =
                 ModelCatalogFixtures.organizationSponsorshipNewslettersFilter();
 
-        assertThat(OrganizationSponsorshipNewslettersFilterBuilder.builder(fixture)
+        assertThat(GitHubOrganizationSponsorshipNewslettersFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationSponsorshipsAsMaintainerFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationSponsorshipsAsMaintainerFilter fixture =
+    void builder_shouldEqualTheFixture_whenOrganizationSponsorshipsAsMaintainerFilterIsCopied() {
+        final GitHubOrganizationSponsorshipsAsMaintainerFilter fixture =
                 ModelCatalogFixtures.organizationSponsorshipsAsMaintainerFilter();
 
-        assertThat(OrganizationSponsorshipsAsMaintainerFilterBuilder.builder(fixture)
+        assertThat(GitHubOrganizationSponsorshipsAsMaintainerFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationSponsorshipsAsSponsorFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationSponsorshipsAsSponsorFilter fixture =
+    void builder_shouldEqualTheFixture_whenOrganizationSponsorshipsAsSponsorFilterIsCopied() {
+        final GitHubOrganizationSponsorshipsAsSponsorFilter fixture =
                 ModelCatalogFixtures.organizationSponsorshipsAsSponsorFilter();
 
-        assertThat(OrganizationSponsorshipsAsSponsorFilterBuilder.builder(fixture)
+        assertThat(GitHubOrganizationSponsorshipsAsSponsorFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationTeamsFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationTeamsFilter fixture = ModelCatalogFixtures.organizationTeamsFilter();
+    void builder_shouldEqualTheFixture_whenOrganizationTeamsFilterIsCopied() {
+        final GitHubOrganizationTeamsFilter fixture = ModelCatalogFixtures.organizationTeamsFilter();
 
-        assertThat(OrganizationTeamsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubOrganizationTeamsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void organizationTotalSponsorshipAmountAsSponsorInCentsFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationTotalSponsorshipAmountAsSponsorInCentsFilter fixture =
+    void builder_shouldEqualTheFixture_whenOrganizationTotalSponsorshipAmountAsSponsorInCentsFilterIsCopied() {
+        final GitHubOrganizationTotalSponsorshipAmountAsSponsorInCentsFilter fixture =
                 ModelCatalogFixtures.organizationTotalSponsorshipAmountAsSponsorInCentsFilter();
 
-        assertThat(OrganizationTotalSponsorshipAmountAsSponsorInCentsFilterBuilder.builder(fixture)
+        assertThat(GitHubOrganizationTotalSponsorshipAmountAsSponsorInCentsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void organizationsHovercardContextRelevantOrganizationsFilter_shouldEqualItsBuilderCopy() {
-        final OrganizationsHovercardContextRelevantOrganizationsFilter fixture =
+    void builder_shouldEqualTheFixture_whenOrganizationsHovercardContextRelevantOrganizationsFilterIsCopied() {
+        final GitHubOrganizationsHovercardContextRelevantOrganizationsFilter fixture =
                 ModelCatalogFixtures.organizationsHovercardContextRelevantOrganizationsFilter();
 
-        assertThat(OrganizationsHovercardContextRelevantOrganizationsFilterBuilder.builder(fixture)
+        assertThat(GitHubOrganizationsHovercardContextRelevantOrganizationsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void packageFileOrder_shouldEqualItsBuilderCopy() {
-        final PackageFileOrder fixture = ModelCatalogFixtures.packageFileOrder();
+    void builder_shouldEqualTheFixture_whenPackageFileOrderIsCopied() {
+        final GitHubPackageFileOrder fixture = ModelCatalogFixtures.packageFileOrder();
 
-        assertThat(PackageFileOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubPackageFileOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void packageOrder_shouldEqualItsBuilderCopy() {
-        final PackageOrder fixture = ModelCatalogFixtures.packageOrder();
+    void builder_shouldEqualTheFixture_whenPackageOrderIsCopied() {
+        final GitHubPackageOrder fixture = ModelCatalogFixtures.packageOrder();
 
-        assertThat(PackageOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubPackageOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void packageVersionFilesFilter_shouldEqualItsBuilderCopy() {
-        final PackageVersionFilesFilter fixture = ModelCatalogFixtures.packageVersionFilesFilter();
+    void builder_shouldEqualTheFixture_whenPackageVersionFilesFilterIsCopied() {
+        final GitHubPackageVersionFilesFilter fixture = ModelCatalogFixtures.packageVersionFilesFilter();
 
-        assertThat(PackageVersionFilesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubPackageVersionFilesFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void packageVersionOrder_shouldEqualItsBuilderCopy() {
-        final PackageVersionOrder fixture = ModelCatalogFixtures.packageVersionOrder();
+    void builder_shouldEqualTheFixture_whenPackageVersionOrderIsCopied() {
+        final GitHubPackageVersionOrder fixture = ModelCatalogFixtures.packageVersionOrder();
 
-        assertThat(PackageVersionOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubPackageVersionOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void packageVersionsFilter_shouldEqualItsBuilderCopy() {
-        final PackageVersionsFilter fixture = ModelCatalogFixtures.packageVersionsFilter();
+    void builder_shouldEqualTheFixture_whenPackageVersionsFilterIsCopied() {
+        final GitHubPackageVersionsFilter fixture = ModelCatalogFixtures.packageVersionsFilter();
 
-        assertThat(PackageVersionsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubPackageVersionsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void pendingIssueSuggestionRef_shouldEqualItsBuilderCopy() {
-        final PendingIssueSuggestionRef fixture = ModelCatalogFixtures.pendingIssueSuggestionRef();
+    void builder_shouldEqualTheFixture_whenPendingIssueSuggestionRefIsCopied() {
+        final GitHubPendingIssueSuggestionRef fixture = ModelCatalogFixtures.pendingIssueSuggestionRef();
 
-        assertThat(PendingIssueSuggestionRefBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubPendingIssueSuggestionRefBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void pinEnvironmentPayload_shouldEqualItsBuilderCopy() {
-        final PinEnvironmentPayload fixture = ModelCatalogFixtures.pinEnvironmentPayload();
+    void builder_shouldEqualTheFixture_whenPinEnvironmentInputIsCopied() {
+        final GitHubPinEnvironmentInput fixture = ModelCatalogFixtures.pinEnvironmentInput();
 
-        assertThat(PinEnvironmentPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubPinEnvironmentInputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void pinIssueCommentPayload_shouldEqualItsBuilderCopy() {
-        final PinIssueCommentPayload fixture = ModelCatalogFixtures.pinIssueCommentPayload();
+    void builder_shouldEqualTheFixture_whenPinIssueCommentInputIsCopied() {
+        final GitHubPinIssueCommentInput fixture = ModelCatalogFixtures.pinIssueCommentInput();
 
-        assertThat(PinIssueCommentPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubPinIssueCommentInputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void pinIssuePayload_shouldEqualItsBuilderCopy() {
-        final PinIssuePayload fixture = ModelCatalogFixtures.pinIssuePayload();
+    void builder_shouldEqualTheFixture_whenPinIssueInputIsCopied() {
+        final GitHubPinIssueInput fixture = ModelCatalogFixtures.pinIssueInput();
 
-        assertThat(PinIssuePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubPinIssueInputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void pinnedEnvironmentOrder_shouldEqualItsBuilderCopy() {
-        final PinnedEnvironmentOrder fixture = ModelCatalogFixtures.pinnedEnvironmentOrder();
+    void builder_shouldEqualTheFixture_whenPinnedEnvironmentOrderIsCopied() {
+        final GitHubPinnedEnvironmentOrder fixture = ModelCatalogFixtures.pinnedEnvironmentOrder();
 
-        assertThat(PinnedEnvironmentOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubPinnedEnvironmentOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void pinnedIssueFieldOrder_shouldEqualItsBuilderCopy() {
-        final PinnedIssueFieldOrder fixture = ModelCatalogFixtures.pinnedIssueFieldOrder();
+    void builder_shouldEqualTheFixture_whenPinnedIssueFieldOrderIsCopied() {
+        final GitHubPinnedIssueFieldOrder fixture = ModelCatalogFixtures.pinnedIssueFieldOrder();
 
-        assertThat(PinnedIssueFieldOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubPinnedIssueFieldOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void projectCardImport_shouldEqualItsBuilderCopy() {
-        final ProjectCardImport fixture = ModelCatalogFixtures.projectCardImport();
+    void builder_shouldEqualTheFixture_whenProjectCardImportIsCopied() {
+        final GitHubProjectCardImport fixture = ModelCatalogFixtures.projectCardImport();
 
-        assertThat(ProjectCardImportBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubProjectCardImportBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void projectColumnCardsFilter_shouldEqualItsBuilderCopy() {
-        final ProjectColumnCardsFilter fixture = ModelCatalogFixtures.projectColumnCardsFilter();
+    void builder_shouldEqualTheFixture_whenProjectColumnCardsFilterIsCopied() {
+        final GitHubProjectColumnCardsFilter fixture = ModelCatalogFixtures.projectColumnCardsFilter();
 
-        assertThat(ProjectColumnCardsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubProjectColumnCardsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void projectColumnImport_shouldEqualItsBuilderCopy() {
-        final ProjectColumnImport fixture = ModelCatalogFixtures.projectColumnImport();
+    void builder_shouldEqualTheFixture_whenProjectColumnImportIsCopied() {
+        final GitHubProjectColumnImport fixture = ModelCatalogFixtures.projectColumnImport();
 
-        assertThat(ProjectColumnImportBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubProjectColumnImportBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void projectOrder_shouldEqualItsBuilderCopy() {
-        final ProjectOrder fixture = ModelCatalogFixtures.projectOrder();
+    void builder_shouldEqualTheFixture_whenProjectOrderIsCopied() {
+        final GitHubProjectOrder fixture = ModelCatalogFixtures.projectOrder();
 
-        assertThat(ProjectOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubProjectOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void projectOwnerProjectsFilter_shouldEqualItsBuilderCopy() {
-        final ProjectOwnerProjectsFilter fixture = ModelCatalogFixtures.projectOwnerProjectsFilter();
+    void builder_shouldEqualTheFixture_whenProjectOwnerProjectsFilterIsCopied() {
+        final GitHubProjectOwnerProjectsFilter fixture = ModelCatalogFixtures.projectOwnerProjectsFilter();
 
-        assertThat(ProjectOwnerProjectsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubProjectOwnerProjectsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void projectPendingCardsFilter_shouldEqualItsBuilderCopy() {
-        final ProjectPendingCardsFilter fixture = ModelCatalogFixtures.projectPendingCardsFilter();
+    void builder_shouldEqualTheFixture_whenProjectPendingCardsFilterIsCopied() {
+        final GitHubProjectPendingCardsFilter fixture = ModelCatalogFixtures.projectPendingCardsFilter();
 
-        assertThat(ProjectPendingCardsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubProjectPendingCardsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void projectV2Collaborator_shouldEqualItsBuilderCopy() {
-        final ProjectV2Collaborator fixture = ModelCatalogFixtures.projectV2Collaborator();
+    void builder_shouldEqualTheFixture_whenProjectV2CollaboratorIsCopied() {
+        final GitHubProjectV2Collaborator fixture = ModelCatalogFixtures.projectV2Collaborator();
 
-        assertThat(ProjectV2CollaboratorBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubProjectV2CollaboratorBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void projectV2FieldOrder_shouldEqualItsBuilderCopy() {
-        final ProjectV2FieldOrder fixture = ModelCatalogFixtures.projectV2FieldOrder();
+    void builder_shouldEqualTheFixture_whenProjectV2FieldOrderIsCopied() {
+        final GitHubProjectV2FieldOrder fixture = ModelCatalogFixtures.projectV2FieldOrder();
 
-        assertThat(ProjectV2FieldOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubProjectV2FieldOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void projectV2FieldValue_shouldEqualItsBuilderCopy() {
-        final ProjectV2FieldValue fixture = ModelCatalogFixtures.projectV2FieldValue();
+    void builder_shouldEqualTheFixture_whenProjectV2FieldValueIsCopied() {
+        final GitHubProjectV2FieldValue fixture = ModelCatalogFixtures.projectV2FieldValue();
 
-        assertThat(ProjectV2FieldValueBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubProjectV2FieldValueBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void projectV2FieldsFilter_shouldEqualItsBuilderCopy() {
-        final ProjectV2FieldsFilter fixture = ModelCatalogFixtures.projectV2FieldsFilter();
+    void builder_shouldEqualTheFixture_whenProjectV2FieldsFilterIsCopied() {
+        final GitHubProjectV2FieldsFilter fixture = ModelCatalogFixtures.projectV2FieldsFilter();
 
-        assertThat(ProjectV2FieldsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubProjectV2FieldsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void projectV2Filters_shouldEqualItsBuilderCopy() {
-        final ProjectV2Filters fixture = ModelCatalogFixtures.projectV2Filters();
+    void builder_shouldEqualTheFixture_whenProjectV2FiltersIsCopied() {
+        final GitHubProjectV2Filters fixture = ModelCatalogFixtures.projectV2Filters();
 
-        assertThat(ProjectV2FiltersBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubProjectV2FiltersBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void projectV2ItemFieldPullRequestValuePullRequestsFilter_shouldEqualItsBuilderCopy() {
-        final ProjectV2ItemFieldPullRequestValuePullRequestsFilter fixture =
+    void builder_shouldEqualTheFixture_whenProjectV2ItemFieldPullRequestValuePullRequestsFilterIsCopied() {
+        final GitHubProjectV2ItemFieldPullRequestValuePullRequestsFilter fixture =
                 ModelCatalogFixtures.projectV2ItemFieldPullRequestValuePullRequestsFilter();
 
-        assertThat(ProjectV2ItemFieldPullRequestValuePullRequestsFilterBuilder.builder(fixture)
+        assertThat(GitHubProjectV2ItemFieldPullRequestValuePullRequestsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void projectV2ItemFieldValueOrder_shouldEqualItsBuilderCopy() {
-        final ProjectV2ItemFieldValueOrder fixture = ModelCatalogFixtures.projectV2ItemFieldValueOrder();
+    void builder_shouldEqualTheFixture_whenProjectV2ItemFieldValueOrderIsCopied() {
+        final GitHubProjectV2ItemFieldValueOrder fixture = ModelCatalogFixtures.projectV2ItemFieldValueOrder();
 
-        assertThat(ProjectV2ItemFieldValueOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void projectV2ItemFieldValuesFilter_shouldEqualItsBuilderCopy() {
-        final ProjectV2ItemFieldValuesFilter fixture = ModelCatalogFixtures.projectV2ItemFieldValuesFilter();
-
-        assertThat(ProjectV2ItemFieldValuesFilterBuilder.builder(fixture).build())
+        assertThat(GitHubProjectV2ItemFieldValueOrderBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void projectV2ItemOrder_shouldEqualItsBuilderCopy() {
-        final ProjectV2ItemOrder fixture = ModelCatalogFixtures.projectV2ItemOrder();
+    void builder_shouldEqualTheFixture_whenProjectV2ItemFieldValuesFilterIsCopied() {
+        final GitHubProjectV2ItemFieldValuesFilter fixture = ModelCatalogFixtures.projectV2ItemFieldValuesFilter();
 
-        assertThat(ProjectV2ItemOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubProjectV2ItemFieldValuesFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void projectV2ItemsFilter_shouldEqualItsBuilderCopy() {
-        final ProjectV2ItemsFilter fixture = ModelCatalogFixtures.projectV2ItemsFilter();
+    void builder_shouldEqualTheFixture_whenProjectV2ItemOrderIsCopied() {
+        final GitHubProjectV2ItemOrder fixture = ModelCatalogFixtures.projectV2ItemOrder();
 
-        assertThat(ProjectV2ItemsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubProjectV2ItemOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void projectV2Iteration_shouldEqualItsBuilderCopy() {
-        final ProjectV2Iteration fixture = ModelCatalogFixtures.projectV2Iteration();
+    void builder_shouldEqualTheFixture_whenProjectV2ItemsFilterIsCopied() {
+        final GitHubProjectV2ItemsFilter fixture = ModelCatalogFixtures.projectV2ItemsFilter();
 
-        assertThat(ProjectV2IterationBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubProjectV2ItemsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void projectV2IterationFieldConfigurationInput_shouldEqualItsBuilderCopy() {
-        final ProjectV2IterationFieldConfigurationInput fixture =
+    void builder_shouldEqualTheFixture_whenProjectV2IterationIsCopied() {
+        final GitHubProjectV2Iteration fixture = ModelCatalogFixtures.projectV2Iteration();
+
+        assertThat(GitHubProjectV2IterationBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenProjectV2IterationFieldConfigurationInputIsCopied() {
+        final GitHubProjectV2IterationFieldConfigurationInput fixture =
                 ModelCatalogFixtures.projectV2IterationFieldConfigurationInput();
 
-        assertThat(ProjectV2IterationFieldConfigurationInputBuilder.builder(fixture)
+        assertThat(GitHubProjectV2IterationFieldConfigurationInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void projectV2MultiSelectFieldMultiSelectOptionsFilter_shouldEqualItsBuilderCopy() {
-        final ProjectV2MultiSelectFieldMultiSelectOptionsFilter fixture =
+    void builder_shouldEqualTheFixture_whenProjectV2MultiSelectFieldMultiSelectOptionsFilterIsCopied() {
+        final GitHubProjectV2MultiSelectFieldMultiSelectOptionsFilter fixture =
                 ModelCatalogFixtures.projectV2MultiSelectFieldMultiSelectOptionsFilter();
 
-        assertThat(ProjectV2MultiSelectFieldMultiSelectOptionsFilterBuilder.builder(fixture)
+        assertThat(GitHubProjectV2MultiSelectFieldMultiSelectOptionsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void projectV2MultiSelectFieldOptionInput_shouldEqualItsBuilderCopy() {
-        final ProjectV2MultiSelectFieldOptionInput fixture =
+    void builder_shouldEqualTheFixture_whenProjectV2MultiSelectFieldOptionInputIsCopied() {
+        final GitHubProjectV2MultiSelectFieldOptionInput fixture =
                 ModelCatalogFixtures.projectV2MultiSelectFieldOptionInput();
 
-        assertThat(ProjectV2MultiSelectFieldOptionInputBuilder.builder(fixture).build())
+        assertThat(GitHubProjectV2MultiSelectFieldOptionInputBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void projectV2Order_shouldEqualItsBuilderCopy() {
-        final ProjectV2Order fixture = ModelCatalogFixtures.projectV2Order();
+    void builder_shouldEqualTheFixture_whenProjectV2OrderIsCopied() {
+        final GitHubProjectV2Order fixture = ModelCatalogFixtures.projectV2Order();
 
-        assertThat(ProjectV2OrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubProjectV2OrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void projectV2OwnerProjectsV2Filter_shouldEqualItsBuilderCopy() {
-        final ProjectV2OwnerProjectsV2Filter fixture = ModelCatalogFixtures.projectV2OwnerProjectsV2Filter();
+    void builder_shouldEqualTheFixture_whenProjectV2OwnerProjectsV2FilterIsCopied() {
+        final GitHubProjectV2OwnerProjectsV2Filter fixture = ModelCatalogFixtures.projectV2OwnerProjectsV2Filter();
 
-        assertThat(ProjectV2OwnerProjectsV2FilterBuilder.builder(fixture).build())
+        assertThat(GitHubProjectV2OwnerProjectsV2FilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void projectV2RepositoriesFilter_shouldEqualItsBuilderCopy() {
-        final ProjectV2RepositoriesFilter fixture = ModelCatalogFixtures.projectV2RepositoriesFilter();
+    void builder_shouldEqualTheFixture_whenProjectV2RepositoriesFilterIsCopied() {
+        final GitHubProjectV2RepositoriesFilter fixture = ModelCatalogFixtures.projectV2RepositoriesFilter();
 
-        assertThat(ProjectV2RepositoriesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubProjectV2RepositoriesFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void projectV2SingleSelectFieldOptionInput_shouldEqualItsBuilderCopy() {
-        final ProjectV2SingleSelectFieldOptionInput fixture =
+    void builder_shouldEqualTheFixture_whenProjectV2SingleSelectFieldOptionInputIsCopied() {
+        final GitHubProjectV2SingleSelectFieldOptionInput fixture =
                 ModelCatalogFixtures.projectV2SingleSelectFieldOptionInput();
 
-        assertThat(ProjectV2SingleSelectFieldOptionInputBuilder.builder(fixture).build())
+        assertThat(GitHubProjectV2SingleSelectFieldOptionInputBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void projectV2SingleSelectFieldOptionsFilter_shouldEqualItsBuilderCopy() {
-        final ProjectV2SingleSelectFieldOptionsFilter fixture =
+    void builder_shouldEqualTheFixture_whenProjectV2SingleSelectFieldOptionsFilterIsCopied() {
+        final GitHubProjectV2SingleSelectFieldOptionsFilter fixture =
                 ModelCatalogFixtures.projectV2SingleSelectFieldOptionsFilter();
 
-        assertThat(ProjectV2SingleSelectFieldOptionsFilterBuilder.builder(fixture)
+        assertThat(GitHubProjectV2SingleSelectFieldOptionsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void projectV2StatusOrder_shouldEqualItsBuilderCopy() {
-        final ProjectV2StatusOrder fixture = ModelCatalogFixtures.projectV2StatusOrder();
+    void builder_shouldEqualTheFixture_whenProjectV2StatusOrderIsCopied() {
+        final GitHubProjectV2StatusOrder fixture = ModelCatalogFixtures.projectV2StatusOrder();
 
-        assertThat(ProjectV2StatusOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubProjectV2StatusOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void projectV2StatusUpdatesFilter_shouldEqualItsBuilderCopy() {
-        final ProjectV2StatusUpdatesFilter fixture = ModelCatalogFixtures.projectV2StatusUpdatesFilter();
+    void builder_shouldEqualTheFixture_whenProjectV2StatusUpdatesFilterIsCopied() {
+        final GitHubProjectV2StatusUpdatesFilter fixture = ModelCatalogFixtures.projectV2StatusUpdatesFilter();
 
-        assertThat(ProjectV2StatusUpdatesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void projectV2TeamsFilter_shouldEqualItsBuilderCopy() {
-        final ProjectV2TeamsFilter fixture = ModelCatalogFixtures.projectV2TeamsFilter();
-
-        assertThat(ProjectV2TeamsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void projectV2ViewConfigurationInput_shouldEqualItsBuilderCopy() {
-        final ProjectV2ViewConfigurationInput fixture = ModelCatalogFixtures.projectV2ViewConfigurationInput();
-
-        assertThat(ProjectV2ViewConfigurationInputBuilder.builder(fixture).build())
+        assertThat(GitHubProjectV2StatusUpdatesFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void projectV2ViewFieldsFilter_shouldEqualItsBuilderCopy() {
-        final ProjectV2ViewFieldsFilter fixture = ModelCatalogFixtures.projectV2ViewFieldsFilter();
+    void builder_shouldEqualTheFixture_whenProjectV2TeamsFilterIsCopied() {
+        final GitHubProjectV2TeamsFilter fixture = ModelCatalogFixtures.projectV2TeamsFilter();
 
-        assertThat(ProjectV2ViewFieldsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubProjectV2TeamsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void projectV2ViewGroupByFieldsFilter_shouldEqualItsBuilderCopy() {
-        final ProjectV2ViewGroupByFieldsFilter fixture = ModelCatalogFixtures.projectV2ViewGroupByFieldsFilter();
+    void builder_shouldEqualTheFixture_whenProjectV2ViewConfigurationInputIsCopied() {
+        final GitHubProjectV2ViewConfigurationInput fixture = ModelCatalogFixtures.projectV2ViewConfigurationInput();
 
-        assertThat(ProjectV2ViewGroupByFieldsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubProjectV2ViewConfigurationInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void projectV2ViewGroupByFilter_shouldEqualItsBuilderCopy() {
-        final ProjectV2ViewGroupByFilter fixture = ModelCatalogFixtures.projectV2ViewGroupByFilter();
+    void builder_shouldEqualTheFixture_whenProjectV2ViewFieldsFilterIsCopied() {
+        final GitHubProjectV2ViewFieldsFilter fixture = ModelCatalogFixtures.projectV2ViewFieldsFilter();
 
-        assertThat(ProjectV2ViewGroupByFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubProjectV2ViewFieldsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void projectV2ViewOrder_shouldEqualItsBuilderCopy() {
-        final ProjectV2ViewOrder fixture = ModelCatalogFixtures.projectV2ViewOrder();
+    void builder_shouldEqualTheFixture_whenProjectV2ViewGroupByFieldsFilterIsCopied() {
+        final GitHubProjectV2ViewGroupByFieldsFilter fixture = ModelCatalogFixtures.projectV2ViewGroupByFieldsFilter();
 
-        assertThat(ProjectV2ViewOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubProjectV2ViewGroupByFieldsFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void projectV2ViewVerticalGroupByFieldsFilter_shouldEqualItsBuilderCopy() {
-        final ProjectV2ViewVerticalGroupByFieldsFilter fixture =
+    void builder_shouldEqualTheFixture_whenProjectV2ViewGroupByFilterIsCopied() {
+        final GitHubProjectV2ViewGroupByFilter fixture = ModelCatalogFixtures.projectV2ViewGroupByFilter();
+
+        assertThat(GitHubProjectV2ViewGroupByFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenProjectV2ViewOrderIsCopied() {
+        final GitHubProjectV2ViewOrder fixture = ModelCatalogFixtures.projectV2ViewOrder();
+
+        assertThat(GitHubProjectV2ViewOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenProjectV2ViewVerticalGroupByFieldsFilterIsCopied() {
+        final GitHubProjectV2ViewVerticalGroupByFieldsFilter fixture =
                 ModelCatalogFixtures.projectV2ViewVerticalGroupByFieldsFilter();
 
-        assertThat(ProjectV2ViewVerticalGroupByFieldsFilterBuilder.builder(fixture)
+        assertThat(GitHubProjectV2ViewVerticalGroupByFieldsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void projectV2ViewVerticalGroupByFilter_shouldEqualItsBuilderCopy() {
-        final ProjectV2ViewVerticalGroupByFilter fixture = ModelCatalogFixtures.projectV2ViewVerticalGroupByFilter();
+    void builder_shouldEqualTheFixture_whenProjectV2ViewVerticalGroupByFilterIsCopied() {
+        final GitHubProjectV2ViewVerticalGroupByFilter fixture =
+                ModelCatalogFixtures.projectV2ViewVerticalGroupByFilter();
 
-        assertThat(ProjectV2ViewVerticalGroupByFilterBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void projectV2ViewVisibleFieldsFilter_shouldEqualItsBuilderCopy() {
-        final ProjectV2ViewVisibleFieldsFilter fixture = ModelCatalogFixtures.projectV2ViewVisibleFieldsFilter();
-
-        assertThat(ProjectV2ViewVisibleFieldsFilterBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void projectV2ViewsFilter_shouldEqualItsBuilderCopy() {
-        final ProjectV2ViewsFilter fixture = ModelCatalogFixtures.projectV2ViewsFilter();
-
-        assertThat(ProjectV2ViewsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void projectV2WorkflowOrder_shouldEqualItsBuilderCopy() {
-        final ProjectV2WorkflowOrder fixture = ModelCatalogFixtures.projectV2WorkflowOrder();
-
-        assertThat(ProjectV2WorkflowOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void projectV2WorkflowsFilter_shouldEqualItsBuilderCopy() {
-        final ProjectV2WorkflowsFilter fixture = ModelCatalogFixtures.projectV2WorkflowsFilter();
-
-        assertThat(ProjectV2WorkflowsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void promoteRepositoryCustomPropertyPayload_shouldEqualItsBuilderCopy() {
-        final PromoteRepositoryCustomPropertyPayload fixture =
-                ModelCatalogFixtures.promoteRepositoryCustomPropertyPayload();
-
-        assertThat(PromoteRepositoryCustomPropertyPayloadBuilder.builder(fixture)
+        assertThat(GitHubProjectV2ViewVerticalGroupByFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void propertyTargetDefinitionInput_shouldEqualItsBuilderCopy() {
-        final PropertyTargetDefinitionInput fixture = ModelCatalogFixtures.propertyTargetDefinitionInput();
+    void builder_shouldEqualTheFixture_whenProjectV2ViewVisibleFieldsFilterIsCopied() {
+        final GitHubProjectV2ViewVisibleFieldsFilter fixture = ModelCatalogFixtures.projectV2ViewVisibleFieldsFilter();
 
-        assertThat(PropertyTargetDefinitionInputBuilder.builder(fixture).build())
+        assertThat(GitHubProjectV2ViewVisibleFieldsFilterBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void publishSponsorsTierPayload_shouldEqualItsBuilderCopy() {
-        final PublishSponsorsTierPayload fixture = ModelCatalogFixtures.publishSponsorsTierPayload();
+    void builder_shouldEqualTheFixture_whenProjectV2ViewsFilterIsCopied() {
+        final GitHubProjectV2ViewsFilter fixture = ModelCatalogFixtures.projectV2ViewsFilter();
 
-        assertThat(PublishSponsorsTierPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubProjectV2ViewsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestAutoMergeRequestFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestAutoMergeRequestFilter fixture = ModelCatalogFixtures.pullRequestAutoMergeRequestFilter();
+    void builder_shouldEqualTheFixture_whenProjectV2WorkflowOrderIsCopied() {
+        final GitHubProjectV2WorkflowOrder fixture = ModelCatalogFixtures.projectV2WorkflowOrder();
 
-        assertThat(PullRequestAutoMergeRequestFilterBuilder.builder(fixture).build())
+        assertThat(GitHubProjectV2WorkflowOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenProjectV2WorkflowsFilterIsCopied() {
+        final GitHubProjectV2WorkflowsFilter fixture = ModelCatalogFixtures.projectV2WorkflowsFilter();
+
+        assertThat(GitHubProjectV2WorkflowsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestClosingIssuesReferencesFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestClosingIssuesReferencesFilter fixture =
+    void builder_shouldEqualTheFixture_whenPromoteRepositoryCustomPropertyInputIsCopied() {
+        final GitHubPromoteRepositoryCustomPropertyInput fixture =
+                ModelCatalogFixtures.promoteRepositoryCustomPropertyInput();
+
+        assertThat(GitHubPromoteRepositoryCustomPropertyInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenPropertyTargetDefinitionInputIsCopied() {
+        final GitHubPropertyTargetDefinitionInput fixture = ModelCatalogFixtures.propertyTargetDefinitionInput();
+
+        assertThat(GitHubPropertyTargetDefinitionInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenPublishSponsorsTierInputIsCopied() {
+        final GitHubPublishSponsorsTierInput fixture = ModelCatalogFixtures.publishSponsorsTierInput();
+
+        assertThat(GitHubPublishSponsorsTierInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenPullRequestAutoMergeRequestFilterIsCopied() {
+        final GitHubPullRequestAutoMergeRequestFilter fixture =
+                ModelCatalogFixtures.pullRequestAutoMergeRequestFilter();
+
+        assertThat(GitHubPullRequestAutoMergeRequestFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenPullRequestClosingIssuesReferencesFilterIsCopied() {
+        final GitHubPullRequestClosingIssuesReferencesFilter fixture =
                 ModelCatalogFixtures.pullRequestClosingIssuesReferencesFilter();
 
-        assertThat(PullRequestClosingIssuesReferencesFilterBuilder.builder(fixture)
+        assertThat(GitHubPullRequestClosingIssuesReferencesFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestCommentsFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestCommentsFilter fixture = ModelCatalogFixtures.pullRequestCommentsFilter();
+    void builder_shouldEqualTheFixture_whenPullRequestCommentsFilterIsCopied() {
+        final GitHubPullRequestCommentsFilter fixture = ModelCatalogFixtures.pullRequestCommentsFilter();
 
-        assertThat(PullRequestCommentsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubPullRequestCommentsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestContributionsByRepositoryContributionsFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestContributionsByRepositoryContributionsFilter fixture =
+    void builder_shouldEqualTheFixture_whenPullRequestContributionsByRepositoryContributionsFilterIsCopied() {
+        final GitHubPullRequestContributionsByRepositoryContributionsFilter fixture =
                 ModelCatalogFixtures.pullRequestContributionsByRepositoryContributionsFilter();
 
-        assertThat(PullRequestContributionsByRepositoryContributionsFilterBuilder.builder(fixture)
+        assertThat(GitHubPullRequestContributionsByRepositoryContributionsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestHovercardFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestHovercardFilter fixture = ModelCatalogFixtures.pullRequestHovercardFilter();
+    void builder_shouldEqualTheFixture_whenPullRequestHovercardFilterIsCopied() {
+        final GitHubPullRequestHovercardFilter fixture = ModelCatalogFixtures.pullRequestHovercardFilter();
 
-        assertThat(PullRequestHovercardFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubPullRequestHovercardFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestLabelsFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestLabelsFilter fixture = ModelCatalogFixtures.pullRequestLabelsFilter();
+    void builder_shouldEqualTheFixture_whenPullRequestLabelsFilterIsCopied() {
+        final GitHubPullRequestLabelsFilter fixture = ModelCatalogFixtures.pullRequestLabelsFilter();
 
-        assertThat(PullRequestLabelsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubPullRequestLabelsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestLatestOpinionatedReviewsFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestLatestOpinionatedReviewsFilter fixture =
+    void builder_shouldEqualTheFixture_whenPullRequestLatestOpinionatedReviewsFilterIsCopied() {
+        final GitHubPullRequestLatestOpinionatedReviewsFilter fixture =
                 ModelCatalogFixtures.pullRequestLatestOpinionatedReviewsFilter();
 
-        assertThat(PullRequestLatestOpinionatedReviewsFilterBuilder.builder(fixture)
+        assertThat(GitHubPullRequestLatestOpinionatedReviewsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestOrder_shouldEqualItsBuilderCopy() {
-        final PullRequestOrder fixture = ModelCatalogFixtures.pullRequestOrder();
+    void builder_shouldEqualTheFixture_whenPullRequestOrderIsCopied() {
+        final GitHubPullRequestOrder fixture = ModelCatalogFixtures.pullRequestOrder();
 
-        assertThat(PullRequestOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubPullRequestOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestParametersInput_shouldEqualItsBuilderCopy() {
-        final PullRequestParametersInput fixture = ModelCatalogFixtures.pullRequestParametersInput();
+    void builder_shouldEqualTheFixture_whenPullRequestParametersInputIsCopied() {
+        final GitHubPullRequestParametersInput fixture = ModelCatalogFixtures.pullRequestParametersInput();
 
-        assertThat(PullRequestParametersInputBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void pullRequestProjectCardsFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestProjectCardsFilter fixture = ModelCatalogFixtures.pullRequestProjectCardsFilter();
-
-        assertThat(PullRequestProjectCardsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubPullRequestParametersInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestProjectItemsFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestProjectItemsFilter fixture = ModelCatalogFixtures.pullRequestProjectItemsFilter();
+    void builder_shouldEqualTheFixture_whenPullRequestProjectCardsFilterIsCopied() {
+        final GitHubPullRequestProjectCardsFilter fixture = ModelCatalogFixtures.pullRequestProjectCardsFilter();
 
-        assertThat(PullRequestProjectItemsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubPullRequestProjectCardsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestProjectsV2Filter_shouldEqualItsBuilderCopy() {
-        final PullRequestProjectsV2Filter fixture = ModelCatalogFixtures.pullRequestProjectsV2Filter();
+    void builder_shouldEqualTheFixture_whenPullRequestProjectItemsFilterIsCopied() {
+        final GitHubPullRequestProjectItemsFilter fixture = ModelCatalogFixtures.pullRequestProjectItemsFilter();
 
-        assertThat(PullRequestProjectsV2FilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubPullRequestProjectItemsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestReactionsFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestReactionsFilter fixture = ModelCatalogFixtures.pullRequestReactionsFilter();
+    void builder_shouldEqualTheFixture_whenPullRequestProjectsV2FilterIsCopied() {
+        final GitHubPullRequestProjectsV2Filter fixture = ModelCatalogFixtures.pullRequestProjectsV2Filter();
 
-        assertThat(PullRequestReactionsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubPullRequestProjectsV2FilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestReviewCommentReactionsFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestReviewCommentReactionsFilter fixture =
+    void builder_shouldEqualTheFixture_whenPullRequestReactionsFilterIsCopied() {
+        final GitHubPullRequestReactionsFilter fixture = ModelCatalogFixtures.pullRequestReactionsFilter();
+
+        assertThat(GitHubPullRequestReactionsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenPullRequestReviewCommentReactionsFilterIsCopied() {
+        final GitHubPullRequestReviewCommentReactionsFilter fixture =
                 ModelCatalogFixtures.pullRequestReviewCommentReactionsFilter();
 
-        assertThat(PullRequestReviewCommentReactionsFilterBuilder.builder(fixture)
+        assertThat(GitHubPullRequestReviewCommentReactionsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestReviewContributionsByRepositoryContributionsFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestReviewContributionsByRepositoryContributionsFilter fixture =
+    void builder_shouldEqualTheFixture_whenPullRequestReviewContributionsByRepositoryContributionsFilterIsCopied() {
+        final GitHubPullRequestReviewContributionsByRepositoryContributionsFilter fixture =
                 ModelCatalogFixtures.pullRequestReviewContributionsByRepositoryContributionsFilter();
 
-        assertThat(PullRequestReviewContributionsByRepositoryContributionsFilterBuilder.builder(fixture)
+        assertThat(GitHubPullRequestReviewContributionsByRepositoryContributionsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestReviewReactionsFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestReviewReactionsFilter fixture = ModelCatalogFixtures.pullRequestReviewReactionsFilter();
+    void builder_shouldEqualTheFixture_whenPullRequestReviewReactionsFilterIsCopied() {
+        final GitHubPullRequestReviewReactionsFilter fixture = ModelCatalogFixtures.pullRequestReviewReactionsFilter();
 
-        assertThat(PullRequestReviewReactionsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubPullRequestReviewReactionsFilterBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestReviewThreadCommentsFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestReviewThreadCommentsFilter fixture =
+    void builder_shouldEqualTheFixture_whenPullRequestReviewThreadCommentsFilterIsCopied() {
+        final GitHubPullRequestReviewThreadCommentsFilter fixture =
                 ModelCatalogFixtures.pullRequestReviewThreadCommentsFilter();
 
-        assertThat(PullRequestReviewThreadCommentsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubPullRequestReviewThreadCommentsFilterBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestReviewsFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestReviewsFilter fixture = ModelCatalogFixtures.pullRequestReviewsFilter();
+    void builder_shouldEqualTheFixture_whenPullRequestReviewsFilterIsCopied() {
+        final GitHubPullRequestReviewsFilter fixture = ModelCatalogFixtures.pullRequestReviewsFilter();
 
-        assertThat(PullRequestReviewsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void pullRequestSuggestedActorsFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestSuggestedActorsFilter fixture = ModelCatalogFixtures.pullRequestSuggestedActorsFilter();
-
-        assertThat(PullRequestSuggestedActorsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubPullRequestReviewsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestSuggestedReviewerActorsFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestSuggestedReviewerActorsFilter fixture =
+    void builder_shouldEqualTheFixture_whenPullRequestSuggestedActorsFilterIsCopied() {
+        final GitHubPullRequestSuggestedActorsFilter fixture = ModelCatalogFixtures.pullRequestSuggestedActorsFilter();
+
+        assertThat(GitHubPullRequestSuggestedActorsFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenPullRequestSuggestedReviewerActorsFilterIsCopied() {
+        final GitHubPullRequestSuggestedReviewerActorsFilter fixture =
                 ModelCatalogFixtures.pullRequestSuggestedReviewerActorsFilter();
 
-        assertThat(PullRequestSuggestedReviewerActorsFilterBuilder.builder(fixture)
+        assertThat(GitHubPullRequestSuggestedReviewerActorsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestThreadCommentsFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestThreadCommentsFilter fixture = ModelCatalogFixtures.pullRequestThreadCommentsFilter();
+    void builder_shouldEqualTheFixture_whenPullRequestThreadCommentsFilterIsCopied() {
+        final GitHubPullRequestThreadCommentsFilter fixture = ModelCatalogFixtures.pullRequestThreadCommentsFilter();
 
-        assertThat(PullRequestThreadCommentsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubPullRequestThreadCommentsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestTimelineFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestTimelineFilter fixture = ModelCatalogFixtures.pullRequestTimelineFilter();
+    void builder_shouldEqualTheFixture_whenPullRequestTimelineFilterIsCopied() {
+        final GitHubPullRequestTimelineFilter fixture = ModelCatalogFixtures.pullRequestTimelineFilter();
 
-        assertThat(PullRequestTimelineFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void pullRequestTimelineItemsFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestTimelineItemsFilter fixture = ModelCatalogFixtures.pullRequestTimelineItemsFilter();
-
-        assertThat(PullRequestTimelineItemsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubPullRequestTimelineFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestViewerCanDisableAutoMergeFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestViewerCanDisableAutoMergeFilter fixture =
+    void builder_shouldEqualTheFixture_whenPullRequestTimelineItemsFilterIsCopied() {
+        final GitHubPullRequestTimelineItemsFilter fixture = ModelCatalogFixtures.pullRequestTimelineItemsFilter();
+
+        assertThat(GitHubPullRequestTimelineItemsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenPullRequestViewerCanDisableAutoMergeFilterIsCopied() {
+        final GitHubPullRequestViewerCanDisableAutoMergeFilter fixture =
                 ModelCatalogFixtures.pullRequestViewerCanDisableAutoMergeFilter();
 
-        assertThat(PullRequestViewerCanDisableAutoMergeFilterBuilder.builder(fixture)
+        assertThat(GitHubPullRequestViewerCanDisableAutoMergeFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestViewerCanEnableAutoMergeFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestViewerCanEnableAutoMergeFilter fixture =
+    void builder_shouldEqualTheFixture_whenPullRequestViewerCanEnableAutoMergeFilterIsCopied() {
+        final GitHubPullRequestViewerCanEnableAutoMergeFilter fixture =
                 ModelCatalogFixtures.pullRequestViewerCanEnableAutoMergeFilter();
 
-        assertThat(PullRequestViewerCanEnableAutoMergeFilterBuilder.builder(fixture)
+        assertThat(GitHubPullRequestViewerCanEnableAutoMergeFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestViewerMergeBodyTextFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestViewerMergeBodyTextFilter fixture =
+    void builder_shouldEqualTheFixture_whenPullRequestViewerMergeBodyTextFilterIsCopied() {
+        final GitHubPullRequestViewerMergeBodyTextFilter fixture =
                 ModelCatalogFixtures.pullRequestViewerMergeBodyTextFilter();
 
-        assertThat(PullRequestViewerMergeBodyTextFilterBuilder.builder(fixture).build())
+        assertThat(GitHubPullRequestViewerMergeBodyTextFilterBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void pullRequestViewerMergeHeadlineTextFilter_shouldEqualItsBuilderCopy() {
-        final PullRequestViewerMergeHeadlineTextFilter fixture =
+    void builder_shouldEqualTheFixture_whenPullRequestViewerMergeHeadlineTextFilterIsCopied() {
+        final GitHubPullRequestViewerMergeHeadlineTextFilter fixture =
                 ModelCatalogFixtures.pullRequestViewerMergeHeadlineTextFilter();
 
-        assertThat(PullRequestViewerMergeHeadlineTextFilterBuilder.builder(fixture)
+        assertThat(GitHubPullRequestViewerMergeHeadlineTextFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void queryEnterpriseFilter_shouldEqualItsBuilderCopy() {
-        final QueryEnterpriseFilter fixture = ModelCatalogFixtures.queryEnterpriseFilter();
+    void builder_shouldEqualTheFixture_whenQueryEnterpriseFilterIsCopied() {
+        final GitHubQueryEnterpriseFilter fixture = ModelCatalogFixtures.queryEnterpriseFilter();
 
-        assertThat(QueryEnterpriseFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubQueryEnterpriseFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void queryMarketplaceCategoriesFilter_shouldEqualItsBuilderCopy() {
-        final QueryMarketplaceCategoriesFilter fixture = ModelCatalogFixtures.queryMarketplaceCategoriesFilter();
+    void builder_shouldEqualTheFixture_whenQueryMarketplaceCategoriesFilterIsCopied() {
+        final GitHubQueryMarketplaceCategoriesFilter fixture = ModelCatalogFixtures.queryMarketplaceCategoriesFilter();
 
-        assertThat(QueryMarketplaceCategoriesFilterBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void queryMarketplaceCategoryFilter_shouldEqualItsBuilderCopy() {
-        final QueryMarketplaceCategoryFilter fixture = ModelCatalogFixtures.queryMarketplaceCategoryFilter();
-
-        assertThat(QueryMarketplaceCategoryFilterBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void queryMarketplaceListingsFilter_shouldEqualItsBuilderCopy() {
-        final QueryMarketplaceListingsFilter fixture = ModelCatalogFixtures.queryMarketplaceListingsFilter();
-
-        assertThat(QueryMarketplaceListingsFilterBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void queryRateLimitFilter_shouldEqualItsBuilderCopy() {
-        final QueryRateLimitFilter fixture = ModelCatalogFixtures.queryRateLimitFilter();
-
-        assertThat(QueryRateLimitFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void queryRepositoryFilter_shouldEqualItsBuilderCopy() {
-        final QueryRepositoryFilter fixture = ModelCatalogFixtures.queryRepositoryFilter();
-
-        assertThat(QueryRepositoryFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void querySecurityAdvisoriesFilter_shouldEqualItsBuilderCopy() {
-        final QuerySecurityAdvisoriesFilter fixture = ModelCatalogFixtures.querySecurityAdvisoriesFilter();
-
-        assertThat(QuerySecurityAdvisoriesFilterBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void querySecurityVulnerabilitiesFilter_shouldEqualItsBuilderCopy() {
-        final QuerySecurityVulnerabilitiesFilter fixture = ModelCatalogFixtures.querySecurityVulnerabilitiesFilter();
-
-        assertThat(QuerySecurityVulnerabilitiesFilterBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void querySponsorablesFilter_shouldEqualItsBuilderCopy() {
-        final QuerySponsorablesFilter fixture = ModelCatalogFixtures.querySponsorablesFilter();
-
-        assertThat(QuerySponsorablesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void reactableReactionsFilter_shouldEqualItsBuilderCopy() {
-        final ReactableReactionsFilter fixture = ModelCatalogFixtures.reactableReactionsFilter();
-
-        assertThat(ReactableReactionsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void reactionOrder_shouldEqualItsBuilderCopy() {
-        final ReactionOrder fixture = ModelCatalogFixtures.reactionOrder();
-
-        assertThat(ReactionOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void refAssociatedPullRequestsFilter_shouldEqualItsBuilderCopy() {
-        final RefAssociatedPullRequestsFilter fixture = ModelCatalogFixtures.refAssociatedPullRequestsFilter();
-
-        assertThat(RefAssociatedPullRequestsFilterBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void refNameConditionTargetInput_shouldEqualItsBuilderCopy() {
-        final RefNameConditionTargetInput fixture = ModelCatalogFixtures.refNameConditionTargetInput();
-
-        assertThat(RefNameConditionTargetInputBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void refOrder_shouldEqualItsBuilderCopy() {
-        final RefOrder fixture = ModelCatalogFixtures.refOrder();
-
-        assertThat(RefOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void refRulesFilter_shouldEqualItsBuilderCopy() {
-        final RefRulesFilter fixture = ModelCatalogFixtures.refRulesFilter();
-
-        assertThat(RefRulesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void refUpdate_shouldEqualItsBuilderCopy() {
-        final RefUpdate fixture = ModelCatalogFixtures.refUpdate();
-
-        assertThat(RefUpdateBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void regenerateEnterpriseIdentityProviderRecoveryCodesPayload_shouldEqualItsBuilderCopy() {
-        final RegenerateEnterpriseIdentityProviderRecoveryCodesPayload fixture =
-                ModelCatalogFixtures.regenerateEnterpriseIdentityProviderRecoveryCodesPayload();
-
-        assertThat(RegenerateEnterpriseIdentityProviderRecoveryCodesPayloadBuilder.builder(fixture)
+        assertThat(GitHubQueryMarketplaceCategoriesFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void regenerateVerifiableDomainTokenPayload_shouldEqualItsBuilderCopy() {
-        final RegenerateVerifiableDomainTokenPayload fixture =
-                ModelCatalogFixtures.regenerateVerifiableDomainTokenPayload();
+    void builder_shouldEqualTheFixture_whenQueryMarketplaceCategoryFilterIsCopied() {
+        final GitHubQueryMarketplaceCategoryFilter fixture = ModelCatalogFixtures.queryMarketplaceCategoryFilter();
 
-        assertThat(RegenerateVerifiableDomainTokenPayloadBuilder.builder(fixture)
+        assertThat(GitHubQueryMarketplaceCategoryFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenQueryMarketplaceListingsFilterIsCopied() {
+        final GitHubQueryMarketplaceListingsFilter fixture = ModelCatalogFixtures.queryMarketplaceListingsFilter();
+
+        assertThat(GitHubQueryMarketplaceListingsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenQueryRateLimitFilterIsCopied() {
+        final GitHubQueryRateLimitFilter fixture = ModelCatalogFixtures.queryRateLimitFilter();
+
+        assertThat(GitHubQueryRateLimitFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenQueryRepositoryFilterIsCopied() {
+        final GitHubQueryRepositoryFilter fixture = ModelCatalogFixtures.queryRepositoryFilter();
+
+        assertThat(GitHubQueryRepositoryFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenQuerySecurityAdvisoriesFilterIsCopied() {
+        final GitHubQuerySecurityAdvisoriesFilter fixture = ModelCatalogFixtures.querySecurityAdvisoriesFilter();
+
+        assertThat(GitHubQuerySecurityAdvisoriesFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenQuerySecurityVulnerabilitiesFilterIsCopied() {
+        final GitHubQuerySecurityVulnerabilitiesFilter fixture =
+                ModelCatalogFixtures.querySecurityVulnerabilitiesFilter();
+
+        assertThat(GitHubQuerySecurityVulnerabilitiesFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void rejectDeploymentsPayload_shouldEqualItsBuilderCopy() {
-        final RejectDeploymentsPayload fixture = ModelCatalogFixtures.rejectDeploymentsPayload();
+    void builder_shouldEqualTheFixture_whenQuerySponsorablesFilterIsCopied() {
+        final GitHubQuerySponsorablesFilter fixture = ModelCatalogFixtures.querySponsorablesFilter();
 
-        assertThat(RejectDeploymentsPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void rejectPendingIssueSuggestionsPayload_shouldEqualItsBuilderCopy() {
-        final RejectPendingIssueSuggestionsPayload fixture =
-                ModelCatalogFixtures.rejectPendingIssueSuggestionsPayload();
-
-        assertThat(RejectPendingIssueSuggestionsPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubQuerySponsorablesFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void releaseOrder_shouldEqualItsBuilderCopy() {
-        final ReleaseOrder fixture = ModelCatalogFixtures.releaseOrder();
+    void builder_shouldEqualTheFixture_whenReactableReactionsFilterIsCopied() {
+        final GitHubReactableReactionsFilter fixture = ModelCatalogFixtures.reactableReactionsFilter();
 
-        assertThat(ReleaseOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void releaseReactionsFilter_shouldEqualItsBuilderCopy() {
-        final ReleaseReactionsFilter fixture = ModelCatalogFixtures.releaseReactionsFilter();
-
-        assertThat(ReleaseReactionsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void releaseReleaseAssetsFilter_shouldEqualItsBuilderCopy() {
-        final ReleaseReleaseAssetsFilter fixture = ModelCatalogFixtures.releaseReleaseAssetsFilter();
-
-        assertThat(ReleaseReleaseAssetsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void releaseShortDescriptionHTMLFilter_shouldEqualItsBuilderCopy() {
-        final ReleaseShortDescriptionHTMLFilter fixture = ModelCatalogFixtures.releaseShortDescriptionHTMLFilter();
-
-        assertThat(ReleaseShortDescriptionHTMLFilterBuilder.builder(fixture).build())
+        assertThat(GitHubReactableReactionsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void removeAssigneesFromAssignablePayload_shouldEqualItsBuilderCopy() {
-        final RemoveAssigneesFromAssignablePayload fixture =
-                ModelCatalogFixtures.removeAssigneesFromAssignablePayload();
+    void builder_shouldEqualTheFixture_whenReactionOrderIsCopied() {
+        final GitHubReactionOrder fixture = ModelCatalogFixtures.reactionOrder();
 
-        assertThat(RemoveAssigneesFromAssignablePayloadBuilder.builder(fixture).build())
+        assertThat(GitHubReactionOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRefAssociatedPullRequestsFilterIsCopied() {
+        final GitHubRefAssociatedPullRequestsFilter fixture = ModelCatalogFixtures.refAssociatedPullRequestsFilter();
+
+        assertThat(GitHubRefAssociatedPullRequestsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void removeBlockedByPayload_shouldEqualItsBuilderCopy() {
-        final RemoveBlockedByPayload fixture = ModelCatalogFixtures.removeBlockedByPayload();
+    void builder_shouldEqualTheFixture_whenRefNameConditionTargetInputIsCopied() {
+        final GitHubRefNameConditionTargetInput fixture = ModelCatalogFixtures.refNameConditionTargetInput();
 
-        assertThat(RemoveBlockedByPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void removeCloseIssueReferencesPayload_shouldEqualItsBuilderCopy() {
-        final RemoveCloseIssueReferencesPayload fixture = ModelCatalogFixtures.removeCloseIssueReferencesPayload();
-
-        assertThat(RemoveCloseIssueReferencesPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubRefNameConditionTargetInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void removeEnterpriseAdminPayload_shouldEqualItsBuilderCopy() {
-        final RemoveEnterpriseAdminPayload fixture = ModelCatalogFixtures.removeEnterpriseAdminPayload();
+    void builder_shouldEqualTheFixture_whenRefOrderIsCopied() {
+        final GitHubRefOrder fixture = ModelCatalogFixtures.refOrder();
 
-        assertThat(RemoveEnterpriseAdminPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubRefOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void removeEnterpriseIdentityProviderPayload_shouldEqualItsBuilderCopy() {
-        final RemoveEnterpriseIdentityProviderPayload fixture =
-                ModelCatalogFixtures.removeEnterpriseIdentityProviderPayload();
+    void builder_shouldEqualTheFixture_whenRefRulesFilterIsCopied() {
+        final GitHubRefRulesFilter fixture = ModelCatalogFixtures.refRulesFilter();
 
-        assertThat(RemoveEnterpriseIdentityProviderPayloadBuilder.builder(fixture)
+        assertThat(GitHubRefRulesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRefUpdateIsCopied() {
+        final GitHubRefUpdate fixture = ModelCatalogFixtures.refUpdate();
+
+        assertThat(GitHubRefUpdateBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRegenerateEnterpriseIdentityProviderRecoveryCodesInputIsCopied() {
+        final GitHubRegenerateEnterpriseIdentityProviderRecoveryCodesInput fixture =
+                ModelCatalogFixtures.regenerateEnterpriseIdentityProviderRecoveryCodesInput();
+
+        assertThat(GitHubRegenerateEnterpriseIdentityProviderRecoveryCodesInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void removeEnterpriseMemberPayload_shouldEqualItsBuilderCopy() {
-        final RemoveEnterpriseMemberPayload fixture = ModelCatalogFixtures.removeEnterpriseMemberPayload();
+    void builder_shouldEqualTheFixture_whenRegenerateVerifiableDomainTokenInputIsCopied() {
+        final GitHubRegenerateVerifiableDomainTokenInput fixture =
+                ModelCatalogFixtures.regenerateVerifiableDomainTokenInput();
 
-        assertThat(RemoveEnterpriseMemberPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void removeEnterpriseOrganizationPayload_shouldEqualItsBuilderCopy() {
-        final RemoveEnterpriseOrganizationPayload fixture = ModelCatalogFixtures.removeEnterpriseOrganizationPayload();
-
-        assertThat(RemoveEnterpriseOrganizationPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void removeEnterpriseSupportEntitlementPayload_shouldEqualItsBuilderCopy() {
-        final RemoveEnterpriseSupportEntitlementPayload fixture =
-                ModelCatalogFixtures.removeEnterpriseSupportEntitlementPayload();
-
-        assertThat(RemoveEnterpriseSupportEntitlementPayloadBuilder.builder(fixture)
+        assertThat(GitHubRegenerateVerifiableDomainTokenInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void removeLabelsFromLabelablePayload_shouldEqualItsBuilderCopy() {
-        final RemoveLabelsFromLabelablePayload fixture = ModelCatalogFixtures.removeLabelsFromLabelablePayload();
+    void builder_shouldEqualTheFixture_whenRejectDeploymentsInputIsCopied() {
+        final GitHubRejectDeploymentsInput fixture = ModelCatalogFixtures.rejectDeploymentsInput();
 
-        assertThat(RemoveLabelsFromLabelablePayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
+        assertThat(GitHubRejectDeploymentsInputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void removeOutsideCollaboratorPayload_shouldEqualItsBuilderCopy() {
-        final RemoveOutsideCollaboratorPayload fixture = ModelCatalogFixtures.removeOutsideCollaboratorPayload();
+    void builder_shouldEqualTheFixture_whenRejectPendingIssueSuggestionsInputIsCopied() {
+        final GitHubRejectPendingIssueSuggestionsInput fixture =
+                ModelCatalogFixtures.rejectPendingIssueSuggestionsInput();
 
-        assertThat(RemoveOutsideCollaboratorPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void removePullRequestCreationCapBypassUsersPayload_shouldEqualItsBuilderCopy() {
-        final RemovePullRequestCreationCapBypassUsersPayload fixture =
-                ModelCatalogFixtures.removePullRequestCreationCapBypassUsersPayload();
-
-        assertThat(RemovePullRequestCreationCapBypassUsersPayloadBuilder.builder(fixture)
+        assertThat(GitHubRejectPendingIssueSuggestionsInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void removeReactionPayload_shouldEqualItsBuilderCopy() {
-        final RemoveReactionPayload fixture = ModelCatalogFixtures.removeReactionPayload();
+    void builder_shouldEqualTheFixture_whenReleaseOrderIsCopied() {
+        final GitHubReleaseOrder fixture = ModelCatalogFixtures.releaseOrder();
 
-        assertThat(RemoveReactionPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubReleaseOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void removeRelatesToPayload_shouldEqualItsBuilderCopy() {
-        final RemoveRelatesToPayload fixture = ModelCatalogFixtures.removeRelatesToPayload();
+    void builder_shouldEqualTheFixture_whenReleaseReactionsFilterIsCopied() {
+        final GitHubReleaseReactionsFilter fixture = ModelCatalogFixtures.releaseReactionsFilter();
 
-        assertThat(RemoveRelatesToPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubReleaseReactionsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void removeStarPayload_shouldEqualItsBuilderCopy() {
-        final RemoveStarPayload fixture = ModelCatalogFixtures.removeStarPayload();
+    void builder_shouldEqualTheFixture_whenReleaseReleaseAssetsFilterIsCopied() {
+        final GitHubReleaseReleaseAssetsFilter fixture = ModelCatalogFixtures.releaseReleaseAssetsFilter();
 
-        assertThat(RemoveStarPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void removeSubIssuePayload_shouldEqualItsBuilderCopy() {
-        final RemoveSubIssuePayload fixture = ModelCatalogFixtures.removeSubIssuePayload();
-
-        assertThat(RemoveSubIssuePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void removeUpvotePayload_shouldEqualItsBuilderCopy() {
-        final RemoveUpvotePayload fixture = ModelCatalogFixtures.removeUpvotePayload();
-
-        assertThat(RemoveUpvotePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void reopenDiscussionPayload_shouldEqualItsBuilderCopy() {
-        final ReopenDiscussionPayload fixture = ModelCatalogFixtures.reopenDiscussionPayload();
-
-        assertThat(ReopenDiscussionPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void reopenIssuePayload_shouldEqualItsBuilderCopy() {
-        final ReopenIssuePayload fixture = ModelCatalogFixtures.reopenIssuePayload();
-
-        assertThat(ReopenIssuePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void reopenPullRequestPayload_shouldEqualItsBuilderCopy() {
-        final ReopenPullRequestPayload fixture = ModelCatalogFixtures.reopenPullRequestPayload();
-
-        assertThat(ReopenPullRequestPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void reorderEnvironmentPayload_shouldEqualItsBuilderCopy() {
-        final ReorderEnvironmentPayload fixture = ModelCatalogFixtures.reorderEnvironmentPayload();
-
-        assertThat(ReorderEnvironmentPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void replaceActorsForAssignablePayload_shouldEqualItsBuilderCopy() {
-        final ReplaceActorsForAssignablePayload fixture = ModelCatalogFixtures.replaceActorsForAssignablePayload();
-
-        assertThat(ReplaceActorsForAssignablePayloadBuilder.builder(fixture).build())
+        assertThat(GitHubReleaseReleaseAssetsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void repositoryAssignableUsersFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryAssignableUsersFilter fixture = ModelCatalogFixtures.repositoryAssignableUsersFilter();
+    void builder_shouldEqualTheFixture_whenReleaseShortDescriptionHTMLFilterIsCopied() {
+        final GitHubReleaseShortDescriptionHTMLFilter fixture =
+                ModelCatalogFixtures.releaseShortDescriptionHTMLFilter();
 
-        assertThat(RepositoryAssignableUsersFilterBuilder.builder(fixture).build())
+        assertThat(GitHubReleaseShortDescriptionHTMLFilterBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void repositoryCodeownersFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryCodeownersFilter fixture = ModelCatalogFixtures.repositoryCodeownersFilter();
+    void builder_shouldEqualTheFixture_whenRemoveAssigneesFromAssignableInputIsCopied() {
+        final GitHubRemoveAssigneesFromAssignableInput fixture =
+                ModelCatalogFixtures.removeAssigneesFromAssignableInput();
 
-        assertThat(RepositoryCodeownersFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void repositoryCollaboratorsFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryCollaboratorsFilter fixture = ModelCatalogFixtures.repositoryCollaboratorsFilter();
-
-        assertThat(RepositoryCollaboratorsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubRemoveAssigneesFromAssignableInputBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void repositoryDependencyGraphManifestsFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryDependencyGraphManifestsFilter fixture =
+    void builder_shouldEqualTheFixture_whenRemoveBlockedByInputIsCopied() {
+        final GitHubRemoveBlockedByInput fixture = ModelCatalogFixtures.removeBlockedByInput();
+
+        assertThat(GitHubRemoveBlockedByInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRemoveCloseIssueReferencesInputIsCopied() {
+        final GitHubRemoveCloseIssueReferencesInput fixture = ModelCatalogFixtures.removeCloseIssueReferencesInput();
+
+        assertThat(GitHubRemoveCloseIssueReferencesInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRemoveEnterpriseAdminInputIsCopied() {
+        final GitHubRemoveEnterpriseAdminInput fixture = ModelCatalogFixtures.removeEnterpriseAdminInput();
+
+        assertThat(GitHubRemoveEnterpriseAdminInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRemoveEnterpriseIdentityProviderInputIsCopied() {
+        final GitHubRemoveEnterpriseIdentityProviderInput fixture =
+                ModelCatalogFixtures.removeEnterpriseIdentityProviderInput();
+
+        assertThat(GitHubRemoveEnterpriseIdentityProviderInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRemoveEnterpriseMemberInputIsCopied() {
+        final GitHubRemoveEnterpriseMemberInput fixture = ModelCatalogFixtures.removeEnterpriseMemberInput();
+
+        assertThat(GitHubRemoveEnterpriseMemberInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRemoveEnterpriseOrganizationInputIsCopied() {
+        final GitHubRemoveEnterpriseOrganizationInput fixture =
+                ModelCatalogFixtures.removeEnterpriseOrganizationInput();
+
+        assertThat(GitHubRemoveEnterpriseOrganizationInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRemoveEnterpriseSupportEntitlementInputIsCopied() {
+        final GitHubRemoveEnterpriseSupportEntitlementInput fixture =
+                ModelCatalogFixtures.removeEnterpriseSupportEntitlementInput();
+
+        assertThat(GitHubRemoveEnterpriseSupportEntitlementInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRemoveLabelsFromLabelableInputIsCopied() {
+        final GitHubRemoveLabelsFromLabelableInput fixture = ModelCatalogFixtures.removeLabelsFromLabelableInput();
+
+        assertThat(GitHubRemoveLabelsFromLabelableInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRemoveOutsideCollaboratorInputIsCopied() {
+        final GitHubRemoveOutsideCollaboratorInput fixture = ModelCatalogFixtures.removeOutsideCollaboratorInput();
+
+        assertThat(GitHubRemoveOutsideCollaboratorInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRemovePullRequestCreationCapBypassUsersInputIsCopied() {
+        final GitHubRemovePullRequestCreationCapBypassUsersInput fixture =
+                ModelCatalogFixtures.removePullRequestCreationCapBypassUsersInput();
+
+        assertThat(GitHubRemovePullRequestCreationCapBypassUsersInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRemoveReactionInputIsCopied() {
+        final GitHubRemoveReactionInput fixture = ModelCatalogFixtures.removeReactionInput();
+
+        assertThat(GitHubRemoveReactionInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRemoveRelatesToInputIsCopied() {
+        final GitHubRemoveRelatesToInput fixture = ModelCatalogFixtures.removeRelatesToInput();
+
+        assertThat(GitHubRemoveRelatesToInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRemoveStarInputIsCopied() {
+        final GitHubRemoveStarInput fixture = ModelCatalogFixtures.removeStarInput();
+
+        assertThat(GitHubRemoveStarInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRemoveSubIssueInputIsCopied() {
+        final GitHubRemoveSubIssueInput fixture = ModelCatalogFixtures.removeSubIssueInput();
+
+        assertThat(GitHubRemoveSubIssueInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRemoveUpvoteInputIsCopied() {
+        final GitHubRemoveUpvoteInput fixture = ModelCatalogFixtures.removeUpvoteInput();
+
+        assertThat(GitHubRemoveUpvoteInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenReopenDiscussionInputIsCopied() {
+        final GitHubReopenDiscussionInput fixture = ModelCatalogFixtures.reopenDiscussionInput();
+
+        assertThat(GitHubReopenDiscussionInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenReopenIssueInputIsCopied() {
+        final GitHubReopenIssueInput fixture = ModelCatalogFixtures.reopenIssueInput();
+
+        assertThat(GitHubReopenIssueInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenReopenPullRequestInputIsCopied() {
+        final GitHubReopenPullRequestInput fixture = ModelCatalogFixtures.reopenPullRequestInput();
+
+        assertThat(GitHubReopenPullRequestInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenReorderEnvironmentInputIsCopied() {
+        final GitHubReorderEnvironmentInput fixture = ModelCatalogFixtures.reorderEnvironmentInput();
+
+        assertThat(GitHubReorderEnvironmentInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenReplaceActorsForAssignableInputIsCopied() {
+        final GitHubReplaceActorsForAssignableInput fixture = ModelCatalogFixtures.replaceActorsForAssignableInput();
+
+        assertThat(GitHubReplaceActorsForAssignableInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRepositoryAssignableUsersFilterIsCopied() {
+        final GitHubRepositoryAssignableUsersFilter fixture = ModelCatalogFixtures.repositoryAssignableUsersFilter();
+
+        assertThat(GitHubRepositoryAssignableUsersFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRepositoryCodeownersFilterIsCopied() {
+        final GitHubRepositoryCodeownersFilter fixture = ModelCatalogFixtures.repositoryCodeownersFilter();
+
+        assertThat(GitHubRepositoryCodeownersFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRepositoryCollaboratorsFilterIsCopied() {
+        final GitHubRepositoryCollaboratorsFilter fixture = ModelCatalogFixtures.repositoryCollaboratorsFilter();
+
+        assertThat(GitHubRepositoryCollaboratorsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRepositoryDependencyGraphManifestsFilterIsCopied() {
+        final GitHubRepositoryDependencyGraphManifestsFilter fixture =
                 ModelCatalogFixtures.repositoryDependencyGraphManifestsFilter();
 
-        assertThat(RepositoryDependencyGraphManifestsFilterBuilder.builder(fixture)
+        assertThat(GitHubRepositoryDependencyGraphManifestsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void repositoryDeploymentsFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryDeploymentsFilter fixture = ModelCatalogFixtures.repositoryDeploymentsFilter();
+    void builder_shouldEqualTheFixture_whenRepositoryDeploymentsFilterIsCopied() {
+        final GitHubRepositoryDeploymentsFilter fixture = ModelCatalogFixtures.repositoryDeploymentsFilter();
 
-        assertThat(RepositoryDeploymentsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubRepositoryDeploymentsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void repositoryDiscussionCategoriesFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryDiscussionCategoriesFilter fixture =
+    void builder_shouldEqualTheFixture_whenRepositoryDiscussionCategoriesFilterIsCopied() {
+        final GitHubRepositoryDiscussionCategoriesFilter fixture =
                 ModelCatalogFixtures.repositoryDiscussionCategoriesFilter();
 
-        assertThat(RepositoryDiscussionCategoriesFilterBuilder.builder(fixture).build())
+        assertThat(GitHubRepositoryDiscussionCategoriesFilterBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void repositoryDiscussionsFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryDiscussionsFilter fixture = ModelCatalogFixtures.repositoryDiscussionsFilter();
+    void builder_shouldEqualTheFixture_whenRepositoryDiscussionsFilterIsCopied() {
+        final GitHubRepositoryDiscussionsFilter fixture = ModelCatalogFixtures.repositoryDiscussionsFilter();
 
-        assertThat(RepositoryDiscussionsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void repositoryEnvironmentsFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryEnvironmentsFilter fixture = ModelCatalogFixtures.repositoryEnvironmentsFilter();
-
-        assertThat(RepositoryEnvironmentsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void repositoryForksFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryForksFilter fixture = ModelCatalogFixtures.repositoryForksFilter();
-
-        assertThat(RepositoryForksFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void repositoryIdConditionTargetInput_shouldEqualItsBuilderCopy() {
-        final RepositoryIdConditionTargetInput fixture = ModelCatalogFixtures.repositoryIdConditionTargetInput();
-
-        assertThat(RepositoryIdConditionTargetInputBuilder.builder(fixture).build())
+        assertThat(GitHubRepositoryDiscussionsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void repositoryInfoShortDescriptionHTMLFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryInfoShortDescriptionHTMLFilter fixture =
+    void builder_shouldEqualTheFixture_whenRepositoryEnvironmentsFilterIsCopied() {
+        final GitHubRepositoryEnvironmentsFilter fixture = ModelCatalogFixtures.repositoryEnvironmentsFilter();
+
+        assertThat(GitHubRepositoryEnvironmentsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRepositoryForksFilterIsCopied() {
+        final GitHubRepositoryForksFilter fixture = ModelCatalogFixtures.repositoryForksFilter();
+
+        assertThat(GitHubRepositoryForksFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRepositoryIdConditionTargetInputIsCopied() {
+        final GitHubRepositoryIdConditionTargetInput fixture = ModelCatalogFixtures.repositoryIdConditionTargetInput();
+
+        assertThat(GitHubRepositoryIdConditionTargetInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRepositoryInfoShortDescriptionHTMLFilterIsCopied() {
+        final GitHubRepositoryInfoShortDescriptionHTMLFilter fixture =
                 ModelCatalogFixtures.repositoryInfoShortDescriptionHTMLFilter();
 
-        assertThat(RepositoryInfoShortDescriptionHTMLFilterBuilder.builder(fixture)
+        assertThat(GitHubRepositoryInfoShortDescriptionHTMLFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void repositoryInvitationOrder_shouldEqualItsBuilderCopy() {
-        final RepositoryInvitationOrder fixture = ModelCatalogFixtures.repositoryInvitationOrder();
+    void builder_shouldEqualTheFixture_whenRepositoryInvitationOrderIsCopied() {
+        final GitHubRepositoryInvitationOrder fixture = ModelCatalogFixtures.repositoryInvitationOrder();
 
-        assertThat(RepositoryInvitationOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void repositoryIssueFieldsFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryIssueFieldsFilter fixture = ModelCatalogFixtures.repositoryIssueFieldsFilter();
-
-        assertThat(RepositoryIssueFieldsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void repositoryIssueTypesFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryIssueTypesFilter fixture = ModelCatalogFixtures.repositoryIssueTypesFilter();
-
-        assertThat(RepositoryIssueTypesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void repositoryIssuesFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryIssuesFilter fixture = ModelCatalogFixtures.repositoryIssuesFilter();
-
-        assertThat(RepositoryIssuesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void repositoryLabelsFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryLabelsFilter fixture = ModelCatalogFixtures.repositoryLabelsFilter();
-
-        assertThat(RepositoryLabelsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void repositoryLanguagesFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryLanguagesFilter fixture = ModelCatalogFixtures.repositoryLanguagesFilter();
-
-        assertThat(RepositoryLanguagesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void repositoryMentionableUsersFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryMentionableUsersFilter fixture = ModelCatalogFixtures.repositoryMentionableUsersFilter();
-
-        assertThat(RepositoryMentionableUsersFilterBuilder.builder(fixture).build())
+        assertThat(GitHubRepositoryInvitationOrderBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void repositoryMergeQueueFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryMergeQueueFilter fixture = ModelCatalogFixtures.repositoryMergeQueueFilter();
+    void builder_shouldEqualTheFixture_whenRepositoryIssueFieldsFilterIsCopied() {
+        final GitHubRepositoryIssueFieldsFilter fixture = ModelCatalogFixtures.repositoryIssueFieldsFilter();
 
-        assertThat(RepositoryMergeQueueFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void repositoryMigrationOrder_shouldEqualItsBuilderCopy() {
-        final RepositoryMigrationOrder fixture = ModelCatalogFixtures.repositoryMigrationOrder();
-
-        assertThat(RepositoryMigrationOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void repositoryMilestonesFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryMilestonesFilter fixture = ModelCatalogFixtures.repositoryMilestonesFilter();
-
-        assertThat(RepositoryMilestonesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void repositoryNameConditionTargetInput_shouldEqualItsBuilderCopy() {
-        final RepositoryNameConditionTargetInput fixture = ModelCatalogFixtures.repositoryNameConditionTargetInput();
-
-        assertThat(RepositoryNameConditionTargetInputBuilder.builder(fixture).build())
+        assertThat(GitHubRepositoryIssueFieldsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void repositoryObjectFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryObjectFilter fixture = ModelCatalogFixtures.repositoryObjectFilter();
+    void builder_shouldEqualTheFixture_whenRepositoryIssueTypesFilterIsCopied() {
+        final GitHubRepositoryIssueTypesFilter fixture = ModelCatalogFixtures.repositoryIssueTypesFilter();
 
-        assertThat(RepositoryObjectFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void repositoryOrder_shouldEqualItsBuilderCopy() {
-        final RepositoryOrder fixture = ModelCatalogFixtures.repositoryOrder();
-
-        assertThat(RepositoryOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void repositoryOwnerAvatarUrlFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryOwnerAvatarUrlFilter fixture = ModelCatalogFixtures.repositoryOwnerAvatarUrlFilter();
-
-        assertThat(RepositoryOwnerAvatarUrlFilterBuilder.builder(fixture).build())
+        assertThat(GitHubRepositoryIssueTypesFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void repositoryOwnerRepositoriesFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryOwnerRepositoriesFilter fixture = ModelCatalogFixtures.repositoryOwnerRepositoriesFilter();
+    void builder_shouldEqualTheFixture_whenRepositoryIssuesFilterIsCopied() {
+        final GitHubRepositoryIssuesFilter fixture = ModelCatalogFixtures.repositoryIssuesFilter();
 
-        assertThat(RepositoryOwnerRepositoriesFilterBuilder.builder(fixture).build())
+        assertThat(GitHubRepositoryIssuesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRepositoryLabelsFilterIsCopied() {
+        final GitHubRepositoryLabelsFilter fixture = ModelCatalogFixtures.repositoryLabelsFilter();
+
+        assertThat(GitHubRepositoryLabelsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRepositoryLanguagesFilterIsCopied() {
+        final GitHubRepositoryLanguagesFilter fixture = ModelCatalogFixtures.repositoryLanguagesFilter();
+
+        assertThat(GitHubRepositoryLanguagesFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void repositoryOwnerRepositoryFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryOwnerRepositoryFilter fixture = ModelCatalogFixtures.repositoryOwnerRepositoryFilter();
+    void builder_shouldEqualTheFixture_whenRepositoryMentionableUsersFilterIsCopied() {
+        final GitHubRepositoryMentionableUsersFilter fixture = ModelCatalogFixtures.repositoryMentionableUsersFilter();
 
-        assertThat(RepositoryOwnerRepositoryFilterBuilder.builder(fixture).build())
+        assertThat(GitHubRepositoryMentionableUsersFilterBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void repositoryPackagesFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryPackagesFilter fixture = ModelCatalogFixtures.repositoryPackagesFilter();
+    void builder_shouldEqualTheFixture_whenRepositoryMergeQueueFilterIsCopied() {
+        final GitHubRepositoryMergeQueueFilter fixture = ModelCatalogFixtures.repositoryMergeQueueFilter();
 
-        assertThat(RepositoryPackagesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void repositoryPinnedEnvironmentsFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryPinnedEnvironmentsFilter fixture = ModelCatalogFixtures.repositoryPinnedEnvironmentsFilter();
-
-        assertThat(RepositoryPinnedEnvironmentsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubRepositoryMergeQueueFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void repositoryPinnedIssueFieldsFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryPinnedIssueFieldsFilter fixture = ModelCatalogFixtures.repositoryPinnedIssueFieldsFilter();
+    void builder_shouldEqualTheFixture_whenRepositoryMigrationOrderIsCopied() {
+        final GitHubRepositoryMigrationOrder fixture = ModelCatalogFixtures.repositoryMigrationOrder();
 
-        assertThat(RepositoryPinnedIssueFieldsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubRepositoryMigrationOrderBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void repositoryProjectsFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryProjectsFilter fixture = ModelCatalogFixtures.repositoryProjectsFilter();
+    void builder_shouldEqualTheFixture_whenRepositoryMilestonesFilterIsCopied() {
+        final GitHubRepositoryMilestonesFilter fixture = ModelCatalogFixtures.repositoryMilestonesFilter();
 
-        assertThat(RepositoryProjectsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubRepositoryMilestonesFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void repositoryProjectsV2Filter_shouldEqualItsBuilderCopy() {
-        final RepositoryProjectsV2Filter fixture = ModelCatalogFixtures.repositoryProjectsV2Filter();
+    void builder_shouldEqualTheFixture_whenRepositoryNameConditionTargetInputIsCopied() {
+        final GitHubRepositoryNameConditionTargetInput fixture =
+                ModelCatalogFixtures.repositoryNameConditionTargetInput();
 
-        assertThat(RepositoryProjectsV2FilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubRepositoryNameConditionTargetInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void repositoryPropertyConditionTargetInput_shouldEqualItsBuilderCopy() {
-        final RepositoryPropertyConditionTargetInput fixture =
+    void builder_shouldEqualTheFixture_whenRepositoryObjectFilterIsCopied() {
+        final GitHubRepositoryObjectFilter fixture = ModelCatalogFixtures.repositoryObjectFilter();
+
+        assertThat(GitHubRepositoryObjectFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRepositoryOrderIsCopied() {
+        final GitHubRepositoryOrder fixture = ModelCatalogFixtures.repositoryOrder();
+
+        assertThat(GitHubRepositoryOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRepositoryOwnerAvatarUrlFilterIsCopied() {
+        final GitHubRepositoryOwnerAvatarUrlFilter fixture = ModelCatalogFixtures.repositoryOwnerAvatarUrlFilter();
+
+        assertThat(GitHubRepositoryOwnerAvatarUrlFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRepositoryOwnerRepositoriesFilterIsCopied() {
+        final GitHubRepositoryOwnerRepositoriesFilter fixture =
+                ModelCatalogFixtures.repositoryOwnerRepositoriesFilter();
+
+        assertThat(GitHubRepositoryOwnerRepositoriesFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRepositoryOwnerRepositoryFilterIsCopied() {
+        final GitHubRepositoryOwnerRepositoryFilter fixture = ModelCatalogFixtures.repositoryOwnerRepositoryFilter();
+
+        assertThat(GitHubRepositoryOwnerRepositoryFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRepositoryPackagesFilterIsCopied() {
+        final GitHubRepositoryPackagesFilter fixture = ModelCatalogFixtures.repositoryPackagesFilter();
+
+        assertThat(GitHubRepositoryPackagesFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRepositoryPinnedEnvironmentsFilterIsCopied() {
+        final GitHubRepositoryPinnedEnvironmentsFilter fixture =
+                ModelCatalogFixtures.repositoryPinnedEnvironmentsFilter();
+
+        assertThat(GitHubRepositoryPinnedEnvironmentsFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRepositoryPinnedIssueFieldsFilterIsCopied() {
+        final GitHubRepositoryPinnedIssueFieldsFilter fixture =
+                ModelCatalogFixtures.repositoryPinnedIssueFieldsFilter();
+
+        assertThat(GitHubRepositoryPinnedIssueFieldsFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRepositoryProjectsFilterIsCopied() {
+        final GitHubRepositoryProjectsFilter fixture = ModelCatalogFixtures.repositoryProjectsFilter();
+
+        assertThat(GitHubRepositoryProjectsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRepositoryProjectsV2FilterIsCopied() {
+        final GitHubRepositoryProjectsV2Filter fixture = ModelCatalogFixtures.repositoryProjectsV2Filter();
+
+        assertThat(GitHubRepositoryProjectsV2FilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRepositoryPropertyConditionTargetInputIsCopied() {
+        final GitHubRepositoryPropertyConditionTargetInput fixture =
                 ModelCatalogFixtures.repositoryPropertyConditionTargetInput();
 
-        assertThat(RepositoryPropertyConditionTargetInputBuilder.builder(fixture)
+        assertThat(GitHubRepositoryPropertyConditionTargetInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void repositoryPullRequestsFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryPullRequestsFilter fixture = ModelCatalogFixtures.repositoryPullRequestsFilter();
+    void builder_shouldEqualTheFixture_whenRepositoryPullRequestsFilterIsCopied() {
+        final GitHubRepositoryPullRequestsFilter fixture = ModelCatalogFixtures.repositoryPullRequestsFilter();
 
-        assertThat(RepositoryPullRequestsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void repositoryRefsFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryRefsFilter fixture = ModelCatalogFixtures.repositoryRefsFilter();
-
-        assertThat(RepositoryRefsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void repositoryReleasesFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryReleasesFilter fixture = ModelCatalogFixtures.repositoryReleasesFilter();
-
-        assertThat(RepositoryReleasesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void repositoryRuleConditionsInput_shouldEqualItsBuilderCopy() {
-        final RepositoryRuleConditionsInput fixture = ModelCatalogFixtures.repositoryRuleConditionsInput();
-
-        assertThat(RepositoryRuleConditionsInputBuilder.builder(fixture).build())
+        assertThat(GitHubRepositoryPullRequestsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void repositoryRuleInput_shouldEqualItsBuilderCopy() {
-        final RepositoryRuleInput fixture = ModelCatalogFixtures.repositoryRuleInput();
+    void builder_shouldEqualTheFixture_whenRepositoryRefsFilterIsCopied() {
+        final GitHubRepositoryRefsFilter fixture = ModelCatalogFixtures.repositoryRefsFilter();
 
-        assertThat(RepositoryRuleInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubRepositoryRefsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void repositoryRuleOrder_shouldEqualItsBuilderCopy() {
-        final RepositoryRuleOrder fixture = ModelCatalogFixtures.repositoryRuleOrder();
+    void builder_shouldEqualTheFixture_whenRepositoryReleasesFilterIsCopied() {
+        final GitHubRepositoryReleasesFilter fixture = ModelCatalogFixtures.repositoryReleasesFilter();
 
-        assertThat(RepositoryRuleOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void repositoryRulesetBypassActorInput_shouldEqualItsBuilderCopy() {
-        final RepositoryRulesetBypassActorInput fixture = ModelCatalogFixtures.repositoryRulesetBypassActorInput();
-
-        assertThat(RepositoryRulesetBypassActorInputBuilder.builder(fixture).build())
+        assertThat(GitHubRepositoryReleasesFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void repositoryRulesetFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryRulesetFilter fixture = ModelCatalogFixtures.repositoryRulesetFilter();
+    void builder_shouldEqualTheFixture_whenRepositoryRuleConditionsInputIsCopied() {
+        final GitHubRepositoryRuleConditionsInput fixture = ModelCatalogFixtures.repositoryRuleConditionsInput();
 
-        assertThat(RepositoryRulesetFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubRepositoryRuleConditionsInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void repositoryRulesetRulesFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryRulesetRulesFilter fixture = ModelCatalogFixtures.repositoryRulesetRulesFilter();
+    void builder_shouldEqualTheFixture_whenRepositoryRuleInputIsCopied() {
+        final GitHubRepositoryRuleInput fixture = ModelCatalogFixtures.repositoryRuleInput();
 
-        assertThat(RepositoryRulesetRulesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubRepositoryRuleInputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void repositoryRulesetsFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryRulesetsFilter fixture = ModelCatalogFixtures.repositoryRulesetsFilter();
+    void builder_shouldEqualTheFixture_whenRepositoryRuleOrderIsCopied() {
+        final GitHubRepositoryRuleOrder fixture = ModelCatalogFixtures.repositoryRuleOrder();
 
-        assertThat(RepositoryRulesetsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubRepositoryRuleOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void repositoryShortDescriptionHTMLFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryShortDescriptionHTMLFilter fixture =
+    void builder_shouldEqualTheFixture_whenRepositoryRulesetBypassActorInputIsCopied() {
+        final GitHubRepositoryRulesetBypassActorInput fixture =
+                ModelCatalogFixtures.repositoryRulesetBypassActorInput();
+
+        assertThat(GitHubRepositoryRulesetBypassActorInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRepositoryRulesetFilterIsCopied() {
+        final GitHubRepositoryRulesetFilter fixture = ModelCatalogFixtures.repositoryRulesetFilter();
+
+        assertThat(GitHubRepositoryRulesetFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRepositoryRulesetRulesFilterIsCopied() {
+        final GitHubRepositoryRulesetRulesFilter fixture = ModelCatalogFixtures.repositoryRulesetRulesFilter();
+
+        assertThat(GitHubRepositoryRulesetRulesFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRepositoryRulesetsFilterIsCopied() {
+        final GitHubRepositoryRulesetsFilter fixture = ModelCatalogFixtures.repositoryRulesetsFilter();
+
+        assertThat(GitHubRepositoryRulesetsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRepositoryShortDescriptionHTMLFilterIsCopied() {
+        final GitHubRepositoryShortDescriptionHTMLFilter fixture =
                 ModelCatalogFixtures.repositoryShortDescriptionHTMLFilter();
 
-        assertThat(RepositoryShortDescriptionHTMLFilterBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void repositoryStargazersFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryStargazersFilter fixture = ModelCatalogFixtures.repositoryStargazersFilter();
-
-        assertThat(RepositoryStargazersFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void repositorySuggestedActorsFilter_shouldEqualItsBuilderCopy() {
-        final RepositorySuggestedActorsFilter fixture = ModelCatalogFixtures.repositorySuggestedActorsFilter();
-
-        assertThat(RepositorySuggestedActorsFilterBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void repositoryVulnerabilityAlertsFilter_shouldEqualItsBuilderCopy() {
-        final RepositoryVulnerabilityAlertsFilter fixture = ModelCatalogFixtures.repositoryVulnerabilityAlertsFilter();
-
-        assertThat(RepositoryVulnerabilityAlertsFilterBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void reprioritizeSubIssuePayload_shouldEqualItsBuilderCopy() {
-        final ReprioritizeSubIssuePayload fixture = ModelCatalogFixtures.reprioritizeSubIssuePayload();
-
-        assertThat(ReprioritizeSubIssuePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void requestCopilotCodeReviewPayload_shouldEqualItsBuilderCopy() {
-        final RequestCopilotCodeReviewPayload fixture = ModelCatalogFixtures.requestCopilotCodeReviewPayload();
-
-        assertThat(RequestCopilotCodeReviewPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void requestReviewsByLoginPayload_shouldEqualItsBuilderCopy() {
-        final RequestReviewsByLoginPayload fixture = ModelCatalogFixtures.requestReviewsByLoginPayload();
-
-        assertThat(RequestReviewsByLoginPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void requestReviewsPayload_shouldEqualItsBuilderCopy() {
-        final RequestReviewsPayload fixture = ModelCatalogFixtures.requestReviewsPayload();
-
-        assertThat(RequestReviewsPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void requiredDeploymentsParametersInput_shouldEqualItsBuilderCopy() {
-        final RequiredDeploymentsParametersInput fixture = ModelCatalogFixtures.requiredDeploymentsParametersInput();
-
-        assertThat(RequiredDeploymentsParametersInputBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void requiredReviewerConfigurationInput_shouldEqualItsBuilderCopy() {
-        final RequiredReviewerConfigurationInput fixture = ModelCatalogFixtures.requiredReviewerConfigurationInput();
-
-        assertThat(RequiredReviewerConfigurationInputBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void requiredStatusCheckInput_shouldEqualItsBuilderCopy() {
-        final RequiredStatusCheckInput fixture = ModelCatalogFixtures.requiredStatusCheckInput();
-
-        assertThat(RequiredStatusCheckInputBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void requiredStatusChecksParametersInput_shouldEqualItsBuilderCopy() {
-        final RequiredStatusChecksParametersInput fixture = ModelCatalogFixtures.requiredStatusChecksParametersInput();
-
-        assertThat(RequiredStatusChecksParametersInputBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void rerequestCheckSuitePayload_shouldEqualItsBuilderCopy() {
-        final RerequestCheckSuitePayload fixture = ModelCatalogFixtures.rerequestCheckSuitePayload();
-
-        assertThat(RerequestCheckSuitePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void rerequestReviewsPayload_shouldEqualItsBuilderCopy() {
-        final RerequestReviewsPayload fixture = ModelCatalogFixtures.rerequestReviewsPayload();
-
-        assertThat(RerequestReviewsPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void resolveReviewThreadPayload_shouldEqualItsBuilderCopy() {
-        final ResolveReviewThreadPayload fixture = ModelCatalogFixtures.resolveReviewThreadPayload();
-
-        assertThat(ResolveReviewThreadPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void retireSponsorsTierPayload_shouldEqualItsBuilderCopy() {
-        final RetireSponsorsTierPayload fixture = ModelCatalogFixtures.retireSponsorsTierPayload();
-
-        assertThat(RetireSponsorsTierPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void revertPullRequestPayload_shouldEqualItsBuilderCopy() {
-        final RevertPullRequestPayload fixture = ModelCatalogFixtures.revertPullRequestPayload();
-
-        assertThat(RevertPullRequestPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void revokeEnterpriseOrganizationsMigratorRolePayload_shouldEqualItsBuilderCopy() {
-        final RevokeEnterpriseOrganizationsMigratorRolePayload fixture =
-                ModelCatalogFixtures.revokeEnterpriseOrganizationsMigratorRolePayload();
-
-        assertThat(RevokeEnterpriseOrganizationsMigratorRolePayloadBuilder.builder(fixture)
+        assertThat(GitHubRepositoryShortDescriptionHTMLFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void revokeMigratorRolePayload_shouldEqualItsBuilderCopy() {
-        final RevokeMigratorRolePayload fixture = ModelCatalogFixtures.revokeMigratorRolePayload();
+    void builder_shouldEqualTheFixture_whenRepositoryStargazersFilterIsCopied() {
+        final GitHubRepositoryStargazersFilter fixture = ModelCatalogFixtures.repositoryStargazersFilter();
 
-        assertThat(RevokeMigratorRolePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void ruleParametersInput_shouldEqualItsBuilderCopy() {
-        final RuleParametersInput fixture = ModelCatalogFixtures.ruleParametersInput();
-
-        assertThat(RuleParametersInputBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void savedReplyOrder_shouldEqualItsBuilderCopy() {
-        final SavedReplyOrder fixture = ModelCatalogFixtures.savedReplyOrder();
-
-        assertThat(SavedReplyOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void securityAdvisoryIdentifierFilter_shouldEqualItsBuilderCopy() {
-        final SecurityAdvisoryIdentifierFilter fixture = ModelCatalogFixtures.securityAdvisoryIdentifierFilter();
-
-        assertThat(SecurityAdvisoryIdentifierFilterBuilder.builder(fixture).build())
+        assertThat(GitHubRepositoryStargazersFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void securityAdvisoryOrder_shouldEqualItsBuilderCopy() {
-        final SecurityAdvisoryOrder fixture = ModelCatalogFixtures.securityAdvisoryOrder();
+    void builder_shouldEqualTheFixture_whenRepositorySuggestedActorsFilterIsCopied() {
+        final GitHubRepositorySuggestedActorsFilter fixture = ModelCatalogFixtures.repositorySuggestedActorsFilter();
 
-        assertThat(SecurityAdvisoryOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubRepositorySuggestedActorsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void securityAdvisoryVulnerabilitiesFilter_shouldEqualItsBuilderCopy() {
-        final SecurityAdvisoryVulnerabilitiesFilter fixture =
+    void builder_shouldEqualTheFixture_whenRepositoryVulnerabilityAlertsFilterIsCopied() {
+        final GitHubRepositoryVulnerabilityAlertsFilter fixture =
+                ModelCatalogFixtures.repositoryVulnerabilityAlertsFilter();
+
+        assertThat(GitHubRepositoryVulnerabilityAlertsFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenReprioritizeSubIssueInputIsCopied() {
+        final GitHubReprioritizeSubIssueInput fixture = ModelCatalogFixtures.reprioritizeSubIssueInput();
+
+        assertThat(GitHubReprioritizeSubIssueInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRequestCopilotCodeReviewInputIsCopied() {
+        final GitHubRequestCopilotCodeReviewInput fixture = ModelCatalogFixtures.requestCopilotCodeReviewInput();
+
+        assertThat(GitHubRequestCopilotCodeReviewInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRequestReviewsByLoginInputIsCopied() {
+        final GitHubRequestReviewsByLoginInput fixture = ModelCatalogFixtures.requestReviewsByLoginInput();
+
+        assertThat(GitHubRequestReviewsByLoginInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRequestReviewsInputIsCopied() {
+        final GitHubRequestReviewsInput fixture = ModelCatalogFixtures.requestReviewsInput();
+
+        assertThat(GitHubRequestReviewsInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRequiredDeploymentsParametersInputIsCopied() {
+        final GitHubRequiredDeploymentsParametersInput fixture =
+                ModelCatalogFixtures.requiredDeploymentsParametersInput();
+
+        assertThat(GitHubRequiredDeploymentsParametersInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRequiredReviewerConfigurationInputIsCopied() {
+        final GitHubRequiredReviewerConfigurationInput fixture =
+                ModelCatalogFixtures.requiredReviewerConfigurationInput();
+
+        assertThat(GitHubRequiredReviewerConfigurationInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRequiredStatusCheckInputIsCopied() {
+        final GitHubRequiredStatusCheckInput fixture = ModelCatalogFixtures.requiredStatusCheckInput();
+
+        assertThat(GitHubRequiredStatusCheckInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRequiredStatusChecksParametersInputIsCopied() {
+        final GitHubRequiredStatusChecksParametersInput fixture =
+                ModelCatalogFixtures.requiredStatusChecksParametersInput();
+
+        assertThat(GitHubRequiredStatusChecksParametersInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRerequestCheckSuiteInputIsCopied() {
+        final GitHubRerequestCheckSuiteInput fixture = ModelCatalogFixtures.rerequestCheckSuiteInput();
+
+        assertThat(GitHubRerequestCheckSuiteInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRerequestReviewsInputIsCopied() {
+        final GitHubRerequestReviewsInput fixture = ModelCatalogFixtures.rerequestReviewsInput();
+
+        assertThat(GitHubRerequestReviewsInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenResolveReviewThreadInputIsCopied() {
+        final GitHubResolveReviewThreadInput fixture = ModelCatalogFixtures.resolveReviewThreadInput();
+
+        assertThat(GitHubResolveReviewThreadInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRetireSponsorsTierInputIsCopied() {
+        final GitHubRetireSponsorsTierInput fixture = ModelCatalogFixtures.retireSponsorsTierInput();
+
+        assertThat(GitHubRetireSponsorsTierInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRevertPullRequestInputIsCopied() {
+        final GitHubRevertPullRequestInput fixture = ModelCatalogFixtures.revertPullRequestInput();
+
+        assertThat(GitHubRevertPullRequestInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRevokeEnterpriseOrganizationsMigratorRoleInputIsCopied() {
+        final GitHubRevokeEnterpriseOrganizationsMigratorRoleInput fixture =
+                ModelCatalogFixtures.revokeEnterpriseOrganizationsMigratorRoleInput();
+
+        assertThat(GitHubRevokeEnterpriseOrganizationsMigratorRoleInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRevokeMigratorRoleInputIsCopied() {
+        final GitHubRevokeMigratorRoleInput fixture = ModelCatalogFixtures.revokeMigratorRoleInput();
+
+        assertThat(GitHubRevokeMigratorRoleInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenRuleParametersInputIsCopied() {
+        final GitHubRuleParametersInput fixture = ModelCatalogFixtures.ruleParametersInput();
+
+        assertThat(GitHubRuleParametersInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenSavedReplyOrderIsCopied() {
+        final GitHubSavedReplyOrder fixture = ModelCatalogFixtures.savedReplyOrder();
+
+        assertThat(GitHubSavedReplyOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenSecurityAdvisoryIdentifierFilterIsCopied() {
+        final GitHubSecurityAdvisoryIdentifierFilter fixture = ModelCatalogFixtures.securityAdvisoryIdentifierFilter();
+
+        assertThat(GitHubSecurityAdvisoryIdentifierFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenSecurityAdvisoryOrderIsCopied() {
+        final GitHubSecurityAdvisoryOrder fixture = ModelCatalogFixtures.securityAdvisoryOrder();
+
+        assertThat(GitHubSecurityAdvisoryOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenSecurityAdvisoryVulnerabilitiesFilterIsCopied() {
+        final GitHubSecurityAdvisoryVulnerabilitiesFilter fixture =
                 ModelCatalogFixtures.securityAdvisoryVulnerabilitiesFilter();
 
-        assertThat(SecurityAdvisoryVulnerabilitiesFilterBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void securityVulnerabilityOrder_shouldEqualItsBuilderCopy() {
-        final SecurityVulnerabilityOrder fixture = ModelCatalogFixtures.securityVulnerabilityOrder();
-
-        assertThat(SecurityVulnerabilityOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void setEnterpriseIdentityProviderPayload_shouldEqualItsBuilderCopy() {
-        final SetEnterpriseIdentityProviderPayload fixture =
-                ModelCatalogFixtures.setEnterpriseIdentityProviderPayload();
-
-        assertThat(SetEnterpriseIdentityProviderPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void setIssueFieldValuePayload_shouldEqualItsBuilderCopy() {
-        final SetIssueFieldValuePayload fixture = ModelCatalogFixtures.setIssueFieldValuePayload();
-
-        assertThat(SetIssueFieldValuePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void setIssueStatusPayload_shouldEqualItsBuilderCopy() {
-        final SetIssueStatusPayload fixture = ModelCatalogFixtures.setIssueStatusPayload();
-
-        assertThat(SetIssueStatusPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void setOrganizationInteractionLimitPayload_shouldEqualItsBuilderCopy() {
-        final SetOrganizationInteractionLimitPayload fixture =
-                ModelCatalogFixtures.setOrganizationInteractionLimitPayload();
-
-        assertThat(SetOrganizationInteractionLimitPayloadBuilder.builder(fixture)
+        assertThat(GitHubSecurityAdvisoryVulnerabilitiesFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void setRepositoryCustomPropertyValuesPayload_shouldEqualItsBuilderCopy() {
-        final SetRepositoryCustomPropertyValuesPayload fixture =
-                ModelCatalogFixtures.setRepositoryCustomPropertyValuesPayload();
+    void builder_shouldEqualTheFixture_whenSecurityVulnerabilityOrderIsCopied() {
+        final GitHubSecurityVulnerabilityOrder fixture = ModelCatalogFixtures.securityVulnerabilityOrder();
 
-        assertThat(SetRepositoryCustomPropertyValuesPayloadBuilder.builder(fixture)
+        assertThat(GitHubSecurityVulnerabilityOrderBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenSetEnterpriseIdentityProviderInputIsCopied() {
+        final GitHubSetEnterpriseIdentityProviderInput fixture =
+                ModelCatalogFixtures.setEnterpriseIdentityProviderInput();
+
+        assertThat(GitHubSetEnterpriseIdentityProviderInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void setRepositoryInteractionLimitPayload_shouldEqualItsBuilderCopy() {
-        final SetRepositoryInteractionLimitPayload fixture =
-                ModelCatalogFixtures.setRepositoryInteractionLimitPayload();
+    void builder_shouldEqualTheFixture_whenSetIssueFieldValueInputIsCopied() {
+        final GitHubSetIssueFieldValueInput fixture = ModelCatalogFixtures.setIssueFieldValueInput();
 
-        assertThat(SetRepositoryInteractionLimitPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubSetIssueFieldValueInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void setUserInteractionLimitPayload_shouldEqualItsBuilderCopy() {
-        final SetUserInteractionLimitPayload fixture = ModelCatalogFixtures.setUserInteractionLimitPayload();
+    void builder_shouldEqualTheFixture_whenSetIssueStatusInputIsCopied() {
+        final GitHubSetIssueStatusInput fixture = ModelCatalogFixtures.setIssueStatusInput();
 
-        assertThat(SetUserInteractionLimitPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubSetIssueStatusInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenSetOrganizationInteractionLimitInputIsCopied() {
+        final GitHubSetOrganizationInteractionLimitInput fixture =
+                ModelCatalogFixtures.setOrganizationInteractionLimitInput();
+
+        assertThat(GitHubSetOrganizationInteractionLimitInputBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void sponsorAndLifetimeValueOrder_shouldEqualItsBuilderCopy() {
-        final SponsorAndLifetimeValueOrder fixture = ModelCatalogFixtures.sponsorAndLifetimeValueOrder();
+    void builder_shouldEqualTheFixture_whenSetRepositoryCustomPropertyValuesInputIsCopied() {
+        final GitHubSetRepositoryCustomPropertyValuesInput fixture =
+                ModelCatalogFixtures.setRepositoryCustomPropertyValuesInput();
 
-        assertThat(SponsorAndLifetimeValueOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubSetRepositoryCustomPropertyValuesInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void sponsorOrder_shouldEqualItsBuilderCopy() {
-        final SponsorOrder fixture = ModelCatalogFixtures.sponsorOrder();
+    void builder_shouldEqualTheFixture_whenSetRepositoryInteractionLimitInputIsCopied() {
+        final GitHubSetRepositoryInteractionLimitInput fixture =
+                ModelCatalogFixtures.setRepositoryInteractionLimitInput();
 
-        assertThat(SponsorOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubSetRepositoryInteractionLimitInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void sponsorableLifetimeReceivedSponsorshipValuesFilter_shouldEqualItsBuilderCopy() {
-        final SponsorableLifetimeReceivedSponsorshipValuesFilter fixture =
+    void builder_shouldEqualTheFixture_whenSetUserInteractionLimitInputIsCopied() {
+        final GitHubSetUserInteractionLimitInput fixture = ModelCatalogFixtures.setUserInteractionLimitInput();
+
+        assertThat(GitHubSetUserInteractionLimitInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenSponsorAndLifetimeValueOrderIsCopied() {
+        final GitHubSponsorAndLifetimeValueOrder fixture = ModelCatalogFixtures.sponsorAndLifetimeValueOrder();
+
+        assertThat(GitHubSponsorAndLifetimeValueOrderBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenSponsorOrderIsCopied() {
+        final GitHubSponsorOrder fixture = ModelCatalogFixtures.sponsorOrder();
+
+        assertThat(GitHubSponsorOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenSponsorableLifetimeReceivedSponsorshipValuesFilterIsCopied() {
+        final GitHubSponsorableLifetimeReceivedSponsorshipValuesFilter fixture =
                 ModelCatalogFixtures.sponsorableLifetimeReceivedSponsorshipValuesFilter();
 
-        assertThat(SponsorableLifetimeReceivedSponsorshipValuesFilterBuilder.builder(fixture)
+        assertThat(GitHubSponsorableLifetimeReceivedSponsorshipValuesFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void sponsorableOrder_shouldEqualItsBuilderCopy() {
-        final SponsorableOrder fixture = ModelCatalogFixtures.sponsorableOrder();
+    void builder_shouldEqualTheFixture_whenSponsorableOrderIsCopied() {
+        final GitHubSponsorableOrder fixture = ModelCatalogFixtures.sponsorableOrder();
 
-        assertThat(SponsorableOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubSponsorableOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void sponsorableSponsoringFilter_shouldEqualItsBuilderCopy() {
-        final SponsorableSponsoringFilter fixture = ModelCatalogFixtures.sponsorableSponsoringFilter();
+    void builder_shouldEqualTheFixture_whenSponsorableSponsoringFilterIsCopied() {
+        final GitHubSponsorableSponsoringFilter fixture = ModelCatalogFixtures.sponsorableSponsoringFilter();
 
-        assertThat(SponsorableSponsoringFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void sponsorableSponsorsActivitiesFilter_shouldEqualItsBuilderCopy() {
-        final SponsorableSponsorsActivitiesFilter fixture = ModelCatalogFixtures.sponsorableSponsorsActivitiesFilter();
-
-        assertThat(SponsorableSponsorsActivitiesFilterBuilder.builder(fixture).build())
+        assertThat(GitHubSponsorableSponsoringFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void sponsorableSponsorsFilter_shouldEqualItsBuilderCopy() {
-        final SponsorableSponsorsFilter fixture = ModelCatalogFixtures.sponsorableSponsorsFilter();
+    void builder_shouldEqualTheFixture_whenSponsorableSponsorsActivitiesFilterIsCopied() {
+        final GitHubSponsorableSponsorsActivitiesFilter fixture =
+                ModelCatalogFixtures.sponsorableSponsorsActivitiesFilter();
 
-        assertThat(SponsorableSponsorsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubSponsorableSponsorsActivitiesFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void sponsorableSponsorshipForViewerAsSponsorFilter_shouldEqualItsBuilderCopy() {
-        final SponsorableSponsorshipForViewerAsSponsorFilter fixture =
+    void builder_shouldEqualTheFixture_whenSponsorableSponsorsFilterIsCopied() {
+        final GitHubSponsorableSponsorsFilter fixture = ModelCatalogFixtures.sponsorableSponsorsFilter();
+
+        assertThat(GitHubSponsorableSponsorsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenSponsorableSponsorshipForViewerAsSponsorFilterIsCopied() {
+        final GitHubSponsorableSponsorshipForViewerAsSponsorFilter fixture =
                 ModelCatalogFixtures.sponsorableSponsorshipForViewerAsSponsorFilter();
 
-        assertThat(SponsorableSponsorshipForViewerAsSponsorFilterBuilder.builder(fixture)
+        assertThat(GitHubSponsorableSponsorshipForViewerAsSponsorFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void sponsorableSponsorshipForViewerAsSponsorableFilter_shouldEqualItsBuilderCopy() {
-        final SponsorableSponsorshipForViewerAsSponsorableFilter fixture =
+    void builder_shouldEqualTheFixture_whenSponsorableSponsorshipForViewerAsSponsorableFilterIsCopied() {
+        final GitHubSponsorableSponsorshipForViewerAsSponsorableFilter fixture =
                 ModelCatalogFixtures.sponsorableSponsorshipForViewerAsSponsorableFilter();
 
-        assertThat(SponsorableSponsorshipForViewerAsSponsorableFilterBuilder.builder(fixture)
+        assertThat(GitHubSponsorableSponsorshipForViewerAsSponsorableFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void sponsorableSponsorshipNewslettersFilter_shouldEqualItsBuilderCopy() {
-        final SponsorableSponsorshipNewslettersFilter fixture =
+    void builder_shouldEqualTheFixture_whenSponsorableSponsorshipNewslettersFilterIsCopied() {
+        final GitHubSponsorableSponsorshipNewslettersFilter fixture =
                 ModelCatalogFixtures.sponsorableSponsorshipNewslettersFilter();
 
-        assertThat(SponsorableSponsorshipNewslettersFilterBuilder.builder(fixture)
+        assertThat(GitHubSponsorableSponsorshipNewslettersFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void sponsorableSponsorshipsAsMaintainerFilter_shouldEqualItsBuilderCopy() {
-        final SponsorableSponsorshipsAsMaintainerFilter fixture =
+    void builder_shouldEqualTheFixture_whenSponsorableSponsorshipsAsMaintainerFilterIsCopied() {
+        final GitHubSponsorableSponsorshipsAsMaintainerFilter fixture =
                 ModelCatalogFixtures.sponsorableSponsorshipsAsMaintainerFilter();
 
-        assertThat(SponsorableSponsorshipsAsMaintainerFilterBuilder.builder(fixture)
+        assertThat(GitHubSponsorableSponsorshipsAsMaintainerFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void sponsorableSponsorshipsAsSponsorFilter_shouldEqualItsBuilderCopy() {
-        final SponsorableSponsorshipsAsSponsorFilter fixture =
+    void builder_shouldEqualTheFixture_whenSponsorableSponsorshipsAsSponsorFilterIsCopied() {
+        final GitHubSponsorableSponsorshipsAsSponsorFilter fixture =
                 ModelCatalogFixtures.sponsorableSponsorshipsAsSponsorFilter();
 
-        assertThat(SponsorableSponsorshipsAsSponsorFilterBuilder.builder(fixture)
+        assertThat(GitHubSponsorableSponsorshipsAsSponsorFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void sponsorableTotalSponsorshipAmountAsSponsorInCentsFilter_shouldEqualItsBuilderCopy() {
-        final SponsorableTotalSponsorshipAmountAsSponsorInCentsFilter fixture =
+    void builder_shouldEqualTheFixture_whenSponsorableTotalSponsorshipAmountAsSponsorInCentsFilterIsCopied() {
+        final GitHubSponsorableTotalSponsorshipAmountAsSponsorInCentsFilter fixture =
                 ModelCatalogFixtures.sponsorableTotalSponsorshipAmountAsSponsorInCentsFilter();
 
-        assertThat(SponsorableTotalSponsorshipAmountAsSponsorInCentsFilterBuilder.builder(fixture)
+        assertThat(GitHubSponsorableTotalSponsorshipAmountAsSponsorInCentsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void sponsorsActivityOrder_shouldEqualItsBuilderCopy() {
-        final SponsorsActivityOrder fixture = ModelCatalogFixtures.sponsorsActivityOrder();
+    void builder_shouldEqualTheFixture_whenSponsorsActivityOrderIsCopied() {
+        final GitHubSponsorsActivityOrder fixture = ModelCatalogFixtures.sponsorsActivityOrder();
 
-        assertThat(SponsorsActivityOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubSponsorsActivityOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void sponsorsListingFeaturedItemsFilter_shouldEqualItsBuilderCopy() {
-        final SponsorsListingFeaturedItemsFilter fixture = ModelCatalogFixtures.sponsorsListingFeaturedItemsFilter();
+    void builder_shouldEqualTheFixture_whenSponsorsListingFeaturedItemsFilterIsCopied() {
+        final GitHubSponsorsListingFeaturedItemsFilter fixture =
+                ModelCatalogFixtures.sponsorsListingFeaturedItemsFilter();
 
-        assertThat(SponsorsListingFeaturedItemsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubSponsorsListingFeaturedItemsFilterBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void sponsorsListingTiersFilter_shouldEqualItsBuilderCopy() {
-        final SponsorsListingTiersFilter fixture = ModelCatalogFixtures.sponsorsListingTiersFilter();
+    void builder_shouldEqualTheFixture_whenSponsorsListingTiersFilterIsCopied() {
+        final GitHubSponsorsListingTiersFilter fixture = ModelCatalogFixtures.sponsorsListingTiersFilter();
 
-        assertThat(SponsorsListingTiersFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubSponsorsListingTiersFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void sponsorsTierAdminInfoSponsorshipsFilter_shouldEqualItsBuilderCopy() {
-        final SponsorsTierAdminInfoSponsorshipsFilter fixture =
+    void builder_shouldEqualTheFixture_whenSponsorsTierAdminInfoSponsorshipsFilterIsCopied() {
+        final GitHubSponsorsTierAdminInfoSponsorshipsFilter fixture =
                 ModelCatalogFixtures.sponsorsTierAdminInfoSponsorshipsFilter();
 
-        assertThat(SponsorsTierAdminInfoSponsorshipsFilterBuilder.builder(fixture)
+        assertThat(GitHubSponsorsTierAdminInfoSponsorshipsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void sponsorsTierOrder_shouldEqualItsBuilderCopy() {
-        final SponsorsTierOrder fixture = ModelCatalogFixtures.sponsorsTierOrder();
+    void builder_shouldEqualTheFixture_whenSponsorsTierOrderIsCopied() {
+        final GitHubSponsorsTierOrder fixture = ModelCatalogFixtures.sponsorsTierOrder();
 
-        assertThat(SponsorsTierOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubSponsorsTierOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void sponsorshipNewsletterOrder_shouldEqualItsBuilderCopy() {
-        final SponsorshipNewsletterOrder fixture = ModelCatalogFixtures.sponsorshipNewsletterOrder();
+    void builder_shouldEqualTheFixture_whenSponsorshipNewsletterOrderIsCopied() {
+        final GitHubSponsorshipNewsletterOrder fixture = ModelCatalogFixtures.sponsorshipNewsletterOrder();
 
-        assertThat(SponsorshipNewsletterOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void sponsorshipOrder_shouldEqualItsBuilderCopy() {
-        final SponsorshipOrder fixture = ModelCatalogFixtures.sponsorshipOrder();
-
-        assertThat(SponsorshipOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void starOrder_shouldEqualItsBuilderCopy() {
-        final StarOrder fixture = ModelCatalogFixtures.starOrder();
-
-        assertThat(StarOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void starrableStargazersFilter_shouldEqualItsBuilderCopy() {
-        final StarrableStargazersFilter fixture = ModelCatalogFixtures.starrableStargazersFilter();
-
-        assertThat(StarrableStargazersFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void startOrganizationMigrationPayload_shouldEqualItsBuilderCopy() {
-        final StartOrganizationMigrationPayload fixture = ModelCatalogFixtures.startOrganizationMigrationPayload();
-
-        assertThat(StartOrganizationMigrationPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubSponsorshipNewsletterOrderBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void startRepositoryMigrationPayload_shouldEqualItsBuilderCopy() {
-        final StartRepositoryMigrationPayload fixture = ModelCatalogFixtures.startRepositoryMigrationPayload();
+    void builder_shouldEqualTheFixture_whenSponsorshipOrderIsCopied() {
+        final GitHubSponsorshipOrder fixture = ModelCatalogFixtures.sponsorshipOrder();
 
-        assertThat(StartRepositoryMigrationPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubSponsorshipOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenStarOrderIsCopied() {
+        final GitHubStarOrder fixture = ModelCatalogFixtures.starOrder();
+
+        assertThat(GitHubStarOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenStarrableStargazersFilterIsCopied() {
+        final GitHubStarrableStargazersFilter fixture = ModelCatalogFixtures.starrableStargazersFilter();
+
+        assertThat(GitHubStarrableStargazersFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void statusCheckConfigurationInput_shouldEqualItsBuilderCopy() {
-        final StatusCheckConfigurationInput fixture = ModelCatalogFixtures.statusCheckConfigurationInput();
+    void builder_shouldEqualTheFixture_whenStartOrganizationMigrationInputIsCopied() {
+        final GitHubStartOrganizationMigrationInput fixture = ModelCatalogFixtures.startOrganizationMigrationInput();
 
-        assertThat(StatusCheckConfigurationInputBuilder.builder(fixture).build())
+        assertThat(GitHubStartOrganizationMigrationInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void statusContextAvatarUrlFilter_shouldEqualItsBuilderCopy() {
-        final StatusContextAvatarUrlFilter fixture = ModelCatalogFixtures.statusContextAvatarUrlFilter();
+    void builder_shouldEqualTheFixture_whenStartRepositoryMigrationInputIsCopied() {
+        final GitHubStartRepositoryMigrationInput fixture = ModelCatalogFixtures.startRepositoryMigrationInput();
 
-        assertThat(StatusContextAvatarUrlFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void statusContextIsRequiredFilter_shouldEqualItsBuilderCopy() {
-        final StatusContextIsRequiredFilter fixture = ModelCatalogFixtures.statusContextIsRequiredFilter();
-
-        assertThat(StatusContextIsRequiredFilterBuilder.builder(fixture).build())
+        assertThat(GitHubStartRepositoryMigrationInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void submitPullRequestReviewPayload_shouldEqualItsBuilderCopy() {
-        final SubmitPullRequestReviewPayload fixture = ModelCatalogFixtures.submitPullRequestReviewPayload();
+    void builder_shouldEqualTheFixture_whenStatusCheckConfigurationInputIsCopied() {
+        final GitHubStatusCheckConfigurationInput fixture = ModelCatalogFixtures.statusCheckConfigurationInput();
 
-        assertThat(SubmitPullRequestReviewPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubStatusCheckConfigurationInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void tagNamePatternParametersInput_shouldEqualItsBuilderCopy() {
-        final TagNamePatternParametersInput fixture = ModelCatalogFixtures.tagNamePatternParametersInput();
+    void builder_shouldEqualTheFixture_whenStatusContextAvatarUrlFilterIsCopied() {
+        final GitHubStatusContextAvatarUrlFilter fixture = ModelCatalogFixtures.statusContextAvatarUrlFilter();
 
-        assertThat(TagNamePatternParametersInputBuilder.builder(fixture).build())
+        assertThat(GitHubStatusContextAvatarUrlFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void teamAvatarUrlFilter_shouldEqualItsBuilderCopy() {
-        final TeamAvatarUrlFilter fixture = ModelCatalogFixtures.teamAvatarUrlFilter();
+    void builder_shouldEqualTheFixture_whenStatusContextIsRequiredFilterIsCopied() {
+        final GitHubStatusContextIsRequiredFilter fixture = ModelCatalogFixtures.statusContextIsRequiredFilter();
 
-        assertThat(TeamAvatarUrlFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void teamChildTeamsFilter_shouldEqualItsBuilderCopy() {
-        final TeamChildTeamsFilter fixture = ModelCatalogFixtures.teamChildTeamsFilter();
-
-        assertThat(TeamChildTeamsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void teamMemberOrder_shouldEqualItsBuilderCopy() {
-        final TeamMemberOrder fixture = ModelCatalogFixtures.teamMemberOrder();
-
-        assertThat(TeamMemberOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void teamMemberStatusesFilter_shouldEqualItsBuilderCopy() {
-        final TeamMemberStatusesFilter fixture = ModelCatalogFixtures.teamMemberStatusesFilter();
-
-        assertThat(TeamMemberStatusesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void teamMembersFilter_shouldEqualItsBuilderCopy() {
-        final TeamMembersFilter fixture = ModelCatalogFixtures.teamMembersFilter();
-
-        assertThat(TeamMembersFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void teamOrder_shouldEqualItsBuilderCopy() {
-        final TeamOrder fixture = ModelCatalogFixtures.teamOrder();
-
-        assertThat(TeamOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void teamProjectsV2Filter_shouldEqualItsBuilderCopy() {
-        final TeamProjectsV2Filter fixture = ModelCatalogFixtures.teamProjectsV2Filter();
-
-        assertThat(TeamProjectsV2FilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void teamRepositoriesFilter_shouldEqualItsBuilderCopy() {
-        final TeamRepositoriesFilter fixture = ModelCatalogFixtures.teamRepositoriesFilter();
-
-        assertThat(TeamRepositoriesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void teamRepositoryOrder_shouldEqualItsBuilderCopy() {
-        final TeamRepositoryOrder fixture = ModelCatalogFixtures.teamRepositoryOrder();
-
-        assertThat(TeamRepositoryOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void topicRelatedTopicsFilter_shouldEqualItsBuilderCopy() {
-        final TopicRelatedTopicsFilter fixture = ModelCatalogFixtures.topicRelatedTopicsFilter();
-
-        assertThat(TopicRelatedTopicsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void topicRepositoriesFilter_shouldEqualItsBuilderCopy() {
-        final TopicRepositoriesFilter fixture = ModelCatalogFixtures.topicRepositoriesFilter();
-
-        assertThat(TopicRepositoriesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void topicStargazersFilter_shouldEqualItsBuilderCopy() {
-        final TopicStargazersFilter fixture = ModelCatalogFixtures.topicStargazersFilter();
-
-        assertThat(TopicStargazersFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void transferEnterpriseOrganizationPayload_shouldEqualItsBuilderCopy() {
-        final TransferEnterpriseOrganizationPayload fixture =
-                ModelCatalogFixtures.transferEnterpriseOrganizationPayload();
-
-        assertThat(TransferEnterpriseOrganizationPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubStatusContextIsRequiredFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void transferIssuePayload_shouldEqualItsBuilderCopy() {
-        final TransferIssuePayload fixture = ModelCatalogFixtures.transferIssuePayload();
+    void builder_shouldEqualTheFixture_whenSubmitPullRequestReviewInputIsCopied() {
+        final GitHubSubmitPullRequestReviewInput fixture = ModelCatalogFixtures.submitPullRequestReviewInput();
 
-        assertThat(TransferIssuePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void unarchiveProjectV2ItemPayload_shouldEqualItsBuilderCopy() {
-        final UnarchiveProjectV2ItemPayload fixture = ModelCatalogFixtures.unarchiveProjectV2ItemPayload();
-
-        assertThat(UnarchiveProjectV2ItemPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubSubmitPullRequestReviewInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void unarchivePullRequestPayload_shouldEqualItsBuilderCopy() {
-        final UnarchivePullRequestPayload fixture = ModelCatalogFixtures.unarchivePullRequestPayload();
+    void builder_shouldEqualTheFixture_whenTagNamePatternParametersInputIsCopied() {
+        final GitHubTagNamePatternParametersInput fixture = ModelCatalogFixtures.tagNamePatternParametersInput();
 
-        assertThat(UnarchivePullRequestPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void unarchiveRepositoryPayload_shouldEqualItsBuilderCopy() {
-        final UnarchiveRepositoryPayload fixture = ModelCatalogFixtures.unarchiveRepositoryPayload();
-
-        assertThat(UnarchiveRepositoryPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void unfollowOrganizationPayload_shouldEqualItsBuilderCopy() {
-        final UnfollowOrganizationPayload fixture = ModelCatalogFixtures.unfollowOrganizationPayload();
-
-        assertThat(UnfollowOrganizationPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void unfollowUserPayload_shouldEqualItsBuilderCopy() {
-        final UnfollowUserPayload fixture = ModelCatalogFixtures.unfollowUserPayload();
-
-        assertThat(UnfollowUserPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void unlinkProjectV2FromRepositoryPayload_shouldEqualItsBuilderCopy() {
-        final UnlinkProjectV2FromRepositoryPayload fixture =
-                ModelCatalogFixtures.unlinkProjectV2FromRepositoryPayload();
-
-        assertThat(UnlinkProjectV2FromRepositoryPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubTagNamePatternParametersInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void unlinkProjectV2FromTeamPayload_shouldEqualItsBuilderCopy() {
-        final UnlinkProjectV2FromTeamPayload fixture = ModelCatalogFixtures.unlinkProjectV2FromTeamPayload();
+    void builder_shouldEqualTheFixture_whenTeamAvatarUrlFilterIsCopied() {
+        final GitHubTeamAvatarUrlFilter fixture = ModelCatalogFixtures.teamAvatarUrlFilter();
 
-        assertThat(UnlinkProjectV2FromTeamPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubTeamAvatarUrlFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenTeamChildTeamsFilterIsCopied() {
+        final GitHubTeamChildTeamsFilter fixture = ModelCatalogFixtures.teamChildTeamsFilter();
+
+        assertThat(GitHubTeamChildTeamsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenTeamMemberOrderIsCopied() {
+        final GitHubTeamMemberOrder fixture = ModelCatalogFixtures.teamMemberOrder();
+
+        assertThat(GitHubTeamMemberOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenTeamMemberStatusesFilterIsCopied() {
+        final GitHubTeamMemberStatusesFilter fixture = ModelCatalogFixtures.teamMemberStatusesFilter();
+
+        assertThat(GitHubTeamMemberStatusesFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void unlinkRepositoryFromProjectPayload_shouldEqualItsBuilderCopy() {
-        final UnlinkRepositoryFromProjectPayload fixture = ModelCatalogFixtures.unlinkRepositoryFromProjectPayload();
+    void builder_shouldEqualTheFixture_whenTeamMembersFilterIsCopied() {
+        final GitHubTeamMembersFilter fixture = ModelCatalogFixtures.teamMembersFilter();
 
-        assertThat(UnlinkRepositoryFromProjectPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubTeamMembersFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenTeamOrderIsCopied() {
+        final GitHubTeamOrder fixture = ModelCatalogFixtures.teamOrder();
+
+        assertThat(GitHubTeamOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenTeamProjectsV2FilterIsCopied() {
+        final GitHubTeamProjectsV2Filter fixture = ModelCatalogFixtures.teamProjectsV2Filter();
+
+        assertThat(GitHubTeamProjectsV2FilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenTeamRepositoriesFilterIsCopied() {
+        final GitHubTeamRepositoriesFilter fixture = ModelCatalogFixtures.teamRepositoriesFilter();
+
+        assertThat(GitHubTeamRepositoriesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenTeamRepositoryOrderIsCopied() {
+        final GitHubTeamRepositoryOrder fixture = ModelCatalogFixtures.teamRepositoryOrder();
+
+        assertThat(GitHubTeamRepositoryOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenTopicRelatedTopicsFilterIsCopied() {
+        final GitHubTopicRelatedTopicsFilter fixture = ModelCatalogFixtures.topicRelatedTopicsFilter();
+
+        assertThat(GitHubTopicRelatedTopicsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void unlockLockablePayload_shouldEqualItsBuilderCopy() {
-        final UnlockLockablePayload fixture = ModelCatalogFixtures.unlockLockablePayload();
+    void builder_shouldEqualTheFixture_whenTopicRepositoriesFilterIsCopied() {
+        final GitHubTopicRepositoriesFilter fixture = ModelCatalogFixtures.topicRepositoriesFilter();
 
-        assertThat(UnlockLockablePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubTopicRepositoriesFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void unmarkDiscussionCommentAsAnswerPayload_shouldEqualItsBuilderCopy() {
-        final UnmarkDiscussionCommentAsAnswerPayload fixture =
-                ModelCatalogFixtures.unmarkDiscussionCommentAsAnswerPayload();
+    void builder_shouldEqualTheFixture_whenTopicStargazersFilterIsCopied() {
+        final GitHubTopicStargazersFilter fixture = ModelCatalogFixtures.topicStargazersFilter();
 
-        assertThat(UnmarkDiscussionCommentAsAnswerPayloadBuilder.builder(fixture)
+        assertThat(GitHubTopicStargazersFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenTransferEnterpriseOrganizationInputIsCopied() {
+        final GitHubTransferEnterpriseOrganizationInput fixture =
+                ModelCatalogFixtures.transferEnterpriseOrganizationInput();
+
+        assertThat(GitHubTransferEnterpriseOrganizationInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void unmarkFileAsViewedPayload_shouldEqualItsBuilderCopy() {
-        final UnmarkFileAsViewedPayload fixture = ModelCatalogFixtures.unmarkFileAsViewedPayload();
+    void builder_shouldEqualTheFixture_whenTransferIssueInputIsCopied() {
+        final GitHubTransferIssueInput fixture = ModelCatalogFixtures.transferIssueInput();
 
-        assertThat(UnmarkFileAsViewedPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubTransferIssueInputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void unmarkIssueAsDuplicatePayload_shouldEqualItsBuilderCopy() {
-        final UnmarkIssueAsDuplicatePayload fixture = ModelCatalogFixtures.unmarkIssueAsDuplicatePayload();
+    void builder_shouldEqualTheFixture_whenUnarchiveProjectV2ItemInputIsCopied() {
+        final GitHubUnarchiveProjectV2ItemInput fixture = ModelCatalogFixtures.unarchiveProjectV2ItemInput();
 
-        assertThat(UnmarkIssueAsDuplicatePayloadBuilder.builder(fixture).build())
+        assertThat(GitHubUnarchiveProjectV2ItemInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void unmarkProjectV2AsTemplatePayload_shouldEqualItsBuilderCopy() {
-        final UnmarkProjectV2AsTemplatePayload fixture = ModelCatalogFixtures.unmarkProjectV2AsTemplatePayload();
+    void builder_shouldEqualTheFixture_whenUnarchivePullRequestInputIsCopied() {
+        final GitHubUnarchivePullRequestInput fixture = ModelCatalogFixtures.unarchivePullRequestInput();
 
-        assertThat(UnmarkProjectV2AsTemplatePayloadBuilder.builder(fixture).build())
+        assertThat(GitHubUnarchivePullRequestInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void unminimizeCommentPayload_shouldEqualItsBuilderCopy() {
-        final UnminimizeCommentPayload fixture = ModelCatalogFixtures.unminimizeCommentPayload();
+    void builder_shouldEqualTheFixture_whenUnarchiveRepositoryInputIsCopied() {
+        final GitHubUnarchiveRepositoryInput fixture = ModelCatalogFixtures.unarchiveRepositoryInput();
 
-        assertThat(UnminimizeCommentPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void unpinIssueCommentPayload_shouldEqualItsBuilderCopy() {
-        final UnpinIssueCommentPayload fixture = ModelCatalogFixtures.unpinIssueCommentPayload();
-
-        assertThat(UnpinIssueCommentPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void unpinIssuePayload_shouldEqualItsBuilderCopy() {
-        final UnpinIssuePayload fixture = ModelCatalogFixtures.unpinIssuePayload();
-
-        assertThat(UnpinIssuePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void unresolveReviewThreadPayload_shouldEqualItsBuilderCopy() {
-        final UnresolveReviewThreadPayload fixture = ModelCatalogFixtures.unresolveReviewThreadPayload();
-
-        assertThat(UnresolveReviewThreadPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updateBranchProtectionRulePayload_shouldEqualItsBuilderCopy() {
-        final UpdateBranchProtectionRulePayload fixture = ModelCatalogFixtures.updateBranchProtectionRulePayload();
-
-        assertThat(UpdateBranchProtectionRulePayloadBuilder.builder(fixture).build())
+        assertThat(GitHubUnarchiveRepositoryInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateCheckRunPayload_shouldEqualItsBuilderCopy() {
-        final UpdateCheckRunPayload fixture = ModelCatalogFixtures.updateCheckRunPayload();
+    void builder_shouldEqualTheFixture_whenUnfollowOrganizationInputIsCopied() {
+        final GitHubUnfollowOrganizationInput fixture = ModelCatalogFixtures.unfollowOrganizationInput();
 
-        assertThat(UpdateCheckRunPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updateCheckSuitePreferencesPayload_shouldEqualItsBuilderCopy() {
-        final UpdateCheckSuitePreferencesPayload fixture = ModelCatalogFixtures.updateCheckSuitePreferencesPayload();
-
-        assertThat(UpdateCheckSuitePreferencesPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubUnfollowOrganizationInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateDiscussionCommentPayload_shouldEqualItsBuilderCopy() {
-        final UpdateDiscussionCommentPayload fixture = ModelCatalogFixtures.updateDiscussionCommentPayload();
+    void builder_shouldEqualTheFixture_whenUnfollowUserInputIsCopied() {
+        final GitHubUnfollowUserInput fixture = ModelCatalogFixtures.unfollowUserInput();
 
-        assertThat(UpdateDiscussionCommentPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
+        assertThat(GitHubUnfollowUserInputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void updateDiscussionPayload_shouldEqualItsBuilderCopy() {
-        final UpdateDiscussionPayload fixture = ModelCatalogFixtures.updateDiscussionPayload();
+    void builder_shouldEqualTheFixture_whenUnlinkProjectV2FromRepositoryInputIsCopied() {
+        final GitHubUnlinkProjectV2FromRepositoryInput fixture =
+                ModelCatalogFixtures.unlinkProjectV2FromRepositoryInput();
 
-        assertThat(UpdateDiscussionPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updateEnterpriseAdministratorRolePayload_shouldEqualItsBuilderCopy() {
-        final UpdateEnterpriseAdministratorRolePayload fixture =
-                ModelCatalogFixtures.updateEnterpriseAdministratorRolePayload();
-
-        assertThat(UpdateEnterpriseAdministratorRolePayloadBuilder.builder(fixture)
+        assertThat(GitHubUnlinkProjectV2FromRepositoryInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateEnterpriseAllowPrivateRepositoryForkingSettingPayload_shouldEqualItsBuilderCopy() {
-        final UpdateEnterpriseAllowPrivateRepositoryForkingSettingPayload fixture =
-                ModelCatalogFixtures.updateEnterpriseAllowPrivateRepositoryForkingSettingPayload();
+    void builder_shouldEqualTheFixture_whenUnlinkProjectV2FromTeamInputIsCopied() {
+        final GitHubUnlinkProjectV2FromTeamInput fixture = ModelCatalogFixtures.unlinkProjectV2FromTeamInput();
 
-        assertThat(UpdateEnterpriseAllowPrivateRepositoryForkingSettingPayloadBuilder.builder(fixture)
+        assertThat(GitHubUnlinkProjectV2FromTeamInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUnlinkRepositoryFromProjectInputIsCopied() {
+        final GitHubUnlinkRepositoryFromProjectInput fixture = ModelCatalogFixtures.unlinkRepositoryFromProjectInput();
+
+        assertThat(GitHubUnlinkRepositoryFromProjectInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateEnterpriseCopilotCodeReviewPolicyPayload_shouldEqualItsBuilderCopy() {
-        final UpdateEnterpriseCopilotCodeReviewPolicyPayload fixture =
-                ModelCatalogFixtures.updateEnterpriseCopilotCodeReviewPolicyPayload();
+    void builder_shouldEqualTheFixture_whenUnlockLockableInputIsCopied() {
+        final GitHubUnlockLockableInput fixture = ModelCatalogFixtures.unlockLockableInput();
 
-        assertThat(UpdateEnterpriseCopilotCodeReviewPolicyPayloadBuilder.builder(fixture)
+        assertThat(GitHubUnlockLockableInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUnmarkDiscussionCommentAsAnswerInputIsCopied() {
+        final GitHubUnmarkDiscussionCommentAsAnswerInput fixture =
+                ModelCatalogFixtures.unmarkDiscussionCommentAsAnswerInput();
+
+        assertThat(GitHubUnmarkDiscussionCommentAsAnswerInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateEnterpriseDefaultRepositoryPermissionSettingPayload_shouldEqualItsBuilderCopy() {
-        final UpdateEnterpriseDefaultRepositoryPermissionSettingPayload fixture =
-                ModelCatalogFixtures.updateEnterpriseDefaultRepositoryPermissionSettingPayload();
+    void builder_shouldEqualTheFixture_whenUnmarkFileAsViewedInputIsCopied() {
+        final GitHubUnmarkFileAsViewedInput fixture = ModelCatalogFixtures.unmarkFileAsViewedInput();
 
-        assertThat(UpdateEnterpriseDefaultRepositoryPermissionSettingPayloadBuilder.builder(fixture)
+        assertThat(GitHubUnmarkFileAsViewedInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUnmarkIssueAsDuplicateInputIsCopied() {
+        final GitHubUnmarkIssueAsDuplicateInput fixture = ModelCatalogFixtures.unmarkIssueAsDuplicateInput();
+
+        assertThat(GitHubUnmarkIssueAsDuplicateInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUnmarkProjectV2AsTemplateInputIsCopied() {
+        final GitHubUnmarkProjectV2AsTemplateInput fixture = ModelCatalogFixtures.unmarkProjectV2AsTemplateInput();
+
+        assertThat(GitHubUnmarkProjectV2AsTemplateInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUnminimizeCommentInputIsCopied() {
+        final GitHubUnminimizeCommentInput fixture = ModelCatalogFixtures.unminimizeCommentInput();
+
+        assertThat(GitHubUnminimizeCommentInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUnpinIssueCommentInputIsCopied() {
+        final GitHubUnpinIssueCommentInput fixture = ModelCatalogFixtures.unpinIssueCommentInput();
+
+        assertThat(GitHubUnpinIssueCommentInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUnpinIssueInputIsCopied() {
+        final GitHubUnpinIssueInput fixture = ModelCatalogFixtures.unpinIssueInput();
+
+        assertThat(GitHubUnpinIssueInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUnresolveReviewThreadInputIsCopied() {
+        final GitHubUnresolveReviewThreadInput fixture = ModelCatalogFixtures.unresolveReviewThreadInput();
+
+        assertThat(GitHubUnresolveReviewThreadInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateBranchProtectionRuleInputIsCopied() {
+        final GitHubUpdateBranchProtectionRuleInput fixture = ModelCatalogFixtures.updateBranchProtectionRuleInput();
+
+        assertThat(GitHubUpdateBranchProtectionRuleInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateCheckRunInputIsCopied() {
+        final GitHubUpdateCheckRunInput fixture = ModelCatalogFixtures.updateCheckRunInput();
+
+        assertThat(GitHubUpdateCheckRunInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateCheckSuitePreferencesInputIsCopied() {
+        final GitHubUpdateCheckSuitePreferencesInput fixture = ModelCatalogFixtures.updateCheckSuitePreferencesInput();
+
+        assertThat(GitHubUpdateCheckSuitePreferencesInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateEnterpriseDeployKeySettingPayload_shouldEqualItsBuilderCopy() {
-        final UpdateEnterpriseDeployKeySettingPayload fixture =
-                ModelCatalogFixtures.updateEnterpriseDeployKeySettingPayload();
+    void builder_shouldEqualTheFixture_whenUpdateDiscussionCommentInputIsCopied() {
+        final GitHubUpdateDiscussionCommentInput fixture = ModelCatalogFixtures.updateDiscussionCommentInput();
 
-        assertThat(UpdateEnterpriseDeployKeySettingPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateDiscussionCommentInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateDiscussionInputIsCopied() {
+        final GitHubUpdateDiscussionInput fixture = ModelCatalogFixtures.updateDiscussionInput();
+
+        assertThat(GitHubUpdateDiscussionInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateEnterpriseAdministratorRoleInputIsCopied() {
+        final GitHubUpdateEnterpriseAdministratorRoleInput fixture =
+                ModelCatalogFixtures.updateEnterpriseAdministratorRoleInput();
+
+        assertThat(GitHubUpdateEnterpriseAdministratorRoleInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayload_shouldEqualItsBuilderCopy() {
-        final UpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayload fixture =
-                ModelCatalogFixtures.updateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayload();
+    void builder_shouldEqualTheFixture_whenUpdateEnterpriseAllowPrivateRepositoryForkingSettingInputIsCopied() {
+        final GitHubUpdateEnterpriseAllowPrivateRepositoryForkingSettingInput fixture =
+                ModelCatalogFixtures.updateEnterpriseAllowPrivateRepositoryForkingSettingInput();
 
-        assertThat(UpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateEnterpriseAllowPrivateRepositoryForkingSettingInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateEnterpriseMembersCanCreateRepositoriesSettingPayload_shouldEqualItsBuilderCopy() {
-        final UpdateEnterpriseMembersCanCreateRepositoriesSettingPayload fixture =
-                ModelCatalogFixtures.updateEnterpriseMembersCanCreateRepositoriesSettingPayload();
+    void builder_shouldEqualTheFixture_whenUpdateEnterpriseCopilotCodeReviewPolicyInputIsCopied() {
+        final GitHubUpdateEnterpriseCopilotCodeReviewPolicyInput fixture =
+                ModelCatalogFixtures.updateEnterpriseCopilotCodeReviewPolicyInput();
 
-        assertThat(UpdateEnterpriseMembersCanCreateRepositoriesSettingPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateEnterpriseCopilotCodeReviewPolicyInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateEnterpriseMembersCanDeleteIssuesSettingPayload_shouldEqualItsBuilderCopy() {
-        final UpdateEnterpriseMembersCanDeleteIssuesSettingPayload fixture =
-                ModelCatalogFixtures.updateEnterpriseMembersCanDeleteIssuesSettingPayload();
+    void builder_shouldEqualTheFixture_whenUpdateEnterpriseDefaultRepositoryPermissionSettingInputIsCopied() {
+        final GitHubUpdateEnterpriseDefaultRepositoryPermissionSettingInput fixture =
+                ModelCatalogFixtures.updateEnterpriseDefaultRepositoryPermissionSettingInput();
 
-        assertThat(UpdateEnterpriseMembersCanDeleteIssuesSettingPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateEnterpriseDefaultRepositoryPermissionSettingInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateEnterpriseMembersCanDeleteRepositoriesSettingPayload_shouldEqualItsBuilderCopy() {
-        final UpdateEnterpriseMembersCanDeleteRepositoriesSettingPayload fixture =
-                ModelCatalogFixtures.updateEnterpriseMembersCanDeleteRepositoriesSettingPayload();
+    void builder_shouldEqualTheFixture_whenUpdateEnterpriseDeployKeySettingInputIsCopied() {
+        final GitHubUpdateEnterpriseDeployKeySettingInput fixture =
+                ModelCatalogFixtures.updateEnterpriseDeployKeySettingInput();
 
-        assertThat(UpdateEnterpriseMembersCanDeleteRepositoriesSettingPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateEnterpriseDeployKeySettingInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateEnterpriseMembersCanInviteCollaboratorsSettingPayload_shouldEqualItsBuilderCopy() {
-        final UpdateEnterpriseMembersCanInviteCollaboratorsSettingPayload fixture =
-                ModelCatalogFixtures.updateEnterpriseMembersCanInviteCollaboratorsSettingPayload();
+    void builder_shouldEqualTheFixture_whenUpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingInputIsCopied() {
+        final GitHubUpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingInput fixture =
+                ModelCatalogFixtures.updateEnterpriseMembersCanChangeRepositoryVisibilitySettingInput();
 
-        assertThat(UpdateEnterpriseMembersCanInviteCollaboratorsSettingPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateEnterpriseMembersCanMakePurchasesSettingPayload_shouldEqualItsBuilderCopy() {
-        final UpdateEnterpriseMembersCanMakePurchasesSettingPayload fixture =
-                ModelCatalogFixtures.updateEnterpriseMembersCanMakePurchasesSettingPayload();
+    void builder_shouldEqualTheFixture_whenUpdateEnterpriseMembersCanCreateRepositoriesSettingInputIsCopied() {
+        final GitHubUpdateEnterpriseMembersCanCreateRepositoriesSettingInput fixture =
+                ModelCatalogFixtures.updateEnterpriseMembersCanCreateRepositoriesSettingInput();
 
-        assertThat(UpdateEnterpriseMembersCanMakePurchasesSettingPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateEnterpriseMembersCanCreateRepositoriesSettingInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateEnterpriseMembersCanUpdateProtectedBranchesSettingPayload_shouldEqualItsBuilderCopy() {
-        final UpdateEnterpriseMembersCanUpdateProtectedBranchesSettingPayload fixture =
-                ModelCatalogFixtures.updateEnterpriseMembersCanUpdateProtectedBranchesSettingPayload();
+    void builder_shouldEqualTheFixture_whenUpdateEnterpriseMembersCanDeleteIssuesSettingInputIsCopied() {
+        final GitHubUpdateEnterpriseMembersCanDeleteIssuesSettingInput fixture =
+                ModelCatalogFixtures.updateEnterpriseMembersCanDeleteIssuesSettingInput();
 
-        assertThat(UpdateEnterpriseMembersCanUpdateProtectedBranchesSettingPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateEnterpriseMembersCanDeleteIssuesSettingInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateEnterpriseMembersCanViewDependencyInsightsSettingPayload_shouldEqualItsBuilderCopy() {
-        final UpdateEnterpriseMembersCanViewDependencyInsightsSettingPayload fixture =
-                ModelCatalogFixtures.updateEnterpriseMembersCanViewDependencyInsightsSettingPayload();
+    void builder_shouldEqualTheFixture_whenUpdateEnterpriseMembersCanDeleteRepositoriesSettingInputIsCopied() {
+        final GitHubUpdateEnterpriseMembersCanDeleteRepositoriesSettingInput fixture =
+                ModelCatalogFixtures.updateEnterpriseMembersCanDeleteRepositoriesSettingInput();
 
-        assertThat(UpdateEnterpriseMembersCanViewDependencyInsightsSettingPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateEnterpriseMembersCanDeleteRepositoriesSettingInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateEnterpriseOrganizationProjectsSettingPayload_shouldEqualItsBuilderCopy() {
-        final UpdateEnterpriseOrganizationProjectsSettingPayload fixture =
-                ModelCatalogFixtures.updateEnterpriseOrganizationProjectsSettingPayload();
+    void builder_shouldEqualTheFixture_whenUpdateEnterpriseMembersCanInviteCollaboratorsSettingInputIsCopied() {
+        final GitHubUpdateEnterpriseMembersCanInviteCollaboratorsSettingInput fixture =
+                ModelCatalogFixtures.updateEnterpriseMembersCanInviteCollaboratorsSettingInput();
 
-        assertThat(UpdateEnterpriseOrganizationProjectsSettingPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateEnterpriseMembersCanInviteCollaboratorsSettingInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateEnterpriseOwnerOrganizationRolePayload_shouldEqualItsBuilderCopy() {
-        final UpdateEnterpriseOwnerOrganizationRolePayload fixture =
-                ModelCatalogFixtures.updateEnterpriseOwnerOrganizationRolePayload();
+    void builder_shouldEqualTheFixture_whenUpdateEnterpriseMembersCanMakePurchasesSettingInputIsCopied() {
+        final GitHubUpdateEnterpriseMembersCanMakePurchasesSettingInput fixture =
+                ModelCatalogFixtures.updateEnterpriseMembersCanMakePurchasesSettingInput();
 
-        assertThat(UpdateEnterpriseOwnerOrganizationRolePayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateEnterpriseMembersCanMakePurchasesSettingInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateEnterpriseProfilePayload_shouldEqualItsBuilderCopy() {
-        final UpdateEnterpriseProfilePayload fixture = ModelCatalogFixtures.updateEnterpriseProfilePayload();
+    void builder_shouldEqualTheFixture_whenUpdateEnterpriseMembersCanUpdateProtectedBranchesSettingInputIsCopied() {
+        final GitHubUpdateEnterpriseMembersCanUpdateProtectedBranchesSettingInput fixture =
+                ModelCatalogFixtures.updateEnterpriseMembersCanUpdateProtectedBranchesSettingInput();
 
-        assertThat(UpdateEnterpriseProfilePayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void updateEnterpriseRepositoryProjectsSettingPayload_shouldEqualItsBuilderCopy() {
-        final UpdateEnterpriseRepositoryProjectsSettingPayload fixture =
-                ModelCatalogFixtures.updateEnterpriseRepositoryProjectsSettingPayload();
-
-        assertThat(UpdateEnterpriseRepositoryProjectsSettingPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateEnterpriseMembersCanUpdateProtectedBranchesSettingInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingPayload_shouldEqualItsBuilderCopy() {
-        final UpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingPayload fixture =
-                ModelCatalogFixtures.updateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingPayload();
+    void builder_shouldEqualTheFixture_whenUpdateEnterpriseMembersCanViewDependencyInsightsSettingInputIsCopied() {
+        final GitHubUpdateEnterpriseMembersCanViewDependencyInsightsSettingInput fixture =
+                ModelCatalogFixtures.updateEnterpriseMembersCanViewDependencyInsightsSettingInput();
 
-        assertThat(UpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateEnterpriseMembersCanViewDependencyInsightsSettingInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateEnterpriseTwoFactorAuthenticationRequiredSettingPayload_shouldEqualItsBuilderCopy() {
-        final UpdateEnterpriseTwoFactorAuthenticationRequiredSettingPayload fixture =
-                ModelCatalogFixtures.updateEnterpriseTwoFactorAuthenticationRequiredSettingPayload();
+    void builder_shouldEqualTheFixture_whenUpdateEnterpriseOrganizationProjectsSettingInputIsCopied() {
+        final GitHubUpdateEnterpriseOrganizationProjectsSettingInput fixture =
+                ModelCatalogFixtures.updateEnterpriseOrganizationProjectsSettingInput();
 
-        assertThat(UpdateEnterpriseTwoFactorAuthenticationRequiredSettingPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateEnterpriseOrganizationProjectsSettingInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateEnvironmentPayload_shouldEqualItsBuilderCopy() {
-        final UpdateEnvironmentPayload fixture = ModelCatalogFixtures.updateEnvironmentPayload();
+    void builder_shouldEqualTheFixture_whenUpdateEnterpriseOwnerOrganizationRoleInputIsCopied() {
+        final GitHubUpdateEnterpriseOwnerOrganizationRoleInput fixture =
+                ModelCatalogFixtures.updateEnterpriseOwnerOrganizationRoleInput();
 
-        assertThat(UpdateEnvironmentPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updateIpAllowListEnabledSettingPayload_shouldEqualItsBuilderCopy() {
-        final UpdateIpAllowListEnabledSettingPayload fixture =
-                ModelCatalogFixtures.updateIpAllowListEnabledSettingPayload();
-
-        assertThat(UpdateIpAllowListEnabledSettingPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateEnterpriseOwnerOrganizationRoleInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateIpAllowListEntryPayload_shouldEqualItsBuilderCopy() {
-        final UpdateIpAllowListEntryPayload fixture = ModelCatalogFixtures.updateIpAllowListEntryPayload();
+    void builder_shouldEqualTheFixture_whenUpdateEnterpriseProfileInputIsCopied() {
+        final GitHubUpdateEnterpriseProfileInput fixture = ModelCatalogFixtures.updateEnterpriseProfileInput();
 
-        assertThat(UpdateIpAllowListEntryPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubUpdateEnterpriseProfileInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateIpAllowListForInstalledAppsEnabledSettingPayload_shouldEqualItsBuilderCopy() {
-        final UpdateIpAllowListForInstalledAppsEnabledSettingPayload fixture =
-                ModelCatalogFixtures.updateIpAllowListForInstalledAppsEnabledSettingPayload();
+    void builder_shouldEqualTheFixture_whenUpdateEnterpriseRepositoryProjectsSettingInputIsCopied() {
+        final GitHubUpdateEnterpriseRepositoryProjectsSettingInput fixture =
+                ModelCatalogFixtures.updateEnterpriseRepositoryProjectsSettingInput();
 
-        assertThat(UpdateIpAllowListForInstalledAppsEnabledSettingPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateEnterpriseRepositoryProjectsSettingInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateIpAllowListUserLevelEnforcementEnabledSettingPayload_shouldEqualItsBuilderCopy() {
-        final UpdateIpAllowListUserLevelEnforcementEnabledSettingPayload fixture =
-                ModelCatalogFixtures.updateIpAllowListUserLevelEnforcementEnabledSettingPayload();
+    void
+            builder_shouldEqualTheFixture_whenUpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingInputIsCopied() {
+        final GitHubUpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingInput fixture =
+                ModelCatalogFixtures.updateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingInput();
 
-        assertThat(UpdateIpAllowListUserLevelEnforcementEnabledSettingPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateIssueCommentPayload_shouldEqualItsBuilderCopy() {
-        final UpdateIssueCommentPayload fixture = ModelCatalogFixtures.updateIssueCommentPayload();
+    void builder_shouldEqualTheFixture_whenUpdateEnterpriseTwoFactorAuthenticationRequiredSettingInputIsCopied() {
+        final GitHubUpdateEnterpriseTwoFactorAuthenticationRequiredSettingInput fixture =
+                ModelCatalogFixtures.updateEnterpriseTwoFactorAuthenticationRequiredSettingInput();
 
-        assertThat(UpdateIssueCommentPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updateIssueFieldPayload_shouldEqualItsBuilderCopy() {
-        final UpdateIssueFieldPayload fixture = ModelCatalogFixtures.updateIssueFieldPayload();
-
-        assertThat(UpdateIssueFieldPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updateIssueFieldValuePayload_shouldEqualItsBuilderCopy() {
-        final UpdateIssueFieldValuePayload fixture = ModelCatalogFixtures.updateIssueFieldValuePayload();
-
-        assertThat(UpdateIssueFieldValuePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updateIssueIssueTypePayload_shouldEqualItsBuilderCopy() {
-        final UpdateIssueIssueTypePayload fixture = ModelCatalogFixtures.updateIssueIssueTypePayload();
-
-        assertThat(UpdateIssueIssueTypePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updateIssuePayload_shouldEqualItsBuilderCopy() {
-        final UpdateIssuePayload fixture = ModelCatalogFixtures.updateIssuePayload();
-
-        assertThat(UpdateIssuePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updateIssueTypePayload_shouldEqualItsBuilderCopy() {
-        final UpdateIssueTypePayload fixture = ModelCatalogFixtures.updateIssueTypePayload();
-
-        assertThat(UpdateIssueTypePayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updateLabelPayload_shouldEqualItsBuilderCopy() {
-        final UpdateLabelPayload fixture = ModelCatalogFixtures.updateLabelPayload();
-
-        assertThat(UpdateLabelPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updateNotificationRestrictionSettingPayload_shouldEqualItsBuilderCopy() {
-        final UpdateNotificationRestrictionSettingPayload fixture =
-                ModelCatalogFixtures.updateNotificationRestrictionSettingPayload();
-
-        assertThat(UpdateNotificationRestrictionSettingPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateEnterpriseTwoFactorAuthenticationRequiredSettingInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateOrganizationAllowPrivateRepositoryForkingSettingPayload_shouldEqualItsBuilderCopy() {
-        final UpdateOrganizationAllowPrivateRepositoryForkingSettingPayload fixture =
-                ModelCatalogFixtures.updateOrganizationAllowPrivateRepositoryForkingSettingPayload();
+    void builder_shouldEqualTheFixture_whenUpdateEnvironmentInputIsCopied() {
+        final GitHubUpdateEnvironmentInput fixture = ModelCatalogFixtures.updateEnvironmentInput();
 
-        assertThat(UpdateOrganizationAllowPrivateRepositoryForkingSettingPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateEnvironmentInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateIpAllowListEnabledSettingInputIsCopied() {
+        final GitHubUpdateIpAllowListEnabledSettingInput fixture =
+                ModelCatalogFixtures.updateIpAllowListEnabledSettingInput();
+
+        assertThat(GitHubUpdateIpAllowListEnabledSettingInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateOrganizationCopilotCodeReviewPolicyPayload_shouldEqualItsBuilderCopy() {
-        final UpdateOrganizationCopilotCodeReviewPolicyPayload fixture =
-                ModelCatalogFixtures.updateOrganizationCopilotCodeReviewPolicyPayload();
+    void builder_shouldEqualTheFixture_whenUpdateIpAllowListEntryInputIsCopied() {
+        final GitHubUpdateIpAllowListEntryInput fixture = ModelCatalogFixtures.updateIpAllowListEntryInput();
 
-        assertThat(UpdateOrganizationCopilotCodeReviewPolicyPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateIpAllowListEntryInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateIpAllowListForInstalledAppsEnabledSettingInputIsCopied() {
+        final GitHubUpdateIpAllowListForInstalledAppsEnabledSettingInput fixture =
+                ModelCatalogFixtures.updateIpAllowListForInstalledAppsEnabledSettingInput();
+
+        assertThat(GitHubUpdateIpAllowListForInstalledAppsEnabledSettingInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateOrganizationCopilotCodeReviewRunnerConfigurationPayload_shouldEqualItsBuilderCopy() {
-        final UpdateOrganizationCopilotCodeReviewRunnerConfigurationPayload fixture =
-                ModelCatalogFixtures.updateOrganizationCopilotCodeReviewRunnerConfigurationPayload();
+    void builder_shouldEqualTheFixture_whenUpdateIpAllowListUserLevelEnforcementEnabledSettingInputIsCopied() {
+        final GitHubUpdateIpAllowListUserLevelEnforcementEnabledSettingInput fixture =
+                ModelCatalogFixtures.updateIpAllowListUserLevelEnforcementEnabledSettingInput();
 
-        assertThat(UpdateOrganizationCopilotCodeReviewRunnerConfigurationPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateIpAllowListUserLevelEnforcementEnabledSettingInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateOrganizationCopilotCodeReviewSettingsPayload_shouldEqualItsBuilderCopy() {
-        final UpdateOrganizationCopilotCodeReviewSettingsPayload fixture =
-                ModelCatalogFixtures.updateOrganizationCopilotCodeReviewSettingsPayload();
+    void builder_shouldEqualTheFixture_whenUpdateIssueCommentInputIsCopied() {
+        final GitHubUpdateIssueCommentInput fixture = ModelCatalogFixtures.updateIssueCommentInput();
 
-        assertThat(UpdateOrganizationCopilotCodeReviewSettingsPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateIssueCommentInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateIssueFieldInputIsCopied() {
+        final GitHubUpdateIssueFieldInput fixture = ModelCatalogFixtures.updateIssueFieldInput();
+
+        assertThat(GitHubUpdateIssueFieldInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateIssueFieldValueInputIsCopied() {
+        final GitHubUpdateIssueFieldValueInput fixture = ModelCatalogFixtures.updateIssueFieldValueInput();
+
+        assertThat(GitHubUpdateIssueFieldValueInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateIssueInputIsCopied() {
+        final GitHubUpdateIssueInput fixture = ModelCatalogFixtures.updateIssueInput();
+
+        assertThat(GitHubUpdateIssueInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateIssueIssueTypeInputIsCopied() {
+        final GitHubUpdateIssueIssueTypeInput fixture = ModelCatalogFixtures.updateIssueIssueTypeInput();
+
+        assertThat(GitHubUpdateIssueIssueTypeInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateIssueTypeInputIsCopied() {
+        final GitHubUpdateIssueTypeInput fixture = ModelCatalogFixtures.updateIssueTypeInput();
+
+        assertThat(GitHubUpdateIssueTypeInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateLabelInputIsCopied() {
+        final GitHubUpdateLabelInput fixture = ModelCatalogFixtures.updateLabelInput();
+
+        assertThat(GitHubUpdateLabelInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateNotificationRestrictionSettingInputIsCopied() {
+        final GitHubUpdateNotificationRestrictionSettingInput fixture =
+                ModelCatalogFixtures.updateNotificationRestrictionSettingInput();
+
+        assertThat(GitHubUpdateNotificationRestrictionSettingInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateOrganizationWebCommitSignoffSettingPayload_shouldEqualItsBuilderCopy() {
-        final UpdateOrganizationWebCommitSignoffSettingPayload fixture =
-                ModelCatalogFixtures.updateOrganizationWebCommitSignoffSettingPayload();
+    void builder_shouldEqualTheFixture_whenUpdateOrganizationAllowPrivateRepositoryForkingSettingInputIsCopied() {
+        final GitHubUpdateOrganizationAllowPrivateRepositoryForkingSettingInput fixture =
+                ModelCatalogFixtures.updateOrganizationAllowPrivateRepositoryForkingSettingInput();
 
-        assertThat(UpdateOrganizationWebCommitSignoffSettingPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateOrganizationAllowPrivateRepositoryForkingSettingInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateParametersInput_shouldEqualItsBuilderCopy() {
-        final UpdateParametersInput fixture = ModelCatalogFixtures.updateParametersInput();
+    void builder_shouldEqualTheFixture_whenUpdateOrganizationCopilotCodeReviewPolicyInputIsCopied() {
+        final GitHubUpdateOrganizationCopilotCodeReviewPolicyInput fixture =
+                ModelCatalogFixtures.updateOrganizationCopilotCodeReviewPolicyInput();
 
-        assertThat(UpdateParametersInputBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updatePatreonSponsorabilityPayload_shouldEqualItsBuilderCopy() {
-        final UpdatePatreonSponsorabilityPayload fixture = ModelCatalogFixtures.updatePatreonSponsorabilityPayload();
-
-        assertThat(UpdatePatreonSponsorabilityPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void updateProjectCardPayload_shouldEqualItsBuilderCopy() {
-        final UpdateProjectCardPayload fixture = ModelCatalogFixtures.updateProjectCardPayload();
-
-        assertThat(UpdateProjectCardPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updateProjectColumnPayload_shouldEqualItsBuilderCopy() {
-        final UpdateProjectColumnPayload fixture = ModelCatalogFixtures.updateProjectColumnPayload();
-
-        assertThat(UpdateProjectColumnPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updateProjectPayload_shouldEqualItsBuilderCopy() {
-        final UpdateProjectPayload fixture = ModelCatalogFixtures.updateProjectPayload();
-
-        assertThat(UpdateProjectPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updateProjectV2CollaboratorsPayload_shouldEqualItsBuilderCopy() {
-        final UpdateProjectV2CollaboratorsPayload fixture = ModelCatalogFixtures.updateProjectV2CollaboratorsPayload();
-
-        assertThat(UpdateProjectV2CollaboratorsPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void updateProjectV2DraftIssuePayload_shouldEqualItsBuilderCopy() {
-        final UpdateProjectV2DraftIssuePayload fixture = ModelCatalogFixtures.updateProjectV2DraftIssuePayload();
-
-        assertThat(UpdateProjectV2DraftIssuePayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void updateProjectV2FieldPayload_shouldEqualItsBuilderCopy() {
-        final UpdateProjectV2FieldPayload fixture = ModelCatalogFixtures.updateProjectV2FieldPayload();
-
-        assertThat(UpdateProjectV2FieldPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updateProjectV2ItemFieldValuePayload_shouldEqualItsBuilderCopy() {
-        final UpdateProjectV2ItemFieldValuePayload fixture =
-                ModelCatalogFixtures.updateProjectV2ItemFieldValuePayload();
-
-        assertThat(UpdateProjectV2ItemFieldValuePayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void updateProjectV2ItemPositionPayload_shouldEqualItsBuilderCopy() {
-        final UpdateProjectV2ItemPositionPayload fixture = ModelCatalogFixtures.updateProjectV2ItemPositionPayload();
-
-        assertThat(UpdateProjectV2ItemPositionPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void updateProjectV2Payload_shouldEqualItsBuilderCopy() {
-        final UpdateProjectV2Payload fixture = ModelCatalogFixtures.updateProjectV2Payload();
-
-        assertThat(UpdateProjectV2PayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updateProjectV2StatusUpdatePayload_shouldEqualItsBuilderCopy() {
-        final UpdateProjectV2StatusUpdatePayload fixture = ModelCatalogFixtures.updateProjectV2StatusUpdatePayload();
-
-        assertThat(UpdateProjectV2StatusUpdatePayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void updateProjectV2ViewPayload_shouldEqualItsBuilderCopy() {
-        final UpdateProjectV2ViewPayload fixture = ModelCatalogFixtures.updateProjectV2ViewPayload();
-
-        assertThat(UpdateProjectV2ViewPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updatePullRequestBranchPayload_shouldEqualItsBuilderCopy() {
-        final UpdatePullRequestBranchPayload fixture = ModelCatalogFixtures.updatePullRequestBranchPayload();
-
-        assertThat(UpdatePullRequestBranchPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void updatePullRequestPayload_shouldEqualItsBuilderCopy() {
-        final UpdatePullRequestPayload fixture = ModelCatalogFixtures.updatePullRequestPayload();
-
-        assertThat(UpdatePullRequestPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updatePullRequestReviewCommentPayload_shouldEqualItsBuilderCopy() {
-        final UpdatePullRequestReviewCommentPayload fixture =
-                ModelCatalogFixtures.updatePullRequestReviewCommentPayload();
-
-        assertThat(UpdatePullRequestReviewCommentPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void updatePullRequestReviewPayload_shouldEqualItsBuilderCopy() {
-        final UpdatePullRequestReviewPayload fixture = ModelCatalogFixtures.updatePullRequestReviewPayload();
-
-        assertThat(UpdatePullRequestReviewPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void updateRefPayload_shouldEqualItsBuilderCopy() {
-        final UpdateRefPayload fixture = ModelCatalogFixtures.updateRefPayload();
-
-        assertThat(UpdateRefPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updateRefsPayload_shouldEqualItsBuilderCopy() {
-        final UpdateRefsPayload fixture = ModelCatalogFixtures.updateRefsPayload();
-
-        assertThat(UpdateRefsPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updateRepositoryCopilotCodeReviewSettingsPayload_shouldEqualItsBuilderCopy() {
-        final UpdateRepositoryCopilotCodeReviewSettingsPayload fixture =
-                ModelCatalogFixtures.updateRepositoryCopilotCodeReviewSettingsPayload();
-
-        assertThat(UpdateRepositoryCopilotCodeReviewSettingsPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateOrganizationCopilotCodeReviewPolicyInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateRepositoryCustomPropertyPayload_shouldEqualItsBuilderCopy() {
-        final UpdateRepositoryCustomPropertyPayload fixture =
-                ModelCatalogFixtures.updateRepositoryCustomPropertyPayload();
+    void builder_shouldEqualTheFixture_whenUpdateOrganizationCopilotCodeReviewRunnerConfigurationInputIsCopied() {
+        final GitHubUpdateOrganizationCopilotCodeReviewRunnerConfigurationInput fixture =
+                ModelCatalogFixtures.updateOrganizationCopilotCodeReviewRunnerConfigurationInput();
 
-        assertThat(UpdateRepositoryCustomPropertyPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void updateRepositoryPayload_shouldEqualItsBuilderCopy() {
-        final UpdateRepositoryPayload fixture = ModelCatalogFixtures.updateRepositoryPayload();
-
-        assertThat(UpdateRepositoryPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updateRepositoryRulesetPayload_shouldEqualItsBuilderCopy() {
-        final UpdateRepositoryRulesetPayload fixture = ModelCatalogFixtures.updateRepositoryRulesetPayload();
-
-        assertThat(UpdateRepositoryRulesetPayloadBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void updateRepositoryWebCommitSignoffSettingPayload_shouldEqualItsBuilderCopy() {
-        final UpdateRepositoryWebCommitSignoffSettingPayload fixture =
-                ModelCatalogFixtures.updateRepositoryWebCommitSignoffSettingPayload();
-
-        assertThat(UpdateRepositoryWebCommitSignoffSettingPayloadBuilder.builder(fixture)
+        assertThat(GitHubUpdateOrganizationCopilotCodeReviewRunnerConfigurationInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateSponsorshipPreferencesPayload_shouldEqualItsBuilderCopy() {
-        final UpdateSponsorshipPreferencesPayload fixture = ModelCatalogFixtures.updateSponsorshipPreferencesPayload();
+    void builder_shouldEqualTheFixture_whenUpdateOrganizationCopilotCodeReviewSettingsInputIsCopied() {
+        final GitHubUpdateOrganizationCopilotCodeReviewSettingsInput fixture =
+                ModelCatalogFixtures.updateOrganizationCopilotCodeReviewSettingsInput();
 
-        assertThat(UpdateSponsorshipPreferencesPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubUpdateOrganizationCopilotCodeReviewSettingsInputBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateSubscriptionPayload_shouldEqualItsBuilderCopy() {
-        final UpdateSubscriptionPayload fixture = ModelCatalogFixtures.updateSubscriptionPayload();
+    void builder_shouldEqualTheFixture_whenUpdateOrganizationWebCommitSignoffSettingInputIsCopied() {
+        final GitHubUpdateOrganizationWebCommitSignoffSettingInput fixture =
+                ModelCatalogFixtures.updateOrganizationWebCommitSignoffSettingInput();
 
-        assertThat(UpdateSubscriptionPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updateTeamReviewAssignmentPayload_shouldEqualItsBuilderCopy() {
-        final UpdateTeamReviewAssignmentPayload fixture = ModelCatalogFixtures.updateTeamReviewAssignmentPayload();
-
-        assertThat(UpdateTeamReviewAssignmentPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubUpdateOrganizationWebCommitSignoffSettingInputBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void updateTeamsRepositoryPayload_shouldEqualItsBuilderCopy() {
-        final UpdateTeamsRepositoryPayload fixture = ModelCatalogFixtures.updateTeamsRepositoryPayload();
+    void builder_shouldEqualTheFixture_whenUpdateParametersInputIsCopied() {
+        final GitHubUpdateParametersInput fixture = ModelCatalogFixtures.updateParametersInput();
 
-        assertThat(UpdateTeamsRepositoryPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubUpdateParametersInputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void updateTopicsPayload_shouldEqualItsBuilderCopy() {
-        final UpdateTopicsPayload fixture = ModelCatalogFixtures.updateTopicsPayload();
+    void builder_shouldEqualTheFixture_whenUpdatePatreonSponsorabilityInputIsCopied() {
+        final GitHubUpdatePatreonSponsorabilityInput fixture = ModelCatalogFixtures.updatePatreonSponsorabilityInput();
 
-        assertThat(UpdateTopicsPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updateUserListPayload_shouldEqualItsBuilderCopy() {
-        final UpdateUserListPayload fixture = ModelCatalogFixtures.updateUserListPayload();
-
-        assertThat(UpdateUserListPayloadBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void updateUserListsForItemPayload_shouldEqualItsBuilderCopy() {
-        final UpdateUserListsForItemPayload fixture = ModelCatalogFixtures.updateUserListsForItemPayload();
-
-        assertThat(UpdateUserListsForItemPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubUpdatePatreonSponsorabilityInputBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void userAnyPinnableItemsFilter_shouldEqualItsBuilderCopy() {
-        final UserAnyPinnableItemsFilter fixture = ModelCatalogFixtures.userAnyPinnableItemsFilter();
+    void builder_shouldEqualTheFixture_whenUpdateProjectCardInputIsCopied() {
+        final GitHubUpdateProjectCardInput fixture = ModelCatalogFixtures.updateProjectCardInput();
 
-        assertThat(UserAnyPinnableItemsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubUpdateProjectCardInputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void userAvatarUrlFilter_shouldEqualItsBuilderCopy() {
-        final UserAvatarUrlFilter fixture = ModelCatalogFixtures.userAvatarUrlFilter();
+    void builder_shouldEqualTheFixture_whenUpdateProjectColumnInputIsCopied() {
+        final GitHubUpdateProjectColumnInput fixture = ModelCatalogFixtures.updateProjectColumnInput();
 
-        assertThat(UserAvatarUrlFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void userContributionsCollectionFilter_shouldEqualItsBuilderCopy() {
-        final UserContributionsCollectionFilter fixture = ModelCatalogFixtures.userContributionsCollectionFilter();
-
-        assertThat(UserContributionsCollectionFilterBuilder.builder(fixture).build())
+        assertThat(GitHubUpdateProjectColumnInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void userEnterprisesFilter_shouldEqualItsBuilderCopy() {
-        final UserEnterprisesFilter fixture = ModelCatalogFixtures.userEnterprisesFilter();
+    void builder_shouldEqualTheFixture_whenUpdateProjectInputIsCopied() {
+        final GitHubUpdateProjectInput fixture = ModelCatalogFixtures.updateProjectInput();
 
-        assertThat(UserEnterprisesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubUpdateProjectInputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void userGistsFilter_shouldEqualItsBuilderCopy() {
-        final UserGistsFilter fixture = ModelCatalogFixtures.userGistsFilter();
+    void builder_shouldEqualTheFixture_whenUpdateProjectV2CollaboratorsInputIsCopied() {
+        final GitHubUpdateProjectV2CollaboratorsInput fixture =
+                ModelCatalogFixtures.updateProjectV2CollaboratorsInput();
 
-        assertThat(UserGistsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubUpdateProjectV2CollaboratorsInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void userHovercardFilter_shouldEqualItsBuilderCopy() {
-        final UserHovercardFilter fixture = ModelCatalogFixtures.userHovercardFilter();
+    void builder_shouldEqualTheFixture_whenUpdateProjectV2DraftIssueInputIsCopied() {
+        final GitHubUpdateProjectV2DraftIssueInput fixture = ModelCatalogFixtures.updateProjectV2DraftIssueInput();
 
-        assertThat(UserHovercardFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubUpdateProjectV2DraftIssueInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void userIssueCommentsFilter_shouldEqualItsBuilderCopy() {
-        final UserIssueCommentsFilter fixture = ModelCatalogFixtures.userIssueCommentsFilter();
+    void builder_shouldEqualTheFixture_whenUpdateProjectV2FieldInputIsCopied() {
+        final GitHubUpdateProjectV2FieldInput fixture = ModelCatalogFixtures.updateProjectV2FieldInput();
 
-        assertThat(UserIssueCommentsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubUpdateProjectV2FieldInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void userIssueFieldsFilter_shouldEqualItsBuilderCopy() {
-        final UserIssueFieldsFilter fixture = ModelCatalogFixtures.userIssueFieldsFilter();
+    void builder_shouldEqualTheFixture_whenUpdateProjectV2InputIsCopied() {
+        final GitHubUpdateProjectV2Input fixture = ModelCatalogFixtures.updateProjectV2Input();
 
-        assertThat(UserIssueFieldsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubUpdateProjectV2InputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void userIssueTypesFilter_shouldEqualItsBuilderCopy() {
-        final UserIssueTypesFilter fixture = ModelCatalogFixtures.userIssueTypesFilter();
+    void builder_shouldEqualTheFixture_whenUpdateProjectV2ItemFieldValueInputIsCopied() {
+        final GitHubUpdateProjectV2ItemFieldValueInput fixture =
+                ModelCatalogFixtures.updateProjectV2ItemFieldValueInput();
 
-        assertThat(UserIssueTypesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubUpdateProjectV2ItemFieldValueInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void userIssuesFilter_shouldEqualItsBuilderCopy() {
-        final UserIssuesFilter fixture = ModelCatalogFixtures.userIssuesFilter();
+    void builder_shouldEqualTheFixture_whenUpdateProjectV2ItemPositionInputIsCopied() {
+        final GitHubUpdateProjectV2ItemPositionInput fixture = ModelCatalogFixtures.updateProjectV2ItemPositionInput();
 
-        assertThat(UserIssuesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubUpdateProjectV2ItemPositionInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void userLifetimeReceivedSponsorshipValuesFilter_shouldEqualItsBuilderCopy() {
-        final UserLifetimeReceivedSponsorshipValuesFilter fixture =
+    void builder_shouldEqualTheFixture_whenUpdateProjectV2StatusUpdateInputIsCopied() {
+        final GitHubUpdateProjectV2StatusUpdateInput fixture = ModelCatalogFixtures.updateProjectV2StatusUpdateInput();
+
+        assertThat(GitHubUpdateProjectV2StatusUpdateInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateProjectV2ViewInputIsCopied() {
+        final GitHubUpdateProjectV2ViewInput fixture = ModelCatalogFixtures.updateProjectV2ViewInput();
+
+        assertThat(GitHubUpdateProjectV2ViewInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdatePullRequestBranchInputIsCopied() {
+        final GitHubUpdatePullRequestBranchInput fixture = ModelCatalogFixtures.updatePullRequestBranchInput();
+
+        assertThat(GitHubUpdatePullRequestBranchInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdatePullRequestInputIsCopied() {
+        final GitHubUpdatePullRequestInput fixture = ModelCatalogFixtures.updatePullRequestInput();
+
+        assertThat(GitHubUpdatePullRequestInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdatePullRequestReviewCommentInputIsCopied() {
+        final GitHubUpdatePullRequestReviewCommentInput fixture =
+                ModelCatalogFixtures.updatePullRequestReviewCommentInput();
+
+        assertThat(GitHubUpdatePullRequestReviewCommentInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdatePullRequestReviewInputIsCopied() {
+        final GitHubUpdatePullRequestReviewInput fixture = ModelCatalogFixtures.updatePullRequestReviewInput();
+
+        assertThat(GitHubUpdatePullRequestReviewInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateRefInputIsCopied() {
+        final GitHubUpdateRefInput fixture = ModelCatalogFixtures.updateRefInput();
+
+        assertThat(GitHubUpdateRefInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateRefsInputIsCopied() {
+        final GitHubUpdateRefsInput fixture = ModelCatalogFixtures.updateRefsInput();
+
+        assertThat(GitHubUpdateRefsInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateRepositoryCopilotCodeReviewSettingsInputIsCopied() {
+        final GitHubUpdateRepositoryCopilotCodeReviewSettingsInput fixture =
+                ModelCatalogFixtures.updateRepositoryCopilotCodeReviewSettingsInput();
+
+        assertThat(GitHubUpdateRepositoryCopilotCodeReviewSettingsInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateRepositoryCustomPropertyInputIsCopied() {
+        final GitHubUpdateRepositoryCustomPropertyInput fixture =
+                ModelCatalogFixtures.updateRepositoryCustomPropertyInput();
+
+        assertThat(GitHubUpdateRepositoryCustomPropertyInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateRepositoryInputIsCopied() {
+        final GitHubUpdateRepositoryInput fixture = ModelCatalogFixtures.updateRepositoryInput();
+
+        assertThat(GitHubUpdateRepositoryInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateRepositoryRulesetInputIsCopied() {
+        final GitHubUpdateRepositoryRulesetInput fixture = ModelCatalogFixtures.updateRepositoryRulesetInput();
+
+        assertThat(GitHubUpdateRepositoryRulesetInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateRepositoryWebCommitSignoffSettingInputIsCopied() {
+        final GitHubUpdateRepositoryWebCommitSignoffSettingInput fixture =
+                ModelCatalogFixtures.updateRepositoryWebCommitSignoffSettingInput();
+
+        assertThat(GitHubUpdateRepositoryWebCommitSignoffSettingInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateSponsorshipPreferencesInputIsCopied() {
+        final GitHubUpdateSponsorshipPreferencesInput fixture =
+                ModelCatalogFixtures.updateSponsorshipPreferencesInput();
+
+        assertThat(GitHubUpdateSponsorshipPreferencesInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateSubscriptionInputIsCopied() {
+        final GitHubUpdateSubscriptionInput fixture = ModelCatalogFixtures.updateSubscriptionInput();
+
+        assertThat(GitHubUpdateSubscriptionInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateTeamReviewAssignmentInputIsCopied() {
+        final GitHubUpdateTeamReviewAssignmentInput fixture = ModelCatalogFixtures.updateTeamReviewAssignmentInput();
+
+        assertThat(GitHubUpdateTeamReviewAssignmentInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateTeamsRepositoryInputIsCopied() {
+        final GitHubUpdateTeamsRepositoryInput fixture = ModelCatalogFixtures.updateTeamsRepositoryInput();
+
+        assertThat(GitHubUpdateTeamsRepositoryInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateTopicsInputIsCopied() {
+        final GitHubUpdateTopicsInput fixture = ModelCatalogFixtures.updateTopicsInput();
+
+        assertThat(GitHubUpdateTopicsInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateUserListInputIsCopied() {
+        final GitHubUpdateUserListInput fixture = ModelCatalogFixtures.updateUserListInput();
+
+        assertThat(GitHubUpdateUserListInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUpdateUserListsForItemInputIsCopied() {
+        final GitHubUpdateUserListsForItemInput fixture = ModelCatalogFixtures.updateUserListsForItemInput();
+
+        assertThat(GitHubUpdateUserListsForItemInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUserAnyPinnableItemsFilterIsCopied() {
+        final GitHubUserAnyPinnableItemsFilter fixture = ModelCatalogFixtures.userAnyPinnableItemsFilter();
+
+        assertThat(GitHubUserAnyPinnableItemsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUserAvatarUrlFilterIsCopied() {
+        final GitHubUserAvatarUrlFilter fixture = ModelCatalogFixtures.userAvatarUrlFilter();
+
+        assertThat(GitHubUserAvatarUrlFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUserContributionsCollectionFilterIsCopied() {
+        final GitHubUserContributionsCollectionFilter fixture =
+                ModelCatalogFixtures.userContributionsCollectionFilter();
+
+        assertThat(GitHubUserContributionsCollectionFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUserEnterprisesFilterIsCopied() {
+        final GitHubUserEnterprisesFilter fixture = ModelCatalogFixtures.userEnterprisesFilter();
+
+        assertThat(GitHubUserEnterprisesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUserGistsFilterIsCopied() {
+        final GitHubUserGistsFilter fixture = ModelCatalogFixtures.userGistsFilter();
+
+        assertThat(GitHubUserGistsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUserHovercardFilterIsCopied() {
+        final GitHubUserHovercardFilter fixture = ModelCatalogFixtures.userHovercardFilter();
+
+        assertThat(GitHubUserHovercardFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUserIssueCommentsFilterIsCopied() {
+        final GitHubUserIssueCommentsFilter fixture = ModelCatalogFixtures.userIssueCommentsFilter();
+
+        assertThat(GitHubUserIssueCommentsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUserIssueFieldsFilterIsCopied() {
+        final GitHubUserIssueFieldsFilter fixture = ModelCatalogFixtures.userIssueFieldsFilter();
+
+        assertThat(GitHubUserIssueFieldsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUserIssueTypesFilterIsCopied() {
+        final GitHubUserIssueTypesFilter fixture = ModelCatalogFixtures.userIssueTypesFilter();
+
+        assertThat(GitHubUserIssueTypesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUserIssuesFilterIsCopied() {
+        final GitHubUserIssuesFilter fixture = ModelCatalogFixtures.userIssuesFilter();
+
+        assertThat(GitHubUserIssuesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUserLifetimeReceivedSponsorshipValuesFilterIsCopied() {
+        final GitHubUserLifetimeReceivedSponsorshipValuesFilter fixture =
                 ModelCatalogFixtures.userLifetimeReceivedSponsorshipValuesFilter();
 
-        assertThat(UserLifetimeReceivedSponsorshipValuesFilterBuilder.builder(fixture)
+        assertThat(GitHubUserLifetimeReceivedSponsorshipValuesFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void userOrganizationsFilter_shouldEqualItsBuilderCopy() {
-        final UserOrganizationsFilter fixture = ModelCatalogFixtures.userOrganizationsFilter();
+    void builder_shouldEqualTheFixture_whenUserOrganizationsFilterIsCopied() {
+        final GitHubUserOrganizationsFilter fixture = ModelCatalogFixtures.userOrganizationsFilter();
 
-        assertThat(UserOrganizationsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void userPackagesFilter_shouldEqualItsBuilderCopy() {
-        final UserPackagesFilter fixture = ModelCatalogFixtures.userPackagesFilter();
-
-        assertThat(UserPackagesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void userPinnableItemsFilter_shouldEqualItsBuilderCopy() {
-        final UserPinnableItemsFilter fixture = ModelCatalogFixtures.userPinnableItemsFilter();
-
-        assertThat(UserPinnableItemsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void userPinnedIssueFieldsFilter_shouldEqualItsBuilderCopy() {
-        final UserPinnedIssueFieldsFilter fixture = ModelCatalogFixtures.userPinnedIssueFieldsFilter();
-
-        assertThat(UserPinnedIssueFieldsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void userPinnedItemsFilter_shouldEqualItsBuilderCopy() {
-        final UserPinnedItemsFilter fixture = ModelCatalogFixtures.userPinnedItemsFilter();
-
-        assertThat(UserPinnedItemsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void userProjectsFilter_shouldEqualItsBuilderCopy() {
-        final UserProjectsFilter fixture = ModelCatalogFixtures.userProjectsFilter();
-
-        assertThat(UserProjectsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void userProjectsV2Filter_shouldEqualItsBuilderCopy() {
-        final UserProjectsV2Filter fixture = ModelCatalogFixtures.userProjectsV2Filter();
-
-        assertThat(UserProjectsV2FilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void userPullRequestsFilter_shouldEqualItsBuilderCopy() {
-        final UserPullRequestsFilter fixture = ModelCatalogFixtures.userPullRequestsFilter();
-
-        assertThat(UserPullRequestsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void userRepositoriesContributedToFilter_shouldEqualItsBuilderCopy() {
-        final UserRepositoriesContributedToFilter fixture = ModelCatalogFixtures.userRepositoriesContributedToFilter();
-
-        assertThat(UserRepositoriesContributedToFilterBuilder.builder(fixture).build())
+        assertThat(GitHubUserOrganizationsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void userRepositoriesFilter_shouldEqualItsBuilderCopy() {
-        final UserRepositoriesFilter fixture = ModelCatalogFixtures.userRepositoriesFilter();
+    void builder_shouldEqualTheFixture_whenUserPackagesFilterIsCopied() {
+        final GitHubUserPackagesFilter fixture = ModelCatalogFixtures.userPackagesFilter();
 
-        assertThat(UserRepositoriesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubUserPackagesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void userRepositoryDiscussionCommentsFilter_shouldEqualItsBuilderCopy() {
-        final UserRepositoryDiscussionCommentsFilter fixture =
+    void builder_shouldEqualTheFixture_whenUserPinnableItemsFilterIsCopied() {
+        final GitHubUserPinnableItemsFilter fixture = ModelCatalogFixtures.userPinnableItemsFilter();
+
+        assertThat(GitHubUserPinnableItemsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUserPinnedIssueFieldsFilterIsCopied() {
+        final GitHubUserPinnedIssueFieldsFilter fixture = ModelCatalogFixtures.userPinnedIssueFieldsFilter();
+
+        assertThat(GitHubUserPinnedIssueFieldsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUserPinnedItemsFilterIsCopied() {
+        final GitHubUserPinnedItemsFilter fixture = ModelCatalogFixtures.userPinnedItemsFilter();
+
+        assertThat(GitHubUserPinnedItemsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUserProjectsFilterIsCopied() {
+        final GitHubUserProjectsFilter fixture = ModelCatalogFixtures.userProjectsFilter();
+
+        assertThat(GitHubUserProjectsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUserProjectsV2FilterIsCopied() {
+        final GitHubUserProjectsV2Filter fixture = ModelCatalogFixtures.userProjectsV2Filter();
+
+        assertThat(GitHubUserProjectsV2FilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUserPullRequestsFilterIsCopied() {
+        final GitHubUserPullRequestsFilter fixture = ModelCatalogFixtures.userPullRequestsFilter();
+
+        assertThat(GitHubUserPullRequestsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUserRepositoriesContributedToFilterIsCopied() {
+        final GitHubUserRepositoriesContributedToFilter fixture =
+                ModelCatalogFixtures.userRepositoriesContributedToFilter();
+
+        assertThat(GitHubUserRepositoriesContributedToFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUserRepositoriesFilterIsCopied() {
+        final GitHubUserRepositoriesFilter fixture = ModelCatalogFixtures.userRepositoriesFilter();
+
+        assertThat(GitHubUserRepositoriesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenUserRepositoryDiscussionCommentsFilterIsCopied() {
+        final GitHubUserRepositoryDiscussionCommentsFilter fixture =
                 ModelCatalogFixtures.userRepositoryDiscussionCommentsFilter();
 
-        assertThat(UserRepositoryDiscussionCommentsFilterBuilder.builder(fixture)
+        assertThat(GitHubUserRepositoryDiscussionCommentsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void userRepositoryDiscussionsFilter_shouldEqualItsBuilderCopy() {
-        final UserRepositoryDiscussionsFilter fixture = ModelCatalogFixtures.userRepositoryDiscussionsFilter();
+    void builder_shouldEqualTheFixture_whenUserRepositoryDiscussionsFilterIsCopied() {
+        final GitHubUserRepositoryDiscussionsFilter fixture = ModelCatalogFixtures.userRepositoryDiscussionsFilter();
 
-        assertThat(UserRepositoryDiscussionsFilterBuilder.builder(fixture).build())
+        assertThat(GitHubUserRepositoryDiscussionsFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void userRepositoryFilter_shouldEqualItsBuilderCopy() {
-        final UserRepositoryFilter fixture = ModelCatalogFixtures.userRepositoryFilter();
+    void builder_shouldEqualTheFixture_whenUserRepositoryFilterIsCopied() {
+        final GitHubUserRepositoryFilter fixture = ModelCatalogFixtures.userRepositoryFilter();
 
-        assertThat(UserRepositoryFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubUserRepositoryFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void userSavedRepliesFilter_shouldEqualItsBuilderCopy() {
-        final UserSavedRepliesFilter fixture = ModelCatalogFixtures.userSavedRepliesFilter();
+    void builder_shouldEqualTheFixture_whenUserSavedRepliesFilterIsCopied() {
+        final GitHubUserSavedRepliesFilter fixture = ModelCatalogFixtures.userSavedRepliesFilter();
 
-        assertThat(UserSavedRepliesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubUserSavedRepliesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void userSponsoringFilter_shouldEqualItsBuilderCopy() {
-        final UserSponsoringFilter fixture = ModelCatalogFixtures.userSponsoringFilter();
+    void builder_shouldEqualTheFixture_whenUserSponsoringFilterIsCopied() {
+        final GitHubUserSponsoringFilter fixture = ModelCatalogFixtures.userSponsoringFilter();
 
-        assertThat(UserSponsoringFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubUserSponsoringFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void userSponsorsActivitiesFilter_shouldEqualItsBuilderCopy() {
-        final UserSponsorsActivitiesFilter fixture = ModelCatalogFixtures.userSponsorsActivitiesFilter();
+    void builder_shouldEqualTheFixture_whenUserSponsorsActivitiesFilterIsCopied() {
+        final GitHubUserSponsorsActivitiesFilter fixture = ModelCatalogFixtures.userSponsorsActivitiesFilter();
 
-        assertThat(UserSponsorsActivitiesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubUserSponsorsActivitiesFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void userSponsorsFilter_shouldEqualItsBuilderCopy() {
-        final UserSponsorsFilter fixture = ModelCatalogFixtures.userSponsorsFilter();
+    void builder_shouldEqualTheFixture_whenUserSponsorsFilterIsCopied() {
+        final GitHubUserSponsorsFilter fixture = ModelCatalogFixtures.userSponsorsFilter();
 
-        assertThat(UserSponsorsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubUserSponsorsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void userSponsorshipForViewerAsSponsorFilter_shouldEqualItsBuilderCopy() {
-        final UserSponsorshipForViewerAsSponsorFilter fixture =
+    void builder_shouldEqualTheFixture_whenUserSponsorshipForViewerAsSponsorFilterIsCopied() {
+        final GitHubUserSponsorshipForViewerAsSponsorFilter fixture =
                 ModelCatalogFixtures.userSponsorshipForViewerAsSponsorFilter();
 
-        assertThat(UserSponsorshipForViewerAsSponsorFilterBuilder.builder(fixture)
+        assertThat(GitHubUserSponsorshipForViewerAsSponsorFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void userSponsorshipForViewerAsSponsorableFilter_shouldEqualItsBuilderCopy() {
-        final UserSponsorshipForViewerAsSponsorableFilter fixture =
+    void builder_shouldEqualTheFixture_whenUserSponsorshipForViewerAsSponsorableFilterIsCopied() {
+        final GitHubUserSponsorshipForViewerAsSponsorableFilter fixture =
                 ModelCatalogFixtures.userSponsorshipForViewerAsSponsorableFilter();
 
-        assertThat(UserSponsorshipForViewerAsSponsorableFilterBuilder.builder(fixture)
+        assertThat(GitHubUserSponsorshipForViewerAsSponsorableFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void userSponsorshipNewslettersFilter_shouldEqualItsBuilderCopy() {
-        final UserSponsorshipNewslettersFilter fixture = ModelCatalogFixtures.userSponsorshipNewslettersFilter();
+    void builder_shouldEqualTheFixture_whenUserSponsorshipNewslettersFilterIsCopied() {
+        final GitHubUserSponsorshipNewslettersFilter fixture = ModelCatalogFixtures.userSponsorshipNewslettersFilter();
 
-        assertThat(UserSponsorshipNewslettersFilterBuilder.builder(fixture).build())
+        assertThat(GitHubUserSponsorshipNewslettersFilterBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void userSponsorshipsAsMaintainerFilter_shouldEqualItsBuilderCopy() {
-        final UserSponsorshipsAsMaintainerFilter fixture = ModelCatalogFixtures.userSponsorshipsAsMaintainerFilter();
+    void builder_shouldEqualTheFixture_whenUserSponsorshipsAsMaintainerFilterIsCopied() {
+        final GitHubUserSponsorshipsAsMaintainerFilter fixture =
+                ModelCatalogFixtures.userSponsorshipsAsMaintainerFilter();
 
-        assertThat(UserSponsorshipsAsMaintainerFilterBuilder.builder(fixture).build())
+        assertThat(GitHubUserSponsorshipsAsMaintainerFilterBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void userSponsorshipsAsSponsorFilter_shouldEqualItsBuilderCopy() {
-        final UserSponsorshipsAsSponsorFilter fixture = ModelCatalogFixtures.userSponsorshipsAsSponsorFilter();
+    void builder_shouldEqualTheFixture_whenUserSponsorshipsAsSponsorFilterIsCopied() {
+        final GitHubUserSponsorshipsAsSponsorFilter fixture = ModelCatalogFixtures.userSponsorshipsAsSponsorFilter();
 
-        assertThat(UserSponsorshipsAsSponsorFilterBuilder.builder(fixture).build())
+        assertThat(GitHubUserSponsorshipsAsSponsorFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void userStarredRepositoriesFilter_shouldEqualItsBuilderCopy() {
-        final UserStarredRepositoriesFilter fixture = ModelCatalogFixtures.userStarredRepositoriesFilter();
+    void builder_shouldEqualTheFixture_whenUserStarredRepositoriesFilterIsCopied() {
+        final GitHubUserStarredRepositoriesFilter fixture = ModelCatalogFixtures.userStarredRepositoriesFilter();
 
-        assertThat(UserStarredRepositoriesFilterBuilder.builder(fixture).build())
+        assertThat(GitHubUserStarredRepositoriesFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void userStatusOrder_shouldEqualItsBuilderCopy() {
-        final UserStatusOrder fixture = ModelCatalogFixtures.userStatusOrder();
+    void builder_shouldEqualTheFixture_whenUserStatusOrderIsCopied() {
+        final GitHubUserStatusOrder fixture = ModelCatalogFixtures.userStatusOrder();
 
-        assertThat(UserStatusOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubUserStatusOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void userTopRepositoriesFilter_shouldEqualItsBuilderCopy() {
-        final UserTopRepositoriesFilter fixture = ModelCatalogFixtures.userTopRepositoriesFilter();
+    void builder_shouldEqualTheFixture_whenUserTopRepositoriesFilterIsCopied() {
+        final GitHubUserTopRepositoriesFilter fixture = ModelCatalogFixtures.userTopRepositoriesFilter();
 
-        assertThat(UserTopRepositoriesFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubUserTopRepositoriesFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void userTotalSponsorshipAmountAsSponsorInCentsFilter_shouldEqualItsBuilderCopy() {
-        final UserTotalSponsorshipAmountAsSponsorInCentsFilter fixture =
+    void builder_shouldEqualTheFixture_whenUserTotalSponsorshipAmountAsSponsorInCentsFilterIsCopied() {
+        final GitHubUserTotalSponsorshipAmountAsSponsorInCentsFilter fixture =
                 ModelCatalogFixtures.userTotalSponsorshipAmountAsSponsorInCentsFilter();
 
-        assertThat(UserTotalSponsorshipAmountAsSponsorInCentsFilterBuilder.builder(fixture)
+        assertThat(GitHubUserTotalSponsorshipAmountAsSponsorInCentsFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void userWatchingFilter_shouldEqualItsBuilderCopy() {
-        final UserWatchingFilter fixture = ModelCatalogFixtures.userWatchingFilter();
+    void builder_shouldEqualTheFixture_whenUserWatchingFilterIsCopied() {
+        final GitHubUserWatchingFilter fixture = ModelCatalogFixtures.userWatchingFilter();
 
-        assertThat(UserWatchingFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubUserWatchingFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void verifiableDomainOrder_shouldEqualItsBuilderCopy() {
-        final VerifiableDomainOrder fixture = ModelCatalogFixtures.verifiableDomainOrder();
+    void builder_shouldEqualTheFixture_whenVerifiableDomainOrderIsCopied() {
+        final GitHubVerifiableDomainOrder fixture = ModelCatalogFixtures.verifiableDomainOrder();
 
-        assertThat(VerifiableDomainOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubVerifiableDomainOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void verifyVerifiableDomainPayload_shouldEqualItsBuilderCopy() {
-        final VerifyVerifiableDomainPayload fixture = ModelCatalogFixtures.verifyVerifiableDomainPayload();
+    void builder_shouldEqualTheFixture_whenVerifyVerifiableDomainInputIsCopied() {
+        final GitHubVerifyVerifiableDomainInput fixture = ModelCatalogFixtures.verifyVerifiableDomainInput();
 
-        assertThat(VerifyVerifiableDomainPayloadBuilder.builder(fixture).build())
+        assertThat(GitHubVerifyVerifiableDomainInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
     @Test
-    void workflowFileReferenceInput_shouldEqualItsBuilderCopy() {
-        final WorkflowFileReferenceInput fixture = ModelCatalogFixtures.workflowFileReferenceInput();
+    void builder_shouldEqualTheFixture_whenWorkflowFileReferenceInputIsCopied() {
+        final GitHubWorkflowFileReferenceInput fixture = ModelCatalogFixtures.workflowFileReferenceInput();
 
-        assertThat(WorkflowFileReferenceInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubWorkflowFileReferenceInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
-    void workflowRunOrder_shouldEqualItsBuilderCopy() {
-        final WorkflowRunOrder fixture = ModelCatalogFixtures.workflowRunOrder();
+    void builder_shouldEqualTheFixture_whenWorkflowRunOrderIsCopied() {
+        final GitHubWorkflowRunOrder fixture = ModelCatalogFixtures.workflowRunOrder();
 
-        assertThat(WorkflowRunOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubWorkflowRunOrderBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void workflowRunsFilter_shouldEqualItsBuilderCopy() {
-        final WorkflowRunsFilter fixture = ModelCatalogFixtures.workflowRunsFilter();
+    void builder_shouldEqualTheFixture_whenWorkflowRunsFilterIsCopied() {
+        final GitHubWorkflowRunsFilter fixture = ModelCatalogFixtures.workflowRunsFilter();
 
-        assertThat(WorkflowRunsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubWorkflowRunsFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void workflowsParametersInput_shouldEqualItsBuilderCopy() {
-        final WorkflowsParametersInput fixture = ModelCatalogFixtures.workflowsParametersInput();
+    void builder_shouldEqualTheFixture_whenWorkflowsParametersInputIsCopied() {
+        final GitHubWorkflowsParametersInput fixture = ModelCatalogFixtures.workflowsParametersInput();
 
-        assertThat(WorkflowsParametersInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+        assertThat(GitHubWorkflowsParametersInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 }
