@@ -1,0 +1,2426 @@
+package io.github.piotr_janczukowicz.github.graphql.internal;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAbortQueuedMigrationsInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAbortQueuedMigrationsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAbortRepositoryMigrationInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAbortRepositoryMigrationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAcceptEnterpriseAdministratorInvitationInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAcceptEnterpriseAdministratorInvitationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAcceptEnterpriseMemberInvitationInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAcceptEnterpriseMemberInvitationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAcceptTopicSuggestionInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAcceptTopicSuggestionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAccessUserNamespaceRepositoryInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAccessUserNamespaceRepositoryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubActorType;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddAssigneesToAssignableInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddAssigneesToAssignablePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddBlockedByInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddBlockedByPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddCloseIssueReferencesInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddCloseIssueReferencesPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddCommentInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddDiscussionCommentInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddDiscussionCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddDiscussionPollVoteInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddDiscussionPollVotePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddEnterpriseOrganizationMemberInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddEnterpriseOrganizationMemberPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddEnterpriseSupportEntitlementInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddEnterpriseSupportEntitlementPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddLabelsToLabelableInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddLabelsToLabelablePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddProjectCardInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddProjectCardPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddProjectColumnInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddProjectColumnPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddProjectV2DraftIssueInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddProjectV2DraftIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddProjectV2ItemByIdInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddProjectV2ItemByIdPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddPullRequestCreationCapBypassUsersInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddPullRequestCreationCapBypassUsersPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddPullRequestReviewCommentInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddPullRequestReviewCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddPullRequestReviewInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddPullRequestReviewPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddPullRequestReviewThreadInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddPullRequestReviewThreadPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddPullRequestReviewThreadReplyInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddPullRequestReviewThreadReplyPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddReactionInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddReactionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddRelatesToInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddRelatesToPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddStarInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddStarPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddSubIssueInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddSubIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddUpvoteInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddUpvotePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddVerifiableDomainInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddVerifiableDomainPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubApplyPendingIssueSuggestionsInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubApplyPendingIssueSuggestionsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubApproveDeploymentsInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubApproveDeploymentsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubApproveVerifiableDomainInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubApproveVerifiableDomainPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubArchiveProjectV2ItemInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubArchiveProjectV2ItemPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubArchivePullRequestInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubArchivePullRequestPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubArchiveRepositoryInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubArchiveRepositoryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubBulkSponsorshipBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCancelEnterpriseAdminInvitationInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCancelEnterpriseAdminInvitationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCancelEnterpriseMemberInvitationInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCancelEnterpriseMemberInvitationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCancelSponsorshipInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCancelSponsorshipPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubChangeUserStatusInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubChangeUserStatusPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCheckSuiteAutoTriggerPreferenceBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubClearLabelsFromLabelableInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubClearLabelsFromLabelablePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubClearProjectV2ItemFieldValueInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubClearProjectV2ItemFieldValuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCloneProjectInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCloneProjectPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCloneTemplateRepositoryInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCloneTemplateRepositoryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCloseDiscussionInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCloseDiscussionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCloseIssueInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCloseIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubClosePullRequestInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubClosePullRequestPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCommitMessageBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCommittableBranchBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubConvertProjectCardNoteToIssueInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubConvertProjectCardNoteToIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubConvertProjectV2DraftIssueItemToIssueInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubConvertProjectV2DraftIssueItemToIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubConvertPullRequestToDraftInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubConvertPullRequestToDraftPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCopilotCodeReviewRunnerType;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCopyProjectV2InputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCopyProjectV2PayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateAttributionInvitationInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateAttributionInvitationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateBranchProtectionRuleInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateBranchProtectionRulePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateCheckRunInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateCheckRunPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateCheckSuiteInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateCheckSuitePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateCommitOnBranchInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateCommitOnBranchPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateDeploymentInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateDeploymentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateDeploymentStatusInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateDeploymentStatusPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateDiscussionInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateDiscussionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateEnterpriseOrganizationInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateEnterpriseOrganizationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateEnvironmentInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateEnvironmentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateIpAllowListEntryInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateIpAllowListEntryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateIssueFieldInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateIssueFieldPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateIssueFieldValueInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateIssueFieldValuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateIssueInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateIssueTypeInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateIssueTypePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateLabelInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateLabelPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateLinkedBranchInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateLinkedBranchPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateMigrationSourceInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateMigrationSourcePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectV2FieldInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectV2FieldPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectV2InputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectV2IssueFieldInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectV2IssueFieldPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectV2PayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectV2StatusUpdateInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectV2StatusUpdatePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectV2ViewInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectV2ViewPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreatePullRequestInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreatePullRequestPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateRefInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateRefPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateRepositoryCustomPropertyInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateRepositoryCustomPropertyPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateRepositoryInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateRepositoryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateRepositoryRulesetInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateRepositoryRulesetPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateSponsorsListingInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateSponsorsListingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateSponsorsTierInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateSponsorsTierPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateSponsorshipInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateSponsorshipPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateSponsorshipsInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateSponsorshipsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateUserListInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateUserListPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCustomPropertyValueInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCustomPropertyValueType;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeclineTopicSuggestionInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeclineTopicSuggestionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteBranchProtectionRuleInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteBranchProtectionRulePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteDeploymentInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteDeploymentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteDiscussionCommentInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteDiscussionCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteDiscussionInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteDiscussionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteEnvironmentInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteEnvironmentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIpAllowListEntryInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIpAllowListEntryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIssueCommentInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIssueCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIssueFieldInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIssueFieldPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIssueFieldValueInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIssueFieldValuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIssueInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIssueTypeInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIssueTypePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteLabelInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteLabelPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteLinkedBranchInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteLinkedBranchPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeletePackageVersionInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeletePackageVersionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectCardInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectCardPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectColumnInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectColumnPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2FieldInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2FieldPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2InputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2ItemInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2ItemPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2PayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2StatusUpdateInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2StatusUpdatePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2ViewInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2ViewPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2WorkflowInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2WorkflowPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeletePullRequestReviewCommentInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeletePullRequestReviewCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeletePullRequestReviewInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeletePullRequestReviewPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteRefInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteRefPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteRepositoryCustomPropertyInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteRepositoryCustomPropertyPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteRepositoryRulesetInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteRepositoryRulesetPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteUserListInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteUserListPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteVerifiableDomainInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteVerifiableDomainPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeploymentStatusState;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDequeuePullRequestInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDequeuePullRequestPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDisablePullRequestAutoMergeInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDisablePullRequestAutoMergePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDismissPullRequestReviewInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDismissPullRequestReviewPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDismissReason;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDismissRepositoryVulnerabilityAlertInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDismissRepositoryVulnerabilityAlertPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnablePullRequestAutoMergeInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnablePullRequestAutoMergePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnqueuePullRequestInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnqueuePullRequestPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnterpriseAdministratorRole;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnterpriseCopilotCodeReviewPolicyState;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnterpriseDefaultRepositoryPermissionSettingValue;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnterpriseDisallowedMethodsSettingValue;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnterpriseEnabledDisabledSettingValue;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnterpriseEnabledSettingValue;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnterpriseMembersCanMakePurchasesSettingValue;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubFollowOrganizationInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubFollowOrganizationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubFollowUserInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubFollowUserPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubGrantEnterpriseOrganizationsMigratorRoleInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubGrantEnterpriseOrganizationsMigratorRolePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubGrantMigratorRoleInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubGrantMigratorRolePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubImportProjectInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubImportProjectPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubInviteEnterpriseAdminInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubInviteEnterpriseAdminPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubInviteEnterpriseMemberInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubInviteEnterpriseMemberPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIpAllowListEnabledSettingValue;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIpAllowListForInstalledAppsEnabledSettingValue;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIpAllowListUserLevelEnforcementEnabledSettingValue;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueFieldCreateOrUpdateInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueFieldDataType;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLinkProjectV2ToRepositoryInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLinkProjectV2ToRepositoryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLinkProjectV2ToTeamInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLinkProjectV2ToTeamPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLinkRepositoryToProjectInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLinkRepositoryToProjectPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLockLockableInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLockLockablePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMarkDiscussionCommentAsAnswerInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMarkDiscussionCommentAsAnswerPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMarkFileAsViewedInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMarkFileAsViewedPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMarkProjectV2AsTemplateInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMarkProjectV2AsTemplatePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMarkPullRequestReadyForReviewInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMarkPullRequestReadyForReviewPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMergeBranchInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMergeBranchPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMergePullRequestInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMergePullRequestPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMigrationSourceType;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMinimizeCommentInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMinimizeCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMoveProjectCardInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMoveProjectCardPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMoveProjectColumnInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMoveProjectColumnPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubNotificationRestrictionSettingValue;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrganizationCopilotCodeReviewPolicyState;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPendingIssueSuggestionKind;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPendingIssueSuggestionRefBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPinEnvironmentInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPinEnvironmentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPinIssueCommentInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPinIssueCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPinIssueInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPinIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectColumnImportBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2CollaboratorBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2CustomFieldType;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2FieldValueBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2Roles;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2ViewLayout;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPromoteRepositoryCustomPropertyInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPromoteRepositoryCustomPropertyPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPublishSponsorsTierInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPublishSponsorsTierPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPullRequestReviewEvent;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReactionContent;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRefUpdateBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRegenerateEnterpriseIdentityProviderRecoveryCodesInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRegenerateEnterpriseIdentityProviderRecoveryCodesPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRegenerateVerifiableDomainTokenInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRegenerateVerifiableDomainTokenPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRejectDeploymentsInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRejectDeploymentsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRejectPendingIssueSuggestionsInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRejectPendingIssueSuggestionsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveAssigneesFromAssignableInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveAssigneesFromAssignablePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveBlockedByInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveBlockedByPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveCloseIssueReferencesInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveCloseIssueReferencesPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveEnterpriseAdminInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveEnterpriseAdminPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveEnterpriseIdentityProviderInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveEnterpriseIdentityProviderPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveEnterpriseMemberInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveEnterpriseMemberPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveEnterpriseOrganizationInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveEnterpriseOrganizationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveEnterpriseSupportEntitlementInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveEnterpriseSupportEntitlementPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveLabelsFromLabelableInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveLabelsFromLabelablePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveOutsideCollaboratorInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveOutsideCollaboratorPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemovePullRequestCreationCapBypassUsersInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemovePullRequestCreationCapBypassUsersPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveReactionInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveReactionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveRelatesToInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveRelatesToPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveStarInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveStarPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveSubIssueInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveSubIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveUpvoteInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveUpvotePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReopenDiscussionInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReopenDiscussionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReopenIssueInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReopenIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReopenPullRequestInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReopenPullRequestPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReorderEnvironmentInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReorderEnvironmentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReplaceActorsForAssignableInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReplaceActorsForAssignablePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReportedContentClassifiers;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepositoryInteractionLimit;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepositoryPermission;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepositoryRuleConditionsInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepositoryVisibility;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReprioritizeSubIssueInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReprioritizeSubIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRequestCopilotCodeReviewInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRequestCopilotCodeReviewPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRequestReviewsByLoginInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRequestReviewsByLoginPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRequestReviewsInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRequestReviewsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRerequestCheckSuiteInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRerequestCheckSuitePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRerequestReviewsInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRerequestReviewsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubResolveReviewThreadInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubResolveReviewThreadPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRetireSponsorsTierInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRetireSponsorsTierPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRevertPullRequestInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRevertPullRequestPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRevokeEnterpriseOrganizationsMigratorRoleInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRevokeEnterpriseOrganizationsMigratorRolePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRevokeMigratorRoleInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRevokeMigratorRolePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRoleInOrganization;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRuleEnforcement;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSamlDigestAlgorithm;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSamlSignatureAlgorithm;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetEnterpriseIdentityProviderInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetEnterpriseIdentityProviderPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetIssueFieldValueInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetIssueFieldValuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetIssueStatusInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetIssueStatusPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetOrganizationInteractionLimitInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetOrganizationInteractionLimitPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetRepositoryCustomPropertyValuesInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetRepositoryCustomPropertyValuesPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetRepositoryInteractionLimitInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetRepositoryInteractionLimitPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetUserInteractionLimitInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetUserInteractionLimitPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubStartOrganizationMigrationInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubStartOrganizationMigrationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubStartRepositoryMigrationInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubStartRepositoryMigrationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSubmitPullRequestReviewInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSubmitPullRequestReviewPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSubscriptionState;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubTransferEnterpriseOrganizationInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubTransferEnterpriseOrganizationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubTransferIssueInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubTransferIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnarchiveProjectV2ItemInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnarchiveProjectV2ItemPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnarchivePullRequestInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnarchivePullRequestPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnarchiveRepositoryInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnarchiveRepositoryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnfollowOrganizationInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnfollowOrganizationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnfollowUserInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnfollowUserPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnlinkProjectV2FromRepositoryInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnlinkProjectV2FromRepositoryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnlinkProjectV2FromTeamInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnlinkProjectV2FromTeamPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnlinkRepositoryFromProjectInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnlinkRepositoryFromProjectPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnlockLockableInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnlockLockablePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnmarkDiscussionCommentAsAnswerInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnmarkDiscussionCommentAsAnswerPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnmarkFileAsViewedInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnmarkFileAsViewedPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnmarkIssueAsDuplicateInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnmarkIssueAsDuplicatePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnmarkProjectV2AsTemplateInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnmarkProjectV2AsTemplatePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnminimizeCommentInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnminimizeCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnpinIssueCommentInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnpinIssueCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnpinIssueInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnpinIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnresolveReviewThreadInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnresolveReviewThreadPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateBranchProtectionRuleInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateBranchProtectionRulePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateCheckRunInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateCheckRunPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateCheckSuitePreferencesInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateCheckSuitePreferencesPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateDiscussionCommentInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateDiscussionCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateDiscussionInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateDiscussionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseAdministratorRoleInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseAdministratorRolePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseAllowPrivateRepositoryForkingSettingInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseAllowPrivateRepositoryForkingSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseCopilotCodeReviewPolicyInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseCopilotCodeReviewPolicyPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseDefaultRepositoryPermissionSettingInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseDefaultRepositoryPermissionSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseDeployKeySettingInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseDeployKeySettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanCreateRepositoriesSettingInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanCreateRepositoriesSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanDeleteIssuesSettingInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanDeleteIssuesSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanDeleteRepositoriesSettingInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanDeleteRepositoriesSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanInviteCollaboratorsSettingInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanInviteCollaboratorsSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanMakePurchasesSettingInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanMakePurchasesSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanUpdateProtectedBranchesSettingInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanUpdateProtectedBranchesSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanViewDependencyInsightsSettingInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanViewDependencyInsightsSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseOrganizationProjectsSettingInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseOrganizationProjectsSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseOwnerOrganizationRoleInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseOwnerOrganizationRolePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseProfileInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseProfilePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseRepositoryProjectsSettingInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseRepositoryProjectsSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseTwoFactorAuthenticationRequiredSettingInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseTwoFactorAuthenticationRequiredSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnvironmentInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnvironmentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIpAllowListEnabledSettingInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIpAllowListEnabledSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIpAllowListEntryInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIpAllowListEntryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIpAllowListForInstalledAppsEnabledSettingInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIpAllowListForInstalledAppsEnabledSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIpAllowListUserLevelEnforcementEnabledSettingInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIpAllowListUserLevelEnforcementEnabledSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssueCommentInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssueCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssueFieldInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssueFieldPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssueFieldValueInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssueFieldValuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssueInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssueIssueTypeInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssueIssueTypePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssueTypeInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssueTypePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateLabelInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateLabelPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateNotificationRestrictionSettingInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateNotificationRestrictionSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateOrganizationAllowPrivateRepositoryForkingSettingInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateOrganizationAllowPrivateRepositoryForkingSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateOrganizationCopilotCodeReviewPolicyInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateOrganizationCopilotCodeReviewPolicyPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateOrganizationCopilotCodeReviewRunnerConfigurationInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateOrganizationCopilotCodeReviewRunnerConfigurationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateOrganizationCopilotCodeReviewSettingsInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateOrganizationCopilotCodeReviewSettingsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateOrganizationWebCommitSignoffSettingInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateOrganizationWebCommitSignoffSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdatePatreonSponsorabilityInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdatePatreonSponsorabilityPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectCardInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectCardPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectColumnInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectColumnPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2CollaboratorsInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2CollaboratorsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2DraftIssueInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2DraftIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2FieldInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2FieldPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2InputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2ItemFieldValueInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2ItemFieldValuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2ItemPositionInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2ItemPositionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2PayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2StatusUpdateInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2StatusUpdatePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2ViewInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2ViewPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdatePullRequestBranchInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdatePullRequestBranchPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdatePullRequestInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdatePullRequestPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdatePullRequestReviewCommentInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdatePullRequestReviewCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdatePullRequestReviewInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdatePullRequestReviewPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRefInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRefPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRefsInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRefsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRepositoryCopilotCodeReviewSettingsInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRepositoryCopilotCodeReviewSettingsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRepositoryCustomPropertyInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRepositoryCustomPropertyPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRepositoryInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRepositoryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRepositoryRulesetInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRepositoryRulesetPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRepositoryWebCommitSignoffSettingInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRepositoryWebCommitSignoffSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateSponsorshipPreferencesInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateSponsorshipPreferencesPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateSubscriptionInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateSubscriptionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateTeamReviewAssignmentInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateTeamReviewAssignmentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateTeamsRepositoryInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateTeamsRepositoryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateTopicsInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateTopicsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateUserListInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateUserListPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateUserListsForItemInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateUserListsForItemPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubVerifyVerifiableDomainInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubVerifyVerifiableDomainPayloadSelector;
+import io.github.piotr_janczukowicz.graphql.internal.SelectorReads;
+import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import java.util.ArrayList;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+
+@SuppressWarnings("deprecation")
+@UnitTest
+class GitHubMutationSelectorImplTest {
+
+    private static final String RESPONSE = "{" + "\"abortQueuedMigrations\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"abortRepositoryMigration\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"acceptEnterpriseAdministratorInvitation\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"acceptEnterpriseMemberInvitation\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"acceptTopicSuggestion\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"accessUserNamespaceRepository\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"addAssigneesToAssignable\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"addBlockedBy\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"addCloseIssueReferences\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"addComment\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"addDiscussionComment\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"addDiscussionPollVote\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"addEnterpriseOrganizationMember\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"addEnterpriseSupportEntitlement\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"addLabelsToLabelable\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"addProjectCard\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"addProjectColumn\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"addProjectV2DraftIssue\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"addProjectV2ItemById\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"addPullRequestCreationCapBypassUsers\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"addPullRequestReview\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"addPullRequestReviewComment\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"addPullRequestReviewThread\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"addPullRequestReviewThreadReply\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"addReaction\":{\"clientMutationId\": \"x\"}" + "," + "\"addRelatesTo\":{\"clientMutationId\": \"x\"}"
+            + "," + "\"addStar\":{\"clientMutationId\": \"x\"}" + "," + "\"addSubIssue\":{\"clientMutationId\": \"x\"}"
+            + "," + "\"addUpvote\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"addVerifiableDomain\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"applyPendingIssueSuggestions\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"approveDeployments\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"approveVerifiableDomain\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"archiveProjectV2Item\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"archivePullRequest\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"archiveRepository\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"cancelEnterpriseAdminInvitation\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"cancelEnterpriseMemberInvitation\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"cancelSponsorship\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"changeUserStatus\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"clearLabelsFromLabelable\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"clearProjectV2ItemFieldValue\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"cloneProject\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"cloneTemplateRepository\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"closeDiscussion\":{\"clientMutationId\": \"x\"}" + "," + "\"closeIssue\":{\"clientMutationId\": \"x\"}"
+            + "," + "\"closePullRequest\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"convertProjectCardNoteToIssue\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"convertProjectV2DraftIssueItemToIssue\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"convertPullRequestToDraft\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"copyProjectV2\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createAttributionInvitation\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createBranchProtectionRule\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createCheckRun\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createCheckSuite\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createCommitOnBranch\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createDeployment\":{\"autoMerged\": true}" + ","
+            + "\"createDeploymentStatus\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createDiscussion\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createEnterpriseOrganization\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createEnvironment\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createIpAllowListEntry\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createIssue\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createIssueField\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createIssueFieldValue\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createIssueType\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createLabel\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createLinkedBranch\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createMigrationSource\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createProject\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createProjectV2\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createProjectV2Field\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createProjectV2IssueField\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createProjectV2StatusUpdate\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createProjectV2View\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createPullRequest\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createRef\":{\"clientMutationId\": \"x\"}" + "," + "\"createRepository\":{\"clientMutationId\": \"x\"}"
+            + "," + "\"createRepositoryCustomProperty\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createRepositoryRuleset\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createSponsorsListing\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createSponsorsTier\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createSponsorship\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createSponsorships\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"createUserList\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"declineTopicSuggestion\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteBranchProtectionRule\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteDeployment\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteDiscussion\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteDiscussionComment\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteEnvironment\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteIpAllowListEntry\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteIssue\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteIssueComment\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteIssueField\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteIssueFieldValue\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteIssueType\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteLabel\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteLinkedBranch\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deletePackageVersion\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteProject\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteProjectCard\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteProjectColumn\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteProjectV2\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteProjectV2Field\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteProjectV2Item\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteProjectV2StatusUpdate\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteProjectV2View\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteProjectV2Workflow\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deletePullRequestReview\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deletePullRequestReviewComment\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteRef\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteRepositoryCustomProperty\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteRepositoryRuleset\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteUserList\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"deleteVerifiableDomain\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"dequeuePullRequest\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"disablePullRequestAutoMerge\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"dismissPullRequestReview\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"dismissRepositoryVulnerabilityAlert\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"enablePullRequestAutoMerge\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"enqueuePullRequest\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"followOrganization\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"followUser\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"grantEnterpriseOrganizationsMigratorRole\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"grantMigratorRole\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"importProject\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"inviteEnterpriseAdmin\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"inviteEnterpriseMember\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"linkProjectV2ToRepository\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"linkProjectV2ToTeam\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"linkRepositoryToProject\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"lockLockable\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"markDiscussionCommentAsAnswer\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"markFileAsViewed\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"markProjectV2AsTemplate\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"markPullRequestReadyForReview\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"mergeBranch\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"mergePullRequest\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"minimizeComment\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"moveProjectCard\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"moveProjectColumn\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"pinEnvironment\":{\"clientMutationId\": \"x\"}" + "," + "\"pinIssue\":{\"clientMutationId\": \"x\"}"
+            + "," + "\"pinIssueComment\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"promoteRepositoryCustomProperty\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"publishSponsorsTier\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"regenerateEnterpriseIdentityProviderRecoveryCodes\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"regenerateVerifiableDomainToken\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"rejectDeployments\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"rejectPendingIssueSuggestions\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"removeAssigneesFromAssignable\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"removeBlockedBy\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"removeCloseIssueReferences\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"removeEnterpriseAdmin\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"removeEnterpriseIdentityProvider\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"removeEnterpriseMember\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"removeEnterpriseOrganization\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"removeEnterpriseSupportEntitlement\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"removeLabelsFromLabelable\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"removeOutsideCollaborator\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"removePullRequestCreationCapBypassUsers\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"removeReaction\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"removeRelatesTo\":{\"clientMutationId\": \"x\"}" + "," + "\"removeStar\":{\"clientMutationId\": \"x\"}"
+            + "," + "\"removeSubIssue\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"removeUpvote\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"reopenDiscussion\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"reopenIssue\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"reopenPullRequest\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"reorderEnvironment\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"replaceActorsForAssignable\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"reprioritizeSubIssue\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"requestCopilotCodeReview\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"requestReviews\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"requestReviewsByLogin\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"rerequestCheckSuite\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"rerequestReviews\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"resolveReviewThread\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"retireSponsorsTier\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"revertPullRequest\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"revokeEnterpriseOrganizationsMigratorRole\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"revokeMigratorRole\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"setEnterpriseIdentityProvider\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"setIssueFieldValue\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"setIssueStatus\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"setOrganizationInteractionLimit\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"setRepositoryCustomPropertyValues\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"setRepositoryInteractionLimit\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"setUserInteractionLimit\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"startOrganizationMigration\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"startRepositoryMigration\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"submitPullRequestReview\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"transferEnterpriseOrganization\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"transferIssue\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"unarchiveProjectV2Item\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"unarchivePullRequest\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"unarchiveRepository\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"unfollowOrganization\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"unfollowUser\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"unlinkProjectV2FromRepository\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"unlinkProjectV2FromTeam\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"unlinkRepositoryFromProject\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"unlockLockable\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"unmarkDiscussionCommentAsAnswer\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"unmarkFileAsViewed\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"unmarkIssueAsDuplicate\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"unmarkProjectV2AsTemplate\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"unminimizeComment\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"unpinIssue\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"unpinIssueComment\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"unresolveReviewThread\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateBranchProtectionRule\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateCheckRun\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateCheckSuitePreferences\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateDiscussion\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateDiscussionComment\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateEnterpriseAdministratorRole\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateEnterpriseAllowPrivateRepositoryForkingSetting\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateEnterpriseCopilotCodeReviewPolicy\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateEnterpriseDefaultRepositoryPermissionSetting\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateEnterpriseDeployKeySetting\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateEnterpriseMembersCanChangeRepositoryVisibilitySetting\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateEnterpriseMembersCanCreateRepositoriesSetting\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateEnterpriseMembersCanDeleteIssuesSetting\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateEnterpriseMembersCanDeleteRepositoriesSetting\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateEnterpriseMembersCanInviteCollaboratorsSetting\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateEnterpriseMembersCanMakePurchasesSetting\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateEnterpriseMembersCanUpdateProtectedBranchesSetting\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateEnterpriseMembersCanViewDependencyInsightsSetting\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateEnterpriseOrganizationProjectsSetting\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateEnterpriseOwnerOrganizationRole\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateEnterpriseProfile\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateEnterpriseRepositoryProjectsSetting\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateEnterpriseTwoFactorAuthenticationDisallowedMethodsSetting\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateEnterpriseTwoFactorAuthenticationRequiredSetting\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateEnvironment\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateIpAllowListEnabledSetting\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateIpAllowListEntry\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateIpAllowListForInstalledAppsEnabledSetting\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateIpAllowListUserLevelEnforcementEnabledSetting\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateIssue\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateIssueComment\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateIssueField\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateIssueFieldValue\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateIssueIssueType\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateIssueType\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateLabel\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateNotificationRestrictionSetting\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateOrganizationAllowPrivateRepositoryForkingSetting\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateOrganizationCopilotCodeReviewPolicy\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateOrganizationCopilotCodeReviewRunnerConfiguration\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateOrganizationCopilotCodeReviewSettings\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateOrganizationWebCommitSignoffSetting\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updatePatreonSponsorability\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateProject\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateProjectCard\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateProjectColumn\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateProjectV2\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateProjectV2Collaborators\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateProjectV2DraftIssue\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateProjectV2Field\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateProjectV2ItemFieldValue\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateProjectV2ItemPosition\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateProjectV2StatusUpdate\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateProjectV2View\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updatePullRequest\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updatePullRequestBranch\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updatePullRequestReview\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updatePullRequestReviewComment\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateRef\":{\"clientMutationId\": \"x\"}" + "," + "\"updateRefs\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateRepository\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateRepositoryCopilotCodeReviewSettings\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateRepositoryCustomProperty\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateRepositoryRuleset\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateRepositoryWebCommitSignoffSetting\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateSponsorshipPreferences\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateSubscription\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateTeamReviewAssignment\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateTeamsRepository\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateTopics\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateUserList\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"updateUserListsForItem\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"verifyVerifiableDomain\":{\"clientMutationId\": \"x\"}" + "}";
+
+    @SuppressWarnings("PMD.NcssCount")
+    private static List<Object> readWithArguments(final GitHubMutationSelectorImpl selector) {
+        final List<Object> values = new ArrayList<>();
+        values.add(selector.abortQueuedMigrations(
+                GitHubAbortQueuedMigrationsInputBuilder.builder().ownerId("x").build(),
+                GitHubAbortQueuedMigrationsPayloadSelector::clientMutationId));
+        values.add(selector.abortRepositoryMigration(
+                GitHubAbortRepositoryMigrationInputBuilder.builder()
+                        .migrationId("x")
+                        .build(),
+                GitHubAbortRepositoryMigrationPayloadSelector::clientMutationId));
+        values.add(selector.acceptEnterpriseAdministratorInvitation(
+                GitHubAcceptEnterpriseAdministratorInvitationInputBuilder.builder()
+                        .invitationId("x")
+                        .build(),
+                GitHubAcceptEnterpriseAdministratorInvitationPayloadSelector::clientMutationId));
+        values.add(selector.acceptEnterpriseMemberInvitation(
+                GitHubAcceptEnterpriseMemberInvitationInputBuilder.builder()
+                        .invitationId("x")
+                        .build(),
+                GitHubAcceptEnterpriseMemberInvitationPayloadSelector::clientMutationId));
+        values.add(selector.acceptTopicSuggestion(
+                GitHubAcceptTopicSuggestionInputBuilder.builder().build(),
+                GitHubAcceptTopicSuggestionPayloadSelector::clientMutationId));
+        values.add(selector.accessUserNamespaceRepository(
+                GitHubAccessUserNamespaceRepositoryInputBuilder.builder()
+                        .enterpriseId("x")
+                        .repositoryId("x")
+                        .build(),
+                GitHubAccessUserNamespaceRepositoryPayloadSelector::clientMutationId));
+        values.add(selector.addAssigneesToAssignable(
+                GitHubAddAssigneesToAssignableInputBuilder.builder()
+                        .assignableId("x")
+                        .build(),
+                GitHubAddAssigneesToAssignablePayloadSelector::clientMutationId));
+        values.add(selector.addBlockedBy(
+                GitHubAddBlockedByInputBuilder.builder()
+                        .blockingIssueId("x")
+                        .issueId("x")
+                        .build(),
+                GitHubAddBlockedByPayloadSelector::clientMutationId));
+        values.add(selector.addCloseIssueReferences(
+                GitHubAddCloseIssueReferencesInputBuilder.builder()
+                        .issueId("x")
+                        .pullRequestIds(List.of("x"))
+                        .build(),
+                GitHubAddCloseIssueReferencesPayloadSelector::clientMutationId));
+        values.add(selector.addComment(
+                GitHubAddCommentInputBuilder.builder().body("x").subjectId("x").build(),
+                GitHubAddCommentPayloadSelector::clientMutationId));
+        values.add(selector.addDiscussionComment(
+                GitHubAddDiscussionCommentInputBuilder.builder()
+                        .body("x")
+                        .discussionId("x")
+                        .build(),
+                GitHubAddDiscussionCommentPayloadSelector::clientMutationId));
+        values.add(selector.addDiscussionPollVote(
+                GitHubAddDiscussionPollVoteInputBuilder.builder()
+                        .pollOptionId("x")
+                        .build(),
+                GitHubAddDiscussionPollVotePayloadSelector::clientMutationId));
+        values.add(selector.addEnterpriseOrganizationMember(
+                GitHubAddEnterpriseOrganizationMemberInputBuilder.builder()
+                        .enterpriseId("x")
+                        .organizationId("x")
+                        .userIds(List.of("x"))
+                        .build(),
+                GitHubAddEnterpriseOrganizationMemberPayloadSelector::clientMutationId));
+        values.add(selector.addEnterpriseSupportEntitlement(
+                GitHubAddEnterpriseSupportEntitlementInputBuilder.builder()
+                        .enterpriseId("x")
+                        .login("x")
+                        .build(),
+                GitHubAddEnterpriseSupportEntitlementPayloadSelector::clientMutationId));
+        values.add(selector.addLabelsToLabelable(
+                GitHubAddLabelsToLabelableInputBuilder.builder()
+                        .labelableId("x")
+                        .build(),
+                GitHubAddLabelsToLabelablePayloadSelector::clientMutationId));
+        values.add(selector.addProjectCard(
+                GitHubAddProjectCardInputBuilder.builder().projectColumnId("x").build(),
+                GitHubAddProjectCardPayloadSelector::clientMutationId));
+        values.add(selector.addProjectColumn(
+                GitHubAddProjectColumnInputBuilder.builder()
+                        .name("x")
+                        .projectId("x")
+                        .build(),
+                GitHubAddProjectColumnPayloadSelector::clientMutationId));
+        values.add(selector.addProjectV2DraftIssue(
+                GitHubAddProjectV2DraftIssueInputBuilder.builder()
+                        .projectId("x")
+                        .title("x")
+                        .build(),
+                GitHubAddProjectV2DraftIssuePayloadSelector::clientMutationId));
+        values.add(selector.addProjectV2ItemById(
+                GitHubAddProjectV2ItemByIdInputBuilder.builder()
+                        .contentId("x")
+                        .projectId("x")
+                        .build(),
+                GitHubAddProjectV2ItemByIdPayloadSelector::clientMutationId));
+        values.add(selector.addPullRequestCreationCapBypassUsers(
+                GitHubAddPullRequestCreationCapBypassUsersInputBuilder.builder()
+                        .repositoryId("x")
+                        .userIds(List.of("x"))
+                        .build(),
+                GitHubAddPullRequestCreationCapBypassUsersPayloadSelector::clientMutationId));
+        values.add(selector.addPullRequestReview(
+                GitHubAddPullRequestReviewInputBuilder.builder()
+                        .pullRequestId("x")
+                        .build(),
+                GitHubAddPullRequestReviewPayloadSelector::clientMutationId));
+        values.add(selector.addPullRequestReviewComment(
+                GitHubAddPullRequestReviewCommentInputBuilder.builder().build(),
+                GitHubAddPullRequestReviewCommentPayloadSelector::clientMutationId));
+        values.add(selector.addPullRequestReviewThread(
+                GitHubAddPullRequestReviewThreadInputBuilder.builder().body("x").build(),
+                GitHubAddPullRequestReviewThreadPayloadSelector::clientMutationId));
+        values.add(selector.addPullRequestReviewThreadReply(
+                GitHubAddPullRequestReviewThreadReplyInputBuilder.builder()
+                        .body("x")
+                        .pullRequestReviewThreadId("x")
+                        .build(),
+                GitHubAddPullRequestReviewThreadReplyPayloadSelector::clientMutationId));
+        values.add(selector.addReaction(
+                GitHubAddReactionInputBuilder.builder()
+                        .content(GitHubReactionContent.CONFUSED)
+                        .subjectId("x")
+                        .build(),
+                GitHubAddReactionPayloadSelector::clientMutationId));
+        values.add(selector.addRelatesTo(
+                GitHubAddRelatesToInputBuilder.builder()
+                        .issueId("x")
+                        .relatedIssueId("x")
+                        .build(),
+                GitHubAddRelatesToPayloadSelector::clientMutationId));
+        values.add(selector.addStar(
+                GitHubAddStarInputBuilder.builder().starrableId("x").build(),
+                GitHubAddStarPayloadSelector::clientMutationId));
+        values.add(selector.addSubIssue(
+                GitHubAddSubIssueInputBuilder.builder().issueId("x").build(),
+                GitHubAddSubIssuePayloadSelector::clientMutationId));
+        values.add(selector.addUpvote(
+                GitHubAddUpvoteInputBuilder.builder().subjectId("x").build(),
+                GitHubAddUpvotePayloadSelector::clientMutationId));
+        values.add(selector.addVerifiableDomain(
+                GitHubAddVerifiableDomainInputBuilder.builder()
+                        .domain("x")
+                        .ownerId("x")
+                        .build(),
+                GitHubAddVerifiableDomainPayloadSelector::clientMutationId));
+        values.add(selector.applyPendingIssueSuggestions(
+                GitHubApplyPendingIssueSuggestionsInputBuilder.builder()
+                        .actorId("x")
+                        .issueId("x")
+                        .suggestions(List.of(GitHubPendingIssueSuggestionRefBuilder.builder()
+                                .kind(GitHubPendingIssueSuggestionKind.ASSIGNEE)
+                                .build()))
+                        .build(),
+                GitHubApplyPendingIssueSuggestionsPayloadSelector::clientMutationId));
+        values.add(selector.approveDeployments(
+                GitHubApproveDeploymentsInputBuilder.builder()
+                        .environmentIds(List.of("x"))
+                        .workflowRunId("x")
+                        .build(),
+                GitHubApproveDeploymentsPayloadSelector::clientMutationId));
+        values.add(selector.approveVerifiableDomain(
+                GitHubApproveVerifiableDomainInputBuilder.builder().id("x").build(),
+                GitHubApproveVerifiableDomainPayloadSelector::clientMutationId));
+        values.add(selector.archiveProjectV2Item(
+                GitHubArchiveProjectV2ItemInputBuilder.builder()
+                        .itemId("x")
+                        .projectId("x")
+                        .build(),
+                GitHubArchiveProjectV2ItemPayloadSelector::clientMutationId));
+        values.add(selector.archivePullRequest(
+                GitHubArchivePullRequestInputBuilder.builder()
+                        .pullRequestId("x")
+                        .build(),
+                GitHubArchivePullRequestPayloadSelector::clientMutationId));
+        values.add(selector.archiveRepository(
+                GitHubArchiveRepositoryInputBuilder.builder().repositoryId("x").build(),
+                GitHubArchiveRepositoryPayloadSelector::clientMutationId));
+        values.add(selector.cancelEnterpriseAdminInvitation(
+                GitHubCancelEnterpriseAdminInvitationInputBuilder.builder()
+                        .invitationId("x")
+                        .build(),
+                GitHubCancelEnterpriseAdminInvitationPayloadSelector::clientMutationId));
+        values.add(selector.cancelEnterpriseMemberInvitation(
+                GitHubCancelEnterpriseMemberInvitationInputBuilder.builder()
+                        .invitationId("x")
+                        .build(),
+                GitHubCancelEnterpriseMemberInvitationPayloadSelector::clientMutationId));
+        values.add(selector.cancelSponsorship(
+                GitHubCancelSponsorshipInputBuilder.builder().build(),
+                GitHubCancelSponsorshipPayloadSelector::clientMutationId));
+        values.add(selector.changeUserStatus(
+                GitHubChangeUserStatusInputBuilder.builder().build(),
+                GitHubChangeUserStatusPayloadSelector::clientMutationId));
+        values.add(selector.clearLabelsFromLabelable(
+                GitHubClearLabelsFromLabelableInputBuilder.builder()
+                        .labelableId("x")
+                        .build(),
+                GitHubClearLabelsFromLabelablePayloadSelector::clientMutationId));
+        values.add(selector.clearProjectV2ItemFieldValue(
+                GitHubClearProjectV2ItemFieldValueInputBuilder.builder()
+                        .fieldId("x")
+                        .itemId("x")
+                        .projectId("x")
+                        .build(),
+                GitHubClearProjectV2ItemFieldValuePayloadSelector::clientMutationId));
+        values.add(selector.cloneProject(
+                GitHubCloneProjectInputBuilder.builder()
+                        .includeWorkflows(true)
+                        .name("x")
+                        .sourceId("x")
+                        .targetOwnerId("x")
+                        .build(),
+                GitHubCloneProjectPayloadSelector::clientMutationId));
+        values.add(selector.cloneTemplateRepository(
+                GitHubCloneTemplateRepositoryInputBuilder.builder()
+                        .name("x")
+                        .ownerId("x")
+                        .repositoryId("x")
+                        .visibility(GitHubRepositoryVisibility.INTERNAL)
+                        .build(),
+                GitHubCloneTemplateRepositoryPayloadSelector::clientMutationId));
+        values.add(selector.closeDiscussion(
+                GitHubCloseDiscussionInputBuilder.builder().discussionId("x").build(),
+                GitHubCloseDiscussionPayloadSelector::clientMutationId));
+        values.add(selector.closeIssue(
+                GitHubCloseIssueInputBuilder.builder().issueId("x").build(),
+                GitHubCloseIssuePayloadSelector::clientMutationId));
+        values.add(selector.closePullRequest(
+                GitHubClosePullRequestInputBuilder.builder().pullRequestId("x").build(),
+                GitHubClosePullRequestPayloadSelector::clientMutationId));
+        values.add(selector.convertProjectCardNoteToIssue(
+                GitHubConvertProjectCardNoteToIssueInputBuilder.builder()
+                        .projectCardId("x")
+                        .repositoryId("x")
+                        .build(),
+                GitHubConvertProjectCardNoteToIssuePayloadSelector::clientMutationId));
+        values.add(selector.convertProjectV2DraftIssueItemToIssue(
+                GitHubConvertProjectV2DraftIssueItemToIssueInputBuilder.builder()
+                        .itemId("x")
+                        .repositoryId("x")
+                        .build(),
+                GitHubConvertProjectV2DraftIssueItemToIssuePayloadSelector::clientMutationId));
+        values.add(selector.convertPullRequestToDraft(
+                GitHubConvertPullRequestToDraftInputBuilder.builder()
+                        .pullRequestId("x")
+                        .build(),
+                GitHubConvertPullRequestToDraftPayloadSelector::clientMutationId));
+        values.add(selector.copyProjectV2(
+                GitHubCopyProjectV2InputBuilder.builder()
+                        .ownerId("x")
+                        .projectId("x")
+                        .title("x")
+                        .build(),
+                GitHubCopyProjectV2PayloadSelector::clientMutationId));
+        values.add(selector.createAttributionInvitation(
+                GitHubCreateAttributionInvitationInputBuilder.builder()
+                        .ownerId("x")
+                        .sourceId("x")
+                        .targetId("x")
+                        .build(),
+                GitHubCreateAttributionInvitationPayloadSelector::clientMutationId));
+        values.add(selector.createBranchProtectionRule(
+                GitHubCreateBranchProtectionRuleInputBuilder.builder()
+                        .pattern("x")
+                        .repositoryId("x")
+                        .build(),
+                GitHubCreateBranchProtectionRulePayloadSelector::clientMutationId));
+        values.add(selector.createCheckRun(
+                GitHubCreateCheckRunInputBuilder.builder()
+                        .headSha("x")
+                        .name("x")
+                        .repositoryId("x")
+                        .build(),
+                GitHubCreateCheckRunPayloadSelector::clientMutationId));
+        values.add(selector.createCheckSuite(
+                GitHubCreateCheckSuiteInputBuilder.builder()
+                        .headSha("x")
+                        .repositoryId("x")
+                        .build(),
+                GitHubCreateCheckSuitePayloadSelector::clientMutationId));
+        values.add(selector.createCommitOnBranch(
+                GitHubCreateCommitOnBranchInputBuilder.builder()
+                        .branch(GitHubCommittableBranchBuilder.builder().build())
+                        .expectedHeadOid("x")
+                        .message(GitHubCommitMessageBuilder.builder()
+                                .headline("x")
+                                .build())
+                        .build(),
+                GitHubCreateCommitOnBranchPayloadSelector::clientMutationId));
+        values.add(selector.createDeployment(
+                GitHubCreateDeploymentInputBuilder.builder()
+                        .refId("x")
+                        .repositoryId("x")
+                        .build(),
+                GitHubCreateDeploymentPayloadSelector::autoMerged));
+        values.add(selector.createDeploymentStatus(
+                GitHubCreateDeploymentStatusInputBuilder.builder()
+                        .deploymentId("x")
+                        .state(GitHubDeploymentStatusState.ERROR)
+                        .build(),
+                GitHubCreateDeploymentStatusPayloadSelector::clientMutationId));
+        values.add(selector.createDiscussion(
+                GitHubCreateDiscussionInputBuilder.builder()
+                        .body("x")
+                        .categoryId("x")
+                        .repositoryId("x")
+                        .title("x")
+                        .build(),
+                GitHubCreateDiscussionPayloadSelector::clientMutationId));
+        values.add(selector.createEnterpriseOrganization(
+                GitHubCreateEnterpriseOrganizationInputBuilder.builder()
+                        .adminLogins(List.of("x"))
+                        .billingEmail("x")
+                        .enterpriseId("x")
+                        .login("x")
+                        .profileName("x")
+                        .build(),
+                GitHubCreateEnterpriseOrganizationPayloadSelector::clientMutationId));
+        values.add(selector.createEnvironment(
+                GitHubCreateEnvironmentInputBuilder.builder()
+                        .name("x")
+                        .repositoryId("x")
+                        .build(),
+                GitHubCreateEnvironmentPayloadSelector::clientMutationId));
+        values.add(selector.createIpAllowListEntry(
+                GitHubCreateIpAllowListEntryInputBuilder.builder()
+                        .allowListValue("x")
+                        .isActive(true)
+                        .ownerId("x")
+                        .build(),
+                GitHubCreateIpAllowListEntryPayloadSelector::clientMutationId));
+        values.add(selector.createIssue(
+                GitHubCreateIssueInputBuilder.builder()
+                        .repositoryId("x")
+                        .title("x")
+                        .build(),
+                GitHubCreateIssuePayloadSelector::clientMutationId));
+        values.add(selector.createIssueField(
+                GitHubCreateIssueFieldInputBuilder.builder()
+                        .dataType(GitHubIssueFieldDataType.DATE)
+                        .name("x")
+                        .ownerId("x")
+                        .build(),
+                GitHubCreateIssueFieldPayloadSelector::clientMutationId));
+        values.add(selector.createIssueFieldValue(
+                GitHubCreateIssueFieldValueInputBuilder.builder()
+                        .issueField(GitHubIssueFieldCreateOrUpdateInputBuilder.builder()
+                                .fieldId("x")
+                                .build())
+                        .issueId("x")
+                        .build(),
+                GitHubCreateIssueFieldValuePayloadSelector::clientMutationId));
+        values.add(selector.createIssueType(
+                GitHubCreateIssueTypeInputBuilder.builder()
+                        .isEnabled(true)
+                        .name("x")
+                        .ownerId("x")
+                        .build(),
+                GitHubCreateIssueTypePayloadSelector::clientMutationId));
+        values.add(selector.createLabel(
+                GitHubCreateLabelInputBuilder.builder()
+                        .color("x")
+                        .name("x")
+                        .repositoryId("x")
+                        .build(),
+                GitHubCreateLabelPayloadSelector::clientMutationId));
+        values.add(selector.createLinkedBranch(
+                GitHubCreateLinkedBranchInputBuilder.builder()
+                        .issueId("x")
+                        .oid("x")
+                        .build(),
+                GitHubCreateLinkedBranchPayloadSelector::clientMutationId));
+        values.add(selector.createMigrationSource(
+                GitHubCreateMigrationSourceInputBuilder.builder()
+                        .name("x")
+                        .ownerId("x")
+                        .type(GitHubMigrationSourceType.AZURE_DEVOPS)
+                        .build(),
+                GitHubCreateMigrationSourcePayloadSelector::clientMutationId));
+        values.add(selector.createProject(
+                GitHubCreateProjectInputBuilder.builder().name("x").ownerId("x").build(),
+                GitHubCreateProjectPayloadSelector::clientMutationId));
+        values.add(selector.createProjectV2(
+                GitHubCreateProjectV2InputBuilder.builder()
+                        .ownerId("x")
+                        .title("x")
+                        .build(),
+                GitHubCreateProjectV2PayloadSelector::clientMutationId));
+        values.add(selector.createProjectV2Field(
+                GitHubCreateProjectV2FieldInputBuilder.builder()
+                        .dataType(GitHubProjectV2CustomFieldType.DATE)
+                        .name("x")
+                        .projectId("x")
+                        .build(),
+                GitHubCreateProjectV2FieldPayloadSelector::clientMutationId));
+        values.add(selector.createProjectV2IssueField(
+                GitHubCreateProjectV2IssueFieldInputBuilder.builder()
+                        .issueFieldId("x")
+                        .projectId("x")
+                        .build(),
+                GitHubCreateProjectV2IssueFieldPayloadSelector::clientMutationId));
+        values.add(selector.createProjectV2StatusUpdate(
+                GitHubCreateProjectV2StatusUpdateInputBuilder.builder()
+                        .projectId("x")
+                        .build(),
+                GitHubCreateProjectV2StatusUpdatePayloadSelector::clientMutationId));
+        values.add(selector.createProjectV2View(
+                GitHubCreateProjectV2ViewInputBuilder.builder()
+                        .layout(GitHubProjectV2ViewLayout.BOARD_LAYOUT)
+                        .name("x")
+                        .projectId("x")
+                        .build(),
+                GitHubCreateProjectV2ViewPayloadSelector::clientMutationId));
+        values.add(selector.createPullRequest(
+                GitHubCreatePullRequestInputBuilder.builder()
+                        .baseRefName("x")
+                        .headRefName("x")
+                        .repositoryId("x")
+                        .title("x")
+                        .build(),
+                GitHubCreatePullRequestPayloadSelector::clientMutationId));
+        values.add(selector.createRef(
+                GitHubCreateRefInputBuilder.builder()
+                        .name("x")
+                        .oid("x")
+                        .repositoryId("x")
+                        .build(),
+                GitHubCreateRefPayloadSelector::clientMutationId));
+        values.add(selector.createRepository(
+                GitHubCreateRepositoryInputBuilder.builder()
+                        .name("x")
+                        .visibility(GitHubRepositoryVisibility.INTERNAL)
+                        .build(),
+                GitHubCreateRepositoryPayloadSelector::clientMutationId));
+        values.add(selector.createRepositoryCustomProperty(
+                GitHubCreateRepositoryCustomPropertyInputBuilder.builder()
+                        .propertyName("x")
+                        .sourceId("x")
+                        .valueType(GitHubCustomPropertyValueType.MULTI_SELECT)
+                        .build(),
+                GitHubCreateRepositoryCustomPropertyPayloadSelector::clientMutationId));
+        values.add(selector.createRepositoryRuleset(
+                GitHubCreateRepositoryRulesetInputBuilder.builder()
+                        .conditions(GitHubRepositoryRuleConditionsInputBuilder.builder()
+                                .build())
+                        .enforcement(GitHubRuleEnforcement.ACTIVE)
+                        .name("x")
+                        .sourceId("x")
+                        .build(),
+                GitHubCreateRepositoryRulesetPayloadSelector::clientMutationId));
+        values.add(selector.createSponsorsListing(
+                GitHubCreateSponsorsListingInputBuilder.builder().build(),
+                GitHubCreateSponsorsListingPayloadSelector::clientMutationId));
+        values.add(selector.createSponsorsTier(
+                GitHubCreateSponsorsTierInputBuilder.builder()
+                        .amount(1)
+                        .description("x")
+                        .build(),
+                GitHubCreateSponsorsTierPayloadSelector::clientMutationId));
+        values.add(selector.createSponsorship(
+                GitHubCreateSponsorshipInputBuilder.builder().build(),
+                GitHubCreateSponsorshipPayloadSelector::clientMutationId));
+        values.add(selector.createSponsorships(
+                GitHubCreateSponsorshipsInputBuilder.builder()
+                        .sponsorLogin("x")
+                        .sponsorships(List.of(
+                                GitHubBulkSponsorshipBuilder.builder().amount(1).build()))
+                        .build(),
+                GitHubCreateSponsorshipsPayloadSelector::clientMutationId));
+        values.add(selector.createUserList(
+                GitHubCreateUserListInputBuilder.builder().name("x").build(),
+                GitHubCreateUserListPayloadSelector::clientMutationId));
+        values.add(selector.declineTopicSuggestion(
+                GitHubDeclineTopicSuggestionInputBuilder.builder().build(),
+                GitHubDeclineTopicSuggestionPayloadSelector::clientMutationId));
+        values.add(selector.deleteBranchProtectionRule(
+                GitHubDeleteBranchProtectionRuleInputBuilder.builder()
+                        .branchProtectionRuleId("x")
+                        .build(),
+                GitHubDeleteBranchProtectionRulePayloadSelector::clientMutationId));
+        values.add(selector.deleteDeployment(
+                GitHubDeleteDeploymentInputBuilder.builder().id("x").build(),
+                GitHubDeleteDeploymentPayloadSelector::clientMutationId));
+        values.add(selector.deleteDiscussion(
+                GitHubDeleteDiscussionInputBuilder.builder().id("x").build(),
+                GitHubDeleteDiscussionPayloadSelector::clientMutationId));
+        values.add(selector.deleteDiscussionComment(
+                GitHubDeleteDiscussionCommentInputBuilder.builder().id("x").build(),
+                GitHubDeleteDiscussionCommentPayloadSelector::clientMutationId));
+        values.add(selector.deleteEnvironment(
+                GitHubDeleteEnvironmentInputBuilder.builder().id("x").build(),
+                GitHubDeleteEnvironmentPayloadSelector::clientMutationId));
+        values.add(selector.deleteIpAllowListEntry(
+                GitHubDeleteIpAllowListEntryInputBuilder.builder()
+                        .ipAllowListEntryId("x")
+                        .build(),
+                GitHubDeleteIpAllowListEntryPayloadSelector::clientMutationId));
+        values.add(selector.deleteIssue(
+                GitHubDeleteIssueInputBuilder.builder().issueId("x").build(),
+                GitHubDeleteIssuePayloadSelector::clientMutationId));
+        values.add(selector.deleteIssueComment(
+                GitHubDeleteIssueCommentInputBuilder.builder().id("x").build(),
+                GitHubDeleteIssueCommentPayloadSelector::clientMutationId));
+        values.add(selector.deleteIssueField(
+                GitHubDeleteIssueFieldInputBuilder.builder().fieldId("x").build(),
+                GitHubDeleteIssueFieldPayloadSelector::clientMutationId));
+        values.add(selector.deleteIssueFieldValue(
+                GitHubDeleteIssueFieldValueInputBuilder.builder()
+                        .fieldId("x")
+                        .issueId("x")
+                        .build(),
+                GitHubDeleteIssueFieldValuePayloadSelector::clientMutationId));
+        values.add(selector.deleteIssueType(
+                GitHubDeleteIssueTypeInputBuilder.builder().issueTypeId("x").build(),
+                GitHubDeleteIssueTypePayloadSelector::clientMutationId));
+        values.add(selector.deleteLabel(
+                GitHubDeleteLabelInputBuilder.builder().id("x").build(),
+                GitHubDeleteLabelPayloadSelector::clientMutationId));
+        values.add(selector.deleteLinkedBranch(
+                GitHubDeleteLinkedBranchInputBuilder.builder()
+                        .linkedBranchId("x")
+                        .build(),
+                GitHubDeleteLinkedBranchPayloadSelector::clientMutationId));
+        values.add(selector.deletePackageVersion(
+                GitHubDeletePackageVersionInputBuilder.builder()
+                        .packageVersionId("x")
+                        .build(),
+                GitHubDeletePackageVersionPayloadSelector::clientMutationId));
+        values.add(selector.deleteProject(
+                GitHubDeleteProjectInputBuilder.builder().projectId("x").build(),
+                GitHubDeleteProjectPayloadSelector::clientMutationId));
+        values.add(selector.deleteProjectCard(
+                GitHubDeleteProjectCardInputBuilder.builder().cardId("x").build(),
+                GitHubDeleteProjectCardPayloadSelector::clientMutationId));
+        values.add(selector.deleteProjectColumn(
+                GitHubDeleteProjectColumnInputBuilder.builder().columnId("x").build(),
+                GitHubDeleteProjectColumnPayloadSelector::clientMutationId));
+        values.add(selector.deleteProjectV2(
+                GitHubDeleteProjectV2InputBuilder.builder().projectId("x").build(),
+                GitHubDeleteProjectV2PayloadSelector::clientMutationId));
+        values.add(selector.deleteProjectV2Field(
+                GitHubDeleteProjectV2FieldInputBuilder.builder().fieldId("x").build(),
+                GitHubDeleteProjectV2FieldPayloadSelector::clientMutationId));
+        values.add(selector.deleteProjectV2Item(
+                GitHubDeleteProjectV2ItemInputBuilder.builder()
+                        .itemId("x")
+                        .projectId("x")
+                        .build(),
+                GitHubDeleteProjectV2ItemPayloadSelector::clientMutationId));
+        values.add(selector.deleteProjectV2StatusUpdate(
+                GitHubDeleteProjectV2StatusUpdateInputBuilder.builder()
+                        .statusUpdateId("x")
+                        .build(),
+                GitHubDeleteProjectV2StatusUpdatePayloadSelector::clientMutationId));
+        values.add(selector.deleteProjectV2View(
+                GitHubDeleteProjectV2ViewInputBuilder.builder().viewId("x").build(),
+                GitHubDeleteProjectV2ViewPayloadSelector::clientMutationId));
+        values.add(selector.deleteProjectV2Workflow(
+                GitHubDeleteProjectV2WorkflowInputBuilder.builder()
+                        .workflowId("x")
+                        .build(),
+                GitHubDeleteProjectV2WorkflowPayloadSelector::clientMutationId));
+        values.add(selector.deletePullRequestReview(
+                GitHubDeletePullRequestReviewInputBuilder.builder()
+                        .pullRequestReviewId("x")
+                        .build(),
+                GitHubDeletePullRequestReviewPayloadSelector::clientMutationId));
+        values.add(selector.deletePullRequestReviewComment(
+                GitHubDeletePullRequestReviewCommentInputBuilder.builder()
+                        .id("x")
+                        .build(),
+                GitHubDeletePullRequestReviewCommentPayloadSelector::clientMutationId));
+        values.add(selector.deleteRef(
+                GitHubDeleteRefInputBuilder.builder().refId("x").build(),
+                GitHubDeleteRefPayloadSelector::clientMutationId));
+        values.add(selector.deleteRepositoryCustomProperty(
+                GitHubDeleteRepositoryCustomPropertyInputBuilder.builder()
+                        .id("x")
+                        .build(),
+                GitHubDeleteRepositoryCustomPropertyPayloadSelector::clientMutationId));
+        values.add(selector.deleteRepositoryRuleset(
+                GitHubDeleteRepositoryRulesetInputBuilder.builder()
+                        .repositoryRulesetId("x")
+                        .build(),
+                GitHubDeleteRepositoryRulesetPayloadSelector::clientMutationId));
+        values.add(selector.deleteUserList(
+                GitHubDeleteUserListInputBuilder.builder().listId("x").build(),
+                GitHubDeleteUserListPayloadSelector::clientMutationId));
+        values.add(selector.deleteVerifiableDomain(
+                GitHubDeleteVerifiableDomainInputBuilder.builder().id("x").build(),
+                GitHubDeleteVerifiableDomainPayloadSelector::clientMutationId));
+        values.add(selector.dequeuePullRequest(
+                GitHubDequeuePullRequestInputBuilder.builder().id("x").build(),
+                GitHubDequeuePullRequestPayloadSelector::clientMutationId));
+        values.add(selector.disablePullRequestAutoMerge(
+                GitHubDisablePullRequestAutoMergeInputBuilder.builder()
+                        .pullRequestId("x")
+                        .build(),
+                GitHubDisablePullRequestAutoMergePayloadSelector::clientMutationId));
+        values.add(selector.dismissPullRequestReview(
+                GitHubDismissPullRequestReviewInputBuilder.builder()
+                        .message("x")
+                        .pullRequestReviewId("x")
+                        .build(),
+                GitHubDismissPullRequestReviewPayloadSelector::clientMutationId));
+        values.add(selector.dismissRepositoryVulnerabilityAlert(
+                GitHubDismissRepositoryVulnerabilityAlertInputBuilder.builder()
+                        .dismissReason(GitHubDismissReason.FIX_STARTED)
+                        .repositoryVulnerabilityAlertId("x")
+                        .build(),
+                GitHubDismissRepositoryVulnerabilityAlertPayloadSelector::clientMutationId));
+        values.add(selector.enablePullRequestAutoMerge(
+                GitHubEnablePullRequestAutoMergeInputBuilder.builder()
+                        .pullRequestId("x")
+                        .build(),
+                GitHubEnablePullRequestAutoMergePayloadSelector::clientMutationId));
+        values.add(selector.enqueuePullRequest(
+                GitHubEnqueuePullRequestInputBuilder.builder()
+                        .pullRequestId("x")
+                        .build(),
+                GitHubEnqueuePullRequestPayloadSelector::clientMutationId));
+        values.add(selector.followOrganization(
+                GitHubFollowOrganizationInputBuilder.builder()
+                        .organizationId("x")
+                        .build(),
+                GitHubFollowOrganizationPayloadSelector::clientMutationId));
+        values.add(selector.followUser(
+                GitHubFollowUserInputBuilder.builder().userId("x").build(),
+                GitHubFollowUserPayloadSelector::clientMutationId));
+        values.add(selector.grantEnterpriseOrganizationsMigratorRole(
+                GitHubGrantEnterpriseOrganizationsMigratorRoleInputBuilder.builder()
+                        .enterpriseId("x")
+                        .login("x")
+                        .build(),
+                GitHubGrantEnterpriseOrganizationsMigratorRolePayloadSelector::clientMutationId));
+        values.add(selector.grantMigratorRole(
+                GitHubGrantMigratorRoleInputBuilder.builder()
+                        .actor("x")
+                        .actorType(GitHubActorType.TEAM)
+                        .organizationId("x")
+                        .build(),
+                GitHubGrantMigratorRolePayloadSelector::clientMutationId));
+        values.add(selector.importProject(
+                GitHubImportProjectInputBuilder.builder()
+                        .columnImports(List.of(GitHubProjectColumnImportBuilder.builder()
+                                .columnName("x")
+                                .position(1)
+                                .build()))
+                        .name("x")
+                        .ownerName("x")
+                        .build(),
+                GitHubImportProjectPayloadSelector::clientMutationId));
+        values.add(selector.inviteEnterpriseAdmin(
+                GitHubInviteEnterpriseAdminInputBuilder.builder()
+                        .enterpriseId("x")
+                        .build(),
+                GitHubInviteEnterpriseAdminPayloadSelector::clientMutationId));
+        values.add(selector.inviteEnterpriseMember(
+                GitHubInviteEnterpriseMemberInputBuilder.builder()
+                        .enterpriseId("x")
+                        .build(),
+                GitHubInviteEnterpriseMemberPayloadSelector::clientMutationId));
+        values.add(selector.linkProjectV2ToRepository(
+                GitHubLinkProjectV2ToRepositoryInputBuilder.builder()
+                        .projectId("x")
+                        .repositoryId("x")
+                        .build(),
+                GitHubLinkProjectV2ToRepositoryPayloadSelector::clientMutationId));
+        values.add(selector.linkProjectV2ToTeam(
+                GitHubLinkProjectV2ToTeamInputBuilder.builder()
+                        .projectId("x")
+                        .teamId("x")
+                        .build(),
+                GitHubLinkProjectV2ToTeamPayloadSelector::clientMutationId));
+        values.add(selector.linkRepositoryToProject(
+                GitHubLinkRepositoryToProjectInputBuilder.builder()
+                        .projectId("x")
+                        .repositoryId("x")
+                        .build(),
+                GitHubLinkRepositoryToProjectPayloadSelector::clientMutationId));
+        values.add(selector.lockLockable(
+                GitHubLockLockableInputBuilder.builder().lockableId("x").build(),
+                GitHubLockLockablePayloadSelector::clientMutationId));
+        values.add(selector.markDiscussionCommentAsAnswer(
+                GitHubMarkDiscussionCommentAsAnswerInputBuilder.builder()
+                        .id("x")
+                        .build(),
+                GitHubMarkDiscussionCommentAsAnswerPayloadSelector::clientMutationId));
+        values.add(selector.markFileAsViewed(
+                GitHubMarkFileAsViewedInputBuilder.builder()
+                        .path("x")
+                        .pullRequestId("x")
+                        .build(),
+                GitHubMarkFileAsViewedPayloadSelector::clientMutationId));
+        values.add(selector.markProjectV2AsTemplate(
+                GitHubMarkProjectV2AsTemplateInputBuilder.builder()
+                        .projectId("x")
+                        .build(),
+                GitHubMarkProjectV2AsTemplatePayloadSelector::clientMutationId));
+        values.add(selector.markPullRequestReadyForReview(
+                GitHubMarkPullRequestReadyForReviewInputBuilder.builder()
+                        .pullRequestId("x")
+                        .build(),
+                GitHubMarkPullRequestReadyForReviewPayloadSelector::clientMutationId));
+        values.add(selector.mergeBranch(
+                GitHubMergeBranchInputBuilder.builder()
+                        .base("x")
+                        .head("x")
+                        .repositoryId("x")
+                        .build(),
+                GitHubMergeBranchPayloadSelector::clientMutationId));
+        values.add(selector.mergePullRequest(
+                GitHubMergePullRequestInputBuilder.builder().pullRequestId("x").build(),
+                GitHubMergePullRequestPayloadSelector::clientMutationId));
+        values.add(selector.minimizeComment(
+                GitHubMinimizeCommentInputBuilder.builder()
+                        .classifier(GitHubReportedContentClassifiers.ABUSE)
+                        .subjectId("x")
+                        .build(),
+                GitHubMinimizeCommentPayloadSelector::clientMutationId));
+        values.add(selector.moveProjectCard(
+                GitHubMoveProjectCardInputBuilder.builder()
+                        .cardId("x")
+                        .columnId("x")
+                        .build(),
+                GitHubMoveProjectCardPayloadSelector::clientMutationId));
+        values.add(selector.moveProjectColumn(
+                GitHubMoveProjectColumnInputBuilder.builder().columnId("x").build(),
+                GitHubMoveProjectColumnPayloadSelector::clientMutationId));
+        values.add(selector.pinEnvironment(
+                GitHubPinEnvironmentInputBuilder.builder()
+                        .environmentId("x")
+                        .pinned(true)
+                        .build(),
+                GitHubPinEnvironmentPayloadSelector::clientMutationId));
+        values.add(selector.pinIssue(
+                GitHubPinIssueInputBuilder.builder().issueId("x").build(),
+                GitHubPinIssuePayloadSelector::clientMutationId));
+        values.add(selector.pinIssueComment(
+                GitHubPinIssueCommentInputBuilder.builder().issueCommentId("x").build(),
+                GitHubPinIssueCommentPayloadSelector::clientMutationId));
+        values.add(selector.promoteRepositoryCustomProperty(
+                GitHubPromoteRepositoryCustomPropertyInputBuilder.builder()
+                        .repositoryCustomPropertyId("x")
+                        .build(),
+                GitHubPromoteRepositoryCustomPropertyPayloadSelector::clientMutationId));
+        values.add(selector.publishSponsorsTier(
+                GitHubPublishSponsorsTierInputBuilder.builder().tierId("x").build(),
+                GitHubPublishSponsorsTierPayloadSelector::clientMutationId));
+        values.add(selector.regenerateEnterpriseIdentityProviderRecoveryCodes(
+                GitHubRegenerateEnterpriseIdentityProviderRecoveryCodesInputBuilder.builder()
+                        .enterpriseId("x")
+                        .build(),
+                GitHubRegenerateEnterpriseIdentityProviderRecoveryCodesPayloadSelector::clientMutationId));
+        values.add(selector.regenerateVerifiableDomainToken(
+                GitHubRegenerateVerifiableDomainTokenInputBuilder.builder()
+                        .id("x")
+                        .build(),
+                GitHubRegenerateVerifiableDomainTokenPayloadSelector::clientMutationId));
+        values.add(selector.rejectDeployments(
+                GitHubRejectDeploymentsInputBuilder.builder()
+                        .environmentIds(List.of("x"))
+                        .workflowRunId("x")
+                        .build(),
+                GitHubRejectDeploymentsPayloadSelector::clientMutationId));
+        values.add(selector.rejectPendingIssueSuggestions(
+                GitHubRejectPendingIssueSuggestionsInputBuilder.builder()
+                        .actorId("x")
+                        .issueId("x")
+                        .suggestions(List.of(GitHubPendingIssueSuggestionRefBuilder.builder()
+                                .kind(GitHubPendingIssueSuggestionKind.ASSIGNEE)
+                                .build()))
+                        .build(),
+                GitHubRejectPendingIssueSuggestionsPayloadSelector::clientMutationId));
+        values.add(selector.removeAssigneesFromAssignable(
+                GitHubRemoveAssigneesFromAssignableInputBuilder.builder()
+                        .assignableId("x")
+                        .assigneeIds(List.of("x"))
+                        .build(),
+                GitHubRemoveAssigneesFromAssignablePayloadSelector::clientMutationId));
+        values.add(selector.removeBlockedBy(
+                GitHubRemoveBlockedByInputBuilder.builder()
+                        .blockingIssueId("x")
+                        .issueId("x")
+                        .build(),
+                GitHubRemoveBlockedByPayloadSelector::clientMutationId));
+        values.add(selector.removeCloseIssueReferences(
+                GitHubRemoveCloseIssueReferencesInputBuilder.builder()
+                        .issueId("x")
+                        .pullRequestIds(List.of("x"))
+                        .build(),
+                GitHubRemoveCloseIssueReferencesPayloadSelector::clientMutationId));
+        values.add(selector.removeEnterpriseAdmin(
+                GitHubRemoveEnterpriseAdminInputBuilder.builder()
+                        .enterpriseId("x")
+                        .login("x")
+                        .build(),
+                GitHubRemoveEnterpriseAdminPayloadSelector::clientMutationId));
+        values.add(selector.removeEnterpriseIdentityProvider(
+                GitHubRemoveEnterpriseIdentityProviderInputBuilder.builder()
+                        .enterpriseId("x")
+                        .build(),
+                GitHubRemoveEnterpriseIdentityProviderPayloadSelector::clientMutationId));
+        values.add(selector.removeEnterpriseMember(
+                GitHubRemoveEnterpriseMemberInputBuilder.builder()
+                        .enterpriseId("x")
+                        .userId("x")
+                        .build(),
+                GitHubRemoveEnterpriseMemberPayloadSelector::clientMutationId));
+        values.add(selector.removeEnterpriseOrganization(
+                GitHubRemoveEnterpriseOrganizationInputBuilder.builder()
+                        .enterpriseId("x")
+                        .organizationId("x")
+                        .build(),
+                GitHubRemoveEnterpriseOrganizationPayloadSelector::clientMutationId));
+        values.add(selector.removeEnterpriseSupportEntitlement(
+                GitHubRemoveEnterpriseSupportEntitlementInputBuilder.builder()
+                        .enterpriseId("x")
+                        .login("x")
+                        .build(),
+                GitHubRemoveEnterpriseSupportEntitlementPayloadSelector::clientMutationId));
+        values.add(selector.removeLabelsFromLabelable(
+                GitHubRemoveLabelsFromLabelableInputBuilder.builder()
+                        .labelIds(List.of("x"))
+                        .labelableId("x")
+                        .build(),
+                GitHubRemoveLabelsFromLabelablePayloadSelector::clientMutationId));
+        values.add(selector.removeOutsideCollaborator(
+                GitHubRemoveOutsideCollaboratorInputBuilder.builder()
+                        .organizationId("x")
+                        .userId("x")
+                        .build(),
+                GitHubRemoveOutsideCollaboratorPayloadSelector::clientMutationId));
+        values.add(selector.removePullRequestCreationCapBypassUsers(
+                GitHubRemovePullRequestCreationCapBypassUsersInputBuilder.builder()
+                        .repositoryId("x")
+                        .userIds(List.of("x"))
+                        .build(),
+                GitHubRemovePullRequestCreationCapBypassUsersPayloadSelector::clientMutationId));
+        values.add(selector.removeReaction(
+                GitHubRemoveReactionInputBuilder.builder()
+                        .content(GitHubReactionContent.CONFUSED)
+                        .subjectId("x")
+                        .build(),
+                GitHubRemoveReactionPayloadSelector::clientMutationId));
+        values.add(selector.removeRelatesTo(
+                GitHubRemoveRelatesToInputBuilder.builder()
+                        .issueId("x")
+                        .relatedIssueId("x")
+                        .build(),
+                GitHubRemoveRelatesToPayloadSelector::clientMutationId));
+        values.add(selector.removeStar(
+                GitHubRemoveStarInputBuilder.builder().starrableId("x").build(),
+                GitHubRemoveStarPayloadSelector::clientMutationId));
+        values.add(selector.removeSubIssue(
+                GitHubRemoveSubIssueInputBuilder.builder()
+                        .issueId("x")
+                        .subIssueId("x")
+                        .build(),
+                GitHubRemoveSubIssuePayloadSelector::clientMutationId));
+        values.add(selector.removeUpvote(
+                GitHubRemoveUpvoteInputBuilder.builder().subjectId("x").build(),
+                GitHubRemoveUpvotePayloadSelector::clientMutationId));
+        values.add(selector.reopenDiscussion(
+                GitHubReopenDiscussionInputBuilder.builder().discussionId("x").build(),
+                GitHubReopenDiscussionPayloadSelector::clientMutationId));
+        values.add(selector.reopenIssue(
+                GitHubReopenIssueInputBuilder.builder().issueId("x").build(),
+                GitHubReopenIssuePayloadSelector::clientMutationId));
+        values.add(selector.reopenPullRequest(
+                GitHubReopenPullRequestInputBuilder.builder().pullRequestId("x").build(),
+                GitHubReopenPullRequestPayloadSelector::clientMutationId));
+        values.add(selector.reorderEnvironment(
+                GitHubReorderEnvironmentInputBuilder.builder()
+                        .environmentId("x")
+                        .position(1)
+                        .build(),
+                GitHubReorderEnvironmentPayloadSelector::clientMutationId));
+        values.add(selector.replaceActorsForAssignable(
+                GitHubReplaceActorsForAssignableInputBuilder.builder()
+                        .assignableId("x")
+                        .build(),
+                GitHubReplaceActorsForAssignablePayloadSelector::clientMutationId));
+        values.add(selector.reprioritizeSubIssue(
+                GitHubReprioritizeSubIssueInputBuilder.builder()
+                        .issueId("x")
+                        .subIssueId("x")
+                        .build(),
+                GitHubReprioritizeSubIssuePayloadSelector::clientMutationId));
+        values.add(selector.requestCopilotCodeReview(
+                GitHubRequestCopilotCodeReviewInputBuilder.builder()
+                        .pullRequestId("x")
+                        .build(),
+                GitHubRequestCopilotCodeReviewPayloadSelector::clientMutationId));
+        values.add(selector.requestReviews(
+                GitHubRequestReviewsInputBuilder.builder().pullRequestId("x").build(),
+                GitHubRequestReviewsPayloadSelector::clientMutationId));
+        values.add(selector.requestReviewsByLogin(
+                GitHubRequestReviewsByLoginInputBuilder.builder()
+                        .pullRequestId("x")
+                        .build(),
+                GitHubRequestReviewsByLoginPayloadSelector::clientMutationId));
+        values.add(selector.rerequestCheckSuite(
+                GitHubRerequestCheckSuiteInputBuilder.builder()
+                        .checkSuiteId("x")
+                        .repositoryId("x")
+                        .build(),
+                GitHubRerequestCheckSuitePayloadSelector::clientMutationId));
+        values.add(selector.rerequestReviews(
+                GitHubRerequestReviewsInputBuilder.builder().pullRequestId("x").build(),
+                GitHubRerequestReviewsPayloadSelector::clientMutationId));
+        values.add(selector.resolveReviewThread(
+                GitHubResolveReviewThreadInputBuilder.builder().threadId("x").build(),
+                GitHubResolveReviewThreadPayloadSelector::clientMutationId));
+        values.add(selector.retireSponsorsTier(
+                GitHubRetireSponsorsTierInputBuilder.builder().tierId("x").build(),
+                GitHubRetireSponsorsTierPayloadSelector::clientMutationId));
+        values.add(selector.revertPullRequest(
+                GitHubRevertPullRequestInputBuilder.builder().pullRequestId("x").build(),
+                GitHubRevertPullRequestPayloadSelector::clientMutationId));
+        values.add(selector.revokeEnterpriseOrganizationsMigratorRole(
+                GitHubRevokeEnterpriseOrganizationsMigratorRoleInputBuilder.builder()
+                        .enterpriseId("x")
+                        .login("x")
+                        .build(),
+                GitHubRevokeEnterpriseOrganizationsMigratorRolePayloadSelector::clientMutationId));
+        values.add(selector.revokeMigratorRole(
+                GitHubRevokeMigratorRoleInputBuilder.builder()
+                        .actor("x")
+                        .actorType(GitHubActorType.TEAM)
+                        .organizationId("x")
+                        .build(),
+                GitHubRevokeMigratorRolePayloadSelector::clientMutationId));
+        values.add(selector.setEnterpriseIdentityProvider(
+                GitHubSetEnterpriseIdentityProviderInputBuilder.builder()
+                        .digestMethod(GitHubSamlDigestAlgorithm.SHA1)
+                        .enterpriseId("x")
+                        .idpCertificate("x")
+                        .signatureMethod(GitHubSamlSignatureAlgorithm.RSA_SHA1)
+                        .ssoUrl("x")
+                        .build(),
+                GitHubSetEnterpriseIdentityProviderPayloadSelector::clientMutationId));
+        values.add(selector.setIssueFieldValue(
+                GitHubSetIssueFieldValueInputBuilder.builder()
+                        .issueFields(List.of(GitHubIssueFieldCreateOrUpdateInputBuilder.builder()
+                                .fieldId("x")
+                                .build()))
+                        .issueId("x")
+                        .build(),
+                GitHubSetIssueFieldValuePayloadSelector::clientMutationId));
+        values.add(selector.setIssueStatus(
+                GitHubSetIssueStatusInputBuilder.builder()
+                        .issueId("x")
+                        .statusId("x")
+                        .build(),
+                GitHubSetIssueStatusPayloadSelector::clientMutationId));
+        values.add(selector.setOrganizationInteractionLimit(
+                GitHubSetOrganizationInteractionLimitInputBuilder.builder()
+                        .limit(GitHubRepositoryInteractionLimit.COLLABORATORS_ONLY)
+                        .organizationId("x")
+                        .build(),
+                GitHubSetOrganizationInteractionLimitPayloadSelector::clientMutationId));
+        values.add(selector.setRepositoryCustomPropertyValues(
+                GitHubSetRepositoryCustomPropertyValuesInputBuilder.builder()
+                        .properties(List.of(GitHubCustomPropertyValueInputBuilder.builder()
+                                .propertyName("x")
+                                .build()))
+                        .repositoryId("x")
+                        .build(),
+                GitHubSetRepositoryCustomPropertyValuesPayloadSelector::clientMutationId));
+        values.add(selector.setRepositoryInteractionLimit(
+                GitHubSetRepositoryInteractionLimitInputBuilder.builder()
+                        .limit(GitHubRepositoryInteractionLimit.COLLABORATORS_ONLY)
+                        .repositoryId("x")
+                        .build(),
+                GitHubSetRepositoryInteractionLimitPayloadSelector::clientMutationId));
+        values.add(selector.setUserInteractionLimit(
+                GitHubSetUserInteractionLimitInputBuilder.builder()
+                        .limit(GitHubRepositoryInteractionLimit.COLLABORATORS_ONLY)
+                        .userId("x")
+                        .build(),
+                GitHubSetUserInteractionLimitPayloadSelector::clientMutationId));
+        values.add(selector.startOrganizationMigration(
+                GitHubStartOrganizationMigrationInputBuilder.builder()
+                        .sourceAccessToken("x")
+                        .sourceOrgUrl("x")
+                        .targetEnterpriseId("x")
+                        .targetOrgName("x")
+                        .build(),
+                GitHubStartOrganizationMigrationPayloadSelector::clientMutationId));
+        values.add(selector.startRepositoryMigration(
+                GitHubStartRepositoryMigrationInputBuilder.builder()
+                        .ownerId("x")
+                        .repositoryName("x")
+                        .sourceId("x")
+                        .sourceRepositoryUrl("x")
+                        .build(),
+                GitHubStartRepositoryMigrationPayloadSelector::clientMutationId));
+        values.add(selector.submitPullRequestReview(
+                GitHubSubmitPullRequestReviewInputBuilder.builder()
+                        .event(GitHubPullRequestReviewEvent.APPROVE)
+                        .build(),
+                GitHubSubmitPullRequestReviewPayloadSelector::clientMutationId));
+        values.add(selector.transferEnterpriseOrganization(
+                GitHubTransferEnterpriseOrganizationInputBuilder.builder()
+                        .destinationEnterpriseId("x")
+                        .organizationId("x")
+                        .build(),
+                GitHubTransferEnterpriseOrganizationPayloadSelector::clientMutationId));
+        values.add(selector.transferIssue(
+                GitHubTransferIssueInputBuilder.builder()
+                        .issueId("x")
+                        .repositoryId("x")
+                        .build(),
+                GitHubTransferIssuePayloadSelector::clientMutationId));
+        values.add(selector.unarchiveProjectV2Item(
+                GitHubUnarchiveProjectV2ItemInputBuilder.builder()
+                        .itemId("x")
+                        .projectId("x")
+                        .build(),
+                GitHubUnarchiveProjectV2ItemPayloadSelector::clientMutationId));
+        values.add(selector.unarchivePullRequest(
+                GitHubUnarchivePullRequestInputBuilder.builder()
+                        .pullRequestId("x")
+                        .build(),
+                GitHubUnarchivePullRequestPayloadSelector::clientMutationId));
+        values.add(selector.unarchiveRepository(
+                GitHubUnarchiveRepositoryInputBuilder.builder()
+                        .repositoryId("x")
+                        .build(),
+                GitHubUnarchiveRepositoryPayloadSelector::clientMutationId));
+        values.add(selector.unfollowOrganization(
+                GitHubUnfollowOrganizationInputBuilder.builder()
+                        .organizationId("x")
+                        .build(),
+                GitHubUnfollowOrganizationPayloadSelector::clientMutationId));
+        values.add(selector.unfollowUser(
+                GitHubUnfollowUserInputBuilder.builder().userId("x").build(),
+                GitHubUnfollowUserPayloadSelector::clientMutationId));
+        values.add(selector.unlinkProjectV2FromRepository(
+                GitHubUnlinkProjectV2FromRepositoryInputBuilder.builder()
+                        .projectId("x")
+                        .repositoryId("x")
+                        .build(),
+                GitHubUnlinkProjectV2FromRepositoryPayloadSelector::clientMutationId));
+        values.add(selector.unlinkProjectV2FromTeam(
+                GitHubUnlinkProjectV2FromTeamInputBuilder.builder()
+                        .projectId("x")
+                        .teamId("x")
+                        .build(),
+                GitHubUnlinkProjectV2FromTeamPayloadSelector::clientMutationId));
+        values.add(selector.unlinkRepositoryFromProject(
+                GitHubUnlinkRepositoryFromProjectInputBuilder.builder()
+                        .projectId("x")
+                        .repositoryId("x")
+                        .build(),
+                GitHubUnlinkRepositoryFromProjectPayloadSelector::clientMutationId));
+        values.add(selector.unlockLockable(
+                GitHubUnlockLockableInputBuilder.builder().lockableId("x").build(),
+                GitHubUnlockLockablePayloadSelector::clientMutationId));
+        values.add(selector.unmarkDiscussionCommentAsAnswer(
+                GitHubUnmarkDiscussionCommentAsAnswerInputBuilder.builder()
+                        .id("x")
+                        .build(),
+                GitHubUnmarkDiscussionCommentAsAnswerPayloadSelector::clientMutationId));
+        values.add(selector.unmarkFileAsViewed(
+                GitHubUnmarkFileAsViewedInputBuilder.builder()
+                        .path("x")
+                        .pullRequestId("x")
+                        .build(),
+                GitHubUnmarkFileAsViewedPayloadSelector::clientMutationId));
+        values.add(selector.unmarkIssueAsDuplicate(
+                GitHubUnmarkIssueAsDuplicateInputBuilder.builder()
+                        .canonicalId("x")
+                        .duplicateId("x")
+                        .build(),
+                GitHubUnmarkIssueAsDuplicatePayloadSelector::clientMutationId));
+        values.add(selector.unmarkProjectV2AsTemplate(
+                GitHubUnmarkProjectV2AsTemplateInputBuilder.builder()
+                        .projectId("x")
+                        .build(),
+                GitHubUnmarkProjectV2AsTemplatePayloadSelector::clientMutationId));
+        values.add(selector.unminimizeComment(
+                GitHubUnminimizeCommentInputBuilder.builder().subjectId("x").build(),
+                GitHubUnminimizeCommentPayloadSelector::clientMutationId));
+        values.add(selector.unpinIssue(
+                GitHubUnpinIssueInputBuilder.builder().issueId("x").build(),
+                GitHubUnpinIssuePayloadSelector::clientMutationId));
+        values.add(selector.unpinIssueComment(
+                GitHubUnpinIssueCommentInputBuilder.builder()
+                        .issueCommentId("x")
+                        .build(),
+                GitHubUnpinIssueCommentPayloadSelector::clientMutationId));
+        values.add(selector.unresolveReviewThread(
+                GitHubUnresolveReviewThreadInputBuilder.builder().threadId("x").build(),
+                GitHubUnresolveReviewThreadPayloadSelector::clientMutationId));
+        values.add(selector.updateBranchProtectionRule(
+                GitHubUpdateBranchProtectionRuleInputBuilder.builder()
+                        .branchProtectionRuleId("x")
+                        .build(),
+                GitHubUpdateBranchProtectionRulePayloadSelector::clientMutationId));
+        values.add(selector.updateCheckRun(
+                GitHubUpdateCheckRunInputBuilder.builder()
+                        .checkRunId("x")
+                        .repositoryId("x")
+                        .build(),
+                GitHubUpdateCheckRunPayloadSelector::clientMutationId));
+        values.add(selector.updateCheckSuitePreferences(
+                GitHubUpdateCheckSuitePreferencesInputBuilder.builder()
+                        .autoTriggerPreferences(List.of(GitHubCheckSuiteAutoTriggerPreferenceBuilder.builder()
+                                .appId("x")
+                                .setting(true)
+                                .build()))
+                        .repositoryId("x")
+                        .build(),
+                GitHubUpdateCheckSuitePreferencesPayloadSelector::clientMutationId));
+        values.add(selector.updateDiscussion(
+                GitHubUpdateDiscussionInputBuilder.builder().discussionId("x").build(),
+                GitHubUpdateDiscussionPayloadSelector::clientMutationId));
+        values.add(selector.updateDiscussionComment(
+                GitHubUpdateDiscussionCommentInputBuilder.builder()
+                        .body("x")
+                        .commentId("x")
+                        .build(),
+                GitHubUpdateDiscussionCommentPayloadSelector::clientMutationId));
+        values.add(selector.updateEnterpriseAdministratorRole(
+                GitHubUpdateEnterpriseAdministratorRoleInputBuilder.builder()
+                        .enterpriseId("x")
+                        .login("x")
+                        .role(GitHubEnterpriseAdministratorRole.BILLING_MANAGER)
+                        .build(),
+                GitHubUpdateEnterpriseAdministratorRolePayloadSelector::clientMutationId));
+        values.add(selector.updateEnterpriseAllowPrivateRepositoryForkingSetting(
+                GitHubUpdateEnterpriseAllowPrivateRepositoryForkingSettingInputBuilder.builder()
+                        .enterpriseId("x")
+                        .settingValue(GitHubEnterpriseEnabledDisabledSettingValue.DISABLED)
+                        .build(),
+                GitHubUpdateEnterpriseAllowPrivateRepositoryForkingSettingPayloadSelector::clientMutationId));
+        values.add(selector.updateEnterpriseCopilotCodeReviewPolicy(
+                GitHubUpdateEnterpriseCopilotCodeReviewPolicyInputBuilder.builder()
+                        .enterpriseId("x")
+                        .policyState(GitHubEnterpriseCopilotCodeReviewPolicyState.CONFIGURED_BY_ORGANIZATION_ADMINS)
+                        .build(),
+                GitHubUpdateEnterpriseCopilotCodeReviewPolicyPayloadSelector::clientMutationId));
+        values.add(selector.updateEnterpriseDefaultRepositoryPermissionSetting(
+                GitHubUpdateEnterpriseDefaultRepositoryPermissionSettingInputBuilder.builder()
+                        .enterpriseId("x")
+                        .settingValue(GitHubEnterpriseDefaultRepositoryPermissionSettingValue.ADMIN)
+                        .build(),
+                GitHubUpdateEnterpriseDefaultRepositoryPermissionSettingPayloadSelector::clientMutationId));
+        values.add(selector.updateEnterpriseDeployKeySetting(
+                GitHubUpdateEnterpriseDeployKeySettingInputBuilder.builder()
+                        .enterpriseId("x")
+                        .settingValue(GitHubEnterpriseEnabledDisabledSettingValue.DISABLED)
+                        .build(),
+                GitHubUpdateEnterpriseDeployKeySettingPayloadSelector::clientMutationId));
+        values.add(selector.updateEnterpriseMembersCanChangeRepositoryVisibilitySetting(
+                GitHubUpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingInputBuilder.builder()
+                        .enterpriseId("x")
+                        .settingValue(GitHubEnterpriseEnabledDisabledSettingValue.DISABLED)
+                        .build(),
+                GitHubUpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayloadSelector::clientMutationId));
+        values.add(selector.updateEnterpriseMembersCanCreateRepositoriesSetting(
+                GitHubUpdateEnterpriseMembersCanCreateRepositoriesSettingInputBuilder.builder()
+                        .enterpriseId("x")
+                        .build(),
+                GitHubUpdateEnterpriseMembersCanCreateRepositoriesSettingPayloadSelector::clientMutationId));
+        values.add(selector.updateEnterpriseMembersCanDeleteIssuesSetting(
+                GitHubUpdateEnterpriseMembersCanDeleteIssuesSettingInputBuilder.builder()
+                        .enterpriseId("x")
+                        .settingValue(GitHubEnterpriseEnabledDisabledSettingValue.DISABLED)
+                        .build(),
+                GitHubUpdateEnterpriseMembersCanDeleteIssuesSettingPayloadSelector::clientMutationId));
+        values.add(selector.updateEnterpriseMembersCanDeleteRepositoriesSetting(
+                GitHubUpdateEnterpriseMembersCanDeleteRepositoriesSettingInputBuilder.builder()
+                        .enterpriseId("x")
+                        .settingValue(GitHubEnterpriseEnabledDisabledSettingValue.DISABLED)
+                        .build(),
+                GitHubUpdateEnterpriseMembersCanDeleteRepositoriesSettingPayloadSelector::clientMutationId));
+        values.add(selector.updateEnterpriseMembersCanInviteCollaboratorsSetting(
+                GitHubUpdateEnterpriseMembersCanInviteCollaboratorsSettingInputBuilder.builder()
+                        .enterpriseId("x")
+                        .settingValue(GitHubEnterpriseEnabledDisabledSettingValue.DISABLED)
+                        .build(),
+                GitHubUpdateEnterpriseMembersCanInviteCollaboratorsSettingPayloadSelector::clientMutationId));
+        values.add(selector.updateEnterpriseMembersCanMakePurchasesSetting(
+                GitHubUpdateEnterpriseMembersCanMakePurchasesSettingInputBuilder.builder()
+                        .enterpriseId("x")
+                        .settingValue(GitHubEnterpriseMembersCanMakePurchasesSettingValue.DISABLED)
+                        .build(),
+                GitHubUpdateEnterpriseMembersCanMakePurchasesSettingPayloadSelector::clientMutationId));
+        values.add(selector.updateEnterpriseMembersCanUpdateProtectedBranchesSetting(
+                GitHubUpdateEnterpriseMembersCanUpdateProtectedBranchesSettingInputBuilder.builder()
+                        .enterpriseId("x")
+                        .settingValue(GitHubEnterpriseEnabledDisabledSettingValue.DISABLED)
+                        .build(),
+                GitHubUpdateEnterpriseMembersCanUpdateProtectedBranchesSettingPayloadSelector::clientMutationId));
+        values.add(selector.updateEnterpriseMembersCanViewDependencyInsightsSetting(
+                GitHubUpdateEnterpriseMembersCanViewDependencyInsightsSettingInputBuilder.builder()
+                        .enterpriseId("x")
+                        .settingValue(GitHubEnterpriseEnabledDisabledSettingValue.DISABLED)
+                        .build(),
+                GitHubUpdateEnterpriseMembersCanViewDependencyInsightsSettingPayloadSelector::clientMutationId));
+        values.add(selector.updateEnterpriseOrganizationProjectsSetting(
+                GitHubUpdateEnterpriseOrganizationProjectsSettingInputBuilder.builder()
+                        .enterpriseId("x")
+                        .settingValue(GitHubEnterpriseEnabledDisabledSettingValue.DISABLED)
+                        .build(),
+                GitHubUpdateEnterpriseOrganizationProjectsSettingPayloadSelector::clientMutationId));
+        values.add(selector.updateEnterpriseOwnerOrganizationRole(
+                GitHubUpdateEnterpriseOwnerOrganizationRoleInputBuilder.builder()
+                        .enterpriseId("x")
+                        .organizationId("x")
+                        .organizationRole(GitHubRoleInOrganization.DIRECT_MEMBER)
+                        .build(),
+                GitHubUpdateEnterpriseOwnerOrganizationRolePayloadSelector::clientMutationId));
+        values.add(selector.updateEnterpriseProfile(
+                GitHubUpdateEnterpriseProfileInputBuilder.builder()
+                        .enterpriseId("x")
+                        .build(),
+                GitHubUpdateEnterpriseProfilePayloadSelector::clientMutationId));
+        values.add(selector.updateEnterpriseRepositoryProjectsSetting(
+                GitHubUpdateEnterpriseRepositoryProjectsSettingInputBuilder.builder()
+                        .enterpriseId("x")
+                        .settingValue(GitHubEnterpriseEnabledDisabledSettingValue.DISABLED)
+                        .build(),
+                GitHubUpdateEnterpriseRepositoryProjectsSettingPayloadSelector::clientMutationId));
+        values.add(selector.updateEnterpriseTwoFactorAuthenticationDisallowedMethodsSetting(
+                GitHubUpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingInputBuilder.builder()
+                        .enterpriseId("x")
+                        .settingValue(GitHubEnterpriseDisallowedMethodsSettingValue.INSECURE)
+                        .build(),
+                GitHubUpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingPayloadSelector
+                        ::clientMutationId));
+        values.add(selector.updateEnterpriseTwoFactorAuthenticationRequiredSetting(
+                GitHubUpdateEnterpriseTwoFactorAuthenticationRequiredSettingInputBuilder.builder()
+                        .enterpriseId("x")
+                        .settingValue(GitHubEnterpriseEnabledSettingValue.ENABLED)
+                        .build(),
+                GitHubUpdateEnterpriseTwoFactorAuthenticationRequiredSettingPayloadSelector::clientMutationId));
+        values.add(selector.updateEnvironment(
+                GitHubUpdateEnvironmentInputBuilder.builder().environmentId("x").build(),
+                GitHubUpdateEnvironmentPayloadSelector::clientMutationId));
+        values.add(selector.updateIpAllowListEnabledSetting(
+                GitHubUpdateIpAllowListEnabledSettingInputBuilder.builder()
+                        .ownerId("x")
+                        .settingValue(GitHubIpAllowListEnabledSettingValue.DISABLED)
+                        .build(),
+                GitHubUpdateIpAllowListEnabledSettingPayloadSelector::clientMutationId));
+        values.add(selector.updateIpAllowListEntry(
+                GitHubUpdateIpAllowListEntryInputBuilder.builder()
+                        .allowListValue("x")
+                        .ipAllowListEntryId("x")
+                        .isActive(true)
+                        .build(),
+                GitHubUpdateIpAllowListEntryPayloadSelector::clientMutationId));
+        values.add(selector.updateIpAllowListForInstalledAppsEnabledSetting(
+                GitHubUpdateIpAllowListForInstalledAppsEnabledSettingInputBuilder.builder()
+                        .ownerId("x")
+                        .settingValue(GitHubIpAllowListForInstalledAppsEnabledSettingValue.DISABLED)
+                        .build(),
+                GitHubUpdateIpAllowListForInstalledAppsEnabledSettingPayloadSelector::clientMutationId));
+        values.add(selector.updateIpAllowListUserLevelEnforcementEnabledSetting(
+                GitHubUpdateIpAllowListUserLevelEnforcementEnabledSettingInputBuilder.builder()
+                        .ownerId("x")
+                        .settingValue(GitHubIpAllowListUserLevelEnforcementEnabledSettingValue.DISABLED)
+                        .build(),
+                GitHubUpdateIpAllowListUserLevelEnforcementEnabledSettingPayloadSelector::clientMutationId));
+        values.add(selector.updateIssue(
+                GitHubUpdateIssueInputBuilder.builder().id("x").build(),
+                GitHubUpdateIssuePayloadSelector::clientMutationId));
+        values.add(selector.updateIssueComment(
+                GitHubUpdateIssueCommentInputBuilder.builder().body("x").id("x").build(),
+                GitHubUpdateIssueCommentPayloadSelector::clientMutationId));
+        values.add(selector.updateIssueField(
+                GitHubUpdateIssueFieldInputBuilder.builder().id("x").build(),
+                GitHubUpdateIssueFieldPayloadSelector::clientMutationId));
+        values.add(selector.updateIssueFieldValue(
+                GitHubUpdateIssueFieldValueInputBuilder.builder()
+                        .issueField(GitHubIssueFieldCreateOrUpdateInputBuilder.builder()
+                                .fieldId("x")
+                                .build())
+                        .issueId("x")
+                        .build(),
+                GitHubUpdateIssueFieldValuePayloadSelector::clientMutationId));
+        values.add(selector.updateIssueIssueType(
+                GitHubUpdateIssueIssueTypeInputBuilder.builder().issueId("x").build(),
+                GitHubUpdateIssueIssueTypePayloadSelector::clientMutationId));
+        values.add(selector.updateIssueType(
+                GitHubUpdateIssueTypeInputBuilder.builder().issueTypeId("x").build(),
+                GitHubUpdateIssueTypePayloadSelector::clientMutationId));
+        values.add(selector.updateLabel(
+                GitHubUpdateLabelInputBuilder.builder().id("x").build(),
+                GitHubUpdateLabelPayloadSelector::clientMutationId));
+        values.add(selector.updateNotificationRestrictionSetting(
+                GitHubUpdateNotificationRestrictionSettingInputBuilder.builder()
+                        .ownerId("x")
+                        .settingValue(GitHubNotificationRestrictionSettingValue.DISABLED)
+                        .build(),
+                GitHubUpdateNotificationRestrictionSettingPayloadSelector::clientMutationId));
+        values.add(selector.updateOrganizationAllowPrivateRepositoryForkingSetting(
+                GitHubUpdateOrganizationAllowPrivateRepositoryForkingSettingInputBuilder.builder()
+                        .forkingEnabled(true)
+                        .organizationId("x")
+                        .build(),
+                GitHubUpdateOrganizationAllowPrivateRepositoryForkingSettingPayloadSelector::clientMutationId));
+        values.add(selector.updateOrganizationCopilotCodeReviewPolicy(
+                GitHubUpdateOrganizationCopilotCodeReviewPolicyInputBuilder.builder()
+                        .organizationId("x")
+                        .state(GitHubOrganizationCopilotCodeReviewPolicyState.DISABLED)
+                        .build(),
+                GitHubUpdateOrganizationCopilotCodeReviewPolicyPayloadSelector::clientMutationId));
+        values.add(selector.updateOrganizationCopilotCodeReviewRunnerConfiguration(
+                GitHubUpdateOrganizationCopilotCodeReviewRunnerConfigurationInputBuilder.builder()
+                        .organizationId("x")
+                        .runnerType(GitHubCopilotCodeReviewRunnerType.LABELED)
+                        .build(),
+                GitHubUpdateOrganizationCopilotCodeReviewRunnerConfigurationPayloadSelector::clientMutationId));
+        values.add(selector.updateOrganizationCopilotCodeReviewSettings(
+                GitHubUpdateOrganizationCopilotCodeReviewSettingsInputBuilder.builder()
+                        .organizationId("x")
+                        .build(),
+                GitHubUpdateOrganizationCopilotCodeReviewSettingsPayloadSelector::clientMutationId));
+        values.add(selector.updateOrganizationWebCommitSignoffSetting(
+                GitHubUpdateOrganizationWebCommitSignoffSettingInputBuilder.builder()
+                        .organizationId("x")
+                        .webCommitSignoffRequired(true)
+                        .build(),
+                GitHubUpdateOrganizationWebCommitSignoffSettingPayloadSelector::clientMutationId));
+        values.add(selector.updatePatreonSponsorability(
+                GitHubUpdatePatreonSponsorabilityInputBuilder.builder()
+                        .enablePatreonSponsorships(true)
+                        .build(),
+                GitHubUpdatePatreonSponsorabilityPayloadSelector::clientMutationId));
+        values.add(selector.updateProject(
+                GitHubUpdateProjectInputBuilder.builder().projectId("x").build(),
+                GitHubUpdateProjectPayloadSelector::clientMutationId));
+        values.add(selector.updateProjectCard(
+                GitHubUpdateProjectCardInputBuilder.builder().projectCardId("x").build(),
+                GitHubUpdateProjectCardPayloadSelector::clientMutationId));
+        values.add(selector.updateProjectColumn(
+                GitHubUpdateProjectColumnInputBuilder.builder()
+                        .name("x")
+                        .projectColumnId("x")
+                        .build(),
+                GitHubUpdateProjectColumnPayloadSelector::clientMutationId));
+        values.add(selector.updateProjectV2(
+                GitHubUpdateProjectV2InputBuilder.builder().projectId("x").build(),
+                GitHubUpdateProjectV2PayloadSelector::clientMutationId));
+        values.add(selector.updateProjectV2Collaborators(
+                GitHubUpdateProjectV2CollaboratorsInputBuilder.builder()
+                        .collaborators(List.of(GitHubProjectV2CollaboratorBuilder.builder()
+                                .role(GitHubProjectV2Roles.ADMIN)
+                                .build()))
+                        .projectId("x")
+                        .build(),
+                GitHubUpdateProjectV2CollaboratorsPayloadSelector::clientMutationId));
+        values.add(selector.updateProjectV2DraftIssue(
+                GitHubUpdateProjectV2DraftIssueInputBuilder.builder()
+                        .draftIssueId("x")
+                        .build(),
+                GitHubUpdateProjectV2DraftIssuePayloadSelector::clientMutationId));
+        values.add(selector.updateProjectV2Field(
+                GitHubUpdateProjectV2FieldInputBuilder.builder().fieldId("x").build(),
+                GitHubUpdateProjectV2FieldPayloadSelector::clientMutationId));
+        values.add(selector.updateProjectV2ItemFieldValue(
+                GitHubUpdateProjectV2ItemFieldValueInputBuilder.builder()
+                        .fieldId("x")
+                        .itemId("x")
+                        .projectId("x")
+                        .value(GitHubProjectV2FieldValueBuilder.builder().build())
+                        .build(),
+                GitHubUpdateProjectV2ItemFieldValuePayloadSelector::clientMutationId));
+        values.add(selector.updateProjectV2ItemPosition(
+                GitHubUpdateProjectV2ItemPositionInputBuilder.builder()
+                        .itemId("x")
+                        .projectId("x")
+                        .build(),
+                GitHubUpdateProjectV2ItemPositionPayloadSelector::clientMutationId));
+        values.add(selector.updateProjectV2StatusUpdate(
+                GitHubUpdateProjectV2StatusUpdateInputBuilder.builder()
+                        .statusUpdateId("x")
+                        .build(),
+                GitHubUpdateProjectV2StatusUpdatePayloadSelector::clientMutationId));
+        values.add(selector.updateProjectV2View(
+                GitHubUpdateProjectV2ViewInputBuilder.builder().viewId("x").build(),
+                GitHubUpdateProjectV2ViewPayloadSelector::clientMutationId));
+        values.add(selector.updatePullRequest(
+                GitHubUpdatePullRequestInputBuilder.builder().pullRequestId("x").build(),
+                GitHubUpdatePullRequestPayloadSelector::clientMutationId));
+        values.add(selector.updatePullRequestBranch(
+                GitHubUpdatePullRequestBranchInputBuilder.builder()
+                        .pullRequestId("x")
+                        .build(),
+                GitHubUpdatePullRequestBranchPayloadSelector::clientMutationId));
+        values.add(selector.updatePullRequestReview(
+                GitHubUpdatePullRequestReviewInputBuilder.builder()
+                        .body("x")
+                        .pullRequestReviewId("x")
+                        .build(),
+                GitHubUpdatePullRequestReviewPayloadSelector::clientMutationId));
+        values.add(selector.updatePullRequestReviewComment(
+                GitHubUpdatePullRequestReviewCommentInputBuilder.builder()
+                        .body("x")
+                        .pullRequestReviewCommentId("x")
+                        .build(),
+                GitHubUpdatePullRequestReviewCommentPayloadSelector::clientMutationId));
+        values.add(selector.updateRef(
+                GitHubUpdateRefInputBuilder.builder().oid("x").refId("x").build(),
+                GitHubUpdateRefPayloadSelector::clientMutationId));
+        values.add(selector.updateRefs(
+                GitHubUpdateRefsInputBuilder.builder()
+                        .refUpdates(List.of(GitHubRefUpdateBuilder.builder()
+                                .afterOid("x")
+                                .name("x")
+                                .build()))
+                        .repositoryId("x")
+                        .build(),
+                GitHubUpdateRefsPayloadSelector::clientMutationId));
+        values.add(selector.updateRepository(
+                GitHubUpdateRepositoryInputBuilder.builder().repositoryId("x").build(),
+                GitHubUpdateRepositoryPayloadSelector::clientMutationId));
+        values.add(selector.updateRepositoryCopilotCodeReviewSettings(
+                GitHubUpdateRepositoryCopilotCodeReviewSettingsInputBuilder.builder()
+                        .repositoryId("x")
+                        .build(),
+                GitHubUpdateRepositoryCopilotCodeReviewSettingsPayloadSelector::clientMutationId));
+        values.add(selector.updateRepositoryCustomProperty(
+                GitHubUpdateRepositoryCustomPropertyInputBuilder.builder()
+                        .repositoryCustomPropertyId("x")
+                        .build(),
+                GitHubUpdateRepositoryCustomPropertyPayloadSelector::clientMutationId));
+        values.add(selector.updateRepositoryRuleset(
+                GitHubUpdateRepositoryRulesetInputBuilder.builder()
+                        .repositoryRulesetId("x")
+                        .build(),
+                GitHubUpdateRepositoryRulesetPayloadSelector::clientMutationId));
+        values.add(selector.updateRepositoryWebCommitSignoffSetting(
+                GitHubUpdateRepositoryWebCommitSignoffSettingInputBuilder.builder()
+                        .repositoryId("x")
+                        .webCommitSignoffRequired(true)
+                        .build(),
+                GitHubUpdateRepositoryWebCommitSignoffSettingPayloadSelector::clientMutationId));
+        values.add(selector.updateSponsorshipPreferences(
+                GitHubUpdateSponsorshipPreferencesInputBuilder.builder().build(),
+                GitHubUpdateSponsorshipPreferencesPayloadSelector::clientMutationId));
+        values.add(selector.updateSubscription(
+                GitHubUpdateSubscriptionInputBuilder.builder()
+                        .state(GitHubSubscriptionState.IGNORED)
+                        .subscribableId("x")
+                        .build(),
+                GitHubUpdateSubscriptionPayloadSelector::clientMutationId));
+        values.add(selector.updateTeamReviewAssignment(
+                GitHubUpdateTeamReviewAssignmentInputBuilder.builder()
+                        .enabled(true)
+                        .id("x")
+                        .build(),
+                GitHubUpdateTeamReviewAssignmentPayloadSelector::clientMutationId));
+        values.add(selector.updateTeamsRepository(
+                GitHubUpdateTeamsRepositoryInputBuilder.builder()
+                        .permission(GitHubRepositoryPermission.ADMIN)
+                        .repositoryId("x")
+                        .teamIds(List.of("x"))
+                        .build(),
+                GitHubUpdateTeamsRepositoryPayloadSelector::clientMutationId));
+        values.add(selector.updateTopics(
+                GitHubUpdateTopicsInputBuilder.builder()
+                        .repositoryId("x")
+                        .topicNames(List.of("x"))
+                        .build(),
+                GitHubUpdateTopicsPayloadSelector::clientMutationId));
+        values.add(selector.updateUserList(
+                GitHubUpdateUserListInputBuilder.builder().listId("x").build(),
+                GitHubUpdateUserListPayloadSelector::clientMutationId));
+        values.add(selector.updateUserListsForItem(
+                GitHubUpdateUserListsForItemInputBuilder.builder()
+                        .itemId("x")
+                        .listIds(List.of("x"))
+                        .build(),
+                GitHubUpdateUserListsForItemPayloadSelector::clientMutationId));
+        values.add(selector.verifyVerifiableDomain(
+                GitHubVerifyVerifiableDomainInputBuilder.builder().id("x").build(),
+                GitHubVerifyVerifiableDomainPayloadSelector::clientMutationId));
+        return values;
+    }
+
+    @Test
+    void read_shouldMapEveryField_whenTheResponseHasAllValues() {
+        final GitHubMutationSelectorImpl selector = SelectorReads.readMapped(
+                RESPONSE, GitHubMutationSelectorImpl::new, GitHubMutationSelectorImplTest::readWithArguments);
+
+        final List<Object> values = readWithArguments(selector);
+
+        assertThat(values)
+                .containsExactly(
+                        "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x",
+                        "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x",
+                        "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", true,
+                        "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x",
+                        "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x",
+                        "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x",
+                        "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x",
+                        "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x",
+                        "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x",
+                        "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x",
+                        "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x",
+                        "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x",
+                        "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x",
+                        "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x",
+                        "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x");
+    }
+}

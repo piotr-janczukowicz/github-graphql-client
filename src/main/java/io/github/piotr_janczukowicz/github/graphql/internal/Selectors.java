@@ -1,2152 +1,2461 @@
 package io.github.piotr_janczukowicz.github.graphql.internal;
 
-import io.github.piotr_janczukowicz.github.graphql.model.ActorSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.AddedToMergeQueueEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.AddedToProjectEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.AddedToProjectV2EventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.AddedToStackEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.AppSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.AssignableSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.AssignedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.AssigneeSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.AuditEntryActorSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.AutoMergeDisabledEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.AutoMergeEnabledEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.AutoRebaseEnabledEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.AutoSquashEnabledEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.AutomaticBaseChangeFailedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.AutomaticBaseChangeSucceededEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.BaseRefChangedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.BaseRefDeletedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.BaseRefForcePushedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.BlobSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.BlockedByAddedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.BlockedByRemovedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.BlockingAddedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.BlockingRemovedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.BotSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.BranchActorAllowanceActorSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.BranchNamePatternParametersSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.BranchProtectionRuleSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.BypassActorSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.BypassForcePushAllowanceSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.BypassPullRequestAllowanceSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CWESelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CheckRunSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CheckSuiteSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ClaimableSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ClosableSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ClosedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CloserSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CodeCoverageParametersSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CodeOfConductSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CodeQualityParametersSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CodeScanningParametersSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CommentDeletedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CommitAuthorEmailPatternParametersSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CommitCommentSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CommitCommentThreadSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CommitMessagePatternParametersSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CommitSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CommitterEmailPatternParametersSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ComparisonSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ConnectedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ConvertToDraftEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ConvertedFromDraftEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ConvertedNoteToIssueEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ConvertedToDiscussionEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CopilotCodeReviewParametersSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CreatedIssueContributionSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CreatedIssueOrRestrictedContributionSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CreatedPullRequestContributionSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CreatedPullRequestOrRestrictedContributionSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CreatedRepositoryContributionSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CreatedRepositoryOrRestrictedContributionSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CrossReferencedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.CustomPropertySourceSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.DemilestonedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.DependencyGraphManifestSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.DeployKeySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.DeployedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.DeploymentEnvironmentChangedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.DeploymentReviewSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.DeploymentReviewerSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.DeploymentSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.DeploymentStatusSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.DisconnectedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.DiscussionCategorySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.DiscussionCommentSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.DiscussionPollOptionSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.DiscussionPollSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.DiscussionSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.DraftIssueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.EnterpriseAdministratorInvitationSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.EnterpriseIdentityProviderSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.EnterpriseMemberInvitationSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.EnterpriseMemberSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.EnterpriseRepositoryInfoSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.EnterpriseSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.EnterpriseServerInstallationSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.EnterpriseServerUserAccountEmailSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.EnterpriseServerUserAccountSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.EnterpriseServerUserAccountsUploadSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.EnterpriseTeamSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.EnterpriseUserAccountSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.EnvironmentSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ExternalIdentitySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.FileExtensionRestrictionParametersSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.FilePathRestrictionParametersSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.GenericHovercardContextSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.GistCommentSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.GistSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.GitObjectSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.GitSignatureSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.GpgSignatureSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.HeadRefDeletedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.HeadRefForcePushedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.HeadRefRestoredEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.HovercardContextSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IpAllowListEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IpAllowListOwnerSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueCommentPinnedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueCommentSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueCommentUnpinnedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueFieldAddedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueFieldChangedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueFieldDateSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueFieldDateValueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueFieldMultiSelectSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueFieldMultiSelectValueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueFieldNumberSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueFieldNumberValueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueFieldRemovedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueFieldSingleSelectOptionSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueFieldSingleSelectSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueFieldSingleSelectValueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueFieldTextSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueFieldTextValueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueFieldValueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueFieldsSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueOrPullRequestSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueTimelineItemSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueTimelineItemsSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueTypeAddedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueTypeChangedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueTypeRemovedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.IssueTypeSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.LabelSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.LabelableSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.LabeledEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.LanguageSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.LicenseSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.LinkedBranchSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.LockableSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.LockedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.MannequinSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.MarkedAsDuplicateEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.MarketplaceCategorySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.MarketplaceListingSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.MaxFilePathLengthParametersSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.MaxFileSizeParametersSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.MemberFeatureRequestNotificationSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.MembersCanDeleteReposClearAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.MembersCanDeleteReposDisableAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.MembersCanDeleteReposEnableAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.MentionedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.MergeQueueEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.MergeQueueParametersSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.MergeQueueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.MergedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.MigrationSourceSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.MilestoneItemSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.MilestoneSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.MilestonedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.MinimizableSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.MovedColumnsInProjectEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.MutationSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.NodeSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OIDCProviderSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OauthApplicationCreateAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgAddBillingManagerAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgAddMemberAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgBlockUserAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgConfigDisableCollaboratorsOnlyAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgConfigEnableCollaboratorsOnlyAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgCreateAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgDisableOauthAppRestrictionsAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgDisableSamlAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgDisableTwoFactorRequirementAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgEnableOauthAppRestrictionsAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgEnableSamlAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgEnableTwoFactorRequirementAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgInviteMemberAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgInviteToBusinessAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgOauthAppAccessApprovedAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgOauthAppAccessBlockedAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgOauthAppAccessDeniedAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgOauthAppAccessRequestedAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgOauthAppAccessUnblockedAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgRemoveBillingManagerAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgRemoveMemberAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgRemoveOutsideCollaboratorAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgRestoreMemberAuditEntryMembershipSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgRestoreMemberAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgRestoreMemberMembershipOrganizationAuditEntryDataSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgRestoreMemberMembershipRepositoryAuditEntryDataSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgRestoreMemberMembershipTeamAuditEntryDataSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgUnblockUserAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgUpdateDefaultRepositoryPermissionAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgUpdateMemberAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgUpdateMemberRepositoryCreationPermissionAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrgUpdateMemberRepositoryInvitationPermissionAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrganizationAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrganizationIdentityProviderSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrganizationInvitationSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrganizationMigrationSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrganizationSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrganizationTeamsHovercardContextSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.OrganizationsHovercardContextSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PackageFileSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PackageSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PackageTagSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PackageVersionSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ParentIssueAddedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ParentIssueRemovedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PendingAssigneeSuggestionSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PendingCloseSuggestionSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PendingFieldSuggestionSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PendingIssueSuggestionSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PendingLabelSuggestionSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PendingTypeSuggestionSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PinnableItemSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PinnedDiscussionSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PinnedEnvironmentSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PinnedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PinnedIssueCommentSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PinnedIssueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PlanningStatusSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PrivateRepositoryForkingDisableAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PrivateRepositoryForkingEnableAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectCardItemSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectCardSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectColumnSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectOwnerSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ActorSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2FieldConfigurationSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2FieldSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2IssueFieldValuesSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemContentSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemFieldDateValueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemFieldIterationValueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemFieldLabelValueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemFieldMilestoneValueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemFieldMultiSelectValueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemFieldNumberValueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemFieldPullRequestValueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemFieldRepositoryValueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemFieldReviewerValueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemFieldSingleSelectValueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemFieldTextValueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemFieldUserValueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemFieldValueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemIssueFieldValueSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ItemStatusChangedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2IterationFieldSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2MultiSelectFieldSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2OwnerSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2Selector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2SingleSelectFieldSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2StatusUpdateSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2ViewSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ProjectV2WorkflowSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PublicKeySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PullRequestCommitCommentThreadSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PullRequestCommitSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PullRequestParametersSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PullRequestReviewCommentSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PullRequestReviewSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PullRequestReviewThreadSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PullRequestRevisionMarkerSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PullRequestSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PullRequestStackEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PullRequestStackSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PullRequestThreadSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PullRequestTimelineItemSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PullRequestTimelineItemsSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PushAllowanceActorSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PushAllowanceSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.PushSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.QuerySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ReactableSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ReactionSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ReactorSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ReadyForReviewEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RefSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ReferencedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ReferencedSubjectSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ReleaseAssetSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ReleaseSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RemovedFromMergeQueueEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RemovedFromProjectEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RemovedFromProjectV2EventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RemovedFromStackEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RenamedTitleEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RenamedTitleSubjectSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ReopenedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepoAccessAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepoAddMemberAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepoAddTopicAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepoArchivedAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepoChangeMergeSettingAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepoConfigDisableAnonymousGitAccessAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepoConfigDisableCollaboratorsOnlyAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepoConfigDisableContributorsOnlyAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepoConfigDisableSockpuppetDisallowedAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepoConfigEnableAnonymousGitAccessAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepoConfigEnableCollaboratorsOnlyAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepoConfigEnableContributorsOnlyAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepoConfigEnableSockpuppetDisallowedAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepoConfigLockAnonymousGitAccessAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepoConfigUnlockAnonymousGitAccessAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepoCreateAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepoDestroyAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepoRemoveMemberAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepoRemoveTopicAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepositoryCustomPropertySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepositoryInfoSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepositoryInvitationSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepositoryMigrationSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepositoryOwnerSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepositoryRuleSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepositoryRulesetBypassActorSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepositoryRulesetSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepositorySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepositoryTopicSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepositoryVisibilityChangeDisableAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepositoryVisibilityChangeEnableAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RepositoryVulnerabilityAlertSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RequestedReviewerSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RequiredDeploymentsParametersSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RequiredStatusChecksParametersSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RestrictedContributionSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ReviewDismissalAllowanceActorSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ReviewDismissalAllowanceSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ReviewDismissedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ReviewRequestRemovedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ReviewRequestSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ReviewRequestedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ReviewStatusHovercardContextSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RuleParametersSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.RuleSourceSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.SavedReplySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.SearchResultItemSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.SecurityAdvisorySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.SmimeSignatureSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.SponsorSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.SponsorableItemSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.SponsorableSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.SponsorsActivitySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.SponsorsListingFeatureableItemSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.SponsorsListingFeaturedItemSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.SponsorsListingSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.SponsorsTierSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.SponsorshipNewsletterSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.SponsorshipSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.SshSignatureSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.StarrableSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.StatusCheckRollupContextSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.StatusCheckRollupSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.StatusContextSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.StatusSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.SubIssueAddedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.SubIssueRemovedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.SubscribableSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.SubscribedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.TagNamePatternParametersSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.TagSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.TeamAddMemberAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.TeamAddRepositoryAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.TeamChangeParentTeamAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.TeamRemoveMemberAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.TeamRemoveRepositoryAuditEntrySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.TeamSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.TopicSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.TransferredEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.TreeSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.UnassignedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.UniformResourceLocatableSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.UnknownSignatureSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.UnlabeledEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.UnlockedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.UnmarkedAsDuplicateEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.UnpinnedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.UnsubscribedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.UpdateParametersSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.UserBlockedEventSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.UserContentEditSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.UserListItemsSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.UserListSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.UserNamespaceRepositorySelector;
-import io.github.piotr_janczukowicz.github.graphql.model.UserSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.UserStatusSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.VerifiableDomainOwnerSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.VerifiableDomainSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.ViewerHovercardContextSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.VotableSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.WorkflowRunFileSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.WorkflowRunSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.WorkflowSelector;
-import io.github.piotr_janczukowicz.github.graphql.model.WorkflowsParametersSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubActorSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddedToMergeQueueEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddedToProjectEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddedToProjectV2EventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddedToStackEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAppSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAssignableSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAssignedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAssigneeSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAuditEntryActorSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAutoMergeDisabledEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAutoMergeEnabledEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAutoRebaseEnabledEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAutoSquashEnabledEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAutomaticBaseChangeFailedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAutomaticBaseChangeSucceededEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubBaseRefChangedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubBaseRefDeletedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubBaseRefForcePushedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubBlobSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubBlockedByAddedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubBlockedByRemovedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubBlockingAddedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubBlockingRemovedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubBotSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubBranchActorAllowanceActorSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubBranchNamePatternParametersSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubBranchProtectionRuleSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubBypassActorSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubBypassForcePushAllowanceSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubBypassPullRequestAllowanceSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCheckRunSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCheckSuiteSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubClaimableSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubClosableSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubClosedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCloserSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCodeCoverageParametersSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCodeOfConductSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCodeQualityParametersSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCodeScanningParametersSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCommentDeletedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCommitAuthorEmailPatternParametersSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCommitCommentSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCommitCommentThreadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCommitMessagePatternParametersSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCommitSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCommitterEmailPatternParametersSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubComparisonSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubConnectedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubConvertToDraftEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubConvertedFromDraftEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubConvertedNoteToIssueEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubConvertedToDiscussionEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCopilotCodeReviewParametersSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreatedIssueContributionSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreatedIssueOrRestrictedContributionSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreatedPullRequestContributionSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreatedPullRequestOrRestrictedContributionSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreatedRepositoryContributionSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreatedRepositoryOrRestrictedContributionSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCrossReferencedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCustomPropertySourceSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCweSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDemilestonedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDependencyGraphManifestSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeployKeySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeployedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeploymentEnvironmentChangedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeploymentReviewSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeploymentReviewerSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeploymentSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeploymentStatusSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDisconnectedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDiscussionCategorySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDiscussionCommentSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDiscussionPollOptionSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDiscussionPollSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDiscussionSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDraftIssueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnterpriseAdministratorInvitationSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnterpriseIdentityProviderSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnterpriseMemberInvitationSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnterpriseMemberSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnterpriseRepositoryInfoSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnterpriseSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnterpriseServerInstallationSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnterpriseServerUserAccountEmailSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnterpriseServerUserAccountSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnterpriseServerUserAccountsUploadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnterpriseTeamSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnterpriseUserAccountSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnvironmentSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubExternalIdentitySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubFileExtensionRestrictionParametersSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubFilePathRestrictionParametersSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubGenericHovercardContextSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubGistCommentSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubGistSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubGitObjectSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubGitSignatureSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubGpgSignatureSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubHeadRefDeletedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubHeadRefForcePushedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubHeadRefRestoredEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubHovercardContextSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIpAllowListEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIpAllowListOwnerSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueCommentPinnedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueCommentSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueCommentUnpinnedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueFieldAddedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueFieldChangedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueFieldDateSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueFieldDateValueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueFieldMultiSelectSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueFieldMultiSelectValueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueFieldNumberSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueFieldNumberValueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueFieldRemovedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueFieldSingleSelectOptionSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueFieldSingleSelectSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueFieldSingleSelectValueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueFieldTextSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueFieldTextValueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueFieldValueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueFieldsSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueOrPullRequestSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueTimelineItemSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueTimelineItemsSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueTypeAddedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueTypeChangedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueTypeRemovedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubIssueTypeSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLabelSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLabelableSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLabeledEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLanguageSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLicenseSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLinkedBranchSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLockableSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLockedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMannequinSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMarkedAsDuplicateEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMarketplaceCategorySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMarketplaceListingSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMaxFilePathLengthParametersSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMaxFileSizeParametersSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMemberFeatureRequestNotificationSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMembersCanDeleteReposClearAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMembersCanDeleteReposDisableAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMembersCanDeleteReposEnableAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMentionedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMergeQueueEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMergeQueueParametersSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMergeQueueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMergedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMigrationSourceSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMilestoneItemSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMilestoneSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMilestonedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMinimizableSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMovedColumnsInProjectEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMutationSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubNodeSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOauthApplicationCreateAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOidcProviderSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgAddBillingManagerAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgAddMemberAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgBlockUserAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgConfigDisableCollaboratorsOnlyAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgConfigEnableCollaboratorsOnlyAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgCreateAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgDisableOauthAppRestrictionsAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgDisableSamlAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgDisableTwoFactorRequirementAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgEnableOauthAppRestrictionsAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgEnableSamlAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgEnableTwoFactorRequirementAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgInviteMemberAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgInviteToBusinessAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgOauthAppAccessApprovedAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgOauthAppAccessBlockedAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgOauthAppAccessDeniedAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgOauthAppAccessRequestedAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgOauthAppAccessUnblockedAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgRemoveBillingManagerAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgRemoveMemberAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgRemoveOutsideCollaboratorAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgRestoreMemberAuditEntryMembershipSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgRestoreMemberAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgRestoreMemberMembershipOrganizationAuditEntryDataSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgRestoreMemberMembershipRepositoryAuditEntryDataSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgRestoreMemberMembershipTeamAuditEntryDataSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgUnblockUserAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgUpdateDefaultRepositoryPermissionAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgUpdateMemberAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgUpdateMemberRepositoryCreationPermissionAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrgUpdateMemberRepositoryInvitationPermissionAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrganizationAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrganizationIdentityProviderSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrganizationInvitationSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrganizationMigrationSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrganizationSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrganizationTeamsHovercardContextSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrganizationsHovercardContextSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPackageFileSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPackageSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPackageTagSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPackageVersionSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubParentIssueAddedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubParentIssueRemovedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPendingAssigneeSuggestionSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPendingCloseSuggestionSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPendingFieldSuggestionSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPendingIssueSuggestionSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPendingLabelSuggestionSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPendingTypeSuggestionSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPinnableItemSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPinnedDiscussionSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPinnedEnvironmentSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPinnedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPinnedIssueCommentSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPinnedIssueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPlanningStatusSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPrivateRepositoryForkingDisableAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPrivateRepositoryForkingEnableAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectCardItemSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectCardSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectColumnSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectOwnerSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2ActorSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2FieldConfigurationSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2FieldSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2IssueFieldValuesSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2ItemContentSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2ItemFieldDateValueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2ItemFieldIterationValueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2ItemFieldLabelValueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2ItemFieldMilestoneValueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2ItemFieldMultiSelectValueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2ItemFieldNumberValueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2ItemFieldPullRequestValueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2ItemFieldRepositoryValueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2ItemFieldReviewerValueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2ItemFieldSingleSelectValueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2ItemFieldTextValueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2ItemFieldUserValueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2ItemFieldValueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2ItemIssueFieldValueSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2ItemSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2ItemStatusChangedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2IterationFieldSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2MultiSelectFieldSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2OwnerSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2Selector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2SingleSelectFieldSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2StatusUpdateSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2ViewSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2WorkflowSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPublicKeySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPullRequestCommitCommentThreadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPullRequestCommitSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPullRequestParametersSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPullRequestReviewCommentSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPullRequestReviewSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPullRequestReviewThreadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPullRequestRevisionMarkerSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPullRequestSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPullRequestStackEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPullRequestStackSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPullRequestThreadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPullRequestTimelineItemSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPullRequestTimelineItemsSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPushAllowanceActorSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPushAllowanceSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPushSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubQuerySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReactableSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReactionSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReactorSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReadyForReviewEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRefSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReferencedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReferencedSubjectSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReleaseAssetSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReleaseSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemovedFromMergeQueueEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemovedFromProjectEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemovedFromProjectV2EventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemovedFromStackEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRenamedTitleEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRenamedTitleSubjectSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReopenedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepoAccessAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepoAddMemberAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepoAddTopicAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepoArchivedAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepoChangeMergeSettingAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepoConfigDisableAnonymousGitAccessAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepoConfigDisableCollaboratorsOnlyAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepoConfigDisableContributorsOnlyAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepoConfigDisableSockpuppetDisallowedAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepoConfigEnableAnonymousGitAccessAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepoConfigEnableCollaboratorsOnlyAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepoConfigEnableContributorsOnlyAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepoConfigEnableSockpuppetDisallowedAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepoConfigLockAnonymousGitAccessAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepoConfigUnlockAnonymousGitAccessAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepoCreateAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepoDestroyAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepoRemoveMemberAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepoRemoveTopicAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepositoryCustomPropertySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepositoryInfoSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepositoryInvitationSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepositoryMigrationSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepositoryOwnerSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepositoryRuleSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepositoryRulesetBypassActorSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepositoryRulesetSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepositorySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepositoryTopicSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepositoryVisibilityChangeDisableAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepositoryVisibilityChangeEnableAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRepositoryVulnerabilityAlertSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRequestedReviewerSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRequiredDeploymentsParametersSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRequiredStatusChecksParametersSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRestrictedContributionSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReviewDismissalAllowanceActorSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReviewDismissalAllowanceSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReviewDismissedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReviewRequestRemovedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReviewRequestSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReviewRequestedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReviewStatusHovercardContextSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRuleParametersSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRuleSourceSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSavedReplySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSearchResultItemSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSecurityAdvisorySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSmimeSignatureSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSponsorSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSponsorableItemSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSponsorableSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSponsorsActivitySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSponsorsListingFeatureableItemSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSponsorsListingFeaturedItemSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSponsorsListingSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSponsorsTierSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSponsorshipNewsletterSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSponsorshipSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSshSignatureSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubStarrableSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubStatusCheckRollupContextSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubStatusCheckRollupSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubStatusContextSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubStatusSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSubIssueAddedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSubIssueRemovedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSubscribableSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSubscribedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubTagNamePatternParametersSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubTagSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubTeamAddMemberAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubTeamAddRepositoryAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubTeamChangeParentTeamAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubTeamRemoveMemberAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubTeamRemoveRepositoryAuditEntrySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubTeamSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubTopicSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubTransferredEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubTreeSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnassignedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUniformResourceLocatableSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnknownSignatureSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnlabeledEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnlockedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnmarkedAsDuplicateEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnpinnedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnsubscribedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateParametersSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUserBlockedEventSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUserContentEditSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUserListItemsSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUserListSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUserNamespaceRepositorySelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUserSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUserStatusSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubVerifiableDomainOwnerSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubVerifiableDomainSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubViewerHovercardContextSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubVotableSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubWorkflowRunFileSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubWorkflowRunSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubWorkflowSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubWorkflowsParametersSelector;
+import io.github.piotr_janczukowicz.graphql.internal.Branch;
+import io.github.piotr_janczukowicz.graphql.internal.Branches;
+import io.github.piotr_janczukowicz.graphql.internal.Cursor;
+import io.github.piotr_janczukowicz.graphql.internal.OperationPlanner;
 import java.util.Map;
 import java.util.Set;
-import org.jspecify.annotations.Nullable;
 
-final class Selectors {
+/** The root selectors, the branch table and the planner of the schema. */
+public final class Selectors {
 
-    private static final Map<Class<?>, Branch> BRANCHES = Map.ofEntries(
-            Map.entry(
-                    AddedToMergeQueueEventSelector.class,
-                    new Branch("AddedToMergeQueueEvent", AddedToMergeQueueEventSelectorImpl::new)),
-            Map.entry(
-                    AddedToProjectEventSelector.class,
-                    new Branch("AddedToProjectEvent", AddedToProjectEventSelectorImpl::new)),
-            Map.entry(
-                    AddedToProjectV2EventSelector.class,
-                    new Branch("AddedToProjectV2Event", AddedToProjectV2EventSelectorImpl::new)),
-            Map.entry(
-                    AddedToStackEventSelector.class,
-                    new Branch("AddedToStackEvent", AddedToStackEventSelectorImpl::new)),
-            Map.entry(AppSelector.class, new Branch("App", AppSelectorImpl::new)),
-            Map.entry(AssignedEventSelector.class, new Branch("AssignedEvent", AssignedEventSelectorImpl::new)),
-            Map.entry(
-                    AutoMergeDisabledEventSelector.class,
-                    new Branch("AutoMergeDisabledEvent", AutoMergeDisabledEventSelectorImpl::new)),
-            Map.entry(
-                    AutoMergeEnabledEventSelector.class,
-                    new Branch("AutoMergeEnabledEvent", AutoMergeEnabledEventSelectorImpl::new)),
-            Map.entry(
-                    AutoRebaseEnabledEventSelector.class,
-                    new Branch("AutoRebaseEnabledEvent", AutoRebaseEnabledEventSelectorImpl::new)),
-            Map.entry(
-                    AutoSquashEnabledEventSelector.class,
-                    new Branch("AutoSquashEnabledEvent", AutoSquashEnabledEventSelectorImpl::new)),
-            Map.entry(
-                    AutomaticBaseChangeFailedEventSelector.class,
-                    new Branch("AutomaticBaseChangeFailedEvent", AutomaticBaseChangeFailedEventSelectorImpl::new)),
-            Map.entry(
-                    AutomaticBaseChangeSucceededEventSelector.class,
-                    new Branch(
-                            "AutomaticBaseChangeSucceededEvent", AutomaticBaseChangeSucceededEventSelectorImpl::new)),
-            Map.entry(
-                    BaseRefChangedEventSelector.class,
-                    new Branch("BaseRefChangedEvent", BaseRefChangedEventSelectorImpl::new)),
-            Map.entry(
-                    BaseRefDeletedEventSelector.class,
-                    new Branch("BaseRefDeletedEvent", BaseRefDeletedEventSelectorImpl::new)),
-            Map.entry(
-                    BaseRefForcePushedEventSelector.class,
-                    new Branch("BaseRefForcePushedEvent", BaseRefForcePushedEventSelectorImpl::new)),
-            Map.entry(BlobSelector.class, new Branch("Blob", BlobSelectorImpl::new)),
-            Map.entry(
-                    BlockedByAddedEventSelector.class,
-                    new Branch("BlockedByAddedEvent", BlockedByAddedEventSelectorImpl::new)),
-            Map.entry(
-                    BlockedByRemovedEventSelector.class,
-                    new Branch("BlockedByRemovedEvent", BlockedByRemovedEventSelectorImpl::new)),
-            Map.entry(
-                    BlockingAddedEventSelector.class,
-                    new Branch("BlockingAddedEvent", BlockingAddedEventSelectorImpl::new)),
-            Map.entry(
-                    BlockingRemovedEventSelector.class,
-                    new Branch("BlockingRemovedEvent", BlockingRemovedEventSelectorImpl::new)),
-            Map.entry(BotSelector.class, new Branch("Bot", BotSelectorImpl::new)),
-            Map.entry(
-                    BranchNamePatternParametersSelector.class,
-                    new Branch("BranchNamePatternParameters", BranchNamePatternParametersSelectorImpl::new)),
-            Map.entry(
-                    BranchProtectionRuleSelector.class,
-                    new Branch("BranchProtectionRule", BranchProtectionRuleSelectorImpl::new)),
-            Map.entry(
-                    BypassForcePushAllowanceSelector.class,
-                    new Branch("BypassForcePushAllowance", BypassForcePushAllowanceSelectorImpl::new)),
-            Map.entry(
-                    BypassPullRequestAllowanceSelector.class,
-                    new Branch("BypassPullRequestAllowance", BypassPullRequestAllowanceSelectorImpl::new)),
-            Map.entry(CWESelector.class, new Branch("CWE", CWESelectorImpl::new)),
-            Map.entry(CheckRunSelector.class, new Branch("CheckRun", CheckRunSelectorImpl::new)),
-            Map.entry(CheckSuiteSelector.class, new Branch("CheckSuite", CheckSuiteSelectorImpl::new)),
-            Map.entry(ClosedEventSelector.class, new Branch("ClosedEvent", ClosedEventSelectorImpl::new)),
-            Map.entry(
-                    CodeCoverageParametersSelector.class,
-                    new Branch("CodeCoverageParameters", CodeCoverageParametersSelectorImpl::new)),
-            Map.entry(CodeOfConductSelector.class, new Branch("CodeOfConduct", CodeOfConductSelectorImpl::new)),
-            Map.entry(
-                    CodeQualityParametersSelector.class,
-                    new Branch("CodeQualityParameters", CodeQualityParametersSelectorImpl::new)),
-            Map.entry(
-                    CodeScanningParametersSelector.class,
-                    new Branch("CodeScanningParameters", CodeScanningParametersSelectorImpl::new)),
-            Map.entry(
-                    CommentDeletedEventSelector.class,
-                    new Branch("CommentDeletedEvent", CommentDeletedEventSelectorImpl::new)),
-            Map.entry(CommitSelector.class, new Branch("Commit", CommitSelectorImpl::new)),
-            Map.entry(
-                    CommitAuthorEmailPatternParametersSelector.class,
-                    new Branch(
-                            "CommitAuthorEmailPatternParameters", CommitAuthorEmailPatternParametersSelectorImpl::new)),
-            Map.entry(CommitCommentSelector.class, new Branch("CommitComment", CommitCommentSelectorImpl::new)),
-            Map.entry(
-                    CommitCommentThreadSelector.class,
-                    new Branch("CommitCommentThread", CommitCommentThreadSelectorImpl::new)),
-            Map.entry(
-                    CommitMessagePatternParametersSelector.class,
-                    new Branch("CommitMessagePatternParameters", CommitMessagePatternParametersSelectorImpl::new)),
-            Map.entry(
-                    CommitterEmailPatternParametersSelector.class,
-                    new Branch("CommitterEmailPatternParameters", CommitterEmailPatternParametersSelectorImpl::new)),
-            Map.entry(ComparisonSelector.class, new Branch("Comparison", ComparisonSelectorImpl::new)),
-            Map.entry(ConnectedEventSelector.class, new Branch("ConnectedEvent", ConnectedEventSelectorImpl::new)),
-            Map.entry(
-                    ConvertToDraftEventSelector.class,
-                    new Branch("ConvertToDraftEvent", ConvertToDraftEventSelectorImpl::new)),
-            Map.entry(
-                    ConvertedFromDraftEventSelector.class,
-                    new Branch("ConvertedFromDraftEvent", ConvertedFromDraftEventSelectorImpl::new)),
-            Map.entry(
-                    ConvertedNoteToIssueEventSelector.class,
-                    new Branch("ConvertedNoteToIssueEvent", ConvertedNoteToIssueEventSelectorImpl::new)),
-            Map.entry(
-                    ConvertedToDiscussionEventSelector.class,
-                    new Branch("ConvertedToDiscussionEvent", ConvertedToDiscussionEventSelectorImpl::new)),
-            Map.entry(
-                    CopilotCodeReviewParametersSelector.class,
-                    new Branch("CopilotCodeReviewParameters", CopilotCodeReviewParametersSelectorImpl::new)),
-            Map.entry(
-                    CreatedIssueContributionSelector.class,
-                    new Branch("CreatedIssueContribution", CreatedIssueContributionSelectorImpl::new)),
-            Map.entry(
-                    CreatedPullRequestContributionSelector.class,
-                    new Branch("CreatedPullRequestContribution", CreatedPullRequestContributionSelectorImpl::new)),
-            Map.entry(
-                    CreatedRepositoryContributionSelector.class,
-                    new Branch("CreatedRepositoryContribution", CreatedRepositoryContributionSelectorImpl::new)),
-            Map.entry(
-                    CrossReferencedEventSelector.class,
-                    new Branch("CrossReferencedEvent", CrossReferencedEventSelectorImpl::new)),
-            Map.entry(
-                    DemilestonedEventSelector.class,
-                    new Branch("DemilestonedEvent", DemilestonedEventSelectorImpl::new)),
-            Map.entry(
-                    DependencyGraphManifestSelector.class,
-                    new Branch("DependencyGraphManifest", DependencyGraphManifestSelectorImpl::new)),
-            Map.entry(DeployKeySelector.class, new Branch("DeployKey", DeployKeySelectorImpl::new)),
-            Map.entry(DeployedEventSelector.class, new Branch("DeployedEvent", DeployedEventSelectorImpl::new)),
-            Map.entry(DeploymentSelector.class, new Branch("Deployment", DeploymentSelectorImpl::new)),
-            Map.entry(
-                    DeploymentEnvironmentChangedEventSelector.class,
-                    new Branch(
-                            "DeploymentEnvironmentChangedEvent", DeploymentEnvironmentChangedEventSelectorImpl::new)),
-            Map.entry(
-                    DeploymentReviewSelector.class, new Branch("DeploymentReview", DeploymentReviewSelectorImpl::new)),
-            Map.entry(
-                    DeploymentStatusSelector.class, new Branch("DeploymentStatus", DeploymentStatusSelectorImpl::new)),
-            Map.entry(
-                    DisconnectedEventSelector.class,
-                    new Branch("DisconnectedEvent", DisconnectedEventSelectorImpl::new)),
-            Map.entry(DiscussionSelector.class, new Branch("Discussion", DiscussionSelectorImpl::new)),
-            Map.entry(
-                    DiscussionCategorySelector.class,
-                    new Branch("DiscussionCategory", DiscussionCategorySelectorImpl::new)),
-            Map.entry(
-                    DiscussionCommentSelector.class,
-                    new Branch("DiscussionComment", DiscussionCommentSelectorImpl::new)),
-            Map.entry(DiscussionPollSelector.class, new Branch("DiscussionPoll", DiscussionPollSelectorImpl::new)),
-            Map.entry(
-                    DiscussionPollOptionSelector.class,
-                    new Branch("DiscussionPollOption", DiscussionPollOptionSelectorImpl::new)),
-            Map.entry(DraftIssueSelector.class, new Branch("DraftIssue", DraftIssueSelectorImpl::new)),
-            Map.entry(EnterpriseSelector.class, new Branch("Enterprise", EnterpriseSelectorImpl::new)),
-            Map.entry(
-                    EnterpriseAdministratorInvitationSelector.class,
-                    new Branch(
-                            "EnterpriseAdministratorInvitation", EnterpriseAdministratorInvitationSelectorImpl::new)),
-            Map.entry(
-                    EnterpriseIdentityProviderSelector.class,
-                    new Branch("EnterpriseIdentityProvider", EnterpriseIdentityProviderSelectorImpl::new)),
-            Map.entry(
-                    EnterpriseMemberInvitationSelector.class,
-                    new Branch("EnterpriseMemberInvitation", EnterpriseMemberInvitationSelectorImpl::new)),
-            Map.entry(
-                    EnterpriseRepositoryInfoSelector.class,
-                    new Branch("EnterpriseRepositoryInfo", EnterpriseRepositoryInfoSelectorImpl::new)),
-            Map.entry(
-                    EnterpriseServerInstallationSelector.class,
-                    new Branch("EnterpriseServerInstallation", EnterpriseServerInstallationSelectorImpl::new)),
-            Map.entry(
-                    EnterpriseServerUserAccountSelector.class,
-                    new Branch("EnterpriseServerUserAccount", EnterpriseServerUserAccountSelectorImpl::new)),
-            Map.entry(
-                    EnterpriseServerUserAccountEmailSelector.class,
-                    new Branch("EnterpriseServerUserAccountEmail", EnterpriseServerUserAccountEmailSelectorImpl::new)),
-            Map.entry(
-                    EnterpriseServerUserAccountsUploadSelector.class,
-                    new Branch(
-                            "EnterpriseServerUserAccountsUpload", EnterpriseServerUserAccountsUploadSelectorImpl::new)),
-            Map.entry(EnterpriseTeamSelector.class, new Branch("EnterpriseTeam", EnterpriseTeamSelectorImpl::new)),
-            Map.entry(
-                    EnterpriseUserAccountSelector.class,
-                    new Branch("EnterpriseUserAccount", EnterpriseUserAccountSelectorImpl::new)),
-            Map.entry(EnvironmentSelector.class, new Branch("Environment", EnvironmentSelectorImpl::new)),
-            Map.entry(
-                    ExternalIdentitySelector.class, new Branch("ExternalIdentity", ExternalIdentitySelectorImpl::new)),
-            Map.entry(
-                    FileExtensionRestrictionParametersSelector.class,
-                    new Branch(
-                            "FileExtensionRestrictionParameters", FileExtensionRestrictionParametersSelectorImpl::new)),
-            Map.entry(
-                    FilePathRestrictionParametersSelector.class,
-                    new Branch("FilePathRestrictionParameters", FilePathRestrictionParametersSelectorImpl::new)),
-            Map.entry(
-                    GenericHovercardContextSelector.class,
-                    new Branch("GenericHovercardContext", GenericHovercardContextSelectorImpl::new)),
-            Map.entry(GistSelector.class, new Branch("Gist", GistSelectorImpl::new)),
-            Map.entry(GistCommentSelector.class, new Branch("GistComment", GistCommentSelectorImpl::new)),
-            Map.entry(GpgSignatureSelector.class, new Branch("GpgSignature", GpgSignatureSelectorImpl::new)),
-            Map.entry(
-                    HeadRefDeletedEventSelector.class,
-                    new Branch("HeadRefDeletedEvent", HeadRefDeletedEventSelectorImpl::new)),
-            Map.entry(
-                    HeadRefForcePushedEventSelector.class,
-                    new Branch("HeadRefForcePushedEvent", HeadRefForcePushedEventSelectorImpl::new)),
-            Map.entry(
-                    HeadRefRestoredEventSelector.class,
-                    new Branch("HeadRefRestoredEvent", HeadRefRestoredEventSelectorImpl::new)),
-            Map.entry(
-                    IpAllowListEntrySelector.class, new Branch("IpAllowListEntry", IpAllowListEntrySelectorImpl::new)),
-            Map.entry(IssueSelector.class, new Branch("Issue", IssueSelectorImpl::new)),
-            Map.entry(IssueCommentSelector.class, new Branch("IssueComment", IssueCommentSelectorImpl::new)),
-            Map.entry(
-                    IssueCommentPinnedEventSelector.class,
-                    new Branch("IssueCommentPinnedEvent", IssueCommentPinnedEventSelectorImpl::new)),
-            Map.entry(
-                    IssueCommentUnpinnedEventSelector.class,
-                    new Branch("IssueCommentUnpinnedEvent", IssueCommentUnpinnedEventSelectorImpl::new)),
-            Map.entry(
-                    IssueFieldAddedEventSelector.class,
-                    new Branch("IssueFieldAddedEvent", IssueFieldAddedEventSelectorImpl::new)),
-            Map.entry(
-                    IssueFieldChangedEventSelector.class,
-                    new Branch("IssueFieldChangedEvent", IssueFieldChangedEventSelectorImpl::new)),
-            Map.entry(IssueFieldDateSelector.class, new Branch("IssueFieldDate", IssueFieldDateSelectorImpl::new)),
-            Map.entry(
-                    IssueFieldDateValueSelector.class,
-                    new Branch("IssueFieldDateValue", IssueFieldDateValueSelectorImpl::new)),
-            Map.entry(
-                    IssueFieldMultiSelectSelector.class,
-                    new Branch("IssueFieldMultiSelect", IssueFieldMultiSelectSelectorImpl::new)),
-            Map.entry(
-                    IssueFieldMultiSelectValueSelector.class,
-                    new Branch("IssueFieldMultiSelectValue", IssueFieldMultiSelectValueSelectorImpl::new)),
-            Map.entry(
-                    IssueFieldNumberSelector.class, new Branch("IssueFieldNumber", IssueFieldNumberSelectorImpl::new)),
-            Map.entry(
-                    IssueFieldNumberValueSelector.class,
-                    new Branch("IssueFieldNumberValue", IssueFieldNumberValueSelectorImpl::new)),
-            Map.entry(
-                    IssueFieldRemovedEventSelector.class,
-                    new Branch("IssueFieldRemovedEvent", IssueFieldRemovedEventSelectorImpl::new)),
-            Map.entry(
-                    IssueFieldSingleSelectSelector.class,
-                    new Branch("IssueFieldSingleSelect", IssueFieldSingleSelectSelectorImpl::new)),
-            Map.entry(
-                    IssueFieldSingleSelectOptionSelector.class,
-                    new Branch("IssueFieldSingleSelectOption", IssueFieldSingleSelectOptionSelectorImpl::new)),
-            Map.entry(
-                    IssueFieldSingleSelectValueSelector.class,
-                    new Branch("IssueFieldSingleSelectValue", IssueFieldSingleSelectValueSelectorImpl::new)),
-            Map.entry(IssueFieldTextSelector.class, new Branch("IssueFieldText", IssueFieldTextSelectorImpl::new)),
-            Map.entry(
-                    IssueFieldTextValueSelector.class,
-                    new Branch("IssueFieldTextValue", IssueFieldTextValueSelectorImpl::new)),
-            Map.entry(IssueTypeSelector.class, new Branch("IssueType", IssueTypeSelectorImpl::new)),
-            Map.entry(
-                    IssueTypeAddedEventSelector.class,
-                    new Branch("IssueTypeAddedEvent", IssueTypeAddedEventSelectorImpl::new)),
-            Map.entry(
-                    IssueTypeChangedEventSelector.class,
-                    new Branch("IssueTypeChangedEvent", IssueTypeChangedEventSelectorImpl::new)),
-            Map.entry(
-                    IssueTypeRemovedEventSelector.class,
-                    new Branch("IssueTypeRemovedEvent", IssueTypeRemovedEventSelectorImpl::new)),
-            Map.entry(LabelSelector.class, new Branch("Label", LabelSelectorImpl::new)),
-            Map.entry(LabeledEventSelector.class, new Branch("LabeledEvent", LabeledEventSelectorImpl::new)),
-            Map.entry(LanguageSelector.class, new Branch("Language", LanguageSelectorImpl::new)),
-            Map.entry(LicenseSelector.class, new Branch("License", LicenseSelectorImpl::new)),
-            Map.entry(LinkedBranchSelector.class, new Branch("LinkedBranch", LinkedBranchSelectorImpl::new)),
-            Map.entry(LockedEventSelector.class, new Branch("LockedEvent", LockedEventSelectorImpl::new)),
-            Map.entry(MannequinSelector.class, new Branch("Mannequin", MannequinSelectorImpl::new)),
-            Map.entry(
-                    MarkedAsDuplicateEventSelector.class,
-                    new Branch("MarkedAsDuplicateEvent", MarkedAsDuplicateEventSelectorImpl::new)),
-            Map.entry(
-                    MarketplaceCategorySelector.class,
-                    new Branch("MarketplaceCategory", MarketplaceCategorySelectorImpl::new)),
-            Map.entry(
-                    MarketplaceListingSelector.class,
-                    new Branch("MarketplaceListing", MarketplaceListingSelectorImpl::new)),
-            Map.entry(
-                    MaxFilePathLengthParametersSelector.class,
-                    new Branch("MaxFilePathLengthParameters", MaxFilePathLengthParametersSelectorImpl::new)),
-            Map.entry(
-                    MaxFileSizeParametersSelector.class,
-                    new Branch("MaxFileSizeParameters", MaxFileSizeParametersSelectorImpl::new)),
-            Map.entry(
-                    MemberFeatureRequestNotificationSelector.class,
-                    new Branch("MemberFeatureRequestNotification", MemberFeatureRequestNotificationSelectorImpl::new)),
-            Map.entry(
-                    MembersCanDeleteReposClearAuditEntrySelector.class,
-                    new Branch(
-                            "MembersCanDeleteReposClearAuditEntry",
-                            MembersCanDeleteReposClearAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    MembersCanDeleteReposDisableAuditEntrySelector.class,
-                    new Branch(
-                            "MembersCanDeleteReposDisableAuditEntry",
-                            MembersCanDeleteReposDisableAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    MembersCanDeleteReposEnableAuditEntrySelector.class,
-                    new Branch(
-                            "MembersCanDeleteReposEnableAuditEntry",
-                            MembersCanDeleteReposEnableAuditEntrySelectorImpl::new)),
-            Map.entry(MentionedEventSelector.class, new Branch("MentionedEvent", MentionedEventSelectorImpl::new)),
-            Map.entry(MergeQueueSelector.class, new Branch("MergeQueue", MergeQueueSelectorImpl::new)),
-            Map.entry(MergeQueueEntrySelector.class, new Branch("MergeQueueEntry", MergeQueueEntrySelectorImpl::new)),
-            Map.entry(
-                    MergeQueueParametersSelector.class,
-                    new Branch("MergeQueueParameters", MergeQueueParametersSelectorImpl::new)),
-            Map.entry(MergedEventSelector.class, new Branch("MergedEvent", MergedEventSelectorImpl::new)),
-            Map.entry(MigrationSourceSelector.class, new Branch("MigrationSource", MigrationSourceSelectorImpl::new)),
-            Map.entry(MilestoneSelector.class, new Branch("Milestone", MilestoneSelectorImpl::new)),
-            Map.entry(MilestonedEventSelector.class, new Branch("MilestonedEvent", MilestonedEventSelectorImpl::new)),
-            Map.entry(
-                    MovedColumnsInProjectEventSelector.class,
-                    new Branch("MovedColumnsInProjectEvent", MovedColumnsInProjectEventSelectorImpl::new)),
-            Map.entry(OIDCProviderSelector.class, new Branch("OIDCProvider", OIDCProviderSelectorImpl::new)),
-            Map.entry(
-                    OauthApplicationCreateAuditEntrySelector.class,
-                    new Branch("OauthApplicationCreateAuditEntry", OauthApplicationCreateAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgAddBillingManagerAuditEntrySelector.class,
-                    new Branch("OrgAddBillingManagerAuditEntry", OrgAddBillingManagerAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgAddMemberAuditEntrySelector.class,
-                    new Branch("OrgAddMemberAuditEntry", OrgAddMemberAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgBlockUserAuditEntrySelector.class,
-                    new Branch("OrgBlockUserAuditEntry", OrgBlockUserAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgConfigDisableCollaboratorsOnlyAuditEntrySelector.class,
-                    new Branch(
-                            "OrgConfigDisableCollaboratorsOnlyAuditEntry",
-                            OrgConfigDisableCollaboratorsOnlyAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgConfigEnableCollaboratorsOnlyAuditEntrySelector.class,
-                    new Branch(
-                            "OrgConfigEnableCollaboratorsOnlyAuditEntry",
-                            OrgConfigEnableCollaboratorsOnlyAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgCreateAuditEntrySelector.class,
-                    new Branch("OrgCreateAuditEntry", OrgCreateAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgDisableOauthAppRestrictionsAuditEntrySelector.class,
-                    new Branch(
-                            "OrgDisableOauthAppRestrictionsAuditEntry",
-                            OrgDisableOauthAppRestrictionsAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgDisableSamlAuditEntrySelector.class,
-                    new Branch("OrgDisableSamlAuditEntry", OrgDisableSamlAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgDisableTwoFactorRequirementAuditEntrySelector.class,
-                    new Branch(
-                            "OrgDisableTwoFactorRequirementAuditEntry",
-                            OrgDisableTwoFactorRequirementAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgEnableOauthAppRestrictionsAuditEntrySelector.class,
-                    new Branch(
-                            "OrgEnableOauthAppRestrictionsAuditEntry",
-                            OrgEnableOauthAppRestrictionsAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgEnableSamlAuditEntrySelector.class,
-                    new Branch("OrgEnableSamlAuditEntry", OrgEnableSamlAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgEnableTwoFactorRequirementAuditEntrySelector.class,
-                    new Branch(
-                            "OrgEnableTwoFactorRequirementAuditEntry",
-                            OrgEnableTwoFactorRequirementAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgInviteMemberAuditEntrySelector.class,
-                    new Branch("OrgInviteMemberAuditEntry", OrgInviteMemberAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgInviteToBusinessAuditEntrySelector.class,
-                    new Branch("OrgInviteToBusinessAuditEntry", OrgInviteToBusinessAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgOauthAppAccessApprovedAuditEntrySelector.class,
-                    new Branch(
-                            "OrgOauthAppAccessApprovedAuditEntry",
-                            OrgOauthAppAccessApprovedAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgOauthAppAccessBlockedAuditEntrySelector.class,
-                    new Branch(
-                            "OrgOauthAppAccessBlockedAuditEntry", OrgOauthAppAccessBlockedAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgOauthAppAccessDeniedAuditEntrySelector.class,
-                    new Branch(
-                            "OrgOauthAppAccessDeniedAuditEntry", OrgOauthAppAccessDeniedAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgOauthAppAccessRequestedAuditEntrySelector.class,
-                    new Branch(
-                            "OrgOauthAppAccessRequestedAuditEntry",
-                            OrgOauthAppAccessRequestedAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgOauthAppAccessUnblockedAuditEntrySelector.class,
-                    new Branch(
-                            "OrgOauthAppAccessUnblockedAuditEntry",
-                            OrgOauthAppAccessUnblockedAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgRemoveBillingManagerAuditEntrySelector.class,
-                    new Branch(
-                            "OrgRemoveBillingManagerAuditEntry", OrgRemoveBillingManagerAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgRemoveMemberAuditEntrySelector.class,
-                    new Branch("OrgRemoveMemberAuditEntry", OrgRemoveMemberAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgRemoveOutsideCollaboratorAuditEntrySelector.class,
-                    new Branch(
-                            "OrgRemoveOutsideCollaboratorAuditEntry",
-                            OrgRemoveOutsideCollaboratorAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgRestoreMemberAuditEntrySelector.class,
-                    new Branch("OrgRestoreMemberAuditEntry", OrgRestoreMemberAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgRestoreMemberMembershipOrganizationAuditEntryDataSelector.class,
-                    new Branch(
-                            "OrgRestoreMemberMembershipOrganizationAuditEntryData",
-                            OrgRestoreMemberMembershipOrganizationAuditEntryDataSelectorImpl::new)),
-            Map.entry(
-                    OrgRestoreMemberMembershipRepositoryAuditEntryDataSelector.class,
-                    new Branch(
-                            "OrgRestoreMemberMembershipRepositoryAuditEntryData",
-                            OrgRestoreMemberMembershipRepositoryAuditEntryDataSelectorImpl::new)),
-            Map.entry(
-                    OrgRestoreMemberMembershipTeamAuditEntryDataSelector.class,
-                    new Branch(
-                            "OrgRestoreMemberMembershipTeamAuditEntryData",
-                            OrgRestoreMemberMembershipTeamAuditEntryDataSelectorImpl::new)),
-            Map.entry(
-                    OrgUnblockUserAuditEntrySelector.class,
-                    new Branch("OrgUnblockUserAuditEntry", OrgUnblockUserAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgUpdateDefaultRepositoryPermissionAuditEntrySelector.class,
-                    new Branch(
-                            "OrgUpdateDefaultRepositoryPermissionAuditEntry",
-                            OrgUpdateDefaultRepositoryPermissionAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgUpdateMemberAuditEntrySelector.class,
-                    new Branch("OrgUpdateMemberAuditEntry", OrgUpdateMemberAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgUpdateMemberRepositoryCreationPermissionAuditEntrySelector.class,
-                    new Branch(
-                            "OrgUpdateMemberRepositoryCreationPermissionAuditEntry",
-                            OrgUpdateMemberRepositoryCreationPermissionAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    OrgUpdateMemberRepositoryInvitationPermissionAuditEntrySelector.class,
-                    new Branch(
-                            "OrgUpdateMemberRepositoryInvitationPermissionAuditEntry",
-                            OrgUpdateMemberRepositoryInvitationPermissionAuditEntrySelectorImpl::new)),
-            Map.entry(OrganizationSelector.class, new Branch("Organization", OrganizationSelectorImpl::new)),
-            Map.entry(
-                    OrganizationIdentityProviderSelector.class,
-                    new Branch("OrganizationIdentityProvider", OrganizationIdentityProviderSelectorImpl::new)),
-            Map.entry(
-                    OrganizationInvitationSelector.class,
-                    new Branch("OrganizationInvitation", OrganizationInvitationSelectorImpl::new)),
-            Map.entry(
-                    OrganizationMigrationSelector.class,
-                    new Branch("OrganizationMigration", OrganizationMigrationSelectorImpl::new)),
-            Map.entry(
-                    OrganizationTeamsHovercardContextSelector.class,
-                    new Branch(
-                            "OrganizationTeamsHovercardContext", OrganizationTeamsHovercardContextSelectorImpl::new)),
-            Map.entry(
-                    OrganizationsHovercardContextSelector.class,
-                    new Branch("OrganizationsHovercardContext", OrganizationsHovercardContextSelectorImpl::new)),
-            Map.entry(PackageSelector.class, new Branch("Package", PackageSelectorImpl::new)),
-            Map.entry(PackageFileSelector.class, new Branch("PackageFile", PackageFileSelectorImpl::new)),
-            Map.entry(PackageTagSelector.class, new Branch("PackageTag", PackageTagSelectorImpl::new)),
-            Map.entry(PackageVersionSelector.class, new Branch("PackageVersion", PackageVersionSelectorImpl::new)),
-            Map.entry(
-                    ParentIssueAddedEventSelector.class,
-                    new Branch("ParentIssueAddedEvent", ParentIssueAddedEventSelectorImpl::new)),
-            Map.entry(
-                    ParentIssueRemovedEventSelector.class,
-                    new Branch("ParentIssueRemovedEvent", ParentIssueRemovedEventSelectorImpl::new)),
-            Map.entry(
-                    PendingAssigneeSuggestionSelector.class,
-                    new Branch("PendingAssigneeSuggestion", PendingAssigneeSuggestionSelectorImpl::new)),
-            Map.entry(
-                    PendingCloseSuggestionSelector.class,
-                    new Branch("PendingCloseSuggestion", PendingCloseSuggestionSelectorImpl::new)),
-            Map.entry(
-                    PendingFieldSuggestionSelector.class,
-                    new Branch("PendingFieldSuggestion", PendingFieldSuggestionSelectorImpl::new)),
-            Map.entry(
-                    PendingLabelSuggestionSelector.class,
-                    new Branch("PendingLabelSuggestion", PendingLabelSuggestionSelectorImpl::new)),
-            Map.entry(
-                    PendingTypeSuggestionSelector.class,
-                    new Branch("PendingTypeSuggestion", PendingTypeSuggestionSelectorImpl::new)),
-            Map.entry(
-                    PinnedDiscussionSelector.class, new Branch("PinnedDiscussion", PinnedDiscussionSelectorImpl::new)),
-            Map.entry(
-                    PinnedEnvironmentSelector.class,
-                    new Branch("PinnedEnvironment", PinnedEnvironmentSelectorImpl::new)),
-            Map.entry(PinnedEventSelector.class, new Branch("PinnedEvent", PinnedEventSelectorImpl::new)),
-            Map.entry(PinnedIssueSelector.class, new Branch("PinnedIssue", PinnedIssueSelectorImpl::new)),
-            Map.entry(
-                    PinnedIssueCommentSelector.class,
-                    new Branch("PinnedIssueComment", PinnedIssueCommentSelectorImpl::new)),
-            Map.entry(PlanningStatusSelector.class, new Branch("PlanningStatus", PlanningStatusSelectorImpl::new)),
-            Map.entry(
-                    PrivateRepositoryForkingDisableAuditEntrySelector.class,
-                    new Branch(
-                            "PrivateRepositoryForkingDisableAuditEntry",
-                            PrivateRepositoryForkingDisableAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    PrivateRepositoryForkingEnableAuditEntrySelector.class,
-                    new Branch(
-                            "PrivateRepositoryForkingEnableAuditEntry",
-                            PrivateRepositoryForkingEnableAuditEntrySelectorImpl::new)),
-            Map.entry(ProjectSelector.class, new Branch("Project", ProjectSelectorImpl::new)),
-            Map.entry(ProjectCardSelector.class, new Branch("ProjectCard", ProjectCardSelectorImpl::new)),
-            Map.entry(ProjectColumnSelector.class, new Branch("ProjectColumn", ProjectColumnSelectorImpl::new)),
-            Map.entry(ProjectV2Selector.class, new Branch("ProjectV2", ProjectV2SelectorImpl::new)),
-            Map.entry(ProjectV2FieldSelector.class, new Branch("ProjectV2Field", ProjectV2FieldSelectorImpl::new)),
-            Map.entry(ProjectV2ItemSelector.class, new Branch("ProjectV2Item", ProjectV2ItemSelectorImpl::new)),
-            Map.entry(
-                    ProjectV2ItemFieldDateValueSelector.class,
-                    new Branch("ProjectV2ItemFieldDateValue", ProjectV2ItemFieldDateValueSelectorImpl::new)),
-            Map.entry(
-                    ProjectV2ItemFieldIterationValueSelector.class,
-                    new Branch("ProjectV2ItemFieldIterationValue", ProjectV2ItemFieldIterationValueSelectorImpl::new)),
-            Map.entry(
-                    ProjectV2ItemFieldLabelValueSelector.class,
-                    new Branch("ProjectV2ItemFieldLabelValue", ProjectV2ItemFieldLabelValueSelectorImpl::new)),
-            Map.entry(
-                    ProjectV2ItemFieldMilestoneValueSelector.class,
-                    new Branch("ProjectV2ItemFieldMilestoneValue", ProjectV2ItemFieldMilestoneValueSelectorImpl::new)),
-            Map.entry(
-                    ProjectV2ItemFieldMultiSelectValueSelector.class,
-                    new Branch(
-                            "ProjectV2ItemFieldMultiSelectValue", ProjectV2ItemFieldMultiSelectValueSelectorImpl::new)),
-            Map.entry(
-                    ProjectV2ItemFieldNumberValueSelector.class,
-                    new Branch("ProjectV2ItemFieldNumberValue", ProjectV2ItemFieldNumberValueSelectorImpl::new)),
-            Map.entry(
-                    ProjectV2ItemFieldPullRequestValueSelector.class,
-                    new Branch(
-                            "ProjectV2ItemFieldPullRequestValue", ProjectV2ItemFieldPullRequestValueSelectorImpl::new)),
-            Map.entry(
-                    ProjectV2ItemFieldRepositoryValueSelector.class,
-                    new Branch(
-                            "ProjectV2ItemFieldRepositoryValue", ProjectV2ItemFieldRepositoryValueSelectorImpl::new)),
-            Map.entry(
-                    ProjectV2ItemFieldReviewerValueSelector.class,
-                    new Branch("ProjectV2ItemFieldReviewerValue", ProjectV2ItemFieldReviewerValueSelectorImpl::new)),
-            Map.entry(
-                    ProjectV2ItemFieldSingleSelectValueSelector.class,
-                    new Branch(
-                            "ProjectV2ItemFieldSingleSelectValue",
-                            ProjectV2ItemFieldSingleSelectValueSelectorImpl::new)),
-            Map.entry(
-                    ProjectV2ItemFieldTextValueSelector.class,
-                    new Branch("ProjectV2ItemFieldTextValue", ProjectV2ItemFieldTextValueSelectorImpl::new)),
-            Map.entry(
-                    ProjectV2ItemFieldUserValueSelector.class,
-                    new Branch("ProjectV2ItemFieldUserValue", ProjectV2ItemFieldUserValueSelectorImpl::new)),
-            Map.entry(
-                    ProjectV2ItemIssueFieldValueSelector.class,
-                    new Branch("ProjectV2ItemIssueFieldValue", ProjectV2ItemIssueFieldValueSelectorImpl::new)),
-            Map.entry(
-                    ProjectV2ItemStatusChangedEventSelector.class,
-                    new Branch("ProjectV2ItemStatusChangedEvent", ProjectV2ItemStatusChangedEventSelectorImpl::new)),
-            Map.entry(
-                    ProjectV2IterationFieldSelector.class,
-                    new Branch("ProjectV2IterationField", ProjectV2IterationFieldSelectorImpl::new)),
-            Map.entry(
-                    ProjectV2MultiSelectFieldSelector.class,
-                    new Branch("ProjectV2MultiSelectField", ProjectV2MultiSelectFieldSelectorImpl::new)),
-            Map.entry(
-                    ProjectV2SingleSelectFieldSelector.class,
-                    new Branch("ProjectV2SingleSelectField", ProjectV2SingleSelectFieldSelectorImpl::new)),
-            Map.entry(
-                    ProjectV2StatusUpdateSelector.class,
-                    new Branch("ProjectV2StatusUpdate", ProjectV2StatusUpdateSelectorImpl::new)),
-            Map.entry(ProjectV2ViewSelector.class, new Branch("ProjectV2View", ProjectV2ViewSelectorImpl::new)),
-            Map.entry(
-                    ProjectV2WorkflowSelector.class,
-                    new Branch("ProjectV2Workflow", ProjectV2WorkflowSelectorImpl::new)),
-            Map.entry(PublicKeySelector.class, new Branch("PublicKey", PublicKeySelectorImpl::new)),
-            Map.entry(PullRequestSelector.class, new Branch("PullRequest", PullRequestSelectorImpl::new)),
-            Map.entry(
-                    PullRequestCommitSelector.class,
-                    new Branch("PullRequestCommit", PullRequestCommitSelectorImpl::new)),
-            Map.entry(
-                    PullRequestCommitCommentThreadSelector.class,
-                    new Branch("PullRequestCommitCommentThread", PullRequestCommitCommentThreadSelectorImpl::new)),
-            Map.entry(
-                    PullRequestParametersSelector.class,
-                    new Branch("PullRequestParameters", PullRequestParametersSelectorImpl::new)),
-            Map.entry(
-                    PullRequestReviewSelector.class,
-                    new Branch("PullRequestReview", PullRequestReviewSelectorImpl::new)),
-            Map.entry(
-                    PullRequestReviewCommentSelector.class,
-                    new Branch("PullRequestReviewComment", PullRequestReviewCommentSelectorImpl::new)),
-            Map.entry(
-                    PullRequestReviewThreadSelector.class,
-                    new Branch("PullRequestReviewThread", PullRequestReviewThreadSelectorImpl::new)),
-            Map.entry(
-                    PullRequestRevisionMarkerSelector.class,
-                    new Branch("PullRequestRevisionMarker", PullRequestRevisionMarkerSelectorImpl::new)),
-            Map.entry(
-                    PullRequestStackSelector.class, new Branch("PullRequestStack", PullRequestStackSelectorImpl::new)),
-            Map.entry(
-                    PullRequestStackEntrySelector.class,
-                    new Branch("PullRequestStackEntry", PullRequestStackEntrySelectorImpl::new)),
-            Map.entry(
-                    PullRequestThreadSelector.class,
-                    new Branch("PullRequestThread", PullRequestThreadSelectorImpl::new)),
-            Map.entry(PushSelector.class, new Branch("Push", PushSelectorImpl::new)),
-            Map.entry(PushAllowanceSelector.class, new Branch("PushAllowance", PushAllowanceSelectorImpl::new)),
-            Map.entry(QuerySelector.class, new Branch("Query", QuerySelectorImpl::new)),
-            Map.entry(ReactionSelector.class, new Branch("Reaction", ReactionSelectorImpl::new)),
-            Map.entry(
-                    ReadyForReviewEventSelector.class,
-                    new Branch("ReadyForReviewEvent", ReadyForReviewEventSelectorImpl::new)),
-            Map.entry(RefSelector.class, new Branch("Ref", RefSelectorImpl::new)),
-            Map.entry(ReferencedEventSelector.class, new Branch("ReferencedEvent", ReferencedEventSelectorImpl::new)),
-            Map.entry(ReleaseSelector.class, new Branch("Release", ReleaseSelectorImpl::new)),
-            Map.entry(ReleaseAssetSelector.class, new Branch("ReleaseAsset", ReleaseAssetSelectorImpl::new)),
-            Map.entry(
-                    RemovedFromMergeQueueEventSelector.class,
-                    new Branch("RemovedFromMergeQueueEvent", RemovedFromMergeQueueEventSelectorImpl::new)),
-            Map.entry(
-                    RemovedFromProjectEventSelector.class,
-                    new Branch("RemovedFromProjectEvent", RemovedFromProjectEventSelectorImpl::new)),
-            Map.entry(
-                    RemovedFromProjectV2EventSelector.class,
-                    new Branch("RemovedFromProjectV2Event", RemovedFromProjectV2EventSelectorImpl::new)),
-            Map.entry(
-                    RemovedFromStackEventSelector.class,
-                    new Branch("RemovedFromStackEvent", RemovedFromStackEventSelectorImpl::new)),
-            Map.entry(
-                    RenamedTitleEventSelector.class,
-                    new Branch("RenamedTitleEvent", RenamedTitleEventSelectorImpl::new)),
-            Map.entry(ReopenedEventSelector.class, new Branch("ReopenedEvent", ReopenedEventSelectorImpl::new)),
-            Map.entry(
-                    RepoAccessAuditEntrySelector.class,
-                    new Branch("RepoAccessAuditEntry", RepoAccessAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    RepoAddMemberAuditEntrySelector.class,
-                    new Branch("RepoAddMemberAuditEntry", RepoAddMemberAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    RepoAddTopicAuditEntrySelector.class,
-                    new Branch("RepoAddTopicAuditEntry", RepoAddTopicAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    RepoArchivedAuditEntrySelector.class,
-                    new Branch("RepoArchivedAuditEntry", RepoArchivedAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    RepoChangeMergeSettingAuditEntrySelector.class,
-                    new Branch("RepoChangeMergeSettingAuditEntry", RepoChangeMergeSettingAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    RepoConfigDisableAnonymousGitAccessAuditEntrySelector.class,
-                    new Branch(
-                            "RepoConfigDisableAnonymousGitAccessAuditEntry",
-                            RepoConfigDisableAnonymousGitAccessAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    RepoConfigDisableCollaboratorsOnlyAuditEntrySelector.class,
-                    new Branch(
-                            "RepoConfigDisableCollaboratorsOnlyAuditEntry",
-                            RepoConfigDisableCollaboratorsOnlyAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    RepoConfigDisableContributorsOnlyAuditEntrySelector.class,
-                    new Branch(
-                            "RepoConfigDisableContributorsOnlyAuditEntry",
-                            RepoConfigDisableContributorsOnlyAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    RepoConfigDisableSockpuppetDisallowedAuditEntrySelector.class,
-                    new Branch(
-                            "RepoConfigDisableSockpuppetDisallowedAuditEntry",
-                            RepoConfigDisableSockpuppetDisallowedAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    RepoConfigEnableAnonymousGitAccessAuditEntrySelector.class,
-                    new Branch(
-                            "RepoConfigEnableAnonymousGitAccessAuditEntry",
-                            RepoConfigEnableAnonymousGitAccessAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    RepoConfigEnableCollaboratorsOnlyAuditEntrySelector.class,
-                    new Branch(
-                            "RepoConfigEnableCollaboratorsOnlyAuditEntry",
-                            RepoConfigEnableCollaboratorsOnlyAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    RepoConfigEnableContributorsOnlyAuditEntrySelector.class,
-                    new Branch(
-                            "RepoConfigEnableContributorsOnlyAuditEntry",
-                            RepoConfigEnableContributorsOnlyAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    RepoConfigEnableSockpuppetDisallowedAuditEntrySelector.class,
-                    new Branch(
-                            "RepoConfigEnableSockpuppetDisallowedAuditEntry",
-                            RepoConfigEnableSockpuppetDisallowedAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    RepoConfigLockAnonymousGitAccessAuditEntrySelector.class,
-                    new Branch(
-                            "RepoConfigLockAnonymousGitAccessAuditEntry",
-                            RepoConfigLockAnonymousGitAccessAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    RepoConfigUnlockAnonymousGitAccessAuditEntrySelector.class,
-                    new Branch(
-                            "RepoConfigUnlockAnonymousGitAccessAuditEntry",
-                            RepoConfigUnlockAnonymousGitAccessAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    RepoCreateAuditEntrySelector.class,
-                    new Branch("RepoCreateAuditEntry", RepoCreateAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    RepoDestroyAuditEntrySelector.class,
-                    new Branch("RepoDestroyAuditEntry", RepoDestroyAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    RepoRemoveMemberAuditEntrySelector.class,
-                    new Branch("RepoRemoveMemberAuditEntry", RepoRemoveMemberAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    RepoRemoveTopicAuditEntrySelector.class,
-                    new Branch("RepoRemoveTopicAuditEntry", RepoRemoveTopicAuditEntrySelectorImpl::new)),
-            Map.entry(RepositorySelector.class, new Branch("Repository", RepositorySelectorImpl::new)),
-            Map.entry(
-                    RepositoryCustomPropertySelector.class,
-                    new Branch("RepositoryCustomProperty", RepositoryCustomPropertySelectorImpl::new)),
-            Map.entry(
-                    RepositoryInvitationSelector.class,
-                    new Branch("RepositoryInvitation", RepositoryInvitationSelectorImpl::new)),
-            Map.entry(
-                    RepositoryMigrationSelector.class,
-                    new Branch("RepositoryMigration", RepositoryMigrationSelectorImpl::new)),
-            Map.entry(RepositoryRuleSelector.class, new Branch("RepositoryRule", RepositoryRuleSelectorImpl::new)),
-            Map.entry(
-                    RepositoryRulesetSelector.class,
-                    new Branch("RepositoryRuleset", RepositoryRulesetSelectorImpl::new)),
-            Map.entry(
-                    RepositoryRulesetBypassActorSelector.class,
-                    new Branch("RepositoryRulesetBypassActor", RepositoryRulesetBypassActorSelectorImpl::new)),
-            Map.entry(RepositoryTopicSelector.class, new Branch("RepositoryTopic", RepositoryTopicSelectorImpl::new)),
-            Map.entry(
-                    RepositoryVisibilityChangeDisableAuditEntrySelector.class,
-                    new Branch(
-                            "RepositoryVisibilityChangeDisableAuditEntry",
-                            RepositoryVisibilityChangeDisableAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    RepositoryVisibilityChangeEnableAuditEntrySelector.class,
-                    new Branch(
-                            "RepositoryVisibilityChangeEnableAuditEntry",
-                            RepositoryVisibilityChangeEnableAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    RepositoryVulnerabilityAlertSelector.class,
-                    new Branch("RepositoryVulnerabilityAlert", RepositoryVulnerabilityAlertSelectorImpl::new)),
-            Map.entry(
-                    RequiredDeploymentsParametersSelector.class,
-                    new Branch("RequiredDeploymentsParameters", RequiredDeploymentsParametersSelectorImpl::new)),
-            Map.entry(
-                    RequiredStatusChecksParametersSelector.class,
-                    new Branch("RequiredStatusChecksParameters", RequiredStatusChecksParametersSelectorImpl::new)),
-            Map.entry(
-                    RestrictedContributionSelector.class,
-                    new Branch("RestrictedContribution", RestrictedContributionSelectorImpl::new)),
-            Map.entry(
-                    ReviewDismissalAllowanceSelector.class,
-                    new Branch("ReviewDismissalAllowance", ReviewDismissalAllowanceSelectorImpl::new)),
-            Map.entry(
-                    ReviewDismissedEventSelector.class,
-                    new Branch("ReviewDismissedEvent", ReviewDismissedEventSelectorImpl::new)),
-            Map.entry(ReviewRequestSelector.class, new Branch("ReviewRequest", ReviewRequestSelectorImpl::new)),
-            Map.entry(
-                    ReviewRequestRemovedEventSelector.class,
-                    new Branch("ReviewRequestRemovedEvent", ReviewRequestRemovedEventSelectorImpl::new)),
-            Map.entry(
-                    ReviewRequestedEventSelector.class,
-                    new Branch("ReviewRequestedEvent", ReviewRequestedEventSelectorImpl::new)),
-            Map.entry(
-                    ReviewStatusHovercardContextSelector.class,
-                    new Branch("ReviewStatusHovercardContext", ReviewStatusHovercardContextSelectorImpl::new)),
-            Map.entry(SavedReplySelector.class, new Branch("SavedReply", SavedReplySelectorImpl::new)),
-            Map.entry(
-                    SecurityAdvisorySelector.class, new Branch("SecurityAdvisory", SecurityAdvisorySelectorImpl::new)),
-            Map.entry(SmimeSignatureSelector.class, new Branch("SmimeSignature", SmimeSignatureSelectorImpl::new)),
-            Map.entry(
-                    SponsorsActivitySelector.class, new Branch("SponsorsActivity", SponsorsActivitySelectorImpl::new)),
-            Map.entry(SponsorsListingSelector.class, new Branch("SponsorsListing", SponsorsListingSelectorImpl::new)),
-            Map.entry(
-                    SponsorsListingFeaturedItemSelector.class,
-                    new Branch("SponsorsListingFeaturedItem", SponsorsListingFeaturedItemSelectorImpl::new)),
-            Map.entry(SponsorsTierSelector.class, new Branch("SponsorsTier", SponsorsTierSelectorImpl::new)),
-            Map.entry(SponsorshipSelector.class, new Branch("Sponsorship", SponsorshipSelectorImpl::new)),
-            Map.entry(
-                    SponsorshipNewsletterSelector.class,
-                    new Branch("SponsorshipNewsletter", SponsorshipNewsletterSelectorImpl::new)),
-            Map.entry(SshSignatureSelector.class, new Branch("SshSignature", SshSignatureSelectorImpl::new)),
-            Map.entry(StatusSelector.class, new Branch("Status", StatusSelectorImpl::new)),
-            Map.entry(
-                    StatusCheckRollupSelector.class,
-                    new Branch("StatusCheckRollup", StatusCheckRollupSelectorImpl::new)),
-            Map.entry(StatusContextSelector.class, new Branch("StatusContext", StatusContextSelectorImpl::new)),
-            Map.entry(
-                    SubIssueAddedEventSelector.class,
-                    new Branch("SubIssueAddedEvent", SubIssueAddedEventSelectorImpl::new)),
-            Map.entry(
-                    SubIssueRemovedEventSelector.class,
-                    new Branch("SubIssueRemovedEvent", SubIssueRemovedEventSelectorImpl::new)),
-            Map.entry(SubscribedEventSelector.class, new Branch("SubscribedEvent", SubscribedEventSelectorImpl::new)),
-            Map.entry(TagSelector.class, new Branch("Tag", TagSelectorImpl::new)),
-            Map.entry(
-                    TagNamePatternParametersSelector.class,
-                    new Branch("TagNamePatternParameters", TagNamePatternParametersSelectorImpl::new)),
-            Map.entry(TeamSelector.class, new Branch("Team", TeamSelectorImpl::new)),
-            Map.entry(
-                    TeamAddMemberAuditEntrySelector.class,
-                    new Branch("TeamAddMemberAuditEntry", TeamAddMemberAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    TeamAddRepositoryAuditEntrySelector.class,
-                    new Branch("TeamAddRepositoryAuditEntry", TeamAddRepositoryAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    TeamChangeParentTeamAuditEntrySelector.class,
-                    new Branch("TeamChangeParentTeamAuditEntry", TeamChangeParentTeamAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    TeamRemoveMemberAuditEntrySelector.class,
-                    new Branch("TeamRemoveMemberAuditEntry", TeamRemoveMemberAuditEntrySelectorImpl::new)),
-            Map.entry(
-                    TeamRemoveRepositoryAuditEntrySelector.class,
-                    new Branch("TeamRemoveRepositoryAuditEntry", TeamRemoveRepositoryAuditEntrySelectorImpl::new)),
-            Map.entry(TopicSelector.class, new Branch("Topic", TopicSelectorImpl::new)),
-            Map.entry(
-                    TransferredEventSelector.class, new Branch("TransferredEvent", TransferredEventSelectorImpl::new)),
-            Map.entry(TreeSelector.class, new Branch("Tree", TreeSelectorImpl::new)),
-            Map.entry(UnassignedEventSelector.class, new Branch("UnassignedEvent", UnassignedEventSelectorImpl::new)),
-            Map.entry(
-                    UnknownSignatureSelector.class, new Branch("UnknownSignature", UnknownSignatureSelectorImpl::new)),
-            Map.entry(UnlabeledEventSelector.class, new Branch("UnlabeledEvent", UnlabeledEventSelectorImpl::new)),
-            Map.entry(UnlockedEventSelector.class, new Branch("UnlockedEvent", UnlockedEventSelectorImpl::new)),
-            Map.entry(
-                    UnmarkedAsDuplicateEventSelector.class,
-                    new Branch("UnmarkedAsDuplicateEvent", UnmarkedAsDuplicateEventSelectorImpl::new)),
-            Map.entry(UnpinnedEventSelector.class, new Branch("UnpinnedEvent", UnpinnedEventSelectorImpl::new)),
-            Map.entry(
-                    UnsubscribedEventSelector.class,
-                    new Branch("UnsubscribedEvent", UnsubscribedEventSelectorImpl::new)),
-            Map.entry(
-                    UpdateParametersSelector.class, new Branch("UpdateParameters", UpdateParametersSelectorImpl::new)),
-            Map.entry(UserSelector.class, new Branch("User", UserSelectorImpl::new)),
-            Map.entry(
-                    UserBlockedEventSelector.class, new Branch("UserBlockedEvent", UserBlockedEventSelectorImpl::new)),
-            Map.entry(UserContentEditSelector.class, new Branch("UserContentEdit", UserContentEditSelectorImpl::new)),
-            Map.entry(UserListSelector.class, new Branch("UserList", UserListSelectorImpl::new)),
-            Map.entry(
-                    UserNamespaceRepositorySelector.class,
-                    new Branch("UserNamespaceRepository", UserNamespaceRepositorySelectorImpl::new)),
-            Map.entry(UserStatusSelector.class, new Branch("UserStatus", UserStatusSelectorImpl::new)),
-            Map.entry(
-                    VerifiableDomainSelector.class, new Branch("VerifiableDomain", VerifiableDomainSelectorImpl::new)),
-            Map.entry(
-                    ViewerHovercardContextSelector.class,
-                    new Branch("ViewerHovercardContext", ViewerHovercardContextSelectorImpl::new)),
-            Map.entry(WorkflowSelector.class, new Branch("Workflow", WorkflowSelectorImpl::new)),
-            Map.entry(WorkflowRunSelector.class, new Branch("WorkflowRun", WorkflowRunSelectorImpl::new)),
-            Map.entry(WorkflowRunFileSelector.class, new Branch("WorkflowRunFile", WorkflowRunFileSelectorImpl::new)),
-            Map.entry(
-                    WorkflowsParametersSelector.class,
-                    new Branch("WorkflowsParameters", WorkflowsParametersSelectorImpl::new)));
+    /** Plans a query or mutation over the root selectors. */
+    public static final OperationPlanner<GitHubQuerySelector, GitHubMutationSelector> PLANNER =
+            OperationPlanner.of(Selectors::query, Selectors::mutation);
 
-    private static final Map<Class<?>, Set<Class<?>>> POSSIBLE = Map.ofEntries(
-            Map.entry(
-                    ActorSelector.class,
-                    Set.<Class<?>>of(
-                            BotSelector.class,
-                            EnterpriseUserAccountSelector.class,
-                            MannequinSelector.class,
-                            OrganizationSelector.class,
-                            UserSelector.class)),
-            Map.entry(AssignableSelector.class, Set.<Class<?>>of(IssueSelector.class, PullRequestSelector.class)),
-            Map.entry(
-                    AssigneeSelector.class,
-                    Set.<Class<?>>of(
-                            BotSelector.class,
-                            MannequinSelector.class,
-                            OrganizationSelector.class,
-                            UserSelector.class)),
-            Map.entry(
-                    AuditEntryActorSelector.class,
-                    Set.<Class<?>>of(BotSelector.class, OrganizationSelector.class, UserSelector.class)),
-            Map.entry(
-                    BranchActorAllowanceActorSelector.class,
-                    Set.<Class<?>>of(AppSelector.class, TeamSelector.class, UserSelector.class)),
-            Map.entry(
-                    BypassActorSelector.class,
-                    Set.<Class<?>>of(
-                            AppSelector.class, EnterpriseTeamSelector.class, TeamSelector.class, UserSelector.class)),
-            Map.entry(ClaimableSelector.class, Set.<Class<?>>of(MannequinSelector.class, UserSelector.class)),
-            Map.entry(
-                    ClosableSelector.class,
-                    Set.<Class<?>>of(
-                            DiscussionSelector.class,
-                            IssueSelector.class,
-                            MilestoneSelector.class,
-                            ProjectSelector.class,
-                            ProjectV2Selector.class,
-                            PullRequestSelector.class)),
-            Map.entry(
-                    CloserSelector.class,
-                    Set.<Class<?>>of(CommitSelector.class, ProjectV2Selector.class, PullRequestSelector.class)),
-            Map.entry(
-                    CreatedIssueOrRestrictedContributionSelector.class,
-                    Set.<Class<?>>of(CreatedIssueContributionSelector.class, RestrictedContributionSelector.class)),
-            Map.entry(
-                    CreatedPullRequestOrRestrictedContributionSelector.class,
-                    Set.<Class<?>>of(
-                            CreatedPullRequestContributionSelector.class, RestrictedContributionSelector.class)),
-            Map.entry(
-                    CreatedRepositoryOrRestrictedContributionSelector.class,
-                    Set.<Class<?>>of(
-                            CreatedRepositoryContributionSelector.class, RestrictedContributionSelector.class)),
-            Map.entry(
-                    CustomPropertySourceSelector.class,
-                    Set.<Class<?>>of(EnterpriseSelector.class, OrganizationSelector.class)),
-            Map.entry(DeploymentReviewerSelector.class, Set.<Class<?>>of(TeamSelector.class, UserSelector.class)),
-            Map.entry(
-                    EnterpriseMemberSelector.class,
-                    Set.<Class<?>>of(EnterpriseUserAccountSelector.class, UserSelector.class)),
-            Map.entry(
-                    GitObjectSelector.class,
-                    Set.<Class<?>>of(BlobSelector.class, CommitSelector.class, TagSelector.class, TreeSelector.class)),
-            Map.entry(
-                    GitSignatureSelector.class,
-                    Set.<Class<?>>of(
-                            GpgSignatureSelector.class,
-                            SmimeSignatureSelector.class,
-                            SshSignatureSelector.class,
-                            UnknownSignatureSelector.class)),
-            Map.entry(
-                    HovercardContextSelector.class,
-                    Set.<Class<?>>of(
-                            GenericHovercardContextSelector.class,
-                            OrganizationTeamsHovercardContextSelector.class,
-                            OrganizationsHovercardContextSelector.class,
-                            ReviewStatusHovercardContextSelector.class,
-                            ViewerHovercardContextSelector.class)),
-            Map.entry(
-                    IpAllowListOwnerSelector.class,
-                    Set.<Class<?>>of(AppSelector.class, EnterpriseSelector.class, OrganizationSelector.class)),
-            Map.entry(
-                    IssueFieldValueSelector.class,
-                    Set.<Class<?>>of(
-                            IssueFieldDateValueSelector.class,
-                            IssueFieldMultiSelectValueSelector.class,
-                            IssueFieldNumberValueSelector.class,
-                            IssueFieldSingleSelectValueSelector.class,
-                            IssueFieldTextValueSelector.class)),
-            Map.entry(
-                    IssueFieldsSelector.class,
-                    Set.<Class<?>>of(
-                            IssueFieldDateSelector.class,
-                            IssueFieldMultiSelectSelector.class,
-                            IssueFieldNumberSelector.class,
-                            IssueFieldSingleSelectSelector.class,
-                            IssueFieldTextSelector.class)),
-            Map.entry(
-                    IssueOrPullRequestSelector.class, Set.<Class<?>>of(IssueSelector.class, PullRequestSelector.class)),
-            Map.entry(
-                    IssueTimelineItemSelector.class,
-                    Set.<Class<?>>of(
-                            AssignedEventSelector.class,
-                            ClosedEventSelector.class,
-                            CommitSelector.class,
-                            CrossReferencedEventSelector.class,
-                            DemilestonedEventSelector.class,
-                            IssueCommentSelector.class,
-                            LabeledEventSelector.class,
-                            LockedEventSelector.class,
-                            MilestonedEventSelector.class,
-                            ReferencedEventSelector.class,
-                            RenamedTitleEventSelector.class,
-                            ReopenedEventSelector.class,
-                            SubscribedEventSelector.class,
-                            TransferredEventSelector.class,
-                            UnassignedEventSelector.class,
-                            UnlabeledEventSelector.class,
-                            UnlockedEventSelector.class,
-                            UnsubscribedEventSelector.class,
-                            UserBlockedEventSelector.class)),
-            Map.entry(
-                    IssueTimelineItemsSelector.class,
-                    Set.<Class<?>>of(
-                            AddedToProjectEventSelector.class,
-                            AddedToProjectV2EventSelector.class,
-                            AssignedEventSelector.class,
-                            BlockedByAddedEventSelector.class,
-                            BlockedByRemovedEventSelector.class,
-                            BlockingAddedEventSelector.class,
-                            BlockingRemovedEventSelector.class,
-                            ClosedEventSelector.class,
-                            CommentDeletedEventSelector.class,
-                            ConnectedEventSelector.class,
-                            ConvertedFromDraftEventSelector.class,
-                            ConvertedNoteToIssueEventSelector.class,
-                            ConvertedToDiscussionEventSelector.class,
-                            CrossReferencedEventSelector.class,
-                            DemilestonedEventSelector.class,
-                            DisconnectedEventSelector.class,
-                            IssueCommentSelector.class,
-                            IssueCommentPinnedEventSelector.class,
-                            IssueCommentUnpinnedEventSelector.class,
-                            IssueFieldAddedEventSelector.class,
-                            IssueFieldChangedEventSelector.class,
-                            IssueFieldRemovedEventSelector.class,
-                            IssueTypeAddedEventSelector.class,
-                            IssueTypeChangedEventSelector.class,
-                            IssueTypeRemovedEventSelector.class,
-                            LabeledEventSelector.class,
-                            LockedEventSelector.class,
-                            MarkedAsDuplicateEventSelector.class,
-                            MentionedEventSelector.class,
-                            MilestonedEventSelector.class,
-                            MovedColumnsInProjectEventSelector.class,
-                            ParentIssueAddedEventSelector.class,
-                            ParentIssueRemovedEventSelector.class,
-                            PinnedEventSelector.class,
-                            ProjectV2ItemStatusChangedEventSelector.class,
-                            ReferencedEventSelector.class,
-                            RemovedFromProjectEventSelector.class,
-                            RemovedFromProjectV2EventSelector.class,
-                            RenamedTitleEventSelector.class,
-                            ReopenedEventSelector.class,
-                            SubIssueAddedEventSelector.class,
-                            SubIssueRemovedEventSelector.class,
-                            SubscribedEventSelector.class,
-                            TransferredEventSelector.class,
-                            UnassignedEventSelector.class,
-                            UnlabeledEventSelector.class,
-                            UnlockedEventSelector.class,
-                            UnmarkedAsDuplicateEventSelector.class,
-                            UnpinnedEventSelector.class,
-                            UnsubscribedEventSelector.class,
-                            UserBlockedEventSelector.class)),
-            Map.entry(
-                    LabelableSelector.class,
-                    Set.<Class<?>>of(DiscussionSelector.class, IssueSelector.class, PullRequestSelector.class)),
-            Map.entry(
-                    LockableSelector.class,
-                    Set.<Class<?>>of(DiscussionSelector.class, IssueSelector.class, PullRequestSelector.class)),
-            Map.entry(MilestoneItemSelector.class, Set.<Class<?>>of(IssueSelector.class, PullRequestSelector.class)),
-            Map.entry(
-                    MinimizableSelector.class,
-                    Set.<Class<?>>of(
-                            CommitCommentSelector.class,
-                            DiscussionCommentSelector.class,
-                            GistCommentSelector.class,
-                            IssueCommentSelector.class,
-                            PullRequestReviewSelector.class,
-                            PullRequestReviewCommentSelector.class)),
-            Map.entry(
-                    NodeSelector.class,
-                    Set.<Class<?>>of(
-                            AddedToMergeQueueEventSelector.class,
-                            AddedToProjectEventSelector.class,
-                            AddedToProjectV2EventSelector.class,
-                            AddedToStackEventSelector.class,
-                            AppSelector.class,
-                            AssignedEventSelector.class,
-                            AutoMergeDisabledEventSelector.class,
-                            AutoMergeEnabledEventSelector.class,
-                            AutoRebaseEnabledEventSelector.class,
-                            AutoSquashEnabledEventSelector.class,
-                            AutomaticBaseChangeFailedEventSelector.class,
-                            AutomaticBaseChangeSucceededEventSelector.class,
-                            BaseRefChangedEventSelector.class,
-                            BaseRefDeletedEventSelector.class,
-                            BaseRefForcePushedEventSelector.class,
-                            BlobSelector.class,
-                            BlockedByAddedEventSelector.class,
-                            BlockedByRemovedEventSelector.class,
-                            BlockingAddedEventSelector.class,
-                            BlockingRemovedEventSelector.class,
-                            BotSelector.class,
-                            BranchProtectionRuleSelector.class,
-                            BypassForcePushAllowanceSelector.class,
-                            BypassPullRequestAllowanceSelector.class,
-                            CWESelector.class,
-                            CheckRunSelector.class,
-                            CheckSuiteSelector.class,
-                            ClosedEventSelector.class,
-                            CodeOfConductSelector.class,
-                            CommentDeletedEventSelector.class,
-                            CommitSelector.class,
-                            CommitCommentSelector.class,
-                            CommitCommentThreadSelector.class,
-                            ComparisonSelector.class,
-                            ConnectedEventSelector.class,
-                            ConvertToDraftEventSelector.class,
-                            ConvertedFromDraftEventSelector.class,
-                            ConvertedNoteToIssueEventSelector.class,
-                            ConvertedToDiscussionEventSelector.class,
-                            CrossReferencedEventSelector.class,
-                            DemilestonedEventSelector.class,
-                            DependencyGraphManifestSelector.class,
-                            DeployKeySelector.class,
-                            DeployedEventSelector.class,
-                            DeploymentSelector.class,
-                            DeploymentEnvironmentChangedEventSelector.class,
-                            DeploymentReviewSelector.class,
-                            DeploymentStatusSelector.class,
-                            DisconnectedEventSelector.class,
-                            DiscussionSelector.class,
-                            DiscussionCategorySelector.class,
-                            DiscussionCommentSelector.class,
-                            DiscussionPollSelector.class,
-                            DiscussionPollOptionSelector.class,
-                            DraftIssueSelector.class,
-                            EnterpriseSelector.class,
-                            EnterpriseAdministratorInvitationSelector.class,
-                            EnterpriseIdentityProviderSelector.class,
-                            EnterpriseMemberInvitationSelector.class,
-                            EnterpriseRepositoryInfoSelector.class,
-                            EnterpriseServerInstallationSelector.class,
-                            EnterpriseServerUserAccountSelector.class,
-                            EnterpriseServerUserAccountEmailSelector.class,
-                            EnterpriseServerUserAccountsUploadSelector.class,
-                            EnterpriseTeamSelector.class,
-                            EnterpriseUserAccountSelector.class,
-                            EnvironmentSelector.class,
-                            ExternalIdentitySelector.class,
-                            GistSelector.class,
-                            GistCommentSelector.class,
-                            HeadRefDeletedEventSelector.class,
-                            HeadRefForcePushedEventSelector.class,
-                            HeadRefRestoredEventSelector.class,
-                            IpAllowListEntrySelector.class,
-                            IssueSelector.class,
-                            IssueCommentSelector.class,
-                            IssueCommentPinnedEventSelector.class,
-                            IssueCommentUnpinnedEventSelector.class,
-                            IssueFieldAddedEventSelector.class,
-                            IssueFieldChangedEventSelector.class,
-                            IssueFieldDateSelector.class,
-                            IssueFieldDateValueSelector.class,
-                            IssueFieldMultiSelectSelector.class,
-                            IssueFieldMultiSelectValueSelector.class,
-                            IssueFieldNumberSelector.class,
-                            IssueFieldNumberValueSelector.class,
-                            IssueFieldRemovedEventSelector.class,
-                            IssueFieldSingleSelectSelector.class,
-                            IssueFieldSingleSelectOptionSelector.class,
-                            IssueFieldSingleSelectValueSelector.class,
-                            IssueFieldTextSelector.class,
-                            IssueFieldTextValueSelector.class,
-                            IssueTypeSelector.class,
-                            IssueTypeAddedEventSelector.class,
-                            IssueTypeChangedEventSelector.class,
-                            IssueTypeRemovedEventSelector.class,
-                            LabelSelector.class,
-                            LabeledEventSelector.class,
-                            LanguageSelector.class,
-                            LicenseSelector.class,
-                            LinkedBranchSelector.class,
-                            LockedEventSelector.class,
-                            MannequinSelector.class,
-                            MarkedAsDuplicateEventSelector.class,
-                            MarketplaceCategorySelector.class,
-                            MarketplaceListingSelector.class,
-                            MemberFeatureRequestNotificationSelector.class,
-                            MembersCanDeleteReposClearAuditEntrySelector.class,
-                            MembersCanDeleteReposDisableAuditEntrySelector.class,
-                            MembersCanDeleteReposEnableAuditEntrySelector.class,
-                            MentionedEventSelector.class,
-                            MergeQueueSelector.class,
-                            MergeQueueEntrySelector.class,
-                            MergedEventSelector.class,
-                            MigrationSourceSelector.class,
-                            MilestoneSelector.class,
-                            MilestonedEventSelector.class,
-                            MovedColumnsInProjectEventSelector.class,
-                            OIDCProviderSelector.class,
-                            OauthApplicationCreateAuditEntrySelector.class,
-                            OrgAddBillingManagerAuditEntrySelector.class,
-                            OrgAddMemberAuditEntrySelector.class,
-                            OrgBlockUserAuditEntrySelector.class,
-                            OrgConfigDisableCollaboratorsOnlyAuditEntrySelector.class,
-                            OrgConfigEnableCollaboratorsOnlyAuditEntrySelector.class,
-                            OrgCreateAuditEntrySelector.class,
-                            OrgDisableOauthAppRestrictionsAuditEntrySelector.class,
-                            OrgDisableSamlAuditEntrySelector.class,
-                            OrgDisableTwoFactorRequirementAuditEntrySelector.class,
-                            OrgEnableOauthAppRestrictionsAuditEntrySelector.class,
-                            OrgEnableSamlAuditEntrySelector.class,
-                            OrgEnableTwoFactorRequirementAuditEntrySelector.class,
-                            OrgInviteMemberAuditEntrySelector.class,
-                            OrgInviteToBusinessAuditEntrySelector.class,
-                            OrgOauthAppAccessApprovedAuditEntrySelector.class,
-                            OrgOauthAppAccessBlockedAuditEntrySelector.class,
-                            OrgOauthAppAccessDeniedAuditEntrySelector.class,
-                            OrgOauthAppAccessRequestedAuditEntrySelector.class,
-                            OrgOauthAppAccessUnblockedAuditEntrySelector.class,
-                            OrgRemoveBillingManagerAuditEntrySelector.class,
-                            OrgRemoveMemberAuditEntrySelector.class,
-                            OrgRemoveOutsideCollaboratorAuditEntrySelector.class,
-                            OrgRestoreMemberAuditEntrySelector.class,
-                            OrgUnblockUserAuditEntrySelector.class,
-                            OrgUpdateDefaultRepositoryPermissionAuditEntrySelector.class,
-                            OrgUpdateMemberAuditEntrySelector.class,
-                            OrgUpdateMemberRepositoryCreationPermissionAuditEntrySelector.class,
-                            OrgUpdateMemberRepositoryInvitationPermissionAuditEntrySelector.class,
-                            OrganizationSelector.class,
-                            OrganizationIdentityProviderSelector.class,
-                            OrganizationInvitationSelector.class,
-                            OrganizationMigrationSelector.class,
-                            PackageSelector.class,
-                            PackageFileSelector.class,
-                            PackageTagSelector.class,
-                            PackageVersionSelector.class,
-                            ParentIssueAddedEventSelector.class,
-                            ParentIssueRemovedEventSelector.class,
-                            PendingAssigneeSuggestionSelector.class,
-                            PendingCloseSuggestionSelector.class,
-                            PendingFieldSuggestionSelector.class,
-                            PendingLabelSuggestionSelector.class,
-                            PendingTypeSuggestionSelector.class,
-                            PinnedDiscussionSelector.class,
-                            PinnedEnvironmentSelector.class,
-                            PinnedEventSelector.class,
-                            PinnedIssueSelector.class,
-                            PinnedIssueCommentSelector.class,
-                            PlanningStatusSelector.class,
-                            PrivateRepositoryForkingDisableAuditEntrySelector.class,
-                            PrivateRepositoryForkingEnableAuditEntrySelector.class,
-                            ProjectSelector.class,
-                            ProjectCardSelector.class,
-                            ProjectColumnSelector.class,
-                            ProjectV2Selector.class,
-                            ProjectV2FieldSelector.class,
-                            ProjectV2ItemSelector.class,
-                            ProjectV2ItemFieldDateValueSelector.class,
-                            ProjectV2ItemFieldIterationValueSelector.class,
-                            ProjectV2ItemFieldMultiSelectValueSelector.class,
-                            ProjectV2ItemFieldNumberValueSelector.class,
-                            ProjectV2ItemFieldSingleSelectValueSelector.class,
-                            ProjectV2ItemFieldTextValueSelector.class,
-                            ProjectV2ItemStatusChangedEventSelector.class,
-                            ProjectV2IterationFieldSelector.class,
-                            ProjectV2MultiSelectFieldSelector.class,
-                            ProjectV2SingleSelectFieldSelector.class,
-                            ProjectV2StatusUpdateSelector.class,
-                            ProjectV2ViewSelector.class,
-                            ProjectV2WorkflowSelector.class,
-                            PublicKeySelector.class,
-                            PullRequestSelector.class,
-                            PullRequestCommitSelector.class,
-                            PullRequestCommitCommentThreadSelector.class,
-                            PullRequestReviewSelector.class,
-                            PullRequestReviewCommentSelector.class,
-                            PullRequestReviewThreadSelector.class,
-                            PullRequestStackSelector.class,
-                            PullRequestStackEntrySelector.class,
-                            PullRequestThreadSelector.class,
-                            PushSelector.class,
-                            PushAllowanceSelector.class,
-                            QuerySelector.class,
-                            ReactionSelector.class,
-                            ReadyForReviewEventSelector.class,
-                            RefSelector.class,
-                            ReferencedEventSelector.class,
-                            ReleaseSelector.class,
-                            ReleaseAssetSelector.class,
-                            RemovedFromMergeQueueEventSelector.class,
-                            RemovedFromProjectEventSelector.class,
-                            RemovedFromProjectV2EventSelector.class,
-                            RemovedFromStackEventSelector.class,
-                            RenamedTitleEventSelector.class,
-                            ReopenedEventSelector.class,
-                            RepoAccessAuditEntrySelector.class,
-                            RepoAddMemberAuditEntrySelector.class,
-                            RepoAddTopicAuditEntrySelector.class,
-                            RepoArchivedAuditEntrySelector.class,
-                            RepoChangeMergeSettingAuditEntrySelector.class,
-                            RepoConfigDisableAnonymousGitAccessAuditEntrySelector.class,
-                            RepoConfigDisableCollaboratorsOnlyAuditEntrySelector.class,
-                            RepoConfigDisableContributorsOnlyAuditEntrySelector.class,
-                            RepoConfigDisableSockpuppetDisallowedAuditEntrySelector.class,
-                            RepoConfigEnableAnonymousGitAccessAuditEntrySelector.class,
-                            RepoConfigEnableCollaboratorsOnlyAuditEntrySelector.class,
-                            RepoConfigEnableContributorsOnlyAuditEntrySelector.class,
-                            RepoConfigEnableSockpuppetDisallowedAuditEntrySelector.class,
-                            RepoConfigLockAnonymousGitAccessAuditEntrySelector.class,
-                            RepoConfigUnlockAnonymousGitAccessAuditEntrySelector.class,
-                            RepoCreateAuditEntrySelector.class,
-                            RepoDestroyAuditEntrySelector.class,
-                            RepoRemoveMemberAuditEntrySelector.class,
-                            RepoRemoveTopicAuditEntrySelector.class,
-                            RepositorySelector.class,
-                            RepositoryCustomPropertySelector.class,
-                            RepositoryInvitationSelector.class,
-                            RepositoryMigrationSelector.class,
-                            RepositoryRuleSelector.class,
-                            RepositoryRulesetSelector.class,
-                            RepositoryRulesetBypassActorSelector.class,
-                            RepositoryTopicSelector.class,
-                            RepositoryVisibilityChangeDisableAuditEntrySelector.class,
-                            RepositoryVisibilityChangeEnableAuditEntrySelector.class,
-                            RepositoryVulnerabilityAlertSelector.class,
-                            ReviewDismissalAllowanceSelector.class,
-                            ReviewDismissedEventSelector.class,
-                            ReviewRequestSelector.class,
-                            ReviewRequestRemovedEventSelector.class,
-                            ReviewRequestedEventSelector.class,
-                            SavedReplySelector.class,
-                            SecurityAdvisorySelector.class,
-                            SponsorsActivitySelector.class,
-                            SponsorsListingSelector.class,
-                            SponsorsListingFeaturedItemSelector.class,
-                            SponsorsTierSelector.class,
-                            SponsorshipSelector.class,
-                            SponsorshipNewsletterSelector.class,
-                            StatusSelector.class,
-                            StatusCheckRollupSelector.class,
-                            StatusContextSelector.class,
-                            SubIssueAddedEventSelector.class,
-                            SubIssueRemovedEventSelector.class,
-                            SubscribedEventSelector.class,
-                            TagSelector.class,
-                            TeamSelector.class,
-                            TeamAddMemberAuditEntrySelector.class,
-                            TeamAddRepositoryAuditEntrySelector.class,
-                            TeamChangeParentTeamAuditEntrySelector.class,
-                            TeamRemoveMemberAuditEntrySelector.class,
-                            TeamRemoveRepositoryAuditEntrySelector.class,
-                            TopicSelector.class,
-                            TransferredEventSelector.class,
-                            TreeSelector.class,
-                            UnassignedEventSelector.class,
-                            UnlabeledEventSelector.class,
-                            UnlockedEventSelector.class,
-                            UnmarkedAsDuplicateEventSelector.class,
-                            UnpinnedEventSelector.class,
-                            UnsubscribedEventSelector.class,
-                            UserSelector.class,
-                            UserBlockedEventSelector.class,
-                            UserContentEditSelector.class,
-                            UserListSelector.class,
-                            UserNamespaceRepositorySelector.class,
-                            UserStatusSelector.class,
-                            VerifiableDomainSelector.class,
-                            WorkflowSelector.class,
-                            WorkflowRunSelector.class,
-                            WorkflowRunFileSelector.class)),
-            Map.entry(
-                    OrgRestoreMemberAuditEntryMembershipSelector.class,
-                    Set.<Class<?>>of(
-                            OrgRestoreMemberMembershipOrganizationAuditEntryDataSelector.class,
-                            OrgRestoreMemberMembershipRepositoryAuditEntryDataSelector.class,
-                            OrgRestoreMemberMembershipTeamAuditEntryDataSelector.class)),
-            Map.entry(
-                    OrganizationAuditEntrySelector.class,
-                    Set.<Class<?>>of(
-                            MembersCanDeleteReposClearAuditEntrySelector.class,
-                            MembersCanDeleteReposDisableAuditEntrySelector.class,
-                            MembersCanDeleteReposEnableAuditEntrySelector.class,
-                            OauthApplicationCreateAuditEntrySelector.class,
-                            OrgAddBillingManagerAuditEntrySelector.class,
-                            OrgAddMemberAuditEntrySelector.class,
-                            OrgBlockUserAuditEntrySelector.class,
-                            OrgConfigDisableCollaboratorsOnlyAuditEntrySelector.class,
-                            OrgConfigEnableCollaboratorsOnlyAuditEntrySelector.class,
-                            OrgCreateAuditEntrySelector.class,
-                            OrgDisableOauthAppRestrictionsAuditEntrySelector.class,
-                            OrgDisableSamlAuditEntrySelector.class,
-                            OrgDisableTwoFactorRequirementAuditEntrySelector.class,
-                            OrgEnableOauthAppRestrictionsAuditEntrySelector.class,
-                            OrgEnableSamlAuditEntrySelector.class,
-                            OrgEnableTwoFactorRequirementAuditEntrySelector.class,
-                            OrgInviteMemberAuditEntrySelector.class,
-                            OrgInviteToBusinessAuditEntrySelector.class,
-                            OrgOauthAppAccessApprovedAuditEntrySelector.class,
-                            OrgOauthAppAccessBlockedAuditEntrySelector.class,
-                            OrgOauthAppAccessDeniedAuditEntrySelector.class,
-                            OrgOauthAppAccessRequestedAuditEntrySelector.class,
-                            OrgOauthAppAccessUnblockedAuditEntrySelector.class,
-                            OrgRemoveBillingManagerAuditEntrySelector.class,
-                            OrgRemoveMemberAuditEntrySelector.class,
-                            OrgRemoveOutsideCollaboratorAuditEntrySelector.class,
-                            OrgRestoreMemberAuditEntrySelector.class,
-                            OrgUnblockUserAuditEntrySelector.class,
-                            OrgUpdateDefaultRepositoryPermissionAuditEntrySelector.class,
-                            OrgUpdateMemberAuditEntrySelector.class,
-                            OrgUpdateMemberRepositoryCreationPermissionAuditEntrySelector.class,
-                            OrgUpdateMemberRepositoryInvitationPermissionAuditEntrySelector.class,
-                            PrivateRepositoryForkingDisableAuditEntrySelector.class,
-                            PrivateRepositoryForkingEnableAuditEntrySelector.class,
-                            RepoAccessAuditEntrySelector.class,
-                            RepoAddMemberAuditEntrySelector.class,
-                            RepoAddTopicAuditEntrySelector.class,
-                            RepoArchivedAuditEntrySelector.class,
-                            RepoChangeMergeSettingAuditEntrySelector.class,
-                            RepoConfigDisableAnonymousGitAccessAuditEntrySelector.class,
-                            RepoConfigDisableCollaboratorsOnlyAuditEntrySelector.class,
-                            RepoConfigDisableContributorsOnlyAuditEntrySelector.class,
-                            RepoConfigDisableSockpuppetDisallowedAuditEntrySelector.class,
-                            RepoConfigEnableAnonymousGitAccessAuditEntrySelector.class,
-                            RepoConfigEnableCollaboratorsOnlyAuditEntrySelector.class,
-                            RepoConfigEnableContributorsOnlyAuditEntrySelector.class,
-                            RepoConfigEnableSockpuppetDisallowedAuditEntrySelector.class,
-                            RepoConfigLockAnonymousGitAccessAuditEntrySelector.class,
-                            RepoConfigUnlockAnonymousGitAccessAuditEntrySelector.class,
-                            RepoCreateAuditEntrySelector.class,
-                            RepoDestroyAuditEntrySelector.class,
-                            RepoRemoveMemberAuditEntrySelector.class,
-                            RepoRemoveTopicAuditEntrySelector.class,
-                            RepositoryVisibilityChangeDisableAuditEntrySelector.class,
-                            RepositoryVisibilityChangeEnableAuditEntrySelector.class,
-                            TeamAddMemberAuditEntrySelector.class,
-                            TeamAddRepositoryAuditEntrySelector.class,
-                            TeamChangeParentTeamAuditEntrySelector.class,
-                            TeamRemoveMemberAuditEntrySelector.class,
-                            TeamRemoveRepositoryAuditEntrySelector.class)),
-            Map.entry(
-                    PendingIssueSuggestionSelector.class,
-                    Set.<Class<?>>of(
-                            PendingAssigneeSuggestionSelector.class,
-                            PendingCloseSuggestionSelector.class,
-                            PendingFieldSuggestionSelector.class,
-                            PendingLabelSuggestionSelector.class,
-                            PendingTypeSuggestionSelector.class)),
-            Map.entry(PinnableItemSelector.class, Set.<Class<?>>of(GistSelector.class, RepositorySelector.class)),
-            Map.entry(ProjectCardItemSelector.class, Set.<Class<?>>of(IssueSelector.class, PullRequestSelector.class)),
-            Map.entry(
-                    ProjectOwnerSelector.class,
-                    Set.<Class<?>>of(OrganizationSelector.class, RepositorySelector.class, UserSelector.class)),
-            Map.entry(ProjectV2ActorSelector.class, Set.<Class<?>>of(TeamSelector.class, UserSelector.class)),
-            Map.entry(
-                    ProjectV2FieldConfigurationSelector.class,
-                    Set.<Class<?>>of(
-                            ProjectV2FieldSelector.class,
-                            ProjectV2IterationFieldSelector.class,
-                            ProjectV2MultiSelectFieldSelector.class,
-                            ProjectV2SingleSelectFieldSelector.class)),
-            Map.entry(
-                    ProjectV2IssueFieldValuesSelector.class,
-                    Set.<Class<?>>of(
-                            IssueFieldDateValueSelector.class,
-                            IssueFieldMultiSelectValueSelector.class,
-                            IssueFieldNumberValueSelector.class,
-                            IssueFieldSingleSelectValueSelector.class,
-                            IssueFieldTextValueSelector.class)),
-            Map.entry(
-                    ProjectV2ItemContentSelector.class,
-                    Set.<Class<?>>of(DraftIssueSelector.class, IssueSelector.class, PullRequestSelector.class)),
-            Map.entry(
-                    ProjectV2ItemFieldValueSelector.class,
-                    Set.<Class<?>>of(
-                            ProjectV2ItemFieldDateValueSelector.class,
-                            ProjectV2ItemFieldIterationValueSelector.class,
-                            ProjectV2ItemFieldLabelValueSelector.class,
-                            ProjectV2ItemFieldMilestoneValueSelector.class,
-                            ProjectV2ItemFieldMultiSelectValueSelector.class,
-                            ProjectV2ItemFieldNumberValueSelector.class,
-                            ProjectV2ItemFieldPullRequestValueSelector.class,
-                            ProjectV2ItemFieldRepositoryValueSelector.class,
-                            ProjectV2ItemFieldReviewerValueSelector.class,
-                            ProjectV2ItemFieldSingleSelectValueSelector.class,
-                            ProjectV2ItemFieldTextValueSelector.class,
-                            ProjectV2ItemFieldUserValueSelector.class,
-                            ProjectV2ItemIssueFieldValueSelector.class)),
-            Map.entry(
-                    ProjectV2OwnerSelector.class,
-                    Set.<Class<?>>of(
-                            IssueSelector.class,
-                            OrganizationSelector.class,
-                            PullRequestSelector.class,
-                            UserSelector.class)),
-            Map.entry(
-                    PullRequestTimelineItemSelector.class,
-                    Set.<Class<?>>of(
-                            AssignedEventSelector.class,
-                            BaseRefDeletedEventSelector.class,
-                            BaseRefForcePushedEventSelector.class,
-                            ClosedEventSelector.class,
-                            CommitSelector.class,
-                            CommitCommentThreadSelector.class,
-                            CrossReferencedEventSelector.class,
-                            DemilestonedEventSelector.class,
-                            DeployedEventSelector.class,
-                            DeploymentEnvironmentChangedEventSelector.class,
-                            HeadRefDeletedEventSelector.class,
-                            HeadRefForcePushedEventSelector.class,
-                            HeadRefRestoredEventSelector.class,
-                            IssueCommentSelector.class,
-                            LabeledEventSelector.class,
-                            LockedEventSelector.class,
-                            MergedEventSelector.class,
-                            MilestonedEventSelector.class,
-                            PullRequestReviewSelector.class,
-                            PullRequestReviewCommentSelector.class,
-                            PullRequestReviewThreadSelector.class,
-                            ReferencedEventSelector.class,
-                            RenamedTitleEventSelector.class,
-                            ReopenedEventSelector.class,
-                            ReviewDismissedEventSelector.class,
-                            ReviewRequestRemovedEventSelector.class,
-                            ReviewRequestedEventSelector.class,
-                            SubscribedEventSelector.class,
-                            UnassignedEventSelector.class,
-                            UnlabeledEventSelector.class,
-                            UnlockedEventSelector.class,
-                            UnsubscribedEventSelector.class,
-                            UserBlockedEventSelector.class)),
-            Map.entry(
-                    PullRequestTimelineItemsSelector.class,
-                    Set.<Class<?>>of(
-                            AddedToMergeQueueEventSelector.class,
-                            AddedToProjectEventSelector.class,
-                            AddedToProjectV2EventSelector.class,
-                            AddedToStackEventSelector.class,
-                            AssignedEventSelector.class,
-                            AutoMergeDisabledEventSelector.class,
-                            AutoMergeEnabledEventSelector.class,
-                            AutoRebaseEnabledEventSelector.class,
-                            AutoSquashEnabledEventSelector.class,
-                            AutomaticBaseChangeFailedEventSelector.class,
-                            AutomaticBaseChangeSucceededEventSelector.class,
-                            BaseRefChangedEventSelector.class,
-                            BaseRefDeletedEventSelector.class,
-                            BaseRefForcePushedEventSelector.class,
-                            BlockedByAddedEventSelector.class,
-                            BlockedByRemovedEventSelector.class,
-                            BlockingAddedEventSelector.class,
-                            BlockingRemovedEventSelector.class,
-                            ClosedEventSelector.class,
-                            CommentDeletedEventSelector.class,
-                            ConnectedEventSelector.class,
-                            ConvertToDraftEventSelector.class,
-                            ConvertedFromDraftEventSelector.class,
-                            ConvertedNoteToIssueEventSelector.class,
-                            ConvertedToDiscussionEventSelector.class,
-                            CrossReferencedEventSelector.class,
-                            DemilestonedEventSelector.class,
-                            DeployedEventSelector.class,
-                            DeploymentEnvironmentChangedEventSelector.class,
-                            DisconnectedEventSelector.class,
-                            HeadRefDeletedEventSelector.class,
-                            HeadRefForcePushedEventSelector.class,
-                            HeadRefRestoredEventSelector.class,
-                            IssueCommentSelector.class,
-                            IssueCommentPinnedEventSelector.class,
-                            IssueCommentUnpinnedEventSelector.class,
-                            IssueFieldAddedEventSelector.class,
-                            IssueFieldChangedEventSelector.class,
-                            IssueFieldRemovedEventSelector.class,
-                            IssueTypeAddedEventSelector.class,
-                            IssueTypeChangedEventSelector.class,
-                            IssueTypeRemovedEventSelector.class,
-                            LabeledEventSelector.class,
-                            LockedEventSelector.class,
-                            MarkedAsDuplicateEventSelector.class,
-                            MentionedEventSelector.class,
-                            MergedEventSelector.class,
-                            MilestonedEventSelector.class,
-                            MovedColumnsInProjectEventSelector.class,
-                            ParentIssueAddedEventSelector.class,
-                            ParentIssueRemovedEventSelector.class,
-                            PinnedEventSelector.class,
-                            ProjectV2ItemStatusChangedEventSelector.class,
-                            PullRequestCommitSelector.class,
-                            PullRequestCommitCommentThreadSelector.class,
-                            PullRequestReviewSelector.class,
-                            PullRequestReviewThreadSelector.class,
-                            PullRequestRevisionMarkerSelector.class,
-                            ReadyForReviewEventSelector.class,
-                            ReferencedEventSelector.class,
-                            RemovedFromMergeQueueEventSelector.class,
-                            RemovedFromProjectEventSelector.class,
-                            RemovedFromProjectV2EventSelector.class,
-                            RemovedFromStackEventSelector.class,
-                            RenamedTitleEventSelector.class,
-                            ReopenedEventSelector.class,
-                            ReviewDismissedEventSelector.class,
-                            ReviewRequestRemovedEventSelector.class,
-                            ReviewRequestedEventSelector.class,
-                            SubIssueAddedEventSelector.class,
-                            SubIssueRemovedEventSelector.class,
-                            SubscribedEventSelector.class,
-                            TransferredEventSelector.class,
-                            UnassignedEventSelector.class,
-                            UnlabeledEventSelector.class,
-                            UnlockedEventSelector.class,
-                            UnmarkedAsDuplicateEventSelector.class,
-                            UnpinnedEventSelector.class,
-                            UnsubscribedEventSelector.class,
-                            UserBlockedEventSelector.class)),
-            Map.entry(
-                    PushAllowanceActorSelector.class,
-                    Set.<Class<?>>of(AppSelector.class, TeamSelector.class, UserSelector.class)),
-            Map.entry(
-                    ReactableSelector.class,
-                    Set.<Class<?>>of(
-                            CommitCommentSelector.class,
-                            DiscussionSelector.class,
-                            DiscussionCommentSelector.class,
-                            IssueSelector.class,
-                            IssueCommentSelector.class,
-                            PullRequestSelector.class,
-                            PullRequestReviewSelector.class,
-                            PullRequestReviewCommentSelector.class,
-                            ReleaseSelector.class)),
-            Map.entry(
-                    ReactorSelector.class,
-                    Set.<Class<?>>of(
-                            BotSelector.class,
-                            MannequinSelector.class,
-                            OrganizationSelector.class,
-                            UserSelector.class)),
-            Map.entry(
-                    ReferencedSubjectSelector.class, Set.<Class<?>>of(IssueSelector.class, PullRequestSelector.class)),
-            Map.entry(
-                    RenamedTitleSubjectSelector.class,
-                    Set.<Class<?>>of(IssueSelector.class, PullRequestSelector.class)),
-            Map.entry(RepositoryInfoSelector.class, Set.<Class<?>>of(RepositorySelector.class)),
-            Map.entry(RepositoryOwnerSelector.class, Set.<Class<?>>of(OrganizationSelector.class, UserSelector.class)),
-            Map.entry(
-                    RequestedReviewerSelector.class,
-                    Set.<Class<?>>of(
-                            BotSelector.class,
-                            EnterpriseTeamSelector.class,
-                            MannequinSelector.class,
-                            TeamSelector.class,
-                            UserSelector.class)),
-            Map.entry(
-                    ReviewDismissalAllowanceActorSelector.class,
-                    Set.<Class<?>>of(AppSelector.class, TeamSelector.class, UserSelector.class)),
-            Map.entry(
-                    RuleParametersSelector.class,
-                    Set.<Class<?>>of(
-                            BranchNamePatternParametersSelector.class,
-                            CodeCoverageParametersSelector.class,
-                            CodeQualityParametersSelector.class,
-                            CodeScanningParametersSelector.class,
-                            CommitAuthorEmailPatternParametersSelector.class,
-                            CommitMessagePatternParametersSelector.class,
-                            CommitterEmailPatternParametersSelector.class,
-                            CopilotCodeReviewParametersSelector.class,
-                            FileExtensionRestrictionParametersSelector.class,
-                            FilePathRestrictionParametersSelector.class,
-                            MaxFilePathLengthParametersSelector.class,
-                            MaxFileSizeParametersSelector.class,
-                            MergeQueueParametersSelector.class,
-                            PullRequestParametersSelector.class,
-                            RequiredDeploymentsParametersSelector.class,
-                            RequiredStatusChecksParametersSelector.class,
-                            TagNamePatternParametersSelector.class,
-                            UpdateParametersSelector.class,
-                            WorkflowsParametersSelector.class)),
-            Map.entry(
-                    RuleSourceSelector.class,
-                    Set.<Class<?>>of(EnterpriseSelector.class, OrganizationSelector.class, RepositorySelector.class)),
-            Map.entry(
-                    SearchResultItemSelector.class,
-                    Set.<Class<?>>of(
-                            AppSelector.class,
-                            DiscussionSelector.class,
-                            IssueSelector.class,
-                            MarketplaceListingSelector.class,
-                            OrganizationSelector.class,
-                            PullRequestSelector.class,
-                            RepositorySelector.class,
-                            UserSelector.class)),
-            Map.entry(SponsorSelector.class, Set.<Class<?>>of(OrganizationSelector.class, UserSelector.class)),
-            Map.entry(SponsorableSelector.class, Set.<Class<?>>of(OrganizationSelector.class, UserSelector.class)),
-            Map.entry(SponsorableItemSelector.class, Set.<Class<?>>of(OrganizationSelector.class, UserSelector.class)),
-            Map.entry(
-                    SponsorsListingFeatureableItemSelector.class,
-                    Set.<Class<?>>of(RepositorySelector.class, UserSelector.class)),
-            Map.entry(
-                    StarrableSelector.class,
-                    Set.<Class<?>>of(GistSelector.class, RepositorySelector.class, TopicSelector.class)),
-            Map.entry(
-                    StatusCheckRollupContextSelector.class,
-                    Set.<Class<?>>of(CheckRunSelector.class, StatusContextSelector.class)),
-            Map.entry(
-                    SubscribableSelector.class,
-                    Set.<Class<?>>of(
-                            CommitSelector.class,
-                            DiscussionSelector.class,
-                            IssueSelector.class,
-                            PullRequestSelector.class,
-                            RepositorySelector.class,
-                            TeamSelector.class)),
-            Map.entry(
-                    UniformResourceLocatableSelector.class,
-                    Set.<Class<?>>of(
-                            BotSelector.class,
-                            CheckRunSelector.class,
-                            ClosedEventSelector.class,
-                            CommitSelector.class,
-                            ConvertToDraftEventSelector.class,
-                            CrossReferencedEventSelector.class,
-                            GistSelector.class,
-                            IssueSelector.class,
-                            MannequinSelector.class,
-                            MergedEventSelector.class,
-                            MilestoneSelector.class,
-                            OrganizationSelector.class,
-                            PullRequestSelector.class,
-                            PullRequestCommitSelector.class,
-                            ReadyForReviewEventSelector.class,
-                            ReleaseSelector.class,
-                            RepositorySelector.class,
-                            RepositoryTopicSelector.class,
-                            ReviewDismissedEventSelector.class,
-                            UserSelector.class,
-                            WorkflowSelector.class,
-                            WorkflowRunSelector.class,
-                            WorkflowRunFileSelector.class)),
-            Map.entry(UserListItemsSelector.class, Set.<Class<?>>of(RepositorySelector.class)),
-            Map.entry(
-                    VerifiableDomainOwnerSelector.class,
-                    Set.<Class<?>>of(EnterpriseSelector.class, OrganizationSelector.class)),
-            Map.entry(
-                    VotableSelector.class,
-                    Set.<Class<?>>of(DiscussionSelector.class, DiscussionCommentSelector.class)));
+    static final Branches BRANCHES = Branches.of(
+            Map.ofEntries(
+                    Map.entry(
+                            GitHubAddedToMergeQueueEventSelector.class,
+                            new Branch("AddedToMergeQueueEvent", GitHubAddedToMergeQueueEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubAddedToProjectEventSelector.class,
+                            new Branch("AddedToProjectEvent", GitHubAddedToProjectEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubAddedToProjectV2EventSelector.class,
+                            new Branch("AddedToProjectV2Event", GitHubAddedToProjectV2EventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubAddedToStackEventSelector.class,
+                            new Branch("AddedToStackEvent", GitHubAddedToStackEventSelectorImpl::new)),
+                    Map.entry(GitHubAppSelector.class, new Branch("App", GitHubAppSelectorImpl::new)),
+                    Map.entry(
+                            GitHubAssignedEventSelector.class,
+                            new Branch("AssignedEvent", GitHubAssignedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubAutoMergeDisabledEventSelector.class,
+                            new Branch("AutoMergeDisabledEvent", GitHubAutoMergeDisabledEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubAutoMergeEnabledEventSelector.class,
+                            new Branch("AutoMergeEnabledEvent", GitHubAutoMergeEnabledEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubAutoRebaseEnabledEventSelector.class,
+                            new Branch("AutoRebaseEnabledEvent", GitHubAutoRebaseEnabledEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubAutoSquashEnabledEventSelector.class,
+                            new Branch("AutoSquashEnabledEvent", GitHubAutoSquashEnabledEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubAutomaticBaseChangeFailedEventSelector.class,
+                            new Branch(
+                                    "AutomaticBaseChangeFailedEvent",
+                                    GitHubAutomaticBaseChangeFailedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubAutomaticBaseChangeSucceededEventSelector.class,
+                            new Branch(
+                                    "AutomaticBaseChangeSucceededEvent",
+                                    GitHubAutomaticBaseChangeSucceededEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubBaseRefChangedEventSelector.class,
+                            new Branch("BaseRefChangedEvent", GitHubBaseRefChangedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubBaseRefDeletedEventSelector.class,
+                            new Branch("BaseRefDeletedEvent", GitHubBaseRefDeletedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubBaseRefForcePushedEventSelector.class,
+                            new Branch("BaseRefForcePushedEvent", GitHubBaseRefForcePushedEventSelectorImpl::new)),
+                    Map.entry(GitHubBlobSelector.class, new Branch("Blob", GitHubBlobSelectorImpl::new)),
+                    Map.entry(
+                            GitHubBlockedByAddedEventSelector.class,
+                            new Branch("BlockedByAddedEvent", GitHubBlockedByAddedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubBlockedByRemovedEventSelector.class,
+                            new Branch("BlockedByRemovedEvent", GitHubBlockedByRemovedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubBlockingAddedEventSelector.class,
+                            new Branch("BlockingAddedEvent", GitHubBlockingAddedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubBlockingRemovedEventSelector.class,
+                            new Branch("BlockingRemovedEvent", GitHubBlockingRemovedEventSelectorImpl::new)),
+                    Map.entry(GitHubBotSelector.class, new Branch("Bot", GitHubBotSelectorImpl::new)),
+                    Map.entry(
+                            GitHubBranchNamePatternParametersSelector.class,
+                            new Branch(
+                                    "BranchNamePatternParameters", GitHubBranchNamePatternParametersSelectorImpl::new)),
+                    Map.entry(
+                            GitHubBranchProtectionRuleSelector.class,
+                            new Branch("BranchProtectionRule", GitHubBranchProtectionRuleSelectorImpl::new)),
+                    Map.entry(
+                            GitHubBypassForcePushAllowanceSelector.class,
+                            new Branch("BypassForcePushAllowance", GitHubBypassForcePushAllowanceSelectorImpl::new)),
+                    Map.entry(
+                            GitHubBypassPullRequestAllowanceSelector.class,
+                            new Branch(
+                                    "BypassPullRequestAllowance", GitHubBypassPullRequestAllowanceSelectorImpl::new)),
+                    Map.entry(GitHubCweSelector.class, new Branch("CWE", GitHubCweSelectorImpl::new)),
+                    Map.entry(GitHubCheckRunSelector.class, new Branch("CheckRun", GitHubCheckRunSelectorImpl::new)),
+                    Map.entry(
+                            GitHubCheckSuiteSelector.class,
+                            new Branch("CheckSuite", GitHubCheckSuiteSelectorImpl::new)),
+                    Map.entry(
+                            GitHubClosedEventSelector.class,
+                            new Branch("ClosedEvent", GitHubClosedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubCodeCoverageParametersSelector.class,
+                            new Branch("CodeCoverageParameters", GitHubCodeCoverageParametersSelectorImpl::new)),
+                    Map.entry(
+                            GitHubCodeOfConductSelector.class,
+                            new Branch("CodeOfConduct", GitHubCodeOfConductSelectorImpl::new)),
+                    Map.entry(
+                            GitHubCodeQualityParametersSelector.class,
+                            new Branch("CodeQualityParameters", GitHubCodeQualityParametersSelectorImpl::new)),
+                    Map.entry(
+                            GitHubCodeScanningParametersSelector.class,
+                            new Branch("CodeScanningParameters", GitHubCodeScanningParametersSelectorImpl::new)),
+                    Map.entry(
+                            GitHubCommentDeletedEventSelector.class,
+                            new Branch("CommentDeletedEvent", GitHubCommentDeletedEventSelectorImpl::new)),
+                    Map.entry(GitHubCommitSelector.class, new Branch("Commit", GitHubCommitSelectorImpl::new)),
+                    Map.entry(
+                            GitHubCommitAuthorEmailPatternParametersSelector.class,
+                            new Branch(
+                                    "CommitAuthorEmailPatternParameters",
+                                    GitHubCommitAuthorEmailPatternParametersSelectorImpl::new)),
+                    Map.entry(
+                            GitHubCommitCommentSelector.class,
+                            new Branch("CommitComment", GitHubCommitCommentSelectorImpl::new)),
+                    Map.entry(
+                            GitHubCommitCommentThreadSelector.class,
+                            new Branch("CommitCommentThread", GitHubCommitCommentThreadSelectorImpl::new)),
+                    Map.entry(
+                            GitHubCommitMessagePatternParametersSelector.class,
+                            new Branch(
+                                    "CommitMessagePatternParameters",
+                                    GitHubCommitMessagePatternParametersSelectorImpl::new)),
+                    Map.entry(
+                            GitHubCommitterEmailPatternParametersSelector.class,
+                            new Branch(
+                                    "CommitterEmailPatternParameters",
+                                    GitHubCommitterEmailPatternParametersSelectorImpl::new)),
+                    Map.entry(
+                            GitHubComparisonSelector.class,
+                            new Branch("Comparison", GitHubComparisonSelectorImpl::new)),
+                    Map.entry(
+                            GitHubConnectedEventSelector.class,
+                            new Branch("ConnectedEvent", GitHubConnectedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubConvertToDraftEventSelector.class,
+                            new Branch("ConvertToDraftEvent", GitHubConvertToDraftEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubConvertedFromDraftEventSelector.class,
+                            new Branch("ConvertedFromDraftEvent", GitHubConvertedFromDraftEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubConvertedNoteToIssueEventSelector.class,
+                            new Branch("ConvertedNoteToIssueEvent", GitHubConvertedNoteToIssueEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubConvertedToDiscussionEventSelector.class,
+                            new Branch(
+                                    "ConvertedToDiscussionEvent", GitHubConvertedToDiscussionEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubCopilotCodeReviewParametersSelector.class,
+                            new Branch(
+                                    "CopilotCodeReviewParameters", GitHubCopilotCodeReviewParametersSelectorImpl::new)),
+                    Map.entry(
+                            GitHubCreatedIssueContributionSelector.class,
+                            new Branch("CreatedIssueContribution", GitHubCreatedIssueContributionSelectorImpl::new)),
+                    Map.entry(
+                            GitHubCreatedPullRequestContributionSelector.class,
+                            new Branch(
+                                    "CreatedPullRequestContribution",
+                                    GitHubCreatedPullRequestContributionSelectorImpl::new)),
+                    Map.entry(
+                            GitHubCreatedRepositoryContributionSelector.class,
+                            new Branch(
+                                    "CreatedRepositoryContribution",
+                                    GitHubCreatedRepositoryContributionSelectorImpl::new)),
+                    Map.entry(
+                            GitHubCrossReferencedEventSelector.class,
+                            new Branch("CrossReferencedEvent", GitHubCrossReferencedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubDemilestonedEventSelector.class,
+                            new Branch("DemilestonedEvent", GitHubDemilestonedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubDependencyGraphManifestSelector.class,
+                            new Branch("DependencyGraphManifest", GitHubDependencyGraphManifestSelectorImpl::new)),
+                    Map.entry(GitHubDeployKeySelector.class, new Branch("DeployKey", GitHubDeployKeySelectorImpl::new)),
+                    Map.entry(
+                            GitHubDeployedEventSelector.class,
+                            new Branch("DeployedEvent", GitHubDeployedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubDeploymentSelector.class,
+                            new Branch("Deployment", GitHubDeploymentSelectorImpl::new)),
+                    Map.entry(
+                            GitHubDeploymentEnvironmentChangedEventSelector.class,
+                            new Branch(
+                                    "DeploymentEnvironmentChangedEvent",
+                                    GitHubDeploymentEnvironmentChangedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubDeploymentReviewSelector.class,
+                            new Branch("DeploymentReview", GitHubDeploymentReviewSelectorImpl::new)),
+                    Map.entry(
+                            GitHubDeploymentStatusSelector.class,
+                            new Branch("DeploymentStatus", GitHubDeploymentStatusSelectorImpl::new)),
+                    Map.entry(
+                            GitHubDisconnectedEventSelector.class,
+                            new Branch("DisconnectedEvent", GitHubDisconnectedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubDiscussionSelector.class,
+                            new Branch("Discussion", GitHubDiscussionSelectorImpl::new)),
+                    Map.entry(
+                            GitHubDiscussionCategorySelector.class,
+                            new Branch("DiscussionCategory", GitHubDiscussionCategorySelectorImpl::new)),
+                    Map.entry(
+                            GitHubDiscussionCommentSelector.class,
+                            new Branch("DiscussionComment", GitHubDiscussionCommentSelectorImpl::new)),
+                    Map.entry(
+                            GitHubDiscussionPollSelector.class,
+                            new Branch("DiscussionPoll", GitHubDiscussionPollSelectorImpl::new)),
+                    Map.entry(
+                            GitHubDiscussionPollOptionSelector.class,
+                            new Branch("DiscussionPollOption", GitHubDiscussionPollOptionSelectorImpl::new)),
+                    Map.entry(
+                            GitHubDraftIssueSelector.class,
+                            new Branch("DraftIssue", GitHubDraftIssueSelectorImpl::new)),
+                    Map.entry(
+                            GitHubEnterpriseSelector.class,
+                            new Branch("Enterprise", GitHubEnterpriseSelectorImpl::new)),
+                    Map.entry(
+                            GitHubEnterpriseAdministratorInvitationSelector.class,
+                            new Branch(
+                                    "EnterpriseAdministratorInvitation",
+                                    GitHubEnterpriseAdministratorInvitationSelectorImpl::new)),
+                    Map.entry(
+                            GitHubEnterpriseIdentityProviderSelector.class,
+                            new Branch(
+                                    "EnterpriseIdentityProvider", GitHubEnterpriseIdentityProviderSelectorImpl::new)),
+                    Map.entry(
+                            GitHubEnterpriseMemberInvitationSelector.class,
+                            new Branch(
+                                    "EnterpriseMemberInvitation", GitHubEnterpriseMemberInvitationSelectorImpl::new)),
+                    Map.entry(
+                            GitHubEnterpriseRepositoryInfoSelector.class,
+                            new Branch("EnterpriseRepositoryInfo", GitHubEnterpriseRepositoryInfoSelectorImpl::new)),
+                    Map.entry(
+                            GitHubEnterpriseServerInstallationSelector.class,
+                            new Branch(
+                                    "EnterpriseServerInstallation",
+                                    GitHubEnterpriseServerInstallationSelectorImpl::new)),
+                    Map.entry(
+                            GitHubEnterpriseServerUserAccountSelector.class,
+                            new Branch(
+                                    "EnterpriseServerUserAccount", GitHubEnterpriseServerUserAccountSelectorImpl::new)),
+                    Map.entry(
+                            GitHubEnterpriseServerUserAccountEmailSelector.class,
+                            new Branch(
+                                    "EnterpriseServerUserAccountEmail",
+                                    GitHubEnterpriseServerUserAccountEmailSelectorImpl::new)),
+                    Map.entry(
+                            GitHubEnterpriseServerUserAccountsUploadSelector.class,
+                            new Branch(
+                                    "EnterpriseServerUserAccountsUpload",
+                                    GitHubEnterpriseServerUserAccountsUploadSelectorImpl::new)),
+                    Map.entry(
+                            GitHubEnterpriseTeamSelector.class,
+                            new Branch("EnterpriseTeam", GitHubEnterpriseTeamSelectorImpl::new)),
+                    Map.entry(
+                            GitHubEnterpriseUserAccountSelector.class,
+                            new Branch("EnterpriseUserAccount", GitHubEnterpriseUserAccountSelectorImpl::new)),
+                    Map.entry(
+                            GitHubEnvironmentSelector.class,
+                            new Branch("Environment", GitHubEnvironmentSelectorImpl::new)),
+                    Map.entry(
+                            GitHubExternalIdentitySelector.class,
+                            new Branch("ExternalIdentity", GitHubExternalIdentitySelectorImpl::new)),
+                    Map.entry(
+                            GitHubFileExtensionRestrictionParametersSelector.class,
+                            new Branch(
+                                    "FileExtensionRestrictionParameters",
+                                    GitHubFileExtensionRestrictionParametersSelectorImpl::new)),
+                    Map.entry(
+                            GitHubFilePathRestrictionParametersSelector.class,
+                            new Branch(
+                                    "FilePathRestrictionParameters",
+                                    GitHubFilePathRestrictionParametersSelectorImpl::new)),
+                    Map.entry(
+                            GitHubGenericHovercardContextSelector.class,
+                            new Branch("GenericHovercardContext", GitHubGenericHovercardContextSelectorImpl::new)),
+                    Map.entry(GitHubGistSelector.class, new Branch("Gist", GitHubGistSelectorImpl::new)),
+                    Map.entry(
+                            GitHubGistCommentSelector.class,
+                            new Branch("GistComment", GitHubGistCommentSelectorImpl::new)),
+                    Map.entry(
+                            GitHubGpgSignatureSelector.class,
+                            new Branch("GpgSignature", GitHubGpgSignatureSelectorImpl::new)),
+                    Map.entry(
+                            GitHubHeadRefDeletedEventSelector.class,
+                            new Branch("HeadRefDeletedEvent", GitHubHeadRefDeletedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubHeadRefForcePushedEventSelector.class,
+                            new Branch("HeadRefForcePushedEvent", GitHubHeadRefForcePushedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubHeadRefRestoredEventSelector.class,
+                            new Branch("HeadRefRestoredEvent", GitHubHeadRefRestoredEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubIpAllowListEntrySelector.class,
+                            new Branch("IpAllowListEntry", GitHubIpAllowListEntrySelectorImpl::new)),
+                    Map.entry(GitHubIssueSelector.class, new Branch("Issue", GitHubIssueSelectorImpl::new)),
+                    Map.entry(
+                            GitHubIssueCommentSelector.class,
+                            new Branch("IssueComment", GitHubIssueCommentSelectorImpl::new)),
+                    Map.entry(
+                            GitHubIssueCommentPinnedEventSelector.class,
+                            new Branch("IssueCommentPinnedEvent", GitHubIssueCommentPinnedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubIssueCommentUnpinnedEventSelector.class,
+                            new Branch("IssueCommentUnpinnedEvent", GitHubIssueCommentUnpinnedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubIssueFieldAddedEventSelector.class,
+                            new Branch("IssueFieldAddedEvent", GitHubIssueFieldAddedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubIssueFieldChangedEventSelector.class,
+                            new Branch("IssueFieldChangedEvent", GitHubIssueFieldChangedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubIssueFieldDateSelector.class,
+                            new Branch("IssueFieldDate", GitHubIssueFieldDateSelectorImpl::new)),
+                    Map.entry(
+                            GitHubIssueFieldDateValueSelector.class,
+                            new Branch("IssueFieldDateValue", GitHubIssueFieldDateValueSelectorImpl::new)),
+                    Map.entry(
+                            GitHubIssueFieldMultiSelectSelector.class,
+                            new Branch("IssueFieldMultiSelect", GitHubIssueFieldMultiSelectSelectorImpl::new)),
+                    Map.entry(
+                            GitHubIssueFieldMultiSelectValueSelector.class,
+                            new Branch(
+                                    "IssueFieldMultiSelectValue", GitHubIssueFieldMultiSelectValueSelectorImpl::new)),
+                    Map.entry(
+                            GitHubIssueFieldNumberSelector.class,
+                            new Branch("IssueFieldNumber", GitHubIssueFieldNumberSelectorImpl::new)),
+                    Map.entry(
+                            GitHubIssueFieldNumberValueSelector.class,
+                            new Branch("IssueFieldNumberValue", GitHubIssueFieldNumberValueSelectorImpl::new)),
+                    Map.entry(
+                            GitHubIssueFieldRemovedEventSelector.class,
+                            new Branch("IssueFieldRemovedEvent", GitHubIssueFieldRemovedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubIssueFieldSingleSelectSelector.class,
+                            new Branch("IssueFieldSingleSelect", GitHubIssueFieldSingleSelectSelectorImpl::new)),
+                    Map.entry(
+                            GitHubIssueFieldSingleSelectOptionSelector.class,
+                            new Branch(
+                                    "IssueFieldSingleSelectOption",
+                                    GitHubIssueFieldSingleSelectOptionSelectorImpl::new)),
+                    Map.entry(
+                            GitHubIssueFieldSingleSelectValueSelector.class,
+                            new Branch(
+                                    "IssueFieldSingleSelectValue", GitHubIssueFieldSingleSelectValueSelectorImpl::new)),
+                    Map.entry(
+                            GitHubIssueFieldTextSelector.class,
+                            new Branch("IssueFieldText", GitHubIssueFieldTextSelectorImpl::new)),
+                    Map.entry(
+                            GitHubIssueFieldTextValueSelector.class,
+                            new Branch("IssueFieldTextValue", GitHubIssueFieldTextValueSelectorImpl::new)),
+                    Map.entry(GitHubIssueTypeSelector.class, new Branch("IssueType", GitHubIssueTypeSelectorImpl::new)),
+                    Map.entry(
+                            GitHubIssueTypeAddedEventSelector.class,
+                            new Branch("IssueTypeAddedEvent", GitHubIssueTypeAddedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubIssueTypeChangedEventSelector.class,
+                            new Branch("IssueTypeChangedEvent", GitHubIssueTypeChangedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubIssueTypeRemovedEventSelector.class,
+                            new Branch("IssueTypeRemovedEvent", GitHubIssueTypeRemovedEventSelectorImpl::new)),
+                    Map.entry(GitHubLabelSelector.class, new Branch("Label", GitHubLabelSelectorImpl::new)),
+                    Map.entry(
+                            GitHubLabeledEventSelector.class,
+                            new Branch("LabeledEvent", GitHubLabeledEventSelectorImpl::new)),
+                    Map.entry(GitHubLanguageSelector.class, new Branch("Language", GitHubLanguageSelectorImpl::new)),
+                    Map.entry(GitHubLicenseSelector.class, new Branch("License", GitHubLicenseSelectorImpl::new)),
+                    Map.entry(
+                            GitHubLinkedBranchSelector.class,
+                            new Branch("LinkedBranch", GitHubLinkedBranchSelectorImpl::new)),
+                    Map.entry(
+                            GitHubLockedEventSelector.class,
+                            new Branch("LockedEvent", GitHubLockedEventSelectorImpl::new)),
+                    Map.entry(GitHubMannequinSelector.class, new Branch("Mannequin", GitHubMannequinSelectorImpl::new)),
+                    Map.entry(
+                            GitHubMarkedAsDuplicateEventSelector.class,
+                            new Branch("MarkedAsDuplicateEvent", GitHubMarkedAsDuplicateEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubMarketplaceCategorySelector.class,
+                            new Branch("MarketplaceCategory", GitHubMarketplaceCategorySelectorImpl::new)),
+                    Map.entry(
+                            GitHubMarketplaceListingSelector.class,
+                            new Branch("MarketplaceListing", GitHubMarketplaceListingSelectorImpl::new)),
+                    Map.entry(
+                            GitHubMaxFilePathLengthParametersSelector.class,
+                            new Branch(
+                                    "MaxFilePathLengthParameters", GitHubMaxFilePathLengthParametersSelectorImpl::new)),
+                    Map.entry(
+                            GitHubMaxFileSizeParametersSelector.class,
+                            new Branch("MaxFileSizeParameters", GitHubMaxFileSizeParametersSelectorImpl::new)),
+                    Map.entry(
+                            GitHubMemberFeatureRequestNotificationSelector.class,
+                            new Branch(
+                                    "MemberFeatureRequestNotification",
+                                    GitHubMemberFeatureRequestNotificationSelectorImpl::new)),
+                    Map.entry(
+                            GitHubMembersCanDeleteReposClearAuditEntrySelector.class,
+                            new Branch(
+                                    "MembersCanDeleteReposClearAuditEntry",
+                                    GitHubMembersCanDeleteReposClearAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubMembersCanDeleteReposDisableAuditEntrySelector.class,
+                            new Branch(
+                                    "MembersCanDeleteReposDisableAuditEntry",
+                                    GitHubMembersCanDeleteReposDisableAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubMembersCanDeleteReposEnableAuditEntrySelector.class,
+                            new Branch(
+                                    "MembersCanDeleteReposEnableAuditEntry",
+                                    GitHubMembersCanDeleteReposEnableAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubMentionedEventSelector.class,
+                            new Branch("MentionedEvent", GitHubMentionedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubMergeQueueSelector.class,
+                            new Branch("MergeQueue", GitHubMergeQueueSelectorImpl::new)),
+                    Map.entry(
+                            GitHubMergeQueueEntrySelector.class,
+                            new Branch("MergeQueueEntry", GitHubMergeQueueEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubMergeQueueParametersSelector.class,
+                            new Branch("MergeQueueParameters", GitHubMergeQueueParametersSelectorImpl::new)),
+                    Map.entry(
+                            GitHubMergedEventSelector.class,
+                            new Branch("MergedEvent", GitHubMergedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubMigrationSourceSelector.class,
+                            new Branch("MigrationSource", GitHubMigrationSourceSelectorImpl::new)),
+                    Map.entry(GitHubMilestoneSelector.class, new Branch("Milestone", GitHubMilestoneSelectorImpl::new)),
+                    Map.entry(
+                            GitHubMilestonedEventSelector.class,
+                            new Branch("MilestonedEvent", GitHubMilestonedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubMovedColumnsInProjectEventSelector.class,
+                            new Branch(
+                                    "MovedColumnsInProjectEvent", GitHubMovedColumnsInProjectEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubOidcProviderSelector.class,
+                            new Branch("OIDCProvider", GitHubOidcProviderSelectorImpl::new)),
+                    Map.entry(
+                            GitHubOauthApplicationCreateAuditEntrySelector.class,
+                            new Branch(
+                                    "OauthApplicationCreateAuditEntry",
+                                    GitHubOauthApplicationCreateAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgAddBillingManagerAuditEntrySelector.class,
+                            new Branch(
+                                    "OrgAddBillingManagerAuditEntry",
+                                    GitHubOrgAddBillingManagerAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgAddMemberAuditEntrySelector.class,
+                            new Branch("OrgAddMemberAuditEntry", GitHubOrgAddMemberAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgBlockUserAuditEntrySelector.class,
+                            new Branch("OrgBlockUserAuditEntry", GitHubOrgBlockUserAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgConfigDisableCollaboratorsOnlyAuditEntrySelector.class,
+                            new Branch(
+                                    "OrgConfigDisableCollaboratorsOnlyAuditEntry",
+                                    GitHubOrgConfigDisableCollaboratorsOnlyAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgConfigEnableCollaboratorsOnlyAuditEntrySelector.class,
+                            new Branch(
+                                    "OrgConfigEnableCollaboratorsOnlyAuditEntry",
+                                    GitHubOrgConfigEnableCollaboratorsOnlyAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgCreateAuditEntrySelector.class,
+                            new Branch("OrgCreateAuditEntry", GitHubOrgCreateAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgDisableOauthAppRestrictionsAuditEntrySelector.class,
+                            new Branch(
+                                    "OrgDisableOauthAppRestrictionsAuditEntry",
+                                    GitHubOrgDisableOauthAppRestrictionsAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgDisableSamlAuditEntrySelector.class,
+                            new Branch("OrgDisableSamlAuditEntry", GitHubOrgDisableSamlAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgDisableTwoFactorRequirementAuditEntrySelector.class,
+                            new Branch(
+                                    "OrgDisableTwoFactorRequirementAuditEntry",
+                                    GitHubOrgDisableTwoFactorRequirementAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgEnableOauthAppRestrictionsAuditEntrySelector.class,
+                            new Branch(
+                                    "OrgEnableOauthAppRestrictionsAuditEntry",
+                                    GitHubOrgEnableOauthAppRestrictionsAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgEnableSamlAuditEntrySelector.class,
+                            new Branch("OrgEnableSamlAuditEntry", GitHubOrgEnableSamlAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgEnableTwoFactorRequirementAuditEntrySelector.class,
+                            new Branch(
+                                    "OrgEnableTwoFactorRequirementAuditEntry",
+                                    GitHubOrgEnableTwoFactorRequirementAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgInviteMemberAuditEntrySelector.class,
+                            new Branch("OrgInviteMemberAuditEntry", GitHubOrgInviteMemberAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgInviteToBusinessAuditEntrySelector.class,
+                            new Branch(
+                                    "OrgInviteToBusinessAuditEntry",
+                                    GitHubOrgInviteToBusinessAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgOauthAppAccessApprovedAuditEntrySelector.class,
+                            new Branch(
+                                    "OrgOauthAppAccessApprovedAuditEntry",
+                                    GitHubOrgOauthAppAccessApprovedAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgOauthAppAccessBlockedAuditEntrySelector.class,
+                            new Branch(
+                                    "OrgOauthAppAccessBlockedAuditEntry",
+                                    GitHubOrgOauthAppAccessBlockedAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgOauthAppAccessDeniedAuditEntrySelector.class,
+                            new Branch(
+                                    "OrgOauthAppAccessDeniedAuditEntry",
+                                    GitHubOrgOauthAppAccessDeniedAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgOauthAppAccessRequestedAuditEntrySelector.class,
+                            new Branch(
+                                    "OrgOauthAppAccessRequestedAuditEntry",
+                                    GitHubOrgOauthAppAccessRequestedAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgOauthAppAccessUnblockedAuditEntrySelector.class,
+                            new Branch(
+                                    "OrgOauthAppAccessUnblockedAuditEntry",
+                                    GitHubOrgOauthAppAccessUnblockedAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgRemoveBillingManagerAuditEntrySelector.class,
+                            new Branch(
+                                    "OrgRemoveBillingManagerAuditEntry",
+                                    GitHubOrgRemoveBillingManagerAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgRemoveMemberAuditEntrySelector.class,
+                            new Branch("OrgRemoveMemberAuditEntry", GitHubOrgRemoveMemberAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgRemoveOutsideCollaboratorAuditEntrySelector.class,
+                            new Branch(
+                                    "OrgRemoveOutsideCollaboratorAuditEntry",
+                                    GitHubOrgRemoveOutsideCollaboratorAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgRestoreMemberAuditEntrySelector.class,
+                            new Branch(
+                                    "OrgRestoreMemberAuditEntry", GitHubOrgRestoreMemberAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgRestoreMemberMembershipOrganizationAuditEntryDataSelector.class,
+                            new Branch(
+                                    "OrgRestoreMemberMembershipOrganizationAuditEntryData",
+                                    GitHubOrgRestoreMemberMembershipOrganizationAuditEntryDataSelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgRestoreMemberMembershipRepositoryAuditEntryDataSelector.class,
+                            new Branch(
+                                    "OrgRestoreMemberMembershipRepositoryAuditEntryData",
+                                    GitHubOrgRestoreMemberMembershipRepositoryAuditEntryDataSelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgRestoreMemberMembershipTeamAuditEntryDataSelector.class,
+                            new Branch(
+                                    "OrgRestoreMemberMembershipTeamAuditEntryData",
+                                    GitHubOrgRestoreMemberMembershipTeamAuditEntryDataSelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgUnblockUserAuditEntrySelector.class,
+                            new Branch("OrgUnblockUserAuditEntry", GitHubOrgUnblockUserAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgUpdateDefaultRepositoryPermissionAuditEntrySelector.class,
+                            new Branch(
+                                    "OrgUpdateDefaultRepositoryPermissionAuditEntry",
+                                    GitHubOrgUpdateDefaultRepositoryPermissionAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgUpdateMemberAuditEntrySelector.class,
+                            new Branch("OrgUpdateMemberAuditEntry", GitHubOrgUpdateMemberAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgUpdateMemberRepositoryCreationPermissionAuditEntrySelector.class,
+                            new Branch(
+                                    "OrgUpdateMemberRepositoryCreationPermissionAuditEntry",
+                                    GitHubOrgUpdateMemberRepositoryCreationPermissionAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrgUpdateMemberRepositoryInvitationPermissionAuditEntrySelector.class,
+                            new Branch(
+                                    "OrgUpdateMemberRepositoryInvitationPermissionAuditEntry",
+                                    GitHubOrgUpdateMemberRepositoryInvitationPermissionAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrganizationSelector.class,
+                            new Branch("Organization", GitHubOrganizationSelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrganizationIdentityProviderSelector.class,
+                            new Branch(
+                                    "OrganizationIdentityProvider",
+                                    GitHubOrganizationIdentityProviderSelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrganizationInvitationSelector.class,
+                            new Branch("OrganizationInvitation", GitHubOrganizationInvitationSelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrganizationMigrationSelector.class,
+                            new Branch("OrganizationMigration", GitHubOrganizationMigrationSelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrganizationTeamsHovercardContextSelector.class,
+                            new Branch(
+                                    "OrganizationTeamsHovercardContext",
+                                    GitHubOrganizationTeamsHovercardContextSelectorImpl::new)),
+                    Map.entry(
+                            GitHubOrganizationsHovercardContextSelector.class,
+                            new Branch(
+                                    "OrganizationsHovercardContext",
+                                    GitHubOrganizationsHovercardContextSelectorImpl::new)),
+                    Map.entry(GitHubPackageSelector.class, new Branch("Package", GitHubPackageSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPackageFileSelector.class,
+                            new Branch("PackageFile", GitHubPackageFileSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPackageTagSelector.class,
+                            new Branch("PackageTag", GitHubPackageTagSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPackageVersionSelector.class,
+                            new Branch("PackageVersion", GitHubPackageVersionSelectorImpl::new)),
+                    Map.entry(
+                            GitHubParentIssueAddedEventSelector.class,
+                            new Branch("ParentIssueAddedEvent", GitHubParentIssueAddedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubParentIssueRemovedEventSelector.class,
+                            new Branch("ParentIssueRemovedEvent", GitHubParentIssueRemovedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPendingAssigneeSuggestionSelector.class,
+                            new Branch("PendingAssigneeSuggestion", GitHubPendingAssigneeSuggestionSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPendingCloseSuggestionSelector.class,
+                            new Branch("PendingCloseSuggestion", GitHubPendingCloseSuggestionSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPendingFieldSuggestionSelector.class,
+                            new Branch("PendingFieldSuggestion", GitHubPendingFieldSuggestionSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPendingLabelSuggestionSelector.class,
+                            new Branch("PendingLabelSuggestion", GitHubPendingLabelSuggestionSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPendingTypeSuggestionSelector.class,
+                            new Branch("PendingTypeSuggestion", GitHubPendingTypeSuggestionSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPinnedDiscussionSelector.class,
+                            new Branch("PinnedDiscussion", GitHubPinnedDiscussionSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPinnedEnvironmentSelector.class,
+                            new Branch("PinnedEnvironment", GitHubPinnedEnvironmentSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPinnedEventSelector.class,
+                            new Branch("PinnedEvent", GitHubPinnedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPinnedIssueSelector.class,
+                            new Branch("PinnedIssue", GitHubPinnedIssueSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPinnedIssueCommentSelector.class,
+                            new Branch("PinnedIssueComment", GitHubPinnedIssueCommentSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPlanningStatusSelector.class,
+                            new Branch("PlanningStatus", GitHubPlanningStatusSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPrivateRepositoryForkingDisableAuditEntrySelector.class,
+                            new Branch(
+                                    "PrivateRepositoryForkingDisableAuditEntry",
+                                    GitHubPrivateRepositoryForkingDisableAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubPrivateRepositoryForkingEnableAuditEntrySelector.class,
+                            new Branch(
+                                    "PrivateRepositoryForkingEnableAuditEntry",
+                                    GitHubPrivateRepositoryForkingEnableAuditEntrySelectorImpl::new)),
+                    Map.entry(GitHubProjectSelector.class, new Branch("Project", GitHubProjectSelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectCardSelector.class,
+                            new Branch("ProjectCard", GitHubProjectCardSelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectColumnSelector.class,
+                            new Branch("ProjectColumn", GitHubProjectColumnSelectorImpl::new)),
+                    Map.entry(GitHubProjectV2Selector.class, new Branch("ProjectV2", GitHubProjectV2SelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectV2FieldSelector.class,
+                            new Branch("ProjectV2Field", GitHubProjectV2FieldSelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectV2ItemSelector.class,
+                            new Branch("ProjectV2Item", GitHubProjectV2ItemSelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectV2ItemFieldDateValueSelector.class,
+                            new Branch(
+                                    "ProjectV2ItemFieldDateValue", GitHubProjectV2ItemFieldDateValueSelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectV2ItemFieldIterationValueSelector.class,
+                            new Branch(
+                                    "ProjectV2ItemFieldIterationValue",
+                                    GitHubProjectV2ItemFieldIterationValueSelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectV2ItemFieldLabelValueSelector.class,
+                            new Branch(
+                                    "ProjectV2ItemFieldLabelValue",
+                                    GitHubProjectV2ItemFieldLabelValueSelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectV2ItemFieldMilestoneValueSelector.class,
+                            new Branch(
+                                    "ProjectV2ItemFieldMilestoneValue",
+                                    GitHubProjectV2ItemFieldMilestoneValueSelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectV2ItemFieldMultiSelectValueSelector.class,
+                            new Branch(
+                                    "ProjectV2ItemFieldMultiSelectValue",
+                                    GitHubProjectV2ItemFieldMultiSelectValueSelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectV2ItemFieldNumberValueSelector.class,
+                            new Branch(
+                                    "ProjectV2ItemFieldNumberValue",
+                                    GitHubProjectV2ItemFieldNumberValueSelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectV2ItemFieldPullRequestValueSelector.class,
+                            new Branch(
+                                    "ProjectV2ItemFieldPullRequestValue",
+                                    GitHubProjectV2ItemFieldPullRequestValueSelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectV2ItemFieldRepositoryValueSelector.class,
+                            new Branch(
+                                    "ProjectV2ItemFieldRepositoryValue",
+                                    GitHubProjectV2ItemFieldRepositoryValueSelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectV2ItemFieldReviewerValueSelector.class,
+                            new Branch(
+                                    "ProjectV2ItemFieldReviewerValue",
+                                    GitHubProjectV2ItemFieldReviewerValueSelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectV2ItemFieldSingleSelectValueSelector.class,
+                            new Branch(
+                                    "ProjectV2ItemFieldSingleSelectValue",
+                                    GitHubProjectV2ItemFieldSingleSelectValueSelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectV2ItemFieldTextValueSelector.class,
+                            new Branch(
+                                    "ProjectV2ItemFieldTextValue", GitHubProjectV2ItemFieldTextValueSelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectV2ItemFieldUserValueSelector.class,
+                            new Branch(
+                                    "ProjectV2ItemFieldUserValue", GitHubProjectV2ItemFieldUserValueSelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectV2ItemIssueFieldValueSelector.class,
+                            new Branch(
+                                    "ProjectV2ItemIssueFieldValue",
+                                    GitHubProjectV2ItemIssueFieldValueSelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectV2ItemStatusChangedEventSelector.class,
+                            new Branch(
+                                    "ProjectV2ItemStatusChangedEvent",
+                                    GitHubProjectV2ItemStatusChangedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectV2IterationFieldSelector.class,
+                            new Branch("ProjectV2IterationField", GitHubProjectV2IterationFieldSelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectV2MultiSelectFieldSelector.class,
+                            new Branch("ProjectV2MultiSelectField", GitHubProjectV2MultiSelectFieldSelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectV2SingleSelectFieldSelector.class,
+                            new Branch(
+                                    "ProjectV2SingleSelectField", GitHubProjectV2SingleSelectFieldSelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectV2StatusUpdateSelector.class,
+                            new Branch("ProjectV2StatusUpdate", GitHubProjectV2StatusUpdateSelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectV2ViewSelector.class,
+                            new Branch("ProjectV2View", GitHubProjectV2ViewSelectorImpl::new)),
+                    Map.entry(
+                            GitHubProjectV2WorkflowSelector.class,
+                            new Branch("ProjectV2Workflow", GitHubProjectV2WorkflowSelectorImpl::new)),
+                    Map.entry(GitHubPublicKeySelector.class, new Branch("PublicKey", GitHubPublicKeySelectorImpl::new)),
+                    Map.entry(
+                            GitHubPullRequestSelector.class,
+                            new Branch("PullRequest", GitHubPullRequestSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPullRequestCommitSelector.class,
+                            new Branch("PullRequestCommit", GitHubPullRequestCommitSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPullRequestCommitCommentThreadSelector.class,
+                            new Branch(
+                                    "PullRequestCommitCommentThread",
+                                    GitHubPullRequestCommitCommentThreadSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPullRequestParametersSelector.class,
+                            new Branch("PullRequestParameters", GitHubPullRequestParametersSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPullRequestReviewSelector.class,
+                            new Branch("PullRequestReview", GitHubPullRequestReviewSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPullRequestReviewCommentSelector.class,
+                            new Branch("PullRequestReviewComment", GitHubPullRequestReviewCommentSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPullRequestReviewThreadSelector.class,
+                            new Branch("PullRequestReviewThread", GitHubPullRequestReviewThreadSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPullRequestRevisionMarkerSelector.class,
+                            new Branch("PullRequestRevisionMarker", GitHubPullRequestRevisionMarkerSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPullRequestStackSelector.class,
+                            new Branch("PullRequestStack", GitHubPullRequestStackSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPullRequestStackEntrySelector.class,
+                            new Branch("PullRequestStackEntry", GitHubPullRequestStackEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubPullRequestThreadSelector.class,
+                            new Branch("PullRequestThread", GitHubPullRequestThreadSelectorImpl::new)),
+                    Map.entry(GitHubPushSelector.class, new Branch("Push", GitHubPushSelectorImpl::new)),
+                    Map.entry(
+                            GitHubPushAllowanceSelector.class,
+                            new Branch("PushAllowance", GitHubPushAllowanceSelectorImpl::new)),
+                    Map.entry(GitHubQuerySelector.class, new Branch("Query", GitHubQuerySelectorImpl::new)),
+                    Map.entry(GitHubReactionSelector.class, new Branch("Reaction", GitHubReactionSelectorImpl::new)),
+                    Map.entry(
+                            GitHubReadyForReviewEventSelector.class,
+                            new Branch("ReadyForReviewEvent", GitHubReadyForReviewEventSelectorImpl::new)),
+                    Map.entry(GitHubRefSelector.class, new Branch("Ref", GitHubRefSelectorImpl::new)),
+                    Map.entry(
+                            GitHubReferencedEventSelector.class,
+                            new Branch("ReferencedEvent", GitHubReferencedEventSelectorImpl::new)),
+                    Map.entry(GitHubReleaseSelector.class, new Branch("Release", GitHubReleaseSelectorImpl::new)),
+                    Map.entry(
+                            GitHubReleaseAssetSelector.class,
+                            new Branch("ReleaseAsset", GitHubReleaseAssetSelectorImpl::new)),
+                    Map.entry(
+                            GitHubRemovedFromMergeQueueEventSelector.class,
+                            new Branch(
+                                    "RemovedFromMergeQueueEvent", GitHubRemovedFromMergeQueueEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubRemovedFromProjectEventSelector.class,
+                            new Branch("RemovedFromProjectEvent", GitHubRemovedFromProjectEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubRemovedFromProjectV2EventSelector.class,
+                            new Branch("RemovedFromProjectV2Event", GitHubRemovedFromProjectV2EventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubRemovedFromStackEventSelector.class,
+                            new Branch("RemovedFromStackEvent", GitHubRemovedFromStackEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubRenamedTitleEventSelector.class,
+                            new Branch("RenamedTitleEvent", GitHubRenamedTitleEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubReopenedEventSelector.class,
+                            new Branch("ReopenedEvent", GitHubReopenedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepoAccessAuditEntrySelector.class,
+                            new Branch("RepoAccessAuditEntry", GitHubRepoAccessAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepoAddMemberAuditEntrySelector.class,
+                            new Branch("RepoAddMemberAuditEntry", GitHubRepoAddMemberAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepoAddTopicAuditEntrySelector.class,
+                            new Branch("RepoAddTopicAuditEntry", GitHubRepoAddTopicAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepoArchivedAuditEntrySelector.class,
+                            new Branch("RepoArchivedAuditEntry", GitHubRepoArchivedAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepoChangeMergeSettingAuditEntrySelector.class,
+                            new Branch(
+                                    "RepoChangeMergeSettingAuditEntry",
+                                    GitHubRepoChangeMergeSettingAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepoConfigDisableAnonymousGitAccessAuditEntrySelector.class,
+                            new Branch(
+                                    "RepoConfigDisableAnonymousGitAccessAuditEntry",
+                                    GitHubRepoConfigDisableAnonymousGitAccessAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepoConfigDisableCollaboratorsOnlyAuditEntrySelector.class,
+                            new Branch(
+                                    "RepoConfigDisableCollaboratorsOnlyAuditEntry",
+                                    GitHubRepoConfigDisableCollaboratorsOnlyAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepoConfigDisableContributorsOnlyAuditEntrySelector.class,
+                            new Branch(
+                                    "RepoConfigDisableContributorsOnlyAuditEntry",
+                                    GitHubRepoConfigDisableContributorsOnlyAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepoConfigDisableSockpuppetDisallowedAuditEntrySelector.class,
+                            new Branch(
+                                    "RepoConfigDisableSockpuppetDisallowedAuditEntry",
+                                    GitHubRepoConfigDisableSockpuppetDisallowedAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepoConfigEnableAnonymousGitAccessAuditEntrySelector.class,
+                            new Branch(
+                                    "RepoConfigEnableAnonymousGitAccessAuditEntry",
+                                    GitHubRepoConfigEnableAnonymousGitAccessAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepoConfigEnableCollaboratorsOnlyAuditEntrySelector.class,
+                            new Branch(
+                                    "RepoConfigEnableCollaboratorsOnlyAuditEntry",
+                                    GitHubRepoConfigEnableCollaboratorsOnlyAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepoConfigEnableContributorsOnlyAuditEntrySelector.class,
+                            new Branch(
+                                    "RepoConfigEnableContributorsOnlyAuditEntry",
+                                    GitHubRepoConfigEnableContributorsOnlyAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepoConfigEnableSockpuppetDisallowedAuditEntrySelector.class,
+                            new Branch(
+                                    "RepoConfigEnableSockpuppetDisallowedAuditEntry",
+                                    GitHubRepoConfigEnableSockpuppetDisallowedAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepoConfigLockAnonymousGitAccessAuditEntrySelector.class,
+                            new Branch(
+                                    "RepoConfigLockAnonymousGitAccessAuditEntry",
+                                    GitHubRepoConfigLockAnonymousGitAccessAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepoConfigUnlockAnonymousGitAccessAuditEntrySelector.class,
+                            new Branch(
+                                    "RepoConfigUnlockAnonymousGitAccessAuditEntry",
+                                    GitHubRepoConfigUnlockAnonymousGitAccessAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepoCreateAuditEntrySelector.class,
+                            new Branch("RepoCreateAuditEntry", GitHubRepoCreateAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepoDestroyAuditEntrySelector.class,
+                            new Branch("RepoDestroyAuditEntry", GitHubRepoDestroyAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepoRemoveMemberAuditEntrySelector.class,
+                            new Branch(
+                                    "RepoRemoveMemberAuditEntry", GitHubRepoRemoveMemberAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepoRemoveTopicAuditEntrySelector.class,
+                            new Branch("RepoRemoveTopicAuditEntry", GitHubRepoRemoveTopicAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepositorySelector.class,
+                            new Branch("Repository", GitHubRepositorySelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepositoryCustomPropertySelector.class,
+                            new Branch("RepositoryCustomProperty", GitHubRepositoryCustomPropertySelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepositoryInvitationSelector.class,
+                            new Branch("RepositoryInvitation", GitHubRepositoryInvitationSelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepositoryMigrationSelector.class,
+                            new Branch("RepositoryMigration", GitHubRepositoryMigrationSelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepositoryRuleSelector.class,
+                            new Branch("RepositoryRule", GitHubRepositoryRuleSelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepositoryRulesetSelector.class,
+                            new Branch("RepositoryRuleset", GitHubRepositoryRulesetSelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepositoryRulesetBypassActorSelector.class,
+                            new Branch(
+                                    "RepositoryRulesetBypassActor",
+                                    GitHubRepositoryRulesetBypassActorSelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepositoryTopicSelector.class,
+                            new Branch("RepositoryTopic", GitHubRepositoryTopicSelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepositoryVisibilityChangeDisableAuditEntrySelector.class,
+                            new Branch(
+                                    "RepositoryVisibilityChangeDisableAuditEntry",
+                                    GitHubRepositoryVisibilityChangeDisableAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepositoryVisibilityChangeEnableAuditEntrySelector.class,
+                            new Branch(
+                                    "RepositoryVisibilityChangeEnableAuditEntry",
+                                    GitHubRepositoryVisibilityChangeEnableAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubRepositoryVulnerabilityAlertSelector.class,
+                            new Branch(
+                                    "RepositoryVulnerabilityAlert",
+                                    GitHubRepositoryVulnerabilityAlertSelectorImpl::new)),
+                    Map.entry(
+                            GitHubRequiredDeploymentsParametersSelector.class,
+                            new Branch(
+                                    "RequiredDeploymentsParameters",
+                                    GitHubRequiredDeploymentsParametersSelectorImpl::new)),
+                    Map.entry(
+                            GitHubRequiredStatusChecksParametersSelector.class,
+                            new Branch(
+                                    "RequiredStatusChecksParameters",
+                                    GitHubRequiredStatusChecksParametersSelectorImpl::new)),
+                    Map.entry(
+                            GitHubRestrictedContributionSelector.class,
+                            new Branch("RestrictedContribution", GitHubRestrictedContributionSelectorImpl::new)),
+                    Map.entry(
+                            GitHubReviewDismissalAllowanceSelector.class,
+                            new Branch("ReviewDismissalAllowance", GitHubReviewDismissalAllowanceSelectorImpl::new)),
+                    Map.entry(
+                            GitHubReviewDismissedEventSelector.class,
+                            new Branch("ReviewDismissedEvent", GitHubReviewDismissedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubReviewRequestSelector.class,
+                            new Branch("ReviewRequest", GitHubReviewRequestSelectorImpl::new)),
+                    Map.entry(
+                            GitHubReviewRequestRemovedEventSelector.class,
+                            new Branch("ReviewRequestRemovedEvent", GitHubReviewRequestRemovedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubReviewRequestedEventSelector.class,
+                            new Branch("ReviewRequestedEvent", GitHubReviewRequestedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubReviewStatusHovercardContextSelector.class,
+                            new Branch(
+                                    "ReviewStatusHovercardContext",
+                                    GitHubReviewStatusHovercardContextSelectorImpl::new)),
+                    Map.entry(
+                            GitHubSavedReplySelector.class,
+                            new Branch("SavedReply", GitHubSavedReplySelectorImpl::new)),
+                    Map.entry(
+                            GitHubSecurityAdvisorySelector.class,
+                            new Branch("SecurityAdvisory", GitHubSecurityAdvisorySelectorImpl::new)),
+                    Map.entry(
+                            GitHubSmimeSignatureSelector.class,
+                            new Branch("SmimeSignature", GitHubSmimeSignatureSelectorImpl::new)),
+                    Map.entry(
+                            GitHubSponsorsActivitySelector.class,
+                            new Branch("SponsorsActivity", GitHubSponsorsActivitySelectorImpl::new)),
+                    Map.entry(
+                            GitHubSponsorsListingSelector.class,
+                            new Branch("SponsorsListing", GitHubSponsorsListingSelectorImpl::new)),
+                    Map.entry(
+                            GitHubSponsorsListingFeaturedItemSelector.class,
+                            new Branch(
+                                    "SponsorsListingFeaturedItem", GitHubSponsorsListingFeaturedItemSelectorImpl::new)),
+                    Map.entry(
+                            GitHubSponsorsTierSelector.class,
+                            new Branch("SponsorsTier", GitHubSponsorsTierSelectorImpl::new)),
+                    Map.entry(
+                            GitHubSponsorshipSelector.class,
+                            new Branch("Sponsorship", GitHubSponsorshipSelectorImpl::new)),
+                    Map.entry(
+                            GitHubSponsorshipNewsletterSelector.class,
+                            new Branch("SponsorshipNewsletter", GitHubSponsorshipNewsletterSelectorImpl::new)),
+                    Map.entry(
+                            GitHubSshSignatureSelector.class,
+                            new Branch("SshSignature", GitHubSshSignatureSelectorImpl::new)),
+                    Map.entry(GitHubStatusSelector.class, new Branch("Status", GitHubStatusSelectorImpl::new)),
+                    Map.entry(
+                            GitHubStatusCheckRollupSelector.class,
+                            new Branch("StatusCheckRollup", GitHubStatusCheckRollupSelectorImpl::new)),
+                    Map.entry(
+                            GitHubStatusContextSelector.class,
+                            new Branch("StatusContext", GitHubStatusContextSelectorImpl::new)),
+                    Map.entry(
+                            GitHubSubIssueAddedEventSelector.class,
+                            new Branch("SubIssueAddedEvent", GitHubSubIssueAddedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubSubIssueRemovedEventSelector.class,
+                            new Branch("SubIssueRemovedEvent", GitHubSubIssueRemovedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubSubscribedEventSelector.class,
+                            new Branch("SubscribedEvent", GitHubSubscribedEventSelectorImpl::new)),
+                    Map.entry(GitHubTagSelector.class, new Branch("Tag", GitHubTagSelectorImpl::new)),
+                    Map.entry(
+                            GitHubTagNamePatternParametersSelector.class,
+                            new Branch("TagNamePatternParameters", GitHubTagNamePatternParametersSelectorImpl::new)),
+                    Map.entry(GitHubTeamSelector.class, new Branch("Team", GitHubTeamSelectorImpl::new)),
+                    Map.entry(
+                            GitHubTeamAddMemberAuditEntrySelector.class,
+                            new Branch("TeamAddMemberAuditEntry", GitHubTeamAddMemberAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubTeamAddRepositoryAuditEntrySelector.class,
+                            new Branch(
+                                    "TeamAddRepositoryAuditEntry", GitHubTeamAddRepositoryAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubTeamChangeParentTeamAuditEntrySelector.class,
+                            new Branch(
+                                    "TeamChangeParentTeamAuditEntry",
+                                    GitHubTeamChangeParentTeamAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubTeamRemoveMemberAuditEntrySelector.class,
+                            new Branch(
+                                    "TeamRemoveMemberAuditEntry", GitHubTeamRemoveMemberAuditEntrySelectorImpl::new)),
+                    Map.entry(
+                            GitHubTeamRemoveRepositoryAuditEntrySelector.class,
+                            new Branch(
+                                    "TeamRemoveRepositoryAuditEntry",
+                                    GitHubTeamRemoveRepositoryAuditEntrySelectorImpl::new)),
+                    Map.entry(GitHubTopicSelector.class, new Branch("Topic", GitHubTopicSelectorImpl::new)),
+                    Map.entry(
+                            GitHubTransferredEventSelector.class,
+                            new Branch("TransferredEvent", GitHubTransferredEventSelectorImpl::new)),
+                    Map.entry(GitHubTreeSelector.class, new Branch("Tree", GitHubTreeSelectorImpl::new)),
+                    Map.entry(
+                            GitHubUnassignedEventSelector.class,
+                            new Branch("UnassignedEvent", GitHubUnassignedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubUnknownSignatureSelector.class,
+                            new Branch("UnknownSignature", GitHubUnknownSignatureSelectorImpl::new)),
+                    Map.entry(
+                            GitHubUnlabeledEventSelector.class,
+                            new Branch("UnlabeledEvent", GitHubUnlabeledEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubUnlockedEventSelector.class,
+                            new Branch("UnlockedEvent", GitHubUnlockedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubUnmarkedAsDuplicateEventSelector.class,
+                            new Branch("UnmarkedAsDuplicateEvent", GitHubUnmarkedAsDuplicateEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubUnpinnedEventSelector.class,
+                            new Branch("UnpinnedEvent", GitHubUnpinnedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubUnsubscribedEventSelector.class,
+                            new Branch("UnsubscribedEvent", GitHubUnsubscribedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubUpdateParametersSelector.class,
+                            new Branch("UpdateParameters", GitHubUpdateParametersSelectorImpl::new)),
+                    Map.entry(GitHubUserSelector.class, new Branch("User", GitHubUserSelectorImpl::new)),
+                    Map.entry(
+                            GitHubUserBlockedEventSelector.class,
+                            new Branch("UserBlockedEvent", GitHubUserBlockedEventSelectorImpl::new)),
+                    Map.entry(
+                            GitHubUserContentEditSelector.class,
+                            new Branch("UserContentEdit", GitHubUserContentEditSelectorImpl::new)),
+                    Map.entry(GitHubUserListSelector.class, new Branch("UserList", GitHubUserListSelectorImpl::new)),
+                    Map.entry(
+                            GitHubUserNamespaceRepositorySelector.class,
+                            new Branch("UserNamespaceRepository", GitHubUserNamespaceRepositorySelectorImpl::new)),
+                    Map.entry(
+                            GitHubUserStatusSelector.class,
+                            new Branch("UserStatus", GitHubUserStatusSelectorImpl::new)),
+                    Map.entry(
+                            GitHubVerifiableDomainSelector.class,
+                            new Branch("VerifiableDomain", GitHubVerifiableDomainSelectorImpl::new)),
+                    Map.entry(
+                            GitHubViewerHovercardContextSelector.class,
+                            new Branch("ViewerHovercardContext", GitHubViewerHovercardContextSelectorImpl::new)),
+                    Map.entry(GitHubWorkflowSelector.class, new Branch("Workflow", GitHubWorkflowSelectorImpl::new)),
+                    Map.entry(
+                            GitHubWorkflowRunSelector.class,
+                            new Branch("WorkflowRun", GitHubWorkflowRunSelectorImpl::new)),
+                    Map.entry(
+                            GitHubWorkflowRunFileSelector.class,
+                            new Branch("WorkflowRunFile", GitHubWorkflowRunFileSelectorImpl::new)),
+                    Map.entry(
+                            GitHubWorkflowsParametersSelector.class,
+                            new Branch("WorkflowsParameters", GitHubWorkflowsParametersSelectorImpl::new))),
+            Map.ofEntries(
+                    Map.entry(
+                            GitHubActorSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubBotSelector.class,
+                                    GitHubEnterpriseUserAccountSelector.class,
+                                    GitHubMannequinSelector.class,
+                                    GitHubOrganizationSelector.class,
+                                    GitHubUserSelector.class)),
+                    Map.entry(
+                            GitHubAssignableSelector.class,
+                            Set.<Class<?>>of(GitHubIssueSelector.class, GitHubPullRequestSelector.class)),
+                    Map.entry(
+                            GitHubAssigneeSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubBotSelector.class,
+                                    GitHubMannequinSelector.class,
+                                    GitHubOrganizationSelector.class,
+                                    GitHubUserSelector.class)),
+                    Map.entry(
+                            GitHubAuditEntryActorSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubBotSelector.class,
+                                    GitHubOrganizationSelector.class,
+                                    GitHubUserSelector.class)),
+                    Map.entry(
+                            GitHubBranchActorAllowanceActorSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubAppSelector.class, GitHubTeamSelector.class, GitHubUserSelector.class)),
+                    Map.entry(
+                            GitHubBypassActorSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubAppSelector.class,
+                                    GitHubEnterpriseTeamSelector.class,
+                                    GitHubTeamSelector.class,
+                                    GitHubUserSelector.class)),
+                    Map.entry(
+                            GitHubClaimableSelector.class,
+                            Set.<Class<?>>of(GitHubMannequinSelector.class, GitHubUserSelector.class)),
+                    Map.entry(
+                            GitHubClosableSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubDiscussionSelector.class,
+                                    GitHubIssueSelector.class,
+                                    GitHubMilestoneSelector.class,
+                                    GitHubProjectSelector.class,
+                                    GitHubProjectV2Selector.class,
+                                    GitHubPullRequestSelector.class)),
+                    Map.entry(
+                            GitHubCloserSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubCommitSelector.class,
+                                    GitHubProjectV2Selector.class,
+                                    GitHubPullRequestSelector.class)),
+                    Map.entry(
+                            GitHubCreatedIssueOrRestrictedContributionSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubCreatedIssueContributionSelector.class,
+                                    GitHubRestrictedContributionSelector.class)),
+                    Map.entry(
+                            GitHubCreatedPullRequestOrRestrictedContributionSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubCreatedPullRequestContributionSelector.class,
+                                    GitHubRestrictedContributionSelector.class)),
+                    Map.entry(
+                            GitHubCreatedRepositoryOrRestrictedContributionSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubCreatedRepositoryContributionSelector.class,
+                                    GitHubRestrictedContributionSelector.class)),
+                    Map.entry(
+                            GitHubCustomPropertySourceSelector.class,
+                            Set.<Class<?>>of(GitHubEnterpriseSelector.class, GitHubOrganizationSelector.class)),
+                    Map.entry(
+                            GitHubDeploymentReviewerSelector.class,
+                            Set.<Class<?>>of(GitHubTeamSelector.class, GitHubUserSelector.class)),
+                    Map.entry(
+                            GitHubEnterpriseMemberSelector.class,
+                            Set.<Class<?>>of(GitHubEnterpriseUserAccountSelector.class, GitHubUserSelector.class)),
+                    Map.entry(
+                            GitHubGitObjectSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubBlobSelector.class,
+                                    GitHubCommitSelector.class,
+                                    GitHubTagSelector.class,
+                                    GitHubTreeSelector.class)),
+                    Map.entry(
+                            GitHubGitSignatureSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubGpgSignatureSelector.class,
+                                    GitHubSmimeSignatureSelector.class,
+                                    GitHubSshSignatureSelector.class,
+                                    GitHubUnknownSignatureSelector.class)),
+                    Map.entry(
+                            GitHubHovercardContextSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubGenericHovercardContextSelector.class,
+                                    GitHubOrganizationTeamsHovercardContextSelector.class,
+                                    GitHubOrganizationsHovercardContextSelector.class,
+                                    GitHubReviewStatusHovercardContextSelector.class,
+                                    GitHubViewerHovercardContextSelector.class)),
+                    Map.entry(
+                            GitHubIpAllowListOwnerSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubAppSelector.class,
+                                    GitHubEnterpriseSelector.class,
+                                    GitHubOrganizationSelector.class)),
+                    Map.entry(
+                            GitHubIssueFieldValueSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubIssueFieldDateValueSelector.class,
+                                    GitHubIssueFieldMultiSelectValueSelector.class,
+                                    GitHubIssueFieldNumberValueSelector.class,
+                                    GitHubIssueFieldSingleSelectValueSelector.class,
+                                    GitHubIssueFieldTextValueSelector.class)),
+                    Map.entry(
+                            GitHubIssueFieldsSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubIssueFieldDateSelector.class,
+                                    GitHubIssueFieldMultiSelectSelector.class,
+                                    GitHubIssueFieldNumberSelector.class,
+                                    GitHubIssueFieldSingleSelectSelector.class,
+                                    GitHubIssueFieldTextSelector.class)),
+                    Map.entry(
+                            GitHubIssueOrPullRequestSelector.class,
+                            Set.<Class<?>>of(GitHubIssueSelector.class, GitHubPullRequestSelector.class)),
+                    Map.entry(
+                            GitHubIssueTimelineItemSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubAssignedEventSelector.class,
+                                    GitHubClosedEventSelector.class,
+                                    GitHubCommitSelector.class,
+                                    GitHubCrossReferencedEventSelector.class,
+                                    GitHubDemilestonedEventSelector.class,
+                                    GitHubIssueCommentSelector.class,
+                                    GitHubLabeledEventSelector.class,
+                                    GitHubLockedEventSelector.class,
+                                    GitHubMilestonedEventSelector.class,
+                                    GitHubReferencedEventSelector.class,
+                                    GitHubRenamedTitleEventSelector.class,
+                                    GitHubReopenedEventSelector.class,
+                                    GitHubSubscribedEventSelector.class,
+                                    GitHubTransferredEventSelector.class,
+                                    GitHubUnassignedEventSelector.class,
+                                    GitHubUnlabeledEventSelector.class,
+                                    GitHubUnlockedEventSelector.class,
+                                    GitHubUnsubscribedEventSelector.class,
+                                    GitHubUserBlockedEventSelector.class)),
+                    Map.entry(
+                            GitHubIssueTimelineItemsSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubAddedToProjectEventSelector.class,
+                                    GitHubAddedToProjectV2EventSelector.class,
+                                    GitHubAssignedEventSelector.class,
+                                    GitHubBlockedByAddedEventSelector.class,
+                                    GitHubBlockedByRemovedEventSelector.class,
+                                    GitHubBlockingAddedEventSelector.class,
+                                    GitHubBlockingRemovedEventSelector.class,
+                                    GitHubClosedEventSelector.class,
+                                    GitHubCommentDeletedEventSelector.class,
+                                    GitHubConnectedEventSelector.class,
+                                    GitHubConvertedFromDraftEventSelector.class,
+                                    GitHubConvertedNoteToIssueEventSelector.class,
+                                    GitHubConvertedToDiscussionEventSelector.class,
+                                    GitHubCrossReferencedEventSelector.class,
+                                    GitHubDemilestonedEventSelector.class,
+                                    GitHubDisconnectedEventSelector.class,
+                                    GitHubIssueCommentSelector.class,
+                                    GitHubIssueCommentPinnedEventSelector.class,
+                                    GitHubIssueCommentUnpinnedEventSelector.class,
+                                    GitHubIssueFieldAddedEventSelector.class,
+                                    GitHubIssueFieldChangedEventSelector.class,
+                                    GitHubIssueFieldRemovedEventSelector.class,
+                                    GitHubIssueTypeAddedEventSelector.class,
+                                    GitHubIssueTypeChangedEventSelector.class,
+                                    GitHubIssueTypeRemovedEventSelector.class,
+                                    GitHubLabeledEventSelector.class,
+                                    GitHubLockedEventSelector.class,
+                                    GitHubMarkedAsDuplicateEventSelector.class,
+                                    GitHubMentionedEventSelector.class,
+                                    GitHubMilestonedEventSelector.class,
+                                    GitHubMovedColumnsInProjectEventSelector.class,
+                                    GitHubParentIssueAddedEventSelector.class,
+                                    GitHubParentIssueRemovedEventSelector.class,
+                                    GitHubPinnedEventSelector.class,
+                                    GitHubProjectV2ItemStatusChangedEventSelector.class,
+                                    GitHubReferencedEventSelector.class,
+                                    GitHubRemovedFromProjectEventSelector.class,
+                                    GitHubRemovedFromProjectV2EventSelector.class,
+                                    GitHubRenamedTitleEventSelector.class,
+                                    GitHubReopenedEventSelector.class,
+                                    GitHubSubIssueAddedEventSelector.class,
+                                    GitHubSubIssueRemovedEventSelector.class,
+                                    GitHubSubscribedEventSelector.class,
+                                    GitHubTransferredEventSelector.class,
+                                    GitHubUnassignedEventSelector.class,
+                                    GitHubUnlabeledEventSelector.class,
+                                    GitHubUnlockedEventSelector.class,
+                                    GitHubUnmarkedAsDuplicateEventSelector.class,
+                                    GitHubUnpinnedEventSelector.class,
+                                    GitHubUnsubscribedEventSelector.class,
+                                    GitHubUserBlockedEventSelector.class)),
+                    Map.entry(
+                            GitHubLabelableSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubDiscussionSelector.class,
+                                    GitHubIssueSelector.class,
+                                    GitHubPullRequestSelector.class)),
+                    Map.entry(
+                            GitHubLockableSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubDiscussionSelector.class,
+                                    GitHubIssueSelector.class,
+                                    GitHubPullRequestSelector.class)),
+                    Map.entry(
+                            GitHubMilestoneItemSelector.class,
+                            Set.<Class<?>>of(GitHubIssueSelector.class, GitHubPullRequestSelector.class)),
+                    Map.entry(
+                            GitHubMinimizableSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubCommitCommentSelector.class,
+                                    GitHubDiscussionCommentSelector.class,
+                                    GitHubGistCommentSelector.class,
+                                    GitHubIssueCommentSelector.class,
+                                    GitHubPullRequestReviewSelector.class,
+                                    GitHubPullRequestReviewCommentSelector.class)),
+                    Map.entry(
+                            GitHubNodeSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubAddedToMergeQueueEventSelector.class,
+                                    GitHubAddedToProjectEventSelector.class,
+                                    GitHubAddedToProjectV2EventSelector.class,
+                                    GitHubAddedToStackEventSelector.class,
+                                    GitHubAppSelector.class,
+                                    GitHubAssignedEventSelector.class,
+                                    GitHubAutoMergeDisabledEventSelector.class,
+                                    GitHubAutoMergeEnabledEventSelector.class,
+                                    GitHubAutoRebaseEnabledEventSelector.class,
+                                    GitHubAutoSquashEnabledEventSelector.class,
+                                    GitHubAutomaticBaseChangeFailedEventSelector.class,
+                                    GitHubAutomaticBaseChangeSucceededEventSelector.class,
+                                    GitHubBaseRefChangedEventSelector.class,
+                                    GitHubBaseRefDeletedEventSelector.class,
+                                    GitHubBaseRefForcePushedEventSelector.class,
+                                    GitHubBlobSelector.class,
+                                    GitHubBlockedByAddedEventSelector.class,
+                                    GitHubBlockedByRemovedEventSelector.class,
+                                    GitHubBlockingAddedEventSelector.class,
+                                    GitHubBlockingRemovedEventSelector.class,
+                                    GitHubBotSelector.class,
+                                    GitHubBranchProtectionRuleSelector.class,
+                                    GitHubBypassForcePushAllowanceSelector.class,
+                                    GitHubBypassPullRequestAllowanceSelector.class,
+                                    GitHubCweSelector.class,
+                                    GitHubCheckRunSelector.class,
+                                    GitHubCheckSuiteSelector.class,
+                                    GitHubClosedEventSelector.class,
+                                    GitHubCodeOfConductSelector.class,
+                                    GitHubCommentDeletedEventSelector.class,
+                                    GitHubCommitSelector.class,
+                                    GitHubCommitCommentSelector.class,
+                                    GitHubCommitCommentThreadSelector.class,
+                                    GitHubComparisonSelector.class,
+                                    GitHubConnectedEventSelector.class,
+                                    GitHubConvertToDraftEventSelector.class,
+                                    GitHubConvertedFromDraftEventSelector.class,
+                                    GitHubConvertedNoteToIssueEventSelector.class,
+                                    GitHubConvertedToDiscussionEventSelector.class,
+                                    GitHubCrossReferencedEventSelector.class,
+                                    GitHubDemilestonedEventSelector.class,
+                                    GitHubDependencyGraphManifestSelector.class,
+                                    GitHubDeployKeySelector.class,
+                                    GitHubDeployedEventSelector.class,
+                                    GitHubDeploymentSelector.class,
+                                    GitHubDeploymentEnvironmentChangedEventSelector.class,
+                                    GitHubDeploymentReviewSelector.class,
+                                    GitHubDeploymentStatusSelector.class,
+                                    GitHubDisconnectedEventSelector.class,
+                                    GitHubDiscussionSelector.class,
+                                    GitHubDiscussionCategorySelector.class,
+                                    GitHubDiscussionCommentSelector.class,
+                                    GitHubDiscussionPollSelector.class,
+                                    GitHubDiscussionPollOptionSelector.class,
+                                    GitHubDraftIssueSelector.class,
+                                    GitHubEnterpriseSelector.class,
+                                    GitHubEnterpriseAdministratorInvitationSelector.class,
+                                    GitHubEnterpriseIdentityProviderSelector.class,
+                                    GitHubEnterpriseMemberInvitationSelector.class,
+                                    GitHubEnterpriseRepositoryInfoSelector.class,
+                                    GitHubEnterpriseServerInstallationSelector.class,
+                                    GitHubEnterpriseServerUserAccountSelector.class,
+                                    GitHubEnterpriseServerUserAccountEmailSelector.class,
+                                    GitHubEnterpriseServerUserAccountsUploadSelector.class,
+                                    GitHubEnterpriseTeamSelector.class,
+                                    GitHubEnterpriseUserAccountSelector.class,
+                                    GitHubEnvironmentSelector.class,
+                                    GitHubExternalIdentitySelector.class,
+                                    GitHubGistSelector.class,
+                                    GitHubGistCommentSelector.class,
+                                    GitHubHeadRefDeletedEventSelector.class,
+                                    GitHubHeadRefForcePushedEventSelector.class,
+                                    GitHubHeadRefRestoredEventSelector.class,
+                                    GitHubIpAllowListEntrySelector.class,
+                                    GitHubIssueSelector.class,
+                                    GitHubIssueCommentSelector.class,
+                                    GitHubIssueCommentPinnedEventSelector.class,
+                                    GitHubIssueCommentUnpinnedEventSelector.class,
+                                    GitHubIssueFieldAddedEventSelector.class,
+                                    GitHubIssueFieldChangedEventSelector.class,
+                                    GitHubIssueFieldDateSelector.class,
+                                    GitHubIssueFieldDateValueSelector.class,
+                                    GitHubIssueFieldMultiSelectSelector.class,
+                                    GitHubIssueFieldMultiSelectValueSelector.class,
+                                    GitHubIssueFieldNumberSelector.class,
+                                    GitHubIssueFieldNumberValueSelector.class,
+                                    GitHubIssueFieldRemovedEventSelector.class,
+                                    GitHubIssueFieldSingleSelectSelector.class,
+                                    GitHubIssueFieldSingleSelectOptionSelector.class,
+                                    GitHubIssueFieldSingleSelectValueSelector.class,
+                                    GitHubIssueFieldTextSelector.class,
+                                    GitHubIssueFieldTextValueSelector.class,
+                                    GitHubIssueTypeSelector.class,
+                                    GitHubIssueTypeAddedEventSelector.class,
+                                    GitHubIssueTypeChangedEventSelector.class,
+                                    GitHubIssueTypeRemovedEventSelector.class,
+                                    GitHubLabelSelector.class,
+                                    GitHubLabeledEventSelector.class,
+                                    GitHubLanguageSelector.class,
+                                    GitHubLicenseSelector.class,
+                                    GitHubLinkedBranchSelector.class,
+                                    GitHubLockedEventSelector.class,
+                                    GitHubMannequinSelector.class,
+                                    GitHubMarkedAsDuplicateEventSelector.class,
+                                    GitHubMarketplaceCategorySelector.class,
+                                    GitHubMarketplaceListingSelector.class,
+                                    GitHubMemberFeatureRequestNotificationSelector.class,
+                                    GitHubMembersCanDeleteReposClearAuditEntrySelector.class,
+                                    GitHubMembersCanDeleteReposDisableAuditEntrySelector.class,
+                                    GitHubMembersCanDeleteReposEnableAuditEntrySelector.class,
+                                    GitHubMentionedEventSelector.class,
+                                    GitHubMergeQueueSelector.class,
+                                    GitHubMergeQueueEntrySelector.class,
+                                    GitHubMergedEventSelector.class,
+                                    GitHubMigrationSourceSelector.class,
+                                    GitHubMilestoneSelector.class,
+                                    GitHubMilestonedEventSelector.class,
+                                    GitHubMovedColumnsInProjectEventSelector.class,
+                                    GitHubOidcProviderSelector.class,
+                                    GitHubOauthApplicationCreateAuditEntrySelector.class,
+                                    GitHubOrgAddBillingManagerAuditEntrySelector.class,
+                                    GitHubOrgAddMemberAuditEntrySelector.class,
+                                    GitHubOrgBlockUserAuditEntrySelector.class,
+                                    GitHubOrgConfigDisableCollaboratorsOnlyAuditEntrySelector.class,
+                                    GitHubOrgConfigEnableCollaboratorsOnlyAuditEntrySelector.class,
+                                    GitHubOrgCreateAuditEntrySelector.class,
+                                    GitHubOrgDisableOauthAppRestrictionsAuditEntrySelector.class,
+                                    GitHubOrgDisableSamlAuditEntrySelector.class,
+                                    GitHubOrgDisableTwoFactorRequirementAuditEntrySelector.class,
+                                    GitHubOrgEnableOauthAppRestrictionsAuditEntrySelector.class,
+                                    GitHubOrgEnableSamlAuditEntrySelector.class,
+                                    GitHubOrgEnableTwoFactorRequirementAuditEntrySelector.class,
+                                    GitHubOrgInviteMemberAuditEntrySelector.class,
+                                    GitHubOrgInviteToBusinessAuditEntrySelector.class,
+                                    GitHubOrgOauthAppAccessApprovedAuditEntrySelector.class,
+                                    GitHubOrgOauthAppAccessBlockedAuditEntrySelector.class,
+                                    GitHubOrgOauthAppAccessDeniedAuditEntrySelector.class,
+                                    GitHubOrgOauthAppAccessRequestedAuditEntrySelector.class,
+                                    GitHubOrgOauthAppAccessUnblockedAuditEntrySelector.class,
+                                    GitHubOrgRemoveBillingManagerAuditEntrySelector.class,
+                                    GitHubOrgRemoveMemberAuditEntrySelector.class,
+                                    GitHubOrgRemoveOutsideCollaboratorAuditEntrySelector.class,
+                                    GitHubOrgRestoreMemberAuditEntrySelector.class,
+                                    GitHubOrgUnblockUserAuditEntrySelector.class,
+                                    GitHubOrgUpdateDefaultRepositoryPermissionAuditEntrySelector.class,
+                                    GitHubOrgUpdateMemberAuditEntrySelector.class,
+                                    GitHubOrgUpdateMemberRepositoryCreationPermissionAuditEntrySelector.class,
+                                    GitHubOrgUpdateMemberRepositoryInvitationPermissionAuditEntrySelector.class,
+                                    GitHubOrganizationSelector.class,
+                                    GitHubOrganizationIdentityProviderSelector.class,
+                                    GitHubOrganizationInvitationSelector.class,
+                                    GitHubOrganizationMigrationSelector.class,
+                                    GitHubPackageSelector.class,
+                                    GitHubPackageFileSelector.class,
+                                    GitHubPackageTagSelector.class,
+                                    GitHubPackageVersionSelector.class,
+                                    GitHubParentIssueAddedEventSelector.class,
+                                    GitHubParentIssueRemovedEventSelector.class,
+                                    GitHubPendingAssigneeSuggestionSelector.class,
+                                    GitHubPendingCloseSuggestionSelector.class,
+                                    GitHubPendingFieldSuggestionSelector.class,
+                                    GitHubPendingLabelSuggestionSelector.class,
+                                    GitHubPendingTypeSuggestionSelector.class,
+                                    GitHubPinnedDiscussionSelector.class,
+                                    GitHubPinnedEnvironmentSelector.class,
+                                    GitHubPinnedEventSelector.class,
+                                    GitHubPinnedIssueSelector.class,
+                                    GitHubPinnedIssueCommentSelector.class,
+                                    GitHubPlanningStatusSelector.class,
+                                    GitHubPrivateRepositoryForkingDisableAuditEntrySelector.class,
+                                    GitHubPrivateRepositoryForkingEnableAuditEntrySelector.class,
+                                    GitHubProjectSelector.class,
+                                    GitHubProjectCardSelector.class,
+                                    GitHubProjectColumnSelector.class,
+                                    GitHubProjectV2Selector.class,
+                                    GitHubProjectV2FieldSelector.class,
+                                    GitHubProjectV2ItemSelector.class,
+                                    GitHubProjectV2ItemFieldDateValueSelector.class,
+                                    GitHubProjectV2ItemFieldIterationValueSelector.class,
+                                    GitHubProjectV2ItemFieldMultiSelectValueSelector.class,
+                                    GitHubProjectV2ItemFieldNumberValueSelector.class,
+                                    GitHubProjectV2ItemFieldSingleSelectValueSelector.class,
+                                    GitHubProjectV2ItemFieldTextValueSelector.class,
+                                    GitHubProjectV2ItemStatusChangedEventSelector.class,
+                                    GitHubProjectV2IterationFieldSelector.class,
+                                    GitHubProjectV2MultiSelectFieldSelector.class,
+                                    GitHubProjectV2SingleSelectFieldSelector.class,
+                                    GitHubProjectV2StatusUpdateSelector.class,
+                                    GitHubProjectV2ViewSelector.class,
+                                    GitHubProjectV2WorkflowSelector.class,
+                                    GitHubPublicKeySelector.class,
+                                    GitHubPullRequestSelector.class,
+                                    GitHubPullRequestCommitSelector.class,
+                                    GitHubPullRequestCommitCommentThreadSelector.class,
+                                    GitHubPullRequestReviewSelector.class,
+                                    GitHubPullRequestReviewCommentSelector.class,
+                                    GitHubPullRequestReviewThreadSelector.class,
+                                    GitHubPullRequestStackSelector.class,
+                                    GitHubPullRequestStackEntrySelector.class,
+                                    GitHubPullRequestThreadSelector.class,
+                                    GitHubPushSelector.class,
+                                    GitHubPushAllowanceSelector.class,
+                                    GitHubQuerySelector.class,
+                                    GitHubReactionSelector.class,
+                                    GitHubReadyForReviewEventSelector.class,
+                                    GitHubRefSelector.class,
+                                    GitHubReferencedEventSelector.class,
+                                    GitHubReleaseSelector.class,
+                                    GitHubReleaseAssetSelector.class,
+                                    GitHubRemovedFromMergeQueueEventSelector.class,
+                                    GitHubRemovedFromProjectEventSelector.class,
+                                    GitHubRemovedFromProjectV2EventSelector.class,
+                                    GitHubRemovedFromStackEventSelector.class,
+                                    GitHubRenamedTitleEventSelector.class,
+                                    GitHubReopenedEventSelector.class,
+                                    GitHubRepoAccessAuditEntrySelector.class,
+                                    GitHubRepoAddMemberAuditEntrySelector.class,
+                                    GitHubRepoAddTopicAuditEntrySelector.class,
+                                    GitHubRepoArchivedAuditEntrySelector.class,
+                                    GitHubRepoChangeMergeSettingAuditEntrySelector.class,
+                                    GitHubRepoConfigDisableAnonymousGitAccessAuditEntrySelector.class,
+                                    GitHubRepoConfigDisableCollaboratorsOnlyAuditEntrySelector.class,
+                                    GitHubRepoConfigDisableContributorsOnlyAuditEntrySelector.class,
+                                    GitHubRepoConfigDisableSockpuppetDisallowedAuditEntrySelector.class,
+                                    GitHubRepoConfigEnableAnonymousGitAccessAuditEntrySelector.class,
+                                    GitHubRepoConfigEnableCollaboratorsOnlyAuditEntrySelector.class,
+                                    GitHubRepoConfigEnableContributorsOnlyAuditEntrySelector.class,
+                                    GitHubRepoConfigEnableSockpuppetDisallowedAuditEntrySelector.class,
+                                    GitHubRepoConfigLockAnonymousGitAccessAuditEntrySelector.class,
+                                    GitHubRepoConfigUnlockAnonymousGitAccessAuditEntrySelector.class,
+                                    GitHubRepoCreateAuditEntrySelector.class,
+                                    GitHubRepoDestroyAuditEntrySelector.class,
+                                    GitHubRepoRemoveMemberAuditEntrySelector.class,
+                                    GitHubRepoRemoveTopicAuditEntrySelector.class,
+                                    GitHubRepositorySelector.class,
+                                    GitHubRepositoryCustomPropertySelector.class,
+                                    GitHubRepositoryInvitationSelector.class,
+                                    GitHubRepositoryMigrationSelector.class,
+                                    GitHubRepositoryRuleSelector.class,
+                                    GitHubRepositoryRulesetSelector.class,
+                                    GitHubRepositoryRulesetBypassActorSelector.class,
+                                    GitHubRepositoryTopicSelector.class,
+                                    GitHubRepositoryVisibilityChangeDisableAuditEntrySelector.class,
+                                    GitHubRepositoryVisibilityChangeEnableAuditEntrySelector.class,
+                                    GitHubRepositoryVulnerabilityAlertSelector.class,
+                                    GitHubReviewDismissalAllowanceSelector.class,
+                                    GitHubReviewDismissedEventSelector.class,
+                                    GitHubReviewRequestSelector.class,
+                                    GitHubReviewRequestRemovedEventSelector.class,
+                                    GitHubReviewRequestedEventSelector.class,
+                                    GitHubSavedReplySelector.class,
+                                    GitHubSecurityAdvisorySelector.class,
+                                    GitHubSponsorsActivitySelector.class,
+                                    GitHubSponsorsListingSelector.class,
+                                    GitHubSponsorsListingFeaturedItemSelector.class,
+                                    GitHubSponsorsTierSelector.class,
+                                    GitHubSponsorshipSelector.class,
+                                    GitHubSponsorshipNewsletterSelector.class,
+                                    GitHubStatusSelector.class,
+                                    GitHubStatusCheckRollupSelector.class,
+                                    GitHubStatusContextSelector.class,
+                                    GitHubSubIssueAddedEventSelector.class,
+                                    GitHubSubIssueRemovedEventSelector.class,
+                                    GitHubSubscribedEventSelector.class,
+                                    GitHubTagSelector.class,
+                                    GitHubTeamSelector.class,
+                                    GitHubTeamAddMemberAuditEntrySelector.class,
+                                    GitHubTeamAddRepositoryAuditEntrySelector.class,
+                                    GitHubTeamChangeParentTeamAuditEntrySelector.class,
+                                    GitHubTeamRemoveMemberAuditEntrySelector.class,
+                                    GitHubTeamRemoveRepositoryAuditEntrySelector.class,
+                                    GitHubTopicSelector.class,
+                                    GitHubTransferredEventSelector.class,
+                                    GitHubTreeSelector.class,
+                                    GitHubUnassignedEventSelector.class,
+                                    GitHubUnlabeledEventSelector.class,
+                                    GitHubUnlockedEventSelector.class,
+                                    GitHubUnmarkedAsDuplicateEventSelector.class,
+                                    GitHubUnpinnedEventSelector.class,
+                                    GitHubUnsubscribedEventSelector.class,
+                                    GitHubUserSelector.class,
+                                    GitHubUserBlockedEventSelector.class,
+                                    GitHubUserContentEditSelector.class,
+                                    GitHubUserListSelector.class,
+                                    GitHubUserNamespaceRepositorySelector.class,
+                                    GitHubUserStatusSelector.class,
+                                    GitHubVerifiableDomainSelector.class,
+                                    GitHubWorkflowSelector.class,
+                                    GitHubWorkflowRunSelector.class,
+                                    GitHubWorkflowRunFileSelector.class)),
+                    Map.entry(
+                            GitHubOrgRestoreMemberAuditEntryMembershipSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubOrgRestoreMemberMembershipOrganizationAuditEntryDataSelector.class,
+                                    GitHubOrgRestoreMemberMembershipRepositoryAuditEntryDataSelector.class,
+                                    GitHubOrgRestoreMemberMembershipTeamAuditEntryDataSelector.class)),
+                    Map.entry(
+                            GitHubOrganizationAuditEntrySelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubMembersCanDeleteReposClearAuditEntrySelector.class,
+                                    GitHubMembersCanDeleteReposDisableAuditEntrySelector.class,
+                                    GitHubMembersCanDeleteReposEnableAuditEntrySelector.class,
+                                    GitHubOauthApplicationCreateAuditEntrySelector.class,
+                                    GitHubOrgAddBillingManagerAuditEntrySelector.class,
+                                    GitHubOrgAddMemberAuditEntrySelector.class,
+                                    GitHubOrgBlockUserAuditEntrySelector.class,
+                                    GitHubOrgConfigDisableCollaboratorsOnlyAuditEntrySelector.class,
+                                    GitHubOrgConfigEnableCollaboratorsOnlyAuditEntrySelector.class,
+                                    GitHubOrgCreateAuditEntrySelector.class,
+                                    GitHubOrgDisableOauthAppRestrictionsAuditEntrySelector.class,
+                                    GitHubOrgDisableSamlAuditEntrySelector.class,
+                                    GitHubOrgDisableTwoFactorRequirementAuditEntrySelector.class,
+                                    GitHubOrgEnableOauthAppRestrictionsAuditEntrySelector.class,
+                                    GitHubOrgEnableSamlAuditEntrySelector.class,
+                                    GitHubOrgEnableTwoFactorRequirementAuditEntrySelector.class,
+                                    GitHubOrgInviteMemberAuditEntrySelector.class,
+                                    GitHubOrgInviteToBusinessAuditEntrySelector.class,
+                                    GitHubOrgOauthAppAccessApprovedAuditEntrySelector.class,
+                                    GitHubOrgOauthAppAccessBlockedAuditEntrySelector.class,
+                                    GitHubOrgOauthAppAccessDeniedAuditEntrySelector.class,
+                                    GitHubOrgOauthAppAccessRequestedAuditEntrySelector.class,
+                                    GitHubOrgOauthAppAccessUnblockedAuditEntrySelector.class,
+                                    GitHubOrgRemoveBillingManagerAuditEntrySelector.class,
+                                    GitHubOrgRemoveMemberAuditEntrySelector.class,
+                                    GitHubOrgRemoveOutsideCollaboratorAuditEntrySelector.class,
+                                    GitHubOrgRestoreMemberAuditEntrySelector.class,
+                                    GitHubOrgUnblockUserAuditEntrySelector.class,
+                                    GitHubOrgUpdateDefaultRepositoryPermissionAuditEntrySelector.class,
+                                    GitHubOrgUpdateMemberAuditEntrySelector.class,
+                                    GitHubOrgUpdateMemberRepositoryCreationPermissionAuditEntrySelector.class,
+                                    GitHubOrgUpdateMemberRepositoryInvitationPermissionAuditEntrySelector.class,
+                                    GitHubPrivateRepositoryForkingDisableAuditEntrySelector.class,
+                                    GitHubPrivateRepositoryForkingEnableAuditEntrySelector.class,
+                                    GitHubRepoAccessAuditEntrySelector.class,
+                                    GitHubRepoAddMemberAuditEntrySelector.class,
+                                    GitHubRepoAddTopicAuditEntrySelector.class,
+                                    GitHubRepoArchivedAuditEntrySelector.class,
+                                    GitHubRepoChangeMergeSettingAuditEntrySelector.class,
+                                    GitHubRepoConfigDisableAnonymousGitAccessAuditEntrySelector.class,
+                                    GitHubRepoConfigDisableCollaboratorsOnlyAuditEntrySelector.class,
+                                    GitHubRepoConfigDisableContributorsOnlyAuditEntrySelector.class,
+                                    GitHubRepoConfigDisableSockpuppetDisallowedAuditEntrySelector.class,
+                                    GitHubRepoConfigEnableAnonymousGitAccessAuditEntrySelector.class,
+                                    GitHubRepoConfigEnableCollaboratorsOnlyAuditEntrySelector.class,
+                                    GitHubRepoConfigEnableContributorsOnlyAuditEntrySelector.class,
+                                    GitHubRepoConfigEnableSockpuppetDisallowedAuditEntrySelector.class,
+                                    GitHubRepoConfigLockAnonymousGitAccessAuditEntrySelector.class,
+                                    GitHubRepoConfigUnlockAnonymousGitAccessAuditEntrySelector.class,
+                                    GitHubRepoCreateAuditEntrySelector.class,
+                                    GitHubRepoDestroyAuditEntrySelector.class,
+                                    GitHubRepoRemoveMemberAuditEntrySelector.class,
+                                    GitHubRepoRemoveTopicAuditEntrySelector.class,
+                                    GitHubRepositoryVisibilityChangeDisableAuditEntrySelector.class,
+                                    GitHubRepositoryVisibilityChangeEnableAuditEntrySelector.class,
+                                    GitHubTeamAddMemberAuditEntrySelector.class,
+                                    GitHubTeamAddRepositoryAuditEntrySelector.class,
+                                    GitHubTeamChangeParentTeamAuditEntrySelector.class,
+                                    GitHubTeamRemoveMemberAuditEntrySelector.class,
+                                    GitHubTeamRemoveRepositoryAuditEntrySelector.class)),
+                    Map.entry(
+                            GitHubPendingIssueSuggestionSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubPendingAssigneeSuggestionSelector.class,
+                                    GitHubPendingCloseSuggestionSelector.class,
+                                    GitHubPendingFieldSuggestionSelector.class,
+                                    GitHubPendingLabelSuggestionSelector.class,
+                                    GitHubPendingTypeSuggestionSelector.class)),
+                    Map.entry(
+                            GitHubPinnableItemSelector.class,
+                            Set.<Class<?>>of(GitHubGistSelector.class, GitHubRepositorySelector.class)),
+                    Map.entry(
+                            GitHubProjectCardItemSelector.class,
+                            Set.<Class<?>>of(GitHubIssueSelector.class, GitHubPullRequestSelector.class)),
+                    Map.entry(
+                            GitHubProjectOwnerSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubOrganizationSelector.class,
+                                    GitHubRepositorySelector.class,
+                                    GitHubUserSelector.class)),
+                    Map.entry(
+                            GitHubProjectV2ActorSelector.class,
+                            Set.<Class<?>>of(GitHubTeamSelector.class, GitHubUserSelector.class)),
+                    Map.entry(
+                            GitHubProjectV2FieldConfigurationSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubProjectV2FieldSelector.class,
+                                    GitHubProjectV2IterationFieldSelector.class,
+                                    GitHubProjectV2MultiSelectFieldSelector.class,
+                                    GitHubProjectV2SingleSelectFieldSelector.class)),
+                    Map.entry(
+                            GitHubProjectV2IssueFieldValuesSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubIssueFieldDateValueSelector.class,
+                                    GitHubIssueFieldMultiSelectValueSelector.class,
+                                    GitHubIssueFieldNumberValueSelector.class,
+                                    GitHubIssueFieldSingleSelectValueSelector.class,
+                                    GitHubIssueFieldTextValueSelector.class)),
+                    Map.entry(
+                            GitHubProjectV2ItemContentSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubDraftIssueSelector.class,
+                                    GitHubIssueSelector.class,
+                                    GitHubPullRequestSelector.class)),
+                    Map.entry(
+                            GitHubProjectV2ItemFieldValueSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubProjectV2ItemFieldDateValueSelector.class,
+                                    GitHubProjectV2ItemFieldIterationValueSelector.class,
+                                    GitHubProjectV2ItemFieldLabelValueSelector.class,
+                                    GitHubProjectV2ItemFieldMilestoneValueSelector.class,
+                                    GitHubProjectV2ItemFieldMultiSelectValueSelector.class,
+                                    GitHubProjectV2ItemFieldNumberValueSelector.class,
+                                    GitHubProjectV2ItemFieldPullRequestValueSelector.class,
+                                    GitHubProjectV2ItemFieldRepositoryValueSelector.class,
+                                    GitHubProjectV2ItemFieldReviewerValueSelector.class,
+                                    GitHubProjectV2ItemFieldSingleSelectValueSelector.class,
+                                    GitHubProjectV2ItemFieldTextValueSelector.class,
+                                    GitHubProjectV2ItemFieldUserValueSelector.class,
+                                    GitHubProjectV2ItemIssueFieldValueSelector.class)),
+                    Map.entry(
+                            GitHubProjectV2OwnerSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubIssueSelector.class,
+                                    GitHubOrganizationSelector.class,
+                                    GitHubPullRequestSelector.class,
+                                    GitHubUserSelector.class)),
+                    Map.entry(
+                            GitHubPullRequestTimelineItemSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubAssignedEventSelector.class,
+                                    GitHubBaseRefDeletedEventSelector.class,
+                                    GitHubBaseRefForcePushedEventSelector.class,
+                                    GitHubClosedEventSelector.class,
+                                    GitHubCommitSelector.class,
+                                    GitHubCommitCommentThreadSelector.class,
+                                    GitHubCrossReferencedEventSelector.class,
+                                    GitHubDemilestonedEventSelector.class,
+                                    GitHubDeployedEventSelector.class,
+                                    GitHubDeploymentEnvironmentChangedEventSelector.class,
+                                    GitHubHeadRefDeletedEventSelector.class,
+                                    GitHubHeadRefForcePushedEventSelector.class,
+                                    GitHubHeadRefRestoredEventSelector.class,
+                                    GitHubIssueCommentSelector.class,
+                                    GitHubLabeledEventSelector.class,
+                                    GitHubLockedEventSelector.class,
+                                    GitHubMergedEventSelector.class,
+                                    GitHubMilestonedEventSelector.class,
+                                    GitHubPullRequestReviewSelector.class,
+                                    GitHubPullRequestReviewCommentSelector.class,
+                                    GitHubPullRequestReviewThreadSelector.class,
+                                    GitHubReferencedEventSelector.class,
+                                    GitHubRenamedTitleEventSelector.class,
+                                    GitHubReopenedEventSelector.class,
+                                    GitHubReviewDismissedEventSelector.class,
+                                    GitHubReviewRequestRemovedEventSelector.class,
+                                    GitHubReviewRequestedEventSelector.class,
+                                    GitHubSubscribedEventSelector.class,
+                                    GitHubUnassignedEventSelector.class,
+                                    GitHubUnlabeledEventSelector.class,
+                                    GitHubUnlockedEventSelector.class,
+                                    GitHubUnsubscribedEventSelector.class,
+                                    GitHubUserBlockedEventSelector.class)),
+                    Map.entry(
+                            GitHubPullRequestTimelineItemsSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubAddedToMergeQueueEventSelector.class,
+                                    GitHubAddedToProjectEventSelector.class,
+                                    GitHubAddedToProjectV2EventSelector.class,
+                                    GitHubAddedToStackEventSelector.class,
+                                    GitHubAssignedEventSelector.class,
+                                    GitHubAutoMergeDisabledEventSelector.class,
+                                    GitHubAutoMergeEnabledEventSelector.class,
+                                    GitHubAutoRebaseEnabledEventSelector.class,
+                                    GitHubAutoSquashEnabledEventSelector.class,
+                                    GitHubAutomaticBaseChangeFailedEventSelector.class,
+                                    GitHubAutomaticBaseChangeSucceededEventSelector.class,
+                                    GitHubBaseRefChangedEventSelector.class,
+                                    GitHubBaseRefDeletedEventSelector.class,
+                                    GitHubBaseRefForcePushedEventSelector.class,
+                                    GitHubBlockedByAddedEventSelector.class,
+                                    GitHubBlockedByRemovedEventSelector.class,
+                                    GitHubBlockingAddedEventSelector.class,
+                                    GitHubBlockingRemovedEventSelector.class,
+                                    GitHubClosedEventSelector.class,
+                                    GitHubCommentDeletedEventSelector.class,
+                                    GitHubConnectedEventSelector.class,
+                                    GitHubConvertToDraftEventSelector.class,
+                                    GitHubConvertedFromDraftEventSelector.class,
+                                    GitHubConvertedNoteToIssueEventSelector.class,
+                                    GitHubConvertedToDiscussionEventSelector.class,
+                                    GitHubCrossReferencedEventSelector.class,
+                                    GitHubDemilestonedEventSelector.class,
+                                    GitHubDeployedEventSelector.class,
+                                    GitHubDeploymentEnvironmentChangedEventSelector.class,
+                                    GitHubDisconnectedEventSelector.class,
+                                    GitHubHeadRefDeletedEventSelector.class,
+                                    GitHubHeadRefForcePushedEventSelector.class,
+                                    GitHubHeadRefRestoredEventSelector.class,
+                                    GitHubIssueCommentSelector.class,
+                                    GitHubIssueCommentPinnedEventSelector.class,
+                                    GitHubIssueCommentUnpinnedEventSelector.class,
+                                    GitHubIssueFieldAddedEventSelector.class,
+                                    GitHubIssueFieldChangedEventSelector.class,
+                                    GitHubIssueFieldRemovedEventSelector.class,
+                                    GitHubIssueTypeAddedEventSelector.class,
+                                    GitHubIssueTypeChangedEventSelector.class,
+                                    GitHubIssueTypeRemovedEventSelector.class,
+                                    GitHubLabeledEventSelector.class,
+                                    GitHubLockedEventSelector.class,
+                                    GitHubMarkedAsDuplicateEventSelector.class,
+                                    GitHubMentionedEventSelector.class,
+                                    GitHubMergedEventSelector.class,
+                                    GitHubMilestonedEventSelector.class,
+                                    GitHubMovedColumnsInProjectEventSelector.class,
+                                    GitHubParentIssueAddedEventSelector.class,
+                                    GitHubParentIssueRemovedEventSelector.class,
+                                    GitHubPinnedEventSelector.class,
+                                    GitHubProjectV2ItemStatusChangedEventSelector.class,
+                                    GitHubPullRequestCommitSelector.class,
+                                    GitHubPullRequestCommitCommentThreadSelector.class,
+                                    GitHubPullRequestReviewSelector.class,
+                                    GitHubPullRequestReviewThreadSelector.class,
+                                    GitHubPullRequestRevisionMarkerSelector.class,
+                                    GitHubReadyForReviewEventSelector.class,
+                                    GitHubReferencedEventSelector.class,
+                                    GitHubRemovedFromMergeQueueEventSelector.class,
+                                    GitHubRemovedFromProjectEventSelector.class,
+                                    GitHubRemovedFromProjectV2EventSelector.class,
+                                    GitHubRemovedFromStackEventSelector.class,
+                                    GitHubRenamedTitleEventSelector.class,
+                                    GitHubReopenedEventSelector.class,
+                                    GitHubReviewDismissedEventSelector.class,
+                                    GitHubReviewRequestRemovedEventSelector.class,
+                                    GitHubReviewRequestedEventSelector.class,
+                                    GitHubSubIssueAddedEventSelector.class,
+                                    GitHubSubIssueRemovedEventSelector.class,
+                                    GitHubSubscribedEventSelector.class,
+                                    GitHubTransferredEventSelector.class,
+                                    GitHubUnassignedEventSelector.class,
+                                    GitHubUnlabeledEventSelector.class,
+                                    GitHubUnlockedEventSelector.class,
+                                    GitHubUnmarkedAsDuplicateEventSelector.class,
+                                    GitHubUnpinnedEventSelector.class,
+                                    GitHubUnsubscribedEventSelector.class,
+                                    GitHubUserBlockedEventSelector.class)),
+                    Map.entry(
+                            GitHubPushAllowanceActorSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubAppSelector.class, GitHubTeamSelector.class, GitHubUserSelector.class)),
+                    Map.entry(
+                            GitHubReactableSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubCommitCommentSelector.class,
+                                    GitHubDiscussionSelector.class,
+                                    GitHubDiscussionCommentSelector.class,
+                                    GitHubIssueSelector.class,
+                                    GitHubIssueCommentSelector.class,
+                                    GitHubPullRequestSelector.class,
+                                    GitHubPullRequestReviewSelector.class,
+                                    GitHubPullRequestReviewCommentSelector.class,
+                                    GitHubReleaseSelector.class)),
+                    Map.entry(
+                            GitHubReactorSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubBotSelector.class,
+                                    GitHubMannequinSelector.class,
+                                    GitHubOrganizationSelector.class,
+                                    GitHubUserSelector.class)),
+                    Map.entry(
+                            GitHubReferencedSubjectSelector.class,
+                            Set.<Class<?>>of(GitHubIssueSelector.class, GitHubPullRequestSelector.class)),
+                    Map.entry(
+                            GitHubRenamedTitleSubjectSelector.class,
+                            Set.<Class<?>>of(GitHubIssueSelector.class, GitHubPullRequestSelector.class)),
+                    Map.entry(GitHubRepositoryInfoSelector.class, Set.<Class<?>>of(GitHubRepositorySelector.class)),
+                    Map.entry(
+                            GitHubRepositoryOwnerSelector.class,
+                            Set.<Class<?>>of(GitHubOrganizationSelector.class, GitHubUserSelector.class)),
+                    Map.entry(
+                            GitHubRequestedReviewerSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubBotSelector.class,
+                                    GitHubEnterpriseTeamSelector.class,
+                                    GitHubMannequinSelector.class,
+                                    GitHubTeamSelector.class,
+                                    GitHubUserSelector.class)),
+                    Map.entry(
+                            GitHubReviewDismissalAllowanceActorSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubAppSelector.class, GitHubTeamSelector.class, GitHubUserSelector.class)),
+                    Map.entry(
+                            GitHubRuleParametersSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubBranchNamePatternParametersSelector.class,
+                                    GitHubCodeCoverageParametersSelector.class,
+                                    GitHubCodeQualityParametersSelector.class,
+                                    GitHubCodeScanningParametersSelector.class,
+                                    GitHubCommitAuthorEmailPatternParametersSelector.class,
+                                    GitHubCommitMessagePatternParametersSelector.class,
+                                    GitHubCommitterEmailPatternParametersSelector.class,
+                                    GitHubCopilotCodeReviewParametersSelector.class,
+                                    GitHubFileExtensionRestrictionParametersSelector.class,
+                                    GitHubFilePathRestrictionParametersSelector.class,
+                                    GitHubMaxFilePathLengthParametersSelector.class,
+                                    GitHubMaxFileSizeParametersSelector.class,
+                                    GitHubMergeQueueParametersSelector.class,
+                                    GitHubPullRequestParametersSelector.class,
+                                    GitHubRequiredDeploymentsParametersSelector.class,
+                                    GitHubRequiredStatusChecksParametersSelector.class,
+                                    GitHubTagNamePatternParametersSelector.class,
+                                    GitHubUpdateParametersSelector.class,
+                                    GitHubWorkflowsParametersSelector.class)),
+                    Map.entry(
+                            GitHubRuleSourceSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubEnterpriseSelector.class,
+                                    GitHubOrganizationSelector.class,
+                                    GitHubRepositorySelector.class)),
+                    Map.entry(
+                            GitHubSearchResultItemSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubAppSelector.class,
+                                    GitHubDiscussionSelector.class,
+                                    GitHubIssueSelector.class,
+                                    GitHubMarketplaceListingSelector.class,
+                                    GitHubOrganizationSelector.class,
+                                    GitHubPullRequestSelector.class,
+                                    GitHubRepositorySelector.class,
+                                    GitHubUserSelector.class)),
+                    Map.entry(
+                            GitHubSponsorSelector.class,
+                            Set.<Class<?>>of(GitHubOrganizationSelector.class, GitHubUserSelector.class)),
+                    Map.entry(
+                            GitHubSponsorableSelector.class,
+                            Set.<Class<?>>of(GitHubOrganizationSelector.class, GitHubUserSelector.class)),
+                    Map.entry(
+                            GitHubSponsorableItemSelector.class,
+                            Set.<Class<?>>of(GitHubOrganizationSelector.class, GitHubUserSelector.class)),
+                    Map.entry(
+                            GitHubSponsorsListingFeatureableItemSelector.class,
+                            Set.<Class<?>>of(GitHubRepositorySelector.class, GitHubUserSelector.class)),
+                    Map.entry(
+                            GitHubStarrableSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubGistSelector.class,
+                                    GitHubRepositorySelector.class,
+                                    GitHubTopicSelector.class)),
+                    Map.entry(
+                            GitHubStatusCheckRollupContextSelector.class,
+                            Set.<Class<?>>of(GitHubCheckRunSelector.class, GitHubStatusContextSelector.class)),
+                    Map.entry(
+                            GitHubSubscribableSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubCommitSelector.class,
+                                    GitHubDiscussionSelector.class,
+                                    GitHubIssueSelector.class,
+                                    GitHubPullRequestSelector.class,
+                                    GitHubRepositorySelector.class,
+                                    GitHubTeamSelector.class)),
+                    Map.entry(
+                            GitHubUniformResourceLocatableSelector.class,
+                            Set.<Class<?>>of(
+                                    GitHubBotSelector.class,
+                                    GitHubCheckRunSelector.class,
+                                    GitHubClosedEventSelector.class,
+                                    GitHubCommitSelector.class,
+                                    GitHubConvertToDraftEventSelector.class,
+                                    GitHubCrossReferencedEventSelector.class,
+                                    GitHubGistSelector.class,
+                                    GitHubIssueSelector.class,
+                                    GitHubMannequinSelector.class,
+                                    GitHubMergedEventSelector.class,
+                                    GitHubMilestoneSelector.class,
+                                    GitHubOrganizationSelector.class,
+                                    GitHubPullRequestSelector.class,
+                                    GitHubPullRequestCommitSelector.class,
+                                    GitHubReadyForReviewEventSelector.class,
+                                    GitHubReleaseSelector.class,
+                                    GitHubRepositorySelector.class,
+                                    GitHubRepositoryTopicSelector.class,
+                                    GitHubReviewDismissedEventSelector.class,
+                                    GitHubUserSelector.class,
+                                    GitHubWorkflowSelector.class,
+                                    GitHubWorkflowRunSelector.class,
+                                    GitHubWorkflowRunFileSelector.class)),
+                    Map.entry(GitHubUserListItemsSelector.class, Set.<Class<?>>of(GitHubRepositorySelector.class)),
+                    Map.entry(
+                            GitHubVerifiableDomainOwnerSelector.class,
+                            Set.<Class<?>>of(GitHubEnterpriseSelector.class, GitHubOrganizationSelector.class)),
+                    Map.entry(
+                            GitHubVotableSelector.class,
+                            Set.<Class<?>>of(GitHubDiscussionSelector.class, GitHubDiscussionCommentSelector.class))));
 
     private Selectors() {}
 
-    static QuerySelector query(final Cursor cursor) {
-        return new QuerySelectorImpl(cursor);
+    static GitHubQuerySelector query(final Cursor cursor) {
+        return new GitHubQuerySelectorImpl(cursor);
     }
 
-    static MutationSelector mutation(final Cursor cursor) {
-        return new MutationSelectorImpl(cursor);
-    }
-
-    static @Nullable Branch branch(final Class<?> type) {
-        return BRANCHES.get(type);
-    }
-
-    static Set<Class<?>> possible(final Class<?> abstractType) {
-        return POSSIBLE.getOrDefault(abstractType, Set.of());
+    static GitHubMutationSelector mutation(final Cursor cursor) {
+        return new GitHubMutationSelectorImpl(cursor);
     }
 }

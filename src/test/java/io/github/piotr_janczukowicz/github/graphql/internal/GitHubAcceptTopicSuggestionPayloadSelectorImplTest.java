@@ -1,0 +1,36 @@
+package io.github.piotr_janczukowicz.github.graphql.internal;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubTopicSelector;
+import io.github.piotr_janczukowicz.graphql.internal.SelectorReads;
+import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import java.util.ArrayList;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+
+@SuppressWarnings("deprecation")
+@UnitTest
+class GitHubAcceptTopicSuggestionPayloadSelectorImplTest {
+
+    private static final String RESPONSE = "{" + "\"clientMutationId\":\"x\"" + "," + "\"topic\":{\"id\": \"x\"}" + "}";
+
+    private static List<Object> readWithArguments(final GitHubAcceptTopicSuggestionPayloadSelectorImpl selector) {
+        final List<Object> values = new ArrayList<>();
+        values.add(selector.clientMutationId());
+        values.add(selector.topic(GitHubTopicSelector::id));
+        return values;
+    }
+
+    @Test
+    void read_shouldMapEveryField_whenTheResponseHasAllValues() {
+        final GitHubAcceptTopicSuggestionPayloadSelectorImpl selector = SelectorReads.readMapped(
+                RESPONSE,
+                GitHubAcceptTopicSuggestionPayloadSelectorImpl::new,
+                GitHubAcceptTopicSuggestionPayloadSelectorImplTest::readWithArguments);
+
+        final List<Object> values = readWithArguments(selector);
+
+        assertThat(values).containsExactly("x", "x");
+    }
+}

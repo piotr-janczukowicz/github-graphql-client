@@ -50,46 +50,47 @@ record Info(String name, int stars, String owner) {}
 try (GitHubClient client = GitHubClients.create(AuthenticationProviders.bearer(token), "my-app/1.0")) {
     final GitHubGraphQL graphql = GitHubGraphQL.of(client);
 
-    final Info info = graphql.query(query -> query.repository("octocat", "Hello-World", repository ->
+    final Info info = graphql.query(query -> query.repository("Hello-World", "octocat", repository ->
             new Info(repository.name(), repository.stargazerCount(), repository.owner(owner -> owner.login()))));
 }
 ```
 
-The query sent is
-`query($owner:String!,$name:String!){repository(owner:$owner,name:$name){name stargazerCount owner{login}}}`, built from
+The repository name comes before its owner, as in the schema. The query sent is
+`query($name:String!,$owner:String!){repository(name:$name,owner:$owner){name stargazerCount owner{login}}}`, built from
 the fields the lambda reads.
 
 ## Lists and pages
 
-A connection is read as a typed `Page`. `null` entries that GitHub sends for items you may not see are skipped:
+A connection is read as a typed `Connection`. `null` entries that GitHub sends for items you may not see are skipped:
 
 ```java
-final Page<String> page = graphql.query(query -> query.repository("o", "n", repository ->
+final Connection<String> page = graphql.query(query -> query.repository("n", "o", repository ->
         repository.issues(Paging.first(2), issue -> issue.title())));
 
-final Page<String> next = graphql.query(query -> query.repository("o", "n", repository ->
+final Connection<String> next = graphql.query(query -> query.repository("n", "o", repository ->
         repository.issues(Paging.first(2).after(page.endCursor()), issue -> issue.title())));
 ```
 
-`Page` has `items()`, `hasNext()` and `endCursor()`. The client adds `pageInfo { hasNextPage endCursor }` itself, and
-`Paging.first(n)` accepts 1 to 100. Backward paging (`before` and `last`) is not offered.
+`Connection` has `items()`, `hasNext()` and `endCursor()`. The client adds `pageInfo { hasNextPage endCursor }`
+itself, and `Paging.first(n)` accepts 1 to 100. Backward paging (`before` and `last`) is not offered.
 
 ## Arguments, enums and dates
 
-A field's required arguments are plain parameters. Its optional ones go into a generated record with a builder, such as
-`RepositoryIssuesFilterBuilder`. Without any optional argument there is a short form, such as
-`repository.issues(Paging.first(2), issue -> issue.title())`.
+A field's required arguments are plain parameters. Its optional ones go into a generated record, such as
+`GitHubRepositoryIssuesFilter`, in which `null` leaves an argument out. Without any optional argument there is a short
+form, such as `repository.issues(Paging.first(2), issue -> issue.title())`.
 
 An enum field returns a generated enum, a `DateTime` field an `Instant`, and a `URI` field a `String`.
 
 ```java
-record IssueView(IssueState state, Instant createdAt, String url) {}
+record IssueView(GitHubIssueState state, Instant createdAt, String url) {}
 
-final List<IssueView> openBugs = graphql.query(query -> query.repository("o", "n", repository ->
-        repository.issues(
-                RepositoryIssuesFilterBuilder.builder().first(10).labels(List.of("bug"))
-                        .states(List.of(IssueState.OPEN)).build(), connection ->
-                connection.nodes(issue -> new IssueView(issue.state(), issue.createdAt(), issue.url())))));
+final GitHubRepositoryIssuesFilter filter =
+        new GitHubRepositoryIssuesFilter(null, List.of("bug"), null, List.of(GitHubIssueState.OPEN));
+
+final Connection<IssueView> openBugs = graphql.query(query -> query.repository("n", "o", repository ->
+        repository.issues(Paging.first(10), filter,
+                issue -> new IssueView(issue.state(), issue.createdAt(), issue.url()))));
 ```
 
 - **`UNRECOGNIZED`:** every generated enum has this extra constant. A value that GitHub adds later reads as
@@ -100,18 +101,16 @@ final List<IssueView> openBugs = graphql.query(query -> query.repository("o", "n
 
 ## Input objects and mutations
 
-An input object is a generated record with a builder. It goes into the arguments like any other value:
+An input object is a generated record. It goes into the arguments like any other value:
 
 ```java
-final Stream<String> titles = graphql.paginate((query, paging) -> query.repository("o", "n", repository ->
-        repository.issues(paging,
-                RepositoryIssuesFilterBuilder.builder()
-                        .filterBy(IssueFiltersBuilder.builder().assignee("octocat").states(List.of(IssueState.OPEN)).build())
-                        .orderBy(IssueOrderBuilder.builder().direction(OrderDirection.DESC).field(IssueOrderField.CREATED_AT).build())
-                        .build(),
-                issue -> issue.title())));
+final GitHubRepositoryIssuesFilter newestFirst = new GitHubRepositoryIssuesFilter(
+        null, null, new GitHubIssueOrder(GitHubOrderDirection.DESC, GitHubIssueOrderField.CREATED_AT), null);
 
-final AddCommentPayload input = AddCommentPayloadBuilder.builder().subjectId("I_1").body("Thanks!").build();
+final Stream<String> titles = graphql.paginate((query, paging) -> query.repository("n", "o", repository ->
+        repository.issues(paging, newestFirst, issue -> issue.title())));
+
+final GitHubAddCommentInput input = new GitHubAddCommentInput("Thanks!", null, "I_1");
 final String id = graphql.mutate(mutation -> mutation.addComment(input, payload ->
         payload.commentEdge(edge -> edge.node(comment -> comment.id()))));
 ```
@@ -126,9 +125,9 @@ A field that returns an interface, such as `Actor`, has the shared fields on its
 narrowed with `on`, which writes `... on User { ... }` and returns `null` when the object is another type:
 
 ```java
-final List<String> authors = graphql.paginate((query, paging) -> query.repository("o", "n", repository ->
+final List<String> authors = graphql.paginate((query, paging) -> query.repository("n", "o", repository ->
         repository.issues(paging, issue -> issue.author(actor -> {
-            final String name = actor.on(UserSelector.class, user -> user.name());   // null for a bot
+            final String name = actor.on(GitHubUserSelector.class, user -> user.name());   // null for a bot
             return actor.login() + (name == null ? "" : " (" + name + ")");
         })))).toList();
 ```
@@ -143,17 +142,38 @@ each page and must return the page itself:
 
 ```java
 final Stream<String> titles = graphql.paginate((query, paging) ->
-        query.repository("o", "n", repository -> repository.issues(paging, issue -> issue.title())));
+        query.repository("n", "o", repository -> repository.issues(paging, issue -> issue.title())));
 
 final List<String> firstTwenty = graphql.paginate(Paging.first(10), (query, paging) ->
-        query.repository("o", "n", repository -> repository.issues(paging, issue -> issue.title())))
+        query.repository("n", "o", repository -> repository.issues(paging, issue -> issue.title())))
         .limit(20).toList();                                     // stops fetching after two pages
 ```
 
 A page is fetched only when the stream needs its first item. The page size is the client's `pagination().perPage()`
 unless you pass a `Paging`. Reading more pages than the client's `maxPages` fails with
-`GitHubPaginationLimitExceededException`, a repeating cursor with `GitHubPaginationLoopException`, and a failed request
-with `UncheckedIOException`.
+`PaginationLimitExceededException`, a repeating cursor with `PaginationLoopException`, and a failed request with
+`UncheckedIOException`.
+
+## Failures and rate limits
+
+A response with errors fails with `GitHubGraphQLException`, even when GitHub also returned data. Its `errors()` are the
+errors of the response. The client sends a query again after a read failure or a 502, 503 or 504, under its retry
+settings for `GET` requests. A mutation is sent once, apart from a failure to open the connection and a rate-limit
+answer, and mutations start at least one second apart by default.
+
+GitHub reports a rate limit as a 200 response. The client waits for the reset within its rate-limit waiting limits and
+sends the request again. When the wait would be longer, the request fails with `GitHubGraphQLRateLimitException`, a
+subtype of `GitHubGraphQLException` that has `retryAt()`, `kind()`, `limitName()` and `rateLimit()`. A request that
+finds a limit still in force is not sent and fails with `GitHubRateLimitException`, which has the same methods, so
+catching both handles every rate limit:
+
+```java
+try {
+    return graphql.query(query -> query.viewer(viewer -> viewer.login()));
+} catch (GitHubGraphQLRateLimitException | GitHubRateLimitException limit) {
+    // wait until retryAt(), then try again
+}
+```
 
 ## Readable queries
 
@@ -163,35 +183,35 @@ Every object you open is one more lambda. Keep the query at two levels and give 
 takes its selector and returns your record:
 
 ```java
-record IssueView(String title, IssueState state, String author, List<String> labels) {}
+record IssueView(String title, GitHubIssueState state, String author, List<String> labels) {}
 
-static IssueView issueView(final IssueSelector issue) {
+static IssueView issueView(final GitHubIssueSelector issue) {
     return new IssueView(
             issue.title(),
             issue.state(),
             issue.author(IssueViews::authorName),
-            issue.labels(Paging.first(5), LabelSelector::name).items());
+            issue.labels(Paging.first(5), GitHubLabelSelector::name).items());
 }
 
-static String authorName(final ActorSelector actor) {
-    final String name = actor.on(UserSelector.class, user -> user.name());
+static String authorName(final GitHubActorSelector actor) {
+    final String name = actor.on(GitHubUserSelector.class, user -> user.name());
     return actor.login() + (name == null ? "" : " (" + name + ")");
 }
 
 final Stream<IssueView> issues = graphql.paginate((query, paging) ->
-        query.repository("o", "n", repository -> repository.issues(paging, IssueViews::issueView)));
+        query.repository("n", "o", repository -> repository.issues(paging, IssueViews::issueView)));
 ```
 
 `IssueViews` stands for your own class. The same `issueView` serves every query that lists issues.
 
 ## Disclaimer
 
-This library is generated from the GraphQL schema that GitHub publishes, and the caveats of that schema apply here too.
+This library is generated from the GraphQL schema that GitHub publishes, which is licensed under CC BY 4.0, and the
+caveats of that schema apply here too.
 
-**Only smoke tests have been run on the live GitHub environment, covering particular queries and mutations. Not every
-type, field or mutation has been tested. This library is new and not yet proven in production, and is meant to surface
-errors in the schema and the code. Verify the behavior of any query you depend on before using it in production.**
+**github-graphql-client is tested with unit tests against recorded and mocked responses that follow the schema GitHub publishes. Verify the behavior of any query you depend on before using it in production. This library is new and not yet proven in production.**
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The attribution of the GitHub GraphQL schema this library is built on is in
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

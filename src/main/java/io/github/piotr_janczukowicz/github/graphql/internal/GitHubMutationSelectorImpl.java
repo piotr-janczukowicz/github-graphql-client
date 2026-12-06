@@ -1,0 +1,4323 @@
+package io.github.piotr_janczukowicz.github.graphql.internal;
+
+import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
+
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAbortQueuedMigrationsInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAbortQueuedMigrationsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAbortRepositoryMigrationInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAbortRepositoryMigrationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAcceptEnterpriseAdministratorInvitationInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAcceptEnterpriseAdministratorInvitationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAcceptEnterpriseMemberInvitationInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAcceptEnterpriseMemberInvitationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAcceptTopicSuggestionInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAcceptTopicSuggestionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAccessUserNamespaceRepositoryInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAccessUserNamespaceRepositoryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddAssigneesToAssignableInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddAssigneesToAssignablePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddBlockedByInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddBlockedByPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddCloseIssueReferencesInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddCloseIssueReferencesPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddCommentInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddDiscussionCommentInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddDiscussionCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddDiscussionPollVoteInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddDiscussionPollVotePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddEnterpriseOrganizationMemberInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddEnterpriseOrganizationMemberPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddEnterpriseSupportEntitlementInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddEnterpriseSupportEntitlementPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddLabelsToLabelableInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddLabelsToLabelablePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddProjectCardInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddProjectCardPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddProjectColumnInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddProjectColumnPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddProjectV2DraftIssueInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddProjectV2DraftIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddProjectV2ItemByIdInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddProjectV2ItemByIdPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddPullRequestCreationCapBypassUsersInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddPullRequestCreationCapBypassUsersPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddPullRequestReviewCommentInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddPullRequestReviewCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddPullRequestReviewInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddPullRequestReviewPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddPullRequestReviewThreadInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddPullRequestReviewThreadPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddPullRequestReviewThreadReplyInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddPullRequestReviewThreadReplyPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddReactionInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddReactionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddRelatesToInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddRelatesToPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddStarInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddStarPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddSubIssueInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddSubIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddUpvoteInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddUpvotePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddVerifiableDomainInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddVerifiableDomainPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubApplyPendingIssueSuggestionsInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubApplyPendingIssueSuggestionsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubApproveDeploymentsInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubApproveDeploymentsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubApproveVerifiableDomainInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubApproveVerifiableDomainPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubArchiveProjectV2ItemInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubArchiveProjectV2ItemPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubArchivePullRequestInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubArchivePullRequestPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubArchiveRepositoryInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubArchiveRepositoryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCancelEnterpriseAdminInvitationInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCancelEnterpriseAdminInvitationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCancelEnterpriseMemberInvitationInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCancelEnterpriseMemberInvitationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCancelSponsorshipInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCancelSponsorshipPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubChangeUserStatusInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubChangeUserStatusPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubClearLabelsFromLabelableInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubClearLabelsFromLabelablePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubClearProjectV2ItemFieldValueInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubClearProjectV2ItemFieldValuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCloneProjectInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCloneProjectPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCloneTemplateRepositoryInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCloneTemplateRepositoryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCloseDiscussionInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCloseDiscussionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCloseIssueInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCloseIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubClosePullRequestInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubClosePullRequestPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubConvertProjectCardNoteToIssueInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubConvertProjectCardNoteToIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubConvertProjectV2DraftIssueItemToIssueInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubConvertProjectV2DraftIssueItemToIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubConvertPullRequestToDraftInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubConvertPullRequestToDraftPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCopyProjectV2Input;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCopyProjectV2PayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateAttributionInvitationInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateAttributionInvitationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateBranchProtectionRuleInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateBranchProtectionRulePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateCheckRunInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateCheckRunPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateCheckSuiteInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateCheckSuitePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateCommitOnBranchInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateCommitOnBranchPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateDeploymentInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateDeploymentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateDeploymentStatusInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateDeploymentStatusPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateDiscussionInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateDiscussionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateEnterpriseOrganizationInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateEnterpriseOrganizationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateEnvironmentInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateEnvironmentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateIpAllowListEntryInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateIpAllowListEntryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateIssueFieldInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateIssueFieldPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateIssueFieldValueInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateIssueFieldValuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateIssueInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateIssueTypeInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateIssueTypePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateLabelInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateLabelPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateLinkedBranchInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateLinkedBranchPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateMigrationSourceInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateMigrationSourcePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectV2FieldInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectV2FieldPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectV2Input;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectV2IssueFieldInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectV2IssueFieldPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectV2PayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectV2StatusUpdateInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectV2StatusUpdatePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectV2ViewInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateProjectV2ViewPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreatePullRequestInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreatePullRequestPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateRefInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateRefPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateRepositoryCustomPropertyInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateRepositoryCustomPropertyPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateRepositoryInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateRepositoryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateRepositoryRulesetInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateRepositoryRulesetPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateSponsorsListingInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateSponsorsListingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateSponsorsTierInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateSponsorsTierPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateSponsorshipInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateSponsorshipPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateSponsorshipsInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateSponsorshipsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateUserListInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCreateUserListPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeclineTopicSuggestionInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeclineTopicSuggestionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteBranchProtectionRuleInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteBranchProtectionRulePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteDeploymentInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteDeploymentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteDiscussionCommentInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteDiscussionCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteDiscussionInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteDiscussionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteEnvironmentInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteEnvironmentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIpAllowListEntryInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIpAllowListEntryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIssueCommentInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIssueCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIssueFieldInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIssueFieldPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIssueFieldValueInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIssueFieldValuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIssueInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIssueTypeInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteIssueTypePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteLabelInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteLabelPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteLinkedBranchInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteLinkedBranchPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeletePackageVersionInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeletePackageVersionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectCardInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectCardPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectColumnInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectColumnPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2FieldInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2FieldPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2Input;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2ItemInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2ItemPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2PayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2StatusUpdateInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2StatusUpdatePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2ViewInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2ViewPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2WorkflowInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteProjectV2WorkflowPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeletePullRequestReviewCommentInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeletePullRequestReviewCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeletePullRequestReviewInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeletePullRequestReviewPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteRefInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteRefPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteRepositoryCustomPropertyInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteRepositoryCustomPropertyPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteRepositoryRulesetInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteRepositoryRulesetPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteUserListInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteUserListPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteVerifiableDomainInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeleteVerifiableDomainPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDequeuePullRequestInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDequeuePullRequestPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDisablePullRequestAutoMergeInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDisablePullRequestAutoMergePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDismissPullRequestReviewInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDismissPullRequestReviewPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDismissRepositoryVulnerabilityAlertInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubDismissRepositoryVulnerabilityAlertPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnablePullRequestAutoMergeInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnablePullRequestAutoMergePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnqueuePullRequestInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubEnqueuePullRequestPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubFollowOrganizationInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubFollowOrganizationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubFollowUserInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubFollowUserPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubGrantEnterpriseOrganizationsMigratorRoleInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubGrantEnterpriseOrganizationsMigratorRolePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubGrantMigratorRoleInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubGrantMigratorRolePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubImportProjectInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubImportProjectPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubInviteEnterpriseAdminInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubInviteEnterpriseAdminPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubInviteEnterpriseMemberInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubInviteEnterpriseMemberPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLinkProjectV2ToRepositoryInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLinkProjectV2ToRepositoryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLinkProjectV2ToTeamInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLinkProjectV2ToTeamPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLinkRepositoryToProjectInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLinkRepositoryToProjectPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLockLockableInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubLockLockablePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMarkDiscussionCommentAsAnswerInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMarkDiscussionCommentAsAnswerPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMarkFileAsViewedInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMarkFileAsViewedPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMarkProjectV2AsTemplateInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMarkProjectV2AsTemplatePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMarkPullRequestReadyForReviewInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMarkPullRequestReadyForReviewPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMergeBranchInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMergeBranchPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMergePullRequestInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMergePullRequestPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMinimizeCommentInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMinimizeCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMoveProjectCardInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMoveProjectCardPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMoveProjectColumnInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMoveProjectColumnPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubMutationSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPinEnvironmentInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPinEnvironmentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPinIssueCommentInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPinIssueCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPinIssueInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPinIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPromoteRepositoryCustomPropertyInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPromoteRepositoryCustomPropertyPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPublishSponsorsTierInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPublishSponsorsTierPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRegenerateEnterpriseIdentityProviderRecoveryCodesInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRegenerateEnterpriseIdentityProviderRecoveryCodesPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRegenerateVerifiableDomainTokenInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRegenerateVerifiableDomainTokenPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRejectDeploymentsInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRejectDeploymentsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRejectPendingIssueSuggestionsInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRejectPendingIssueSuggestionsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveAssigneesFromAssignableInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveAssigneesFromAssignablePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveBlockedByInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveBlockedByPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveCloseIssueReferencesInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveCloseIssueReferencesPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveEnterpriseAdminInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveEnterpriseAdminPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveEnterpriseIdentityProviderInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveEnterpriseIdentityProviderPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveEnterpriseMemberInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveEnterpriseMemberPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveEnterpriseOrganizationInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveEnterpriseOrganizationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveEnterpriseSupportEntitlementInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveEnterpriseSupportEntitlementPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveLabelsFromLabelableInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveLabelsFromLabelablePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveOutsideCollaboratorInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveOutsideCollaboratorPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemovePullRequestCreationCapBypassUsersInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemovePullRequestCreationCapBypassUsersPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveReactionInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveReactionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveRelatesToInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveRelatesToPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveStarInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveStarPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveSubIssueInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveSubIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveUpvoteInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRemoveUpvotePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReopenDiscussionInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReopenDiscussionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReopenIssueInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReopenIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReopenPullRequestInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReopenPullRequestPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReorderEnvironmentInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReorderEnvironmentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReplaceActorsForAssignableInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReplaceActorsForAssignablePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReprioritizeSubIssueInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubReprioritizeSubIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRequestCopilotCodeReviewInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRequestCopilotCodeReviewPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRequestReviewsByLoginInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRequestReviewsByLoginPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRequestReviewsInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRequestReviewsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRerequestCheckSuiteInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRerequestCheckSuitePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRerequestReviewsInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRerequestReviewsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubResolveReviewThreadInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubResolveReviewThreadPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRetireSponsorsTierInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRetireSponsorsTierPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRevertPullRequestInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRevertPullRequestPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRevokeEnterpriseOrganizationsMigratorRoleInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRevokeEnterpriseOrganizationsMigratorRolePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRevokeMigratorRoleInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubRevokeMigratorRolePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetEnterpriseIdentityProviderInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetEnterpriseIdentityProviderPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetIssueFieldValueInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetIssueFieldValuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetIssueStatusInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetIssueStatusPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetOrganizationInteractionLimitInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetOrganizationInteractionLimitPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetRepositoryCustomPropertyValuesInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetRepositoryCustomPropertyValuesPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetRepositoryInteractionLimitInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetRepositoryInteractionLimitPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetUserInteractionLimitInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetUserInteractionLimitPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubStartOrganizationMigrationInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubStartOrganizationMigrationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubStartRepositoryMigrationInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubStartRepositoryMigrationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSubmitPullRequestReviewInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSubmitPullRequestReviewPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubTransferEnterpriseOrganizationInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubTransferEnterpriseOrganizationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubTransferIssueInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubTransferIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnarchiveProjectV2ItemInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnarchiveProjectV2ItemPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnarchivePullRequestInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnarchivePullRequestPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnarchiveRepositoryInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnarchiveRepositoryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnfollowOrganizationInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnfollowOrganizationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnfollowUserInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnfollowUserPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnlinkProjectV2FromRepositoryInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnlinkProjectV2FromRepositoryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnlinkProjectV2FromTeamInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnlinkProjectV2FromTeamPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnlinkRepositoryFromProjectInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnlinkRepositoryFromProjectPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnlockLockableInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnlockLockablePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnmarkDiscussionCommentAsAnswerInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnmarkDiscussionCommentAsAnswerPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnmarkFileAsViewedInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnmarkFileAsViewedPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnmarkIssueAsDuplicateInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnmarkIssueAsDuplicatePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnmarkProjectV2AsTemplateInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnmarkProjectV2AsTemplatePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnminimizeCommentInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnminimizeCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnpinIssueCommentInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnpinIssueCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnpinIssueInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnpinIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnresolveReviewThreadInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnresolveReviewThreadPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateBranchProtectionRuleInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateBranchProtectionRulePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateCheckRunInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateCheckRunPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateCheckSuitePreferencesInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateCheckSuitePreferencesPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateDiscussionCommentInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateDiscussionCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateDiscussionInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateDiscussionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseAdministratorRoleInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseAdministratorRolePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseAllowPrivateRepositoryForkingSettingInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseAllowPrivateRepositoryForkingSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseCopilotCodeReviewPolicyInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseCopilotCodeReviewPolicyPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseDefaultRepositoryPermissionSettingInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseDefaultRepositoryPermissionSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseDeployKeySettingInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseDeployKeySettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanCreateRepositoriesSettingInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanCreateRepositoriesSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanDeleteIssuesSettingInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanDeleteIssuesSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanDeleteRepositoriesSettingInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanDeleteRepositoriesSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanInviteCollaboratorsSettingInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanInviteCollaboratorsSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanMakePurchasesSettingInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanMakePurchasesSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanUpdateProtectedBranchesSettingInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanUpdateProtectedBranchesSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanViewDependencyInsightsSettingInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseMembersCanViewDependencyInsightsSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseOrganizationProjectsSettingInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseOrganizationProjectsSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseOwnerOrganizationRoleInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseOwnerOrganizationRolePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseProfileInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseProfilePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseRepositoryProjectsSettingInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseRepositoryProjectsSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseTwoFactorAuthenticationRequiredSettingInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnterpriseTwoFactorAuthenticationRequiredSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnvironmentInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateEnvironmentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIpAllowListEnabledSettingInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIpAllowListEnabledSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIpAllowListEntryInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIpAllowListEntryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIpAllowListForInstalledAppsEnabledSettingInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIpAllowListForInstalledAppsEnabledSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIpAllowListUserLevelEnforcementEnabledSettingInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIpAllowListUserLevelEnforcementEnabledSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssueCommentInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssueCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssueFieldInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssueFieldPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssueFieldValueInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssueFieldValuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssueInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssueIssueTypeInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssueIssueTypePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssueTypeInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateIssueTypePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateLabelInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateLabelPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateNotificationRestrictionSettingInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateNotificationRestrictionSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateOrganizationAllowPrivateRepositoryForkingSettingInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateOrganizationAllowPrivateRepositoryForkingSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateOrganizationCopilotCodeReviewPolicyInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateOrganizationCopilotCodeReviewPolicyPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateOrganizationCopilotCodeReviewRunnerConfigurationInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateOrganizationCopilotCodeReviewRunnerConfigurationPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateOrganizationCopilotCodeReviewSettingsInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateOrganizationCopilotCodeReviewSettingsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateOrganizationWebCommitSignoffSettingInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateOrganizationWebCommitSignoffSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdatePatreonSponsorabilityInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdatePatreonSponsorabilityPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectCardInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectCardPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectColumnInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectColumnPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2CollaboratorsInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2CollaboratorsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2DraftIssueInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2DraftIssuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2FieldInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2FieldPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2Input;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2ItemFieldValueInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2ItemFieldValuePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2ItemPositionInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2ItemPositionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2PayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2StatusUpdateInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2StatusUpdatePayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2ViewInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateProjectV2ViewPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdatePullRequestBranchInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdatePullRequestBranchPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdatePullRequestInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdatePullRequestPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdatePullRequestReviewCommentInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdatePullRequestReviewCommentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdatePullRequestReviewInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdatePullRequestReviewPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRefInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRefPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRefsInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRefsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRepositoryCopilotCodeReviewSettingsInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRepositoryCopilotCodeReviewSettingsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRepositoryCustomPropertyInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRepositoryCustomPropertyPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRepositoryInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRepositoryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRepositoryRulesetInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRepositoryRulesetPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRepositoryWebCommitSignoffSettingInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateRepositoryWebCommitSignoffSettingPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateSponsorshipPreferencesInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateSponsorshipPreferencesPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateSubscriptionInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateSubscriptionPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateTeamReviewAssignmentInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateTeamReviewAssignmentPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateTeamsRepositoryInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateTeamsRepositoryPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateTopicsInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateTopicsPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateUserListInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateUserListPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateUserListsForItemInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUpdateUserListsForItemPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubVerifyVerifiableDomainInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubVerifyVerifiableDomainPayloadSelector;
+import io.github.piotr_janczukowicz.graphql.internal.Argument;
+import io.github.piotr_janczukowicz.graphql.internal.Cursor;
+import java.util.function.Function;
+import org.jspecify.annotations.Nullable;
+
+final class GitHubMutationSelectorImpl implements GitHubMutationSelector {
+    private static final String PARAM_INPUT = "input";
+
+    private final Cursor cursor;
+
+    GitHubMutationSelectorImpl(final Cursor cursor) {
+        this.cursor = cursor;
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R abortQueuedMigrations(
+            final GitHubAbortQueuedMigrationsInput input,
+            final Function<GitHubAbortQueuedMigrationsPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "abortQueuedMigrations",
+                child -> selection.apply(new GitHubAbortQueuedMigrationsPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "AbortQueuedMigrationsInput!",
+                        input,
+                        GitHubAbortQueuedMigrationsInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R abortRepositoryMigration(
+            final GitHubAbortRepositoryMigrationInput input,
+            final Function<GitHubAbortRepositoryMigrationPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "abortRepositoryMigration",
+                child -> selection.apply(new GitHubAbortRepositoryMigrationPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "AbortRepositoryMigrationInput!",
+                        input,
+                        GitHubAbortRepositoryMigrationInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R acceptEnterpriseAdministratorInvitation(
+            final GitHubAcceptEnterpriseAdministratorInvitationInput input,
+            final Function<GitHubAcceptEnterpriseAdministratorInvitationPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "acceptEnterpriseAdministratorInvitation",
+                child -> selection.apply(new GitHubAcceptEnterpriseAdministratorInvitationPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "AcceptEnterpriseAdministratorInvitationInput!",
+                        input,
+                        GitHubAcceptEnterpriseAdministratorInvitationInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R acceptEnterpriseMemberInvitation(
+            final GitHubAcceptEnterpriseMemberInvitationInput input,
+            final Function<GitHubAcceptEnterpriseMemberInvitationPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "acceptEnterpriseMemberInvitation",
+                child -> selection.apply(new GitHubAcceptEnterpriseMemberInvitationPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "AcceptEnterpriseMemberInvitationInput!",
+                        input,
+                        GitHubAcceptEnterpriseMemberInvitationInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R acceptTopicSuggestion(
+            final GitHubAcceptTopicSuggestionInput input,
+            final Function<GitHubAcceptTopicSuggestionPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "acceptTopicSuggestion",
+                child -> selection.apply(new GitHubAcceptTopicSuggestionPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "AcceptTopicSuggestionInput!",
+                        input,
+                        GitHubAcceptTopicSuggestionInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R accessUserNamespaceRepository(
+            final GitHubAccessUserNamespaceRepositoryInput input,
+            final Function<GitHubAccessUserNamespaceRepositoryPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "accessUserNamespaceRepository",
+                child -> selection.apply(new GitHubAccessUserNamespaceRepositoryPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "AccessUserNamespaceRepositoryInput!",
+                        input,
+                        GitHubAccessUserNamespaceRepositoryInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R addAssigneesToAssignable(
+            final GitHubAddAssigneesToAssignableInput input,
+            final Function<GitHubAddAssigneesToAssignablePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addAssigneesToAssignable",
+                child -> selection.apply(new GitHubAddAssigneesToAssignablePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "AddAssigneesToAssignableInput!",
+                        input,
+                        GitHubAddAssigneesToAssignableInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R addBlockedBy(
+            final GitHubAddBlockedByInput input, final Function<GitHubAddBlockedByPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addBlockedBy",
+                child -> selection.apply(new GitHubAddBlockedByPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "AddBlockedByInput!", input, GitHubAddBlockedByInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R addCloseIssueReferences(
+            final GitHubAddCloseIssueReferencesInput input,
+            final Function<GitHubAddCloseIssueReferencesPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addCloseIssueReferences",
+                child -> selection.apply(new GitHubAddCloseIssueReferencesPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "AddCloseIssueReferencesInput!",
+                        input,
+                        GitHubAddCloseIssueReferencesInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R addComment(
+            final GitHubAddCommentInput input, final Function<GitHubAddCommentPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addComment",
+                child -> selection.apply(new GitHubAddCommentPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "AddCommentInput!", input, GitHubAddCommentInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R addDiscussionComment(
+            final GitHubAddDiscussionCommentInput input,
+            final Function<GitHubAddDiscussionCommentPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addDiscussionComment",
+                child -> selection.apply(new GitHubAddDiscussionCommentPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "AddDiscussionCommentInput!", input, GitHubAddDiscussionCommentInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R addDiscussionPollVote(
+            final GitHubAddDiscussionPollVoteInput input,
+            final Function<GitHubAddDiscussionPollVotePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addDiscussionPollVote",
+                child -> selection.apply(new GitHubAddDiscussionPollVotePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "AddDiscussionPollVoteInput!",
+                        input,
+                        GitHubAddDiscussionPollVoteInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R addEnterpriseOrganizationMember(
+            final GitHubAddEnterpriseOrganizationMemberInput input,
+            final Function<GitHubAddEnterpriseOrganizationMemberPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addEnterpriseOrganizationMember",
+                child -> selection.apply(new GitHubAddEnterpriseOrganizationMemberPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "AddEnterpriseOrganizationMemberInput!",
+                        input,
+                        GitHubAddEnterpriseOrganizationMemberInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R addEnterpriseSupportEntitlement(
+            final GitHubAddEnterpriseSupportEntitlementInput input,
+            final Function<GitHubAddEnterpriseSupportEntitlementPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addEnterpriseSupportEntitlement",
+                child -> selection.apply(new GitHubAddEnterpriseSupportEntitlementPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "AddEnterpriseSupportEntitlementInput!",
+                        input,
+                        GitHubAddEnterpriseSupportEntitlementInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R addLabelsToLabelable(
+            final GitHubAddLabelsToLabelableInput input,
+            final Function<GitHubAddLabelsToLabelablePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addLabelsToLabelable",
+                child -> selection.apply(new GitHubAddLabelsToLabelablePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "AddLabelsToLabelableInput!", input, GitHubAddLabelsToLabelableInput::toVariable));
+    }
+
+    @Deprecated
+    @Override
+    public <R extends @Nullable Object> @Nullable R addProjectCard(
+            final GitHubAddProjectCardInput input, final Function<GitHubAddProjectCardPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addProjectCard",
+                child -> selection.apply(new GitHubAddProjectCardPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "AddProjectCardInput!", input, GitHubAddProjectCardInput::toVariable));
+    }
+
+    @Deprecated
+    @Override
+    public <R extends @Nullable Object> @Nullable R addProjectColumn(
+            final GitHubAddProjectColumnInput input,
+            final Function<GitHubAddProjectColumnPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addProjectColumn",
+                child -> selection.apply(new GitHubAddProjectColumnPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "AddProjectColumnInput!", input, GitHubAddProjectColumnInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R addProjectV2DraftIssue(
+            final GitHubAddProjectV2DraftIssueInput input,
+            final Function<GitHubAddProjectV2DraftIssuePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addProjectV2DraftIssue",
+                child -> selection.apply(new GitHubAddProjectV2DraftIssuePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "AddProjectV2DraftIssueInput!",
+                        input,
+                        GitHubAddProjectV2DraftIssueInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R addProjectV2ItemById(
+            final GitHubAddProjectV2ItemByIdInput input,
+            final Function<GitHubAddProjectV2ItemByIdPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addProjectV2ItemById",
+                child -> selection.apply(new GitHubAddProjectV2ItemByIdPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "AddProjectV2ItemByIdInput!", input, GitHubAddProjectV2ItemByIdInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R addPullRequestCreationCapBypassUsers(
+            final GitHubAddPullRequestCreationCapBypassUsersInput input,
+            final Function<GitHubAddPullRequestCreationCapBypassUsersPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addPullRequestCreationCapBypassUsers",
+                child -> selection.apply(new GitHubAddPullRequestCreationCapBypassUsersPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "AddPullRequestCreationCapBypassUsersInput!",
+                        input,
+                        GitHubAddPullRequestCreationCapBypassUsersInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R addPullRequestReview(
+            final GitHubAddPullRequestReviewInput input,
+            final Function<GitHubAddPullRequestReviewPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addPullRequestReview",
+                child -> selection.apply(new GitHubAddPullRequestReviewPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "AddPullRequestReviewInput!", input, GitHubAddPullRequestReviewInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R addPullRequestReviewComment(
+            final GitHubAddPullRequestReviewCommentInput input,
+            final Function<GitHubAddPullRequestReviewCommentPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addPullRequestReviewComment",
+                child -> selection.apply(new GitHubAddPullRequestReviewCommentPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "AddPullRequestReviewCommentInput!",
+                        input,
+                        GitHubAddPullRequestReviewCommentInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R addPullRequestReviewThread(
+            final GitHubAddPullRequestReviewThreadInput input,
+            final Function<GitHubAddPullRequestReviewThreadPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addPullRequestReviewThread",
+                child -> selection.apply(new GitHubAddPullRequestReviewThreadPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "AddPullRequestReviewThreadInput!",
+                        input,
+                        GitHubAddPullRequestReviewThreadInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R addPullRequestReviewThreadReply(
+            final GitHubAddPullRequestReviewThreadReplyInput input,
+            final Function<GitHubAddPullRequestReviewThreadReplyPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addPullRequestReviewThreadReply",
+                child -> selection.apply(new GitHubAddPullRequestReviewThreadReplyPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "AddPullRequestReviewThreadReplyInput!",
+                        input,
+                        GitHubAddPullRequestReviewThreadReplyInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R addReaction(
+            final GitHubAddReactionInput input, final Function<GitHubAddReactionPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addReaction",
+                child -> selection.apply(new GitHubAddReactionPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "AddReactionInput!", input, GitHubAddReactionInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R addRelatesTo(
+            final GitHubAddRelatesToInput input, final Function<GitHubAddRelatesToPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addRelatesTo",
+                child -> selection.apply(new GitHubAddRelatesToPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "AddRelatesToInput!", input, GitHubAddRelatesToInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R addStar(
+            final GitHubAddStarInput input, final Function<GitHubAddStarPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addStar",
+                child -> selection.apply(new GitHubAddStarPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "AddStarInput!", input, GitHubAddStarInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R addSubIssue(
+            final GitHubAddSubIssueInput input, final Function<GitHubAddSubIssuePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addSubIssue",
+                child -> selection.apply(new GitHubAddSubIssuePayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "AddSubIssueInput!", input, GitHubAddSubIssueInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R addUpvote(
+            final GitHubAddUpvoteInput input, final Function<GitHubAddUpvotePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addUpvote",
+                child -> selection.apply(new GitHubAddUpvotePayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "AddUpvoteInput!", input, GitHubAddUpvoteInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R addVerifiableDomain(
+            final GitHubAddVerifiableDomainInput input,
+            final Function<GitHubAddVerifiableDomainPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "addVerifiableDomain",
+                child -> selection.apply(new GitHubAddVerifiableDomainPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "AddVerifiableDomainInput!", input, GitHubAddVerifiableDomainInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R applyPendingIssueSuggestions(
+            final GitHubApplyPendingIssueSuggestionsInput input,
+            final Function<GitHubApplyPendingIssueSuggestionsPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "applyPendingIssueSuggestions",
+                child -> selection.apply(new GitHubApplyPendingIssueSuggestionsPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ApplyPendingIssueSuggestionsInput!",
+                        input,
+                        GitHubApplyPendingIssueSuggestionsInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R approveDeployments(
+            final GitHubApproveDeploymentsInput input,
+            final Function<GitHubApproveDeploymentsPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "approveDeployments",
+                child -> selection.apply(new GitHubApproveDeploymentsPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "ApproveDeploymentsInput!", input, GitHubApproveDeploymentsInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R approveVerifiableDomain(
+            final GitHubApproveVerifiableDomainInput input,
+            final Function<GitHubApproveVerifiableDomainPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "approveVerifiableDomain",
+                child -> selection.apply(new GitHubApproveVerifiableDomainPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ApproveVerifiableDomainInput!",
+                        input,
+                        GitHubApproveVerifiableDomainInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R archiveProjectV2Item(
+            final GitHubArchiveProjectV2ItemInput input,
+            final Function<GitHubArchiveProjectV2ItemPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "archiveProjectV2Item",
+                child -> selection.apply(new GitHubArchiveProjectV2ItemPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "ArchiveProjectV2ItemInput!", input, GitHubArchiveProjectV2ItemInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R archivePullRequest(
+            final GitHubArchivePullRequestInput input,
+            final Function<GitHubArchivePullRequestPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "archivePullRequest",
+                child -> selection.apply(new GitHubArchivePullRequestPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "ArchivePullRequestInput!", input, GitHubArchivePullRequestInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R archiveRepository(
+            final GitHubArchiveRepositoryInput input,
+            final Function<GitHubArchiveRepositoryPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "archiveRepository",
+                child -> selection.apply(new GitHubArchiveRepositoryPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "ArchiveRepositoryInput!", input, GitHubArchiveRepositoryInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R cancelEnterpriseAdminInvitation(
+            final GitHubCancelEnterpriseAdminInvitationInput input,
+            final Function<GitHubCancelEnterpriseAdminInvitationPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "cancelEnterpriseAdminInvitation",
+                child -> selection.apply(new GitHubCancelEnterpriseAdminInvitationPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "CancelEnterpriseAdminInvitationInput!",
+                        input,
+                        GitHubCancelEnterpriseAdminInvitationInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R cancelEnterpriseMemberInvitation(
+            final GitHubCancelEnterpriseMemberInvitationInput input,
+            final Function<GitHubCancelEnterpriseMemberInvitationPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "cancelEnterpriseMemberInvitation",
+                child -> selection.apply(new GitHubCancelEnterpriseMemberInvitationPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "CancelEnterpriseMemberInvitationInput!",
+                        input,
+                        GitHubCancelEnterpriseMemberInvitationInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R cancelSponsorship(
+            final GitHubCancelSponsorshipInput input,
+            final Function<GitHubCancelSponsorshipPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "cancelSponsorship",
+                child -> selection.apply(new GitHubCancelSponsorshipPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CancelSponsorshipInput!", input, GitHubCancelSponsorshipInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R changeUserStatus(
+            final GitHubChangeUserStatusInput input,
+            final Function<GitHubChangeUserStatusPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "changeUserStatus",
+                child -> selection.apply(new GitHubChangeUserStatusPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "ChangeUserStatusInput!", input, GitHubChangeUserStatusInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R clearLabelsFromLabelable(
+            final GitHubClearLabelsFromLabelableInput input,
+            final Function<GitHubClearLabelsFromLabelablePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "clearLabelsFromLabelable",
+                child -> selection.apply(new GitHubClearLabelsFromLabelablePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ClearLabelsFromLabelableInput!",
+                        input,
+                        GitHubClearLabelsFromLabelableInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R clearProjectV2ItemFieldValue(
+            final GitHubClearProjectV2ItemFieldValueInput input,
+            final Function<GitHubClearProjectV2ItemFieldValuePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "clearProjectV2ItemFieldValue",
+                child -> selection.apply(new GitHubClearProjectV2ItemFieldValuePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ClearProjectV2ItemFieldValueInput!",
+                        input,
+                        GitHubClearProjectV2ItemFieldValueInput::toVariable));
+    }
+
+    @Deprecated
+    @Override
+    public <R extends @Nullable Object> @Nullable R cloneProject(
+            final GitHubCloneProjectInput input, final Function<GitHubCloneProjectPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "cloneProject",
+                child -> selection.apply(new GitHubCloneProjectPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CloneProjectInput!", input, GitHubCloneProjectInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R cloneTemplateRepository(
+            final GitHubCloneTemplateRepositoryInput input,
+            final Function<GitHubCloneTemplateRepositoryPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "cloneTemplateRepository",
+                child -> selection.apply(new GitHubCloneTemplateRepositoryPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "CloneTemplateRepositoryInput!",
+                        input,
+                        GitHubCloneTemplateRepositoryInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R closeDiscussion(
+            final GitHubCloseDiscussionInput input, final Function<GitHubCloseDiscussionPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "closeDiscussion",
+                child -> selection.apply(new GitHubCloseDiscussionPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CloseDiscussionInput!", input, GitHubCloseDiscussionInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R closeIssue(
+            final GitHubCloseIssueInput input, final Function<GitHubCloseIssuePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "closeIssue",
+                child -> selection.apply(new GitHubCloseIssuePayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CloseIssueInput!", input, GitHubCloseIssueInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R closePullRequest(
+            final GitHubClosePullRequestInput input,
+            final Function<GitHubClosePullRequestPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "closePullRequest",
+                child -> selection.apply(new GitHubClosePullRequestPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "ClosePullRequestInput!", input, GitHubClosePullRequestInput::toVariable));
+    }
+
+    @Deprecated
+    @Override
+    public <R extends @Nullable Object> @Nullable R convertProjectCardNoteToIssue(
+            final GitHubConvertProjectCardNoteToIssueInput input,
+            final Function<GitHubConvertProjectCardNoteToIssuePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "convertProjectCardNoteToIssue",
+                child -> selection.apply(new GitHubConvertProjectCardNoteToIssuePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ConvertProjectCardNoteToIssueInput!",
+                        input,
+                        GitHubConvertProjectCardNoteToIssueInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R convertProjectV2DraftIssueItemToIssue(
+            final GitHubConvertProjectV2DraftIssueItemToIssueInput input,
+            final Function<GitHubConvertProjectV2DraftIssueItemToIssuePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "convertProjectV2DraftIssueItemToIssue",
+                child -> selection.apply(new GitHubConvertProjectV2DraftIssueItemToIssuePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ConvertProjectV2DraftIssueItemToIssueInput!",
+                        input,
+                        GitHubConvertProjectV2DraftIssueItemToIssueInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R convertPullRequestToDraft(
+            final GitHubConvertPullRequestToDraftInput input,
+            final Function<GitHubConvertPullRequestToDraftPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "convertPullRequestToDraft",
+                child -> selection.apply(new GitHubConvertPullRequestToDraftPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ConvertPullRequestToDraftInput!",
+                        input,
+                        GitHubConvertPullRequestToDraftInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R copyProjectV2(
+            final GitHubCopyProjectV2Input input, final Function<GitHubCopyProjectV2PayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "copyProjectV2",
+                child -> selection.apply(new GitHubCopyProjectV2PayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CopyProjectV2Input!", input, GitHubCopyProjectV2Input::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createAttributionInvitation(
+            final GitHubCreateAttributionInvitationInput input,
+            final Function<GitHubCreateAttributionInvitationPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createAttributionInvitation",
+                child -> selection.apply(new GitHubCreateAttributionInvitationPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "CreateAttributionInvitationInput!",
+                        input,
+                        GitHubCreateAttributionInvitationInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createBranchProtectionRule(
+            final GitHubCreateBranchProtectionRuleInput input,
+            final Function<GitHubCreateBranchProtectionRulePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createBranchProtectionRule",
+                child -> selection.apply(new GitHubCreateBranchProtectionRulePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "CreateBranchProtectionRuleInput!",
+                        input,
+                        GitHubCreateBranchProtectionRuleInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createCheckRun(
+            final GitHubCreateCheckRunInput input, final Function<GitHubCreateCheckRunPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createCheckRun",
+                child -> selection.apply(new GitHubCreateCheckRunPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CreateCheckRunInput!", input, GitHubCreateCheckRunInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createCheckSuite(
+            final GitHubCreateCheckSuiteInput input,
+            final Function<GitHubCreateCheckSuitePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createCheckSuite",
+                child -> selection.apply(new GitHubCreateCheckSuitePayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CreateCheckSuiteInput!", input, GitHubCreateCheckSuiteInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createCommitOnBranch(
+            final GitHubCreateCommitOnBranchInput input,
+            final Function<GitHubCreateCommitOnBranchPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createCommitOnBranch",
+                child -> selection.apply(new GitHubCreateCommitOnBranchPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "CreateCommitOnBranchInput!", input, GitHubCreateCommitOnBranchInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createDeployment(
+            final GitHubCreateDeploymentInput input,
+            final Function<GitHubCreateDeploymentPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createDeployment",
+                child -> selection.apply(new GitHubCreateDeploymentPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CreateDeploymentInput!", input, GitHubCreateDeploymentInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createDeploymentStatus(
+            final GitHubCreateDeploymentStatusInput input,
+            final Function<GitHubCreateDeploymentStatusPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createDeploymentStatus",
+                child -> selection.apply(new GitHubCreateDeploymentStatusPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "CreateDeploymentStatusInput!",
+                        input,
+                        GitHubCreateDeploymentStatusInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createDiscussion(
+            final GitHubCreateDiscussionInput input,
+            final Function<GitHubCreateDiscussionPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createDiscussion",
+                child -> selection.apply(new GitHubCreateDiscussionPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CreateDiscussionInput!", input, GitHubCreateDiscussionInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createEnterpriseOrganization(
+            final GitHubCreateEnterpriseOrganizationInput input,
+            final Function<GitHubCreateEnterpriseOrganizationPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createEnterpriseOrganization",
+                child -> selection.apply(new GitHubCreateEnterpriseOrganizationPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "CreateEnterpriseOrganizationInput!",
+                        input,
+                        GitHubCreateEnterpriseOrganizationInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createEnvironment(
+            final GitHubCreateEnvironmentInput input,
+            final Function<GitHubCreateEnvironmentPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createEnvironment",
+                child -> selection.apply(new GitHubCreateEnvironmentPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CreateEnvironmentInput!", input, GitHubCreateEnvironmentInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createIpAllowListEntry(
+            final GitHubCreateIpAllowListEntryInput input,
+            final Function<GitHubCreateIpAllowListEntryPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createIpAllowListEntry",
+                child -> selection.apply(new GitHubCreateIpAllowListEntryPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "CreateIpAllowListEntryInput!",
+                        input,
+                        GitHubCreateIpAllowListEntryInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createIssue(
+            final GitHubCreateIssueInput input, final Function<GitHubCreateIssuePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createIssue",
+                child -> selection.apply(new GitHubCreateIssuePayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CreateIssueInput!", input, GitHubCreateIssueInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createIssueField(
+            final GitHubCreateIssueFieldInput input,
+            final Function<GitHubCreateIssueFieldPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createIssueField",
+                child -> selection.apply(new GitHubCreateIssueFieldPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CreateIssueFieldInput!", input, GitHubCreateIssueFieldInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createIssueFieldValue(
+            final GitHubCreateIssueFieldValueInput input,
+            final Function<GitHubCreateIssueFieldValuePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createIssueFieldValue",
+                child -> selection.apply(new GitHubCreateIssueFieldValuePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "CreateIssueFieldValueInput!",
+                        input,
+                        GitHubCreateIssueFieldValueInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createIssueType(
+            final GitHubCreateIssueTypeInput input, final Function<GitHubCreateIssueTypePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createIssueType",
+                child -> selection.apply(new GitHubCreateIssueTypePayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CreateIssueTypeInput!", input, GitHubCreateIssueTypeInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createLabel(
+            final GitHubCreateLabelInput input, final Function<GitHubCreateLabelPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createLabel",
+                child -> selection.apply(new GitHubCreateLabelPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CreateLabelInput!", input, GitHubCreateLabelInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createLinkedBranch(
+            final GitHubCreateLinkedBranchInput input,
+            final Function<GitHubCreateLinkedBranchPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createLinkedBranch",
+                child -> selection.apply(new GitHubCreateLinkedBranchPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CreateLinkedBranchInput!", input, GitHubCreateLinkedBranchInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createMigrationSource(
+            final GitHubCreateMigrationSourceInput input,
+            final Function<GitHubCreateMigrationSourcePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createMigrationSource",
+                child -> selection.apply(new GitHubCreateMigrationSourcePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "CreateMigrationSourceInput!",
+                        input,
+                        GitHubCreateMigrationSourceInput::toVariable));
+    }
+
+    @Deprecated
+    @Override
+    public <R extends @Nullable Object> @Nullable R createProject(
+            final GitHubCreateProjectInput input, final Function<GitHubCreateProjectPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createProject",
+                child -> selection.apply(new GitHubCreateProjectPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CreateProjectInput!", input, GitHubCreateProjectInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createProjectV2(
+            final GitHubCreateProjectV2Input input, final Function<GitHubCreateProjectV2PayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createProjectV2",
+                child -> selection.apply(new GitHubCreateProjectV2PayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CreateProjectV2Input!", input, GitHubCreateProjectV2Input::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createProjectV2Field(
+            final GitHubCreateProjectV2FieldInput input,
+            final Function<GitHubCreateProjectV2FieldPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createProjectV2Field",
+                child -> selection.apply(new GitHubCreateProjectV2FieldPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "CreateProjectV2FieldInput!", input, GitHubCreateProjectV2FieldInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createProjectV2IssueField(
+            final GitHubCreateProjectV2IssueFieldInput input,
+            final Function<GitHubCreateProjectV2IssueFieldPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createProjectV2IssueField",
+                child -> selection.apply(new GitHubCreateProjectV2IssueFieldPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "CreateProjectV2IssueFieldInput!",
+                        input,
+                        GitHubCreateProjectV2IssueFieldInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createProjectV2StatusUpdate(
+            final GitHubCreateProjectV2StatusUpdateInput input,
+            final Function<GitHubCreateProjectV2StatusUpdatePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createProjectV2StatusUpdate",
+                child -> selection.apply(new GitHubCreateProjectV2StatusUpdatePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "CreateProjectV2StatusUpdateInput!",
+                        input,
+                        GitHubCreateProjectV2StatusUpdateInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createProjectV2View(
+            final GitHubCreateProjectV2ViewInput input,
+            final Function<GitHubCreateProjectV2ViewPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createProjectV2View",
+                child -> selection.apply(new GitHubCreateProjectV2ViewPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "CreateProjectV2ViewInput!", input, GitHubCreateProjectV2ViewInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createPullRequest(
+            final GitHubCreatePullRequestInput input,
+            final Function<GitHubCreatePullRequestPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createPullRequest",
+                child -> selection.apply(new GitHubCreatePullRequestPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CreatePullRequestInput!", input, GitHubCreatePullRequestInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createRef(
+            final GitHubCreateRefInput input, final Function<GitHubCreateRefPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createRef",
+                child -> selection.apply(new GitHubCreateRefPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CreateRefInput!", input, GitHubCreateRefInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createRepository(
+            final GitHubCreateRepositoryInput input,
+            final Function<GitHubCreateRepositoryPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createRepository",
+                child -> selection.apply(new GitHubCreateRepositoryPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CreateRepositoryInput!", input, GitHubCreateRepositoryInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createRepositoryCustomProperty(
+            final GitHubCreateRepositoryCustomPropertyInput input,
+            final Function<GitHubCreateRepositoryCustomPropertyPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createRepositoryCustomProperty",
+                child -> selection.apply(new GitHubCreateRepositoryCustomPropertyPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "CreateRepositoryCustomPropertyInput!",
+                        input,
+                        GitHubCreateRepositoryCustomPropertyInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createRepositoryRuleset(
+            final GitHubCreateRepositoryRulesetInput input,
+            final Function<GitHubCreateRepositoryRulesetPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createRepositoryRuleset",
+                child -> selection.apply(new GitHubCreateRepositoryRulesetPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "CreateRepositoryRulesetInput!",
+                        input,
+                        GitHubCreateRepositoryRulesetInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createSponsorsListing(
+            final GitHubCreateSponsorsListingInput input,
+            final Function<GitHubCreateSponsorsListingPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createSponsorsListing",
+                child -> selection.apply(new GitHubCreateSponsorsListingPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "CreateSponsorsListingInput!",
+                        input,
+                        GitHubCreateSponsorsListingInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createSponsorsTier(
+            final GitHubCreateSponsorsTierInput input,
+            final Function<GitHubCreateSponsorsTierPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createSponsorsTier",
+                child -> selection.apply(new GitHubCreateSponsorsTierPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CreateSponsorsTierInput!", input, GitHubCreateSponsorsTierInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createSponsorship(
+            final GitHubCreateSponsorshipInput input,
+            final Function<GitHubCreateSponsorshipPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createSponsorship",
+                child -> selection.apply(new GitHubCreateSponsorshipPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CreateSponsorshipInput!", input, GitHubCreateSponsorshipInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createSponsorships(
+            final GitHubCreateSponsorshipsInput input,
+            final Function<GitHubCreateSponsorshipsPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createSponsorships",
+                child -> selection.apply(new GitHubCreateSponsorshipsPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CreateSponsorshipsInput!", input, GitHubCreateSponsorshipsInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R createUserList(
+            final GitHubCreateUserListInput input, final Function<GitHubCreateUserListPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "createUserList",
+                child -> selection.apply(new GitHubCreateUserListPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "CreateUserListInput!", input, GitHubCreateUserListInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R declineTopicSuggestion(
+            final GitHubDeclineTopicSuggestionInput input,
+            final Function<GitHubDeclineTopicSuggestionPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "declineTopicSuggestion",
+                child -> selection.apply(new GitHubDeclineTopicSuggestionPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "DeclineTopicSuggestionInput!",
+                        input,
+                        GitHubDeclineTopicSuggestionInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteBranchProtectionRule(
+            final GitHubDeleteBranchProtectionRuleInput input,
+            final Function<GitHubDeleteBranchProtectionRulePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteBranchProtectionRule",
+                child -> selection.apply(new GitHubDeleteBranchProtectionRulePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "DeleteBranchProtectionRuleInput!",
+                        input,
+                        GitHubDeleteBranchProtectionRuleInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteDeployment(
+            final GitHubDeleteDeploymentInput input,
+            final Function<GitHubDeleteDeploymentPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteDeployment",
+                child -> selection.apply(new GitHubDeleteDeploymentPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "DeleteDeploymentInput!", input, GitHubDeleteDeploymentInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteDiscussion(
+            final GitHubDeleteDiscussionInput input,
+            final Function<GitHubDeleteDiscussionPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteDiscussion",
+                child -> selection.apply(new GitHubDeleteDiscussionPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "DeleteDiscussionInput!", input, GitHubDeleteDiscussionInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteDiscussionComment(
+            final GitHubDeleteDiscussionCommentInput input,
+            final Function<GitHubDeleteDiscussionCommentPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteDiscussionComment",
+                child -> selection.apply(new GitHubDeleteDiscussionCommentPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "DeleteDiscussionCommentInput!",
+                        input,
+                        GitHubDeleteDiscussionCommentInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteEnvironment(
+            final GitHubDeleteEnvironmentInput input,
+            final Function<GitHubDeleteEnvironmentPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteEnvironment",
+                child -> selection.apply(new GitHubDeleteEnvironmentPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "DeleteEnvironmentInput!", input, GitHubDeleteEnvironmentInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteIpAllowListEntry(
+            final GitHubDeleteIpAllowListEntryInput input,
+            final Function<GitHubDeleteIpAllowListEntryPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteIpAllowListEntry",
+                child -> selection.apply(new GitHubDeleteIpAllowListEntryPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "DeleteIpAllowListEntryInput!",
+                        input,
+                        GitHubDeleteIpAllowListEntryInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteIssue(
+            final GitHubDeleteIssueInput input, final Function<GitHubDeleteIssuePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteIssue",
+                child -> selection.apply(new GitHubDeleteIssuePayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "DeleteIssueInput!", input, GitHubDeleteIssueInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteIssueComment(
+            final GitHubDeleteIssueCommentInput input,
+            final Function<GitHubDeleteIssueCommentPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteIssueComment",
+                child -> selection.apply(new GitHubDeleteIssueCommentPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "DeleteIssueCommentInput!", input, GitHubDeleteIssueCommentInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteIssueField(
+            final GitHubDeleteIssueFieldInput input,
+            final Function<GitHubDeleteIssueFieldPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteIssueField",
+                child -> selection.apply(new GitHubDeleteIssueFieldPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "DeleteIssueFieldInput!", input, GitHubDeleteIssueFieldInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteIssueFieldValue(
+            final GitHubDeleteIssueFieldValueInput input,
+            final Function<GitHubDeleteIssueFieldValuePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteIssueFieldValue",
+                child -> selection.apply(new GitHubDeleteIssueFieldValuePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "DeleteIssueFieldValueInput!",
+                        input,
+                        GitHubDeleteIssueFieldValueInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteIssueType(
+            final GitHubDeleteIssueTypeInput input, final Function<GitHubDeleteIssueTypePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteIssueType",
+                child -> selection.apply(new GitHubDeleteIssueTypePayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "DeleteIssueTypeInput!", input, GitHubDeleteIssueTypeInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteLabel(
+            final GitHubDeleteLabelInput input, final Function<GitHubDeleteLabelPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteLabel",
+                child -> selection.apply(new GitHubDeleteLabelPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "DeleteLabelInput!", input, GitHubDeleteLabelInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteLinkedBranch(
+            final GitHubDeleteLinkedBranchInput input,
+            final Function<GitHubDeleteLinkedBranchPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteLinkedBranch",
+                child -> selection.apply(new GitHubDeleteLinkedBranchPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "DeleteLinkedBranchInput!", input, GitHubDeleteLinkedBranchInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deletePackageVersion(
+            final GitHubDeletePackageVersionInput input,
+            final Function<GitHubDeletePackageVersionPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deletePackageVersion",
+                child -> selection.apply(new GitHubDeletePackageVersionPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "DeletePackageVersionInput!", input, GitHubDeletePackageVersionInput::toVariable));
+    }
+
+    @Deprecated
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteProject(
+            final GitHubDeleteProjectInput input, final Function<GitHubDeleteProjectPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteProject",
+                child -> selection.apply(new GitHubDeleteProjectPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "DeleteProjectInput!", input, GitHubDeleteProjectInput::toVariable));
+    }
+
+    @Deprecated
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteProjectCard(
+            final GitHubDeleteProjectCardInput input,
+            final Function<GitHubDeleteProjectCardPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteProjectCard",
+                child -> selection.apply(new GitHubDeleteProjectCardPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "DeleteProjectCardInput!", input, GitHubDeleteProjectCardInput::toVariable));
+    }
+
+    @Deprecated
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteProjectColumn(
+            final GitHubDeleteProjectColumnInput input,
+            final Function<GitHubDeleteProjectColumnPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteProjectColumn",
+                child -> selection.apply(new GitHubDeleteProjectColumnPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "DeleteProjectColumnInput!", input, GitHubDeleteProjectColumnInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteProjectV2(
+            final GitHubDeleteProjectV2Input input, final Function<GitHubDeleteProjectV2PayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteProjectV2",
+                child -> selection.apply(new GitHubDeleteProjectV2PayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "DeleteProjectV2Input!", input, GitHubDeleteProjectV2Input::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteProjectV2Field(
+            final GitHubDeleteProjectV2FieldInput input,
+            final Function<GitHubDeleteProjectV2FieldPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteProjectV2Field",
+                child -> selection.apply(new GitHubDeleteProjectV2FieldPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "DeleteProjectV2FieldInput!", input, GitHubDeleteProjectV2FieldInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteProjectV2Item(
+            final GitHubDeleteProjectV2ItemInput input,
+            final Function<GitHubDeleteProjectV2ItemPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteProjectV2Item",
+                child -> selection.apply(new GitHubDeleteProjectV2ItemPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "DeleteProjectV2ItemInput!", input, GitHubDeleteProjectV2ItemInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteProjectV2StatusUpdate(
+            final GitHubDeleteProjectV2StatusUpdateInput input,
+            final Function<GitHubDeleteProjectV2StatusUpdatePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteProjectV2StatusUpdate",
+                child -> selection.apply(new GitHubDeleteProjectV2StatusUpdatePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "DeleteProjectV2StatusUpdateInput!",
+                        input,
+                        GitHubDeleteProjectV2StatusUpdateInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteProjectV2View(
+            final GitHubDeleteProjectV2ViewInput input,
+            final Function<GitHubDeleteProjectV2ViewPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteProjectV2View",
+                child -> selection.apply(new GitHubDeleteProjectV2ViewPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "DeleteProjectV2ViewInput!", input, GitHubDeleteProjectV2ViewInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteProjectV2Workflow(
+            final GitHubDeleteProjectV2WorkflowInput input,
+            final Function<GitHubDeleteProjectV2WorkflowPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteProjectV2Workflow",
+                child -> selection.apply(new GitHubDeleteProjectV2WorkflowPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "DeleteProjectV2WorkflowInput!",
+                        input,
+                        GitHubDeleteProjectV2WorkflowInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deletePullRequestReview(
+            final GitHubDeletePullRequestReviewInput input,
+            final Function<GitHubDeletePullRequestReviewPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deletePullRequestReview",
+                child -> selection.apply(new GitHubDeletePullRequestReviewPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "DeletePullRequestReviewInput!",
+                        input,
+                        GitHubDeletePullRequestReviewInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deletePullRequestReviewComment(
+            final GitHubDeletePullRequestReviewCommentInput input,
+            final Function<GitHubDeletePullRequestReviewCommentPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deletePullRequestReviewComment",
+                child -> selection.apply(new GitHubDeletePullRequestReviewCommentPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "DeletePullRequestReviewCommentInput!",
+                        input,
+                        GitHubDeletePullRequestReviewCommentInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteRef(
+            final GitHubDeleteRefInput input, final Function<GitHubDeleteRefPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteRef",
+                child -> selection.apply(new GitHubDeleteRefPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "DeleteRefInput!", input, GitHubDeleteRefInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteRepositoryCustomProperty(
+            final GitHubDeleteRepositoryCustomPropertyInput input,
+            final Function<GitHubDeleteRepositoryCustomPropertyPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteRepositoryCustomProperty",
+                child -> selection.apply(new GitHubDeleteRepositoryCustomPropertyPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "DeleteRepositoryCustomPropertyInput!",
+                        input,
+                        GitHubDeleteRepositoryCustomPropertyInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteRepositoryRuleset(
+            final GitHubDeleteRepositoryRulesetInput input,
+            final Function<GitHubDeleteRepositoryRulesetPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteRepositoryRuleset",
+                child -> selection.apply(new GitHubDeleteRepositoryRulesetPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "DeleteRepositoryRulesetInput!",
+                        input,
+                        GitHubDeleteRepositoryRulesetInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteUserList(
+            final GitHubDeleteUserListInput input, final Function<GitHubDeleteUserListPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteUserList",
+                child -> selection.apply(new GitHubDeleteUserListPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "DeleteUserListInput!", input, GitHubDeleteUserListInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R deleteVerifiableDomain(
+            final GitHubDeleteVerifiableDomainInput input,
+            final Function<GitHubDeleteVerifiableDomainPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "deleteVerifiableDomain",
+                child -> selection.apply(new GitHubDeleteVerifiableDomainPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "DeleteVerifiableDomainInput!",
+                        input,
+                        GitHubDeleteVerifiableDomainInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R dequeuePullRequest(
+            final GitHubDequeuePullRequestInput input,
+            final Function<GitHubDequeuePullRequestPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "dequeuePullRequest",
+                child -> selection.apply(new GitHubDequeuePullRequestPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "DequeuePullRequestInput!", input, GitHubDequeuePullRequestInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R disablePullRequestAutoMerge(
+            final GitHubDisablePullRequestAutoMergeInput input,
+            final Function<GitHubDisablePullRequestAutoMergePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "disablePullRequestAutoMerge",
+                child -> selection.apply(new GitHubDisablePullRequestAutoMergePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "DisablePullRequestAutoMergeInput!",
+                        input,
+                        GitHubDisablePullRequestAutoMergeInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R dismissPullRequestReview(
+            final GitHubDismissPullRequestReviewInput input,
+            final Function<GitHubDismissPullRequestReviewPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "dismissPullRequestReview",
+                child -> selection.apply(new GitHubDismissPullRequestReviewPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "DismissPullRequestReviewInput!",
+                        input,
+                        GitHubDismissPullRequestReviewInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R dismissRepositoryVulnerabilityAlert(
+            final GitHubDismissRepositoryVulnerabilityAlertInput input,
+            final Function<GitHubDismissRepositoryVulnerabilityAlertPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "dismissRepositoryVulnerabilityAlert",
+                child -> selection.apply(new GitHubDismissRepositoryVulnerabilityAlertPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "DismissRepositoryVulnerabilityAlertInput!",
+                        input,
+                        GitHubDismissRepositoryVulnerabilityAlertInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R enablePullRequestAutoMerge(
+            final GitHubEnablePullRequestAutoMergeInput input,
+            final Function<GitHubEnablePullRequestAutoMergePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "enablePullRequestAutoMerge",
+                child -> selection.apply(new GitHubEnablePullRequestAutoMergePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "EnablePullRequestAutoMergeInput!",
+                        input,
+                        GitHubEnablePullRequestAutoMergeInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R enqueuePullRequest(
+            final GitHubEnqueuePullRequestInput input,
+            final Function<GitHubEnqueuePullRequestPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "enqueuePullRequest",
+                child -> selection.apply(new GitHubEnqueuePullRequestPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "EnqueuePullRequestInput!", input, GitHubEnqueuePullRequestInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R followOrganization(
+            final GitHubFollowOrganizationInput input,
+            final Function<GitHubFollowOrganizationPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "followOrganization",
+                child -> selection.apply(new GitHubFollowOrganizationPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "FollowOrganizationInput!", input, GitHubFollowOrganizationInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R followUser(
+            final GitHubFollowUserInput input, final Function<GitHubFollowUserPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "followUser",
+                child -> selection.apply(new GitHubFollowUserPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "FollowUserInput!", input, GitHubFollowUserInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R grantEnterpriseOrganizationsMigratorRole(
+            final GitHubGrantEnterpriseOrganizationsMigratorRoleInput input,
+            final Function<GitHubGrantEnterpriseOrganizationsMigratorRolePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "grantEnterpriseOrganizationsMigratorRole",
+                child -> selection.apply(new GitHubGrantEnterpriseOrganizationsMigratorRolePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "GrantEnterpriseOrganizationsMigratorRoleInput!",
+                        input,
+                        GitHubGrantEnterpriseOrganizationsMigratorRoleInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R grantMigratorRole(
+            final GitHubGrantMigratorRoleInput input,
+            final Function<GitHubGrantMigratorRolePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "grantMigratorRole",
+                child -> selection.apply(new GitHubGrantMigratorRolePayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "GrantMigratorRoleInput!", input, GitHubGrantMigratorRoleInput::toVariable));
+    }
+
+    @Deprecated
+    @Override
+    public <R extends @Nullable Object> @Nullable R importProject(
+            final GitHubImportProjectInput input, final Function<GitHubImportProjectPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "importProject",
+                child -> selection.apply(new GitHubImportProjectPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "ImportProjectInput!", input, GitHubImportProjectInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R inviteEnterpriseAdmin(
+            final GitHubInviteEnterpriseAdminInput input,
+            final Function<GitHubInviteEnterpriseAdminPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "inviteEnterpriseAdmin",
+                child -> selection.apply(new GitHubInviteEnterpriseAdminPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "InviteEnterpriseAdminInput!",
+                        input,
+                        GitHubInviteEnterpriseAdminInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R inviteEnterpriseMember(
+            final GitHubInviteEnterpriseMemberInput input,
+            final Function<GitHubInviteEnterpriseMemberPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "inviteEnterpriseMember",
+                child -> selection.apply(new GitHubInviteEnterpriseMemberPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "InviteEnterpriseMemberInput!",
+                        input,
+                        GitHubInviteEnterpriseMemberInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R linkProjectV2ToRepository(
+            final GitHubLinkProjectV2ToRepositoryInput input,
+            final Function<GitHubLinkProjectV2ToRepositoryPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "linkProjectV2ToRepository",
+                child -> selection.apply(new GitHubLinkProjectV2ToRepositoryPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "LinkProjectV2ToRepositoryInput!",
+                        input,
+                        GitHubLinkProjectV2ToRepositoryInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R linkProjectV2ToTeam(
+            final GitHubLinkProjectV2ToTeamInput input,
+            final Function<GitHubLinkProjectV2ToTeamPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "linkProjectV2ToTeam",
+                child -> selection.apply(new GitHubLinkProjectV2ToTeamPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "LinkProjectV2ToTeamInput!", input, GitHubLinkProjectV2ToTeamInput::toVariable));
+    }
+
+    @Deprecated
+    @Override
+    public <R extends @Nullable Object> @Nullable R linkRepositoryToProject(
+            final GitHubLinkRepositoryToProjectInput input,
+            final Function<GitHubLinkRepositoryToProjectPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "linkRepositoryToProject",
+                child -> selection.apply(new GitHubLinkRepositoryToProjectPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "LinkRepositoryToProjectInput!",
+                        input,
+                        GitHubLinkRepositoryToProjectInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R lockLockable(
+            final GitHubLockLockableInput input, final Function<GitHubLockLockablePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "lockLockable",
+                child -> selection.apply(new GitHubLockLockablePayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "LockLockableInput!", input, GitHubLockLockableInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R markDiscussionCommentAsAnswer(
+            final GitHubMarkDiscussionCommentAsAnswerInput input,
+            final Function<GitHubMarkDiscussionCommentAsAnswerPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "markDiscussionCommentAsAnswer",
+                child -> selection.apply(new GitHubMarkDiscussionCommentAsAnswerPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "MarkDiscussionCommentAsAnswerInput!",
+                        input,
+                        GitHubMarkDiscussionCommentAsAnswerInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R markFileAsViewed(
+            final GitHubMarkFileAsViewedInput input,
+            final Function<GitHubMarkFileAsViewedPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "markFileAsViewed",
+                child -> selection.apply(new GitHubMarkFileAsViewedPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "MarkFileAsViewedInput!", input, GitHubMarkFileAsViewedInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R markProjectV2AsTemplate(
+            final GitHubMarkProjectV2AsTemplateInput input,
+            final Function<GitHubMarkProjectV2AsTemplatePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "markProjectV2AsTemplate",
+                child -> selection.apply(new GitHubMarkProjectV2AsTemplatePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "MarkProjectV2AsTemplateInput!",
+                        input,
+                        GitHubMarkProjectV2AsTemplateInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R markPullRequestReadyForReview(
+            final GitHubMarkPullRequestReadyForReviewInput input,
+            final Function<GitHubMarkPullRequestReadyForReviewPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "markPullRequestReadyForReview",
+                child -> selection.apply(new GitHubMarkPullRequestReadyForReviewPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "MarkPullRequestReadyForReviewInput!",
+                        input,
+                        GitHubMarkPullRequestReadyForReviewInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R mergeBranch(
+            final GitHubMergeBranchInput input, final Function<GitHubMergeBranchPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "mergeBranch",
+                child -> selection.apply(new GitHubMergeBranchPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "MergeBranchInput!", input, GitHubMergeBranchInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R mergePullRequest(
+            final GitHubMergePullRequestInput input,
+            final Function<GitHubMergePullRequestPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "mergePullRequest",
+                child -> selection.apply(new GitHubMergePullRequestPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "MergePullRequestInput!", input, GitHubMergePullRequestInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R minimizeComment(
+            final GitHubMinimizeCommentInput input, final Function<GitHubMinimizeCommentPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "minimizeComment",
+                child -> selection.apply(new GitHubMinimizeCommentPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "MinimizeCommentInput!", input, GitHubMinimizeCommentInput::toVariable));
+    }
+
+    @Deprecated
+    @Override
+    public <R extends @Nullable Object> @Nullable R moveProjectCard(
+            final GitHubMoveProjectCardInput input, final Function<GitHubMoveProjectCardPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "moveProjectCard",
+                child -> selection.apply(new GitHubMoveProjectCardPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "MoveProjectCardInput!", input, GitHubMoveProjectCardInput::toVariable));
+    }
+
+    @Deprecated
+    @Override
+    public <R extends @Nullable Object> @Nullable R moveProjectColumn(
+            final GitHubMoveProjectColumnInput input,
+            final Function<GitHubMoveProjectColumnPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "moveProjectColumn",
+                child -> selection.apply(new GitHubMoveProjectColumnPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "MoveProjectColumnInput!", input, GitHubMoveProjectColumnInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R pinEnvironment(
+            final GitHubPinEnvironmentInput input, final Function<GitHubPinEnvironmentPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "pinEnvironment",
+                child -> selection.apply(new GitHubPinEnvironmentPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "PinEnvironmentInput!", input, GitHubPinEnvironmentInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R pinIssue(
+            final GitHubPinIssueInput input, final Function<GitHubPinIssuePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "pinIssue",
+                child -> selection.apply(new GitHubPinIssuePayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "PinIssueInput!", input, GitHubPinIssueInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R pinIssueComment(
+            final GitHubPinIssueCommentInput input, final Function<GitHubPinIssueCommentPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "pinIssueComment",
+                child -> selection.apply(new GitHubPinIssueCommentPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "PinIssueCommentInput!", input, GitHubPinIssueCommentInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R promoteRepositoryCustomProperty(
+            final GitHubPromoteRepositoryCustomPropertyInput input,
+            final Function<GitHubPromoteRepositoryCustomPropertyPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "promoteRepositoryCustomProperty",
+                child -> selection.apply(new GitHubPromoteRepositoryCustomPropertyPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "PromoteRepositoryCustomPropertyInput!",
+                        input,
+                        GitHubPromoteRepositoryCustomPropertyInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R publishSponsorsTier(
+            final GitHubPublishSponsorsTierInput input,
+            final Function<GitHubPublishSponsorsTierPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "publishSponsorsTier",
+                child -> selection.apply(new GitHubPublishSponsorsTierPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "PublishSponsorsTierInput!", input, GitHubPublishSponsorsTierInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R regenerateEnterpriseIdentityProviderRecoveryCodes(
+            final GitHubRegenerateEnterpriseIdentityProviderRecoveryCodesInput input,
+            final Function<GitHubRegenerateEnterpriseIdentityProviderRecoveryCodesPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "regenerateEnterpriseIdentityProviderRecoveryCodes",
+                child -> selection.apply(
+                        new GitHubRegenerateEnterpriseIdentityProviderRecoveryCodesPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "RegenerateEnterpriseIdentityProviderRecoveryCodesInput!",
+                        input,
+                        GitHubRegenerateEnterpriseIdentityProviderRecoveryCodesInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R regenerateVerifiableDomainToken(
+            final GitHubRegenerateVerifiableDomainTokenInput input,
+            final Function<GitHubRegenerateVerifiableDomainTokenPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "regenerateVerifiableDomainToken",
+                child -> selection.apply(new GitHubRegenerateVerifiableDomainTokenPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "RegenerateVerifiableDomainTokenInput!",
+                        input,
+                        GitHubRegenerateVerifiableDomainTokenInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R rejectDeployments(
+            final GitHubRejectDeploymentsInput input,
+            final Function<GitHubRejectDeploymentsPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "rejectDeployments",
+                child -> selection.apply(new GitHubRejectDeploymentsPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "RejectDeploymentsInput!", input, GitHubRejectDeploymentsInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R rejectPendingIssueSuggestions(
+            final GitHubRejectPendingIssueSuggestionsInput input,
+            final Function<GitHubRejectPendingIssueSuggestionsPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "rejectPendingIssueSuggestions",
+                child -> selection.apply(new GitHubRejectPendingIssueSuggestionsPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "RejectPendingIssueSuggestionsInput!",
+                        input,
+                        GitHubRejectPendingIssueSuggestionsInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R removeAssigneesFromAssignable(
+            final GitHubRemoveAssigneesFromAssignableInput input,
+            final Function<GitHubRemoveAssigneesFromAssignablePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "removeAssigneesFromAssignable",
+                child -> selection.apply(new GitHubRemoveAssigneesFromAssignablePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "RemoveAssigneesFromAssignableInput!",
+                        input,
+                        GitHubRemoveAssigneesFromAssignableInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R removeBlockedBy(
+            final GitHubRemoveBlockedByInput input, final Function<GitHubRemoveBlockedByPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "removeBlockedBy",
+                child -> selection.apply(new GitHubRemoveBlockedByPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "RemoveBlockedByInput!", input, GitHubRemoveBlockedByInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R removeCloseIssueReferences(
+            final GitHubRemoveCloseIssueReferencesInput input,
+            final Function<GitHubRemoveCloseIssueReferencesPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "removeCloseIssueReferences",
+                child -> selection.apply(new GitHubRemoveCloseIssueReferencesPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "RemoveCloseIssueReferencesInput!",
+                        input,
+                        GitHubRemoveCloseIssueReferencesInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R removeEnterpriseAdmin(
+            final GitHubRemoveEnterpriseAdminInput input,
+            final Function<GitHubRemoveEnterpriseAdminPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "removeEnterpriseAdmin",
+                child -> selection.apply(new GitHubRemoveEnterpriseAdminPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "RemoveEnterpriseAdminInput!",
+                        input,
+                        GitHubRemoveEnterpriseAdminInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R removeEnterpriseIdentityProvider(
+            final GitHubRemoveEnterpriseIdentityProviderInput input,
+            final Function<GitHubRemoveEnterpriseIdentityProviderPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "removeEnterpriseIdentityProvider",
+                child -> selection.apply(new GitHubRemoveEnterpriseIdentityProviderPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "RemoveEnterpriseIdentityProviderInput!",
+                        input,
+                        GitHubRemoveEnterpriseIdentityProviderInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R removeEnterpriseMember(
+            final GitHubRemoveEnterpriseMemberInput input,
+            final Function<GitHubRemoveEnterpriseMemberPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "removeEnterpriseMember",
+                child -> selection.apply(new GitHubRemoveEnterpriseMemberPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "RemoveEnterpriseMemberInput!",
+                        input,
+                        GitHubRemoveEnterpriseMemberInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R removeEnterpriseOrganization(
+            final GitHubRemoveEnterpriseOrganizationInput input,
+            final Function<GitHubRemoveEnterpriseOrganizationPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "removeEnterpriseOrganization",
+                child -> selection.apply(new GitHubRemoveEnterpriseOrganizationPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "RemoveEnterpriseOrganizationInput!",
+                        input,
+                        GitHubRemoveEnterpriseOrganizationInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R removeEnterpriseSupportEntitlement(
+            final GitHubRemoveEnterpriseSupportEntitlementInput input,
+            final Function<GitHubRemoveEnterpriseSupportEntitlementPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "removeEnterpriseSupportEntitlement",
+                child -> selection.apply(new GitHubRemoveEnterpriseSupportEntitlementPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "RemoveEnterpriseSupportEntitlementInput!",
+                        input,
+                        GitHubRemoveEnterpriseSupportEntitlementInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R removeLabelsFromLabelable(
+            final GitHubRemoveLabelsFromLabelableInput input,
+            final Function<GitHubRemoveLabelsFromLabelablePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "removeLabelsFromLabelable",
+                child -> selection.apply(new GitHubRemoveLabelsFromLabelablePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "RemoveLabelsFromLabelableInput!",
+                        input,
+                        GitHubRemoveLabelsFromLabelableInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R removeOutsideCollaborator(
+            final GitHubRemoveOutsideCollaboratorInput input,
+            final Function<GitHubRemoveOutsideCollaboratorPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "removeOutsideCollaborator",
+                child -> selection.apply(new GitHubRemoveOutsideCollaboratorPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "RemoveOutsideCollaboratorInput!",
+                        input,
+                        GitHubRemoveOutsideCollaboratorInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R removePullRequestCreationCapBypassUsers(
+            final GitHubRemovePullRequestCreationCapBypassUsersInput input,
+            final Function<GitHubRemovePullRequestCreationCapBypassUsersPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "removePullRequestCreationCapBypassUsers",
+                child -> selection.apply(new GitHubRemovePullRequestCreationCapBypassUsersPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "RemovePullRequestCreationCapBypassUsersInput!",
+                        input,
+                        GitHubRemovePullRequestCreationCapBypassUsersInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R removeReaction(
+            final GitHubRemoveReactionInput input, final Function<GitHubRemoveReactionPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "removeReaction",
+                child -> selection.apply(new GitHubRemoveReactionPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "RemoveReactionInput!", input, GitHubRemoveReactionInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R removeRelatesTo(
+            final GitHubRemoveRelatesToInput input, final Function<GitHubRemoveRelatesToPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "removeRelatesTo",
+                child -> selection.apply(new GitHubRemoveRelatesToPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "RemoveRelatesToInput!", input, GitHubRemoveRelatesToInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R removeStar(
+            final GitHubRemoveStarInput input, final Function<GitHubRemoveStarPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "removeStar",
+                child -> selection.apply(new GitHubRemoveStarPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "RemoveStarInput!", input, GitHubRemoveStarInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R removeSubIssue(
+            final GitHubRemoveSubIssueInput input, final Function<GitHubRemoveSubIssuePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "removeSubIssue",
+                child -> selection.apply(new GitHubRemoveSubIssuePayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "RemoveSubIssueInput!", input, GitHubRemoveSubIssueInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R removeUpvote(
+            final GitHubRemoveUpvoteInput input, final Function<GitHubRemoveUpvotePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "removeUpvote",
+                child -> selection.apply(new GitHubRemoveUpvotePayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "RemoveUpvoteInput!", input, GitHubRemoveUpvoteInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R reopenDiscussion(
+            final GitHubReopenDiscussionInput input,
+            final Function<GitHubReopenDiscussionPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "reopenDiscussion",
+                child -> selection.apply(new GitHubReopenDiscussionPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "ReopenDiscussionInput!", input, GitHubReopenDiscussionInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R reopenIssue(
+            final GitHubReopenIssueInput input, final Function<GitHubReopenIssuePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "reopenIssue",
+                child -> selection.apply(new GitHubReopenIssuePayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "ReopenIssueInput!", input, GitHubReopenIssueInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R reopenPullRequest(
+            final GitHubReopenPullRequestInput input,
+            final Function<GitHubReopenPullRequestPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "reopenPullRequest",
+                child -> selection.apply(new GitHubReopenPullRequestPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "ReopenPullRequestInput!", input, GitHubReopenPullRequestInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R reorderEnvironment(
+            final GitHubReorderEnvironmentInput input,
+            final Function<GitHubReorderEnvironmentPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "reorderEnvironment",
+                child -> selection.apply(new GitHubReorderEnvironmentPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "ReorderEnvironmentInput!", input, GitHubReorderEnvironmentInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R replaceActorsForAssignable(
+            final GitHubReplaceActorsForAssignableInput input,
+            final Function<GitHubReplaceActorsForAssignablePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "replaceActorsForAssignable",
+                child -> selection.apply(new GitHubReplaceActorsForAssignablePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ReplaceActorsForAssignableInput!",
+                        input,
+                        GitHubReplaceActorsForAssignableInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R reprioritizeSubIssue(
+            final GitHubReprioritizeSubIssueInput input,
+            final Function<GitHubReprioritizeSubIssuePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "reprioritizeSubIssue",
+                child -> selection.apply(new GitHubReprioritizeSubIssuePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "ReprioritizeSubIssueInput!", input, GitHubReprioritizeSubIssueInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R requestCopilotCodeReview(
+            final GitHubRequestCopilotCodeReviewInput input,
+            final Function<GitHubRequestCopilotCodeReviewPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "requestCopilotCodeReview",
+                child -> selection.apply(new GitHubRequestCopilotCodeReviewPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "RequestCopilotCodeReviewInput!",
+                        input,
+                        GitHubRequestCopilotCodeReviewInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R requestReviews(
+            final GitHubRequestReviewsInput input, final Function<GitHubRequestReviewsPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "requestReviews",
+                child -> selection.apply(new GitHubRequestReviewsPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "RequestReviewsInput!", input, GitHubRequestReviewsInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R requestReviewsByLogin(
+            final GitHubRequestReviewsByLoginInput input,
+            final Function<GitHubRequestReviewsByLoginPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "requestReviewsByLogin",
+                child -> selection.apply(new GitHubRequestReviewsByLoginPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "RequestReviewsByLoginInput!",
+                        input,
+                        GitHubRequestReviewsByLoginInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R rerequestCheckSuite(
+            final GitHubRerequestCheckSuiteInput input,
+            final Function<GitHubRerequestCheckSuitePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "rerequestCheckSuite",
+                child -> selection.apply(new GitHubRerequestCheckSuitePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "RerequestCheckSuiteInput!", input, GitHubRerequestCheckSuiteInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R rerequestReviews(
+            final GitHubRerequestReviewsInput input,
+            final Function<GitHubRerequestReviewsPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "rerequestReviews",
+                child -> selection.apply(new GitHubRerequestReviewsPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "RerequestReviewsInput!", input, GitHubRerequestReviewsInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R resolveReviewThread(
+            final GitHubResolveReviewThreadInput input,
+            final Function<GitHubResolveReviewThreadPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "resolveReviewThread",
+                child -> selection.apply(new GitHubResolveReviewThreadPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "ResolveReviewThreadInput!", input, GitHubResolveReviewThreadInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R retireSponsorsTier(
+            final GitHubRetireSponsorsTierInput input,
+            final Function<GitHubRetireSponsorsTierPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "retireSponsorsTier",
+                child -> selection.apply(new GitHubRetireSponsorsTierPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "RetireSponsorsTierInput!", input, GitHubRetireSponsorsTierInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R revertPullRequest(
+            final GitHubRevertPullRequestInput input,
+            final Function<GitHubRevertPullRequestPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "revertPullRequest",
+                child -> selection.apply(new GitHubRevertPullRequestPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "RevertPullRequestInput!", input, GitHubRevertPullRequestInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R revokeEnterpriseOrganizationsMigratorRole(
+            final GitHubRevokeEnterpriseOrganizationsMigratorRoleInput input,
+            final Function<GitHubRevokeEnterpriseOrganizationsMigratorRolePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "revokeEnterpriseOrganizationsMigratorRole",
+                child -> selection.apply(new GitHubRevokeEnterpriseOrganizationsMigratorRolePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "RevokeEnterpriseOrganizationsMigratorRoleInput!",
+                        input,
+                        GitHubRevokeEnterpriseOrganizationsMigratorRoleInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R revokeMigratorRole(
+            final GitHubRevokeMigratorRoleInput input,
+            final Function<GitHubRevokeMigratorRolePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "revokeMigratorRole",
+                child -> selection.apply(new GitHubRevokeMigratorRolePayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "RevokeMigratorRoleInput!", input, GitHubRevokeMigratorRoleInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R setEnterpriseIdentityProvider(
+            final GitHubSetEnterpriseIdentityProviderInput input,
+            final Function<GitHubSetEnterpriseIdentityProviderPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "setEnterpriseIdentityProvider",
+                child -> selection.apply(new GitHubSetEnterpriseIdentityProviderPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "SetEnterpriseIdentityProviderInput!",
+                        input,
+                        GitHubSetEnterpriseIdentityProviderInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R setIssueFieldValue(
+            final GitHubSetIssueFieldValueInput input,
+            final Function<GitHubSetIssueFieldValuePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "setIssueFieldValue",
+                child -> selection.apply(new GitHubSetIssueFieldValuePayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "SetIssueFieldValueInput!", input, GitHubSetIssueFieldValueInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R setIssueStatus(
+            final GitHubSetIssueStatusInput input, final Function<GitHubSetIssueStatusPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "setIssueStatus",
+                child -> selection.apply(new GitHubSetIssueStatusPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "SetIssueStatusInput!", input, GitHubSetIssueStatusInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R setOrganizationInteractionLimit(
+            final GitHubSetOrganizationInteractionLimitInput input,
+            final Function<GitHubSetOrganizationInteractionLimitPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "setOrganizationInteractionLimit",
+                child -> selection.apply(new GitHubSetOrganizationInteractionLimitPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "SetOrganizationInteractionLimitInput!",
+                        input,
+                        GitHubSetOrganizationInteractionLimitInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R setRepositoryCustomPropertyValues(
+            final GitHubSetRepositoryCustomPropertyValuesInput input,
+            final Function<GitHubSetRepositoryCustomPropertyValuesPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "setRepositoryCustomPropertyValues",
+                child -> selection.apply(new GitHubSetRepositoryCustomPropertyValuesPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "SetRepositoryCustomPropertyValuesInput!",
+                        input,
+                        GitHubSetRepositoryCustomPropertyValuesInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R setRepositoryInteractionLimit(
+            final GitHubSetRepositoryInteractionLimitInput input,
+            final Function<GitHubSetRepositoryInteractionLimitPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "setRepositoryInteractionLimit",
+                child -> selection.apply(new GitHubSetRepositoryInteractionLimitPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "SetRepositoryInteractionLimitInput!",
+                        input,
+                        GitHubSetRepositoryInteractionLimitInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R setUserInteractionLimit(
+            final GitHubSetUserInteractionLimitInput input,
+            final Function<GitHubSetUserInteractionLimitPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "setUserInteractionLimit",
+                child -> selection.apply(new GitHubSetUserInteractionLimitPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "SetUserInteractionLimitInput!",
+                        input,
+                        GitHubSetUserInteractionLimitInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R startOrganizationMigration(
+            final GitHubStartOrganizationMigrationInput input,
+            final Function<GitHubStartOrganizationMigrationPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "startOrganizationMigration",
+                child -> selection.apply(new GitHubStartOrganizationMigrationPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "StartOrganizationMigrationInput!",
+                        input,
+                        GitHubStartOrganizationMigrationInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R startRepositoryMigration(
+            final GitHubStartRepositoryMigrationInput input,
+            final Function<GitHubStartRepositoryMigrationPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "startRepositoryMigration",
+                child -> selection.apply(new GitHubStartRepositoryMigrationPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "StartRepositoryMigrationInput!",
+                        input,
+                        GitHubStartRepositoryMigrationInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R submitPullRequestReview(
+            final GitHubSubmitPullRequestReviewInput input,
+            final Function<GitHubSubmitPullRequestReviewPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "submitPullRequestReview",
+                child -> selection.apply(new GitHubSubmitPullRequestReviewPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "SubmitPullRequestReviewInput!",
+                        input,
+                        GitHubSubmitPullRequestReviewInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R transferEnterpriseOrganization(
+            final GitHubTransferEnterpriseOrganizationInput input,
+            final Function<GitHubTransferEnterpriseOrganizationPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "transferEnterpriseOrganization",
+                child -> selection.apply(new GitHubTransferEnterpriseOrganizationPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "TransferEnterpriseOrganizationInput!",
+                        input,
+                        GitHubTransferEnterpriseOrganizationInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R transferIssue(
+            final GitHubTransferIssueInput input, final Function<GitHubTransferIssuePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "transferIssue",
+                child -> selection.apply(new GitHubTransferIssuePayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "TransferIssueInput!", input, GitHubTransferIssueInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R unarchiveProjectV2Item(
+            final GitHubUnarchiveProjectV2ItemInput input,
+            final Function<GitHubUnarchiveProjectV2ItemPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "unarchiveProjectV2Item",
+                child -> selection.apply(new GitHubUnarchiveProjectV2ItemPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UnarchiveProjectV2ItemInput!",
+                        input,
+                        GitHubUnarchiveProjectV2ItemInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R unarchivePullRequest(
+            final GitHubUnarchivePullRequestInput input,
+            final Function<GitHubUnarchivePullRequestPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "unarchivePullRequest",
+                child -> selection.apply(new GitHubUnarchivePullRequestPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "UnarchivePullRequestInput!", input, GitHubUnarchivePullRequestInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R unarchiveRepository(
+            final GitHubUnarchiveRepositoryInput input,
+            final Function<GitHubUnarchiveRepositoryPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "unarchiveRepository",
+                child -> selection.apply(new GitHubUnarchiveRepositoryPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "UnarchiveRepositoryInput!", input, GitHubUnarchiveRepositoryInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R unfollowOrganization(
+            final GitHubUnfollowOrganizationInput input,
+            final Function<GitHubUnfollowOrganizationPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "unfollowOrganization",
+                child -> selection.apply(new GitHubUnfollowOrganizationPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "UnfollowOrganizationInput!", input, GitHubUnfollowOrganizationInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R unfollowUser(
+            final GitHubUnfollowUserInput input, final Function<GitHubUnfollowUserPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "unfollowUser",
+                child -> selection.apply(new GitHubUnfollowUserPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UnfollowUserInput!", input, GitHubUnfollowUserInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R unlinkProjectV2FromRepository(
+            final GitHubUnlinkProjectV2FromRepositoryInput input,
+            final Function<GitHubUnlinkProjectV2FromRepositoryPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "unlinkProjectV2FromRepository",
+                child -> selection.apply(new GitHubUnlinkProjectV2FromRepositoryPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UnlinkProjectV2FromRepositoryInput!",
+                        input,
+                        GitHubUnlinkProjectV2FromRepositoryInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R unlinkProjectV2FromTeam(
+            final GitHubUnlinkProjectV2FromTeamInput input,
+            final Function<GitHubUnlinkProjectV2FromTeamPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "unlinkProjectV2FromTeam",
+                child -> selection.apply(new GitHubUnlinkProjectV2FromTeamPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UnlinkProjectV2FromTeamInput!",
+                        input,
+                        GitHubUnlinkProjectV2FromTeamInput::toVariable));
+    }
+
+    @Deprecated
+    @Override
+    public <R extends @Nullable Object> @Nullable R unlinkRepositoryFromProject(
+            final GitHubUnlinkRepositoryFromProjectInput input,
+            final Function<GitHubUnlinkRepositoryFromProjectPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "unlinkRepositoryFromProject",
+                child -> selection.apply(new GitHubUnlinkRepositoryFromProjectPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UnlinkRepositoryFromProjectInput!",
+                        input,
+                        GitHubUnlinkRepositoryFromProjectInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R unlockLockable(
+            final GitHubUnlockLockableInput input, final Function<GitHubUnlockLockablePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "unlockLockable",
+                child -> selection.apply(new GitHubUnlockLockablePayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UnlockLockableInput!", input, GitHubUnlockLockableInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R unmarkDiscussionCommentAsAnswer(
+            final GitHubUnmarkDiscussionCommentAsAnswerInput input,
+            final Function<GitHubUnmarkDiscussionCommentAsAnswerPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "unmarkDiscussionCommentAsAnswer",
+                child -> selection.apply(new GitHubUnmarkDiscussionCommentAsAnswerPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UnmarkDiscussionCommentAsAnswerInput!",
+                        input,
+                        GitHubUnmarkDiscussionCommentAsAnswerInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R unmarkFileAsViewed(
+            final GitHubUnmarkFileAsViewedInput input,
+            final Function<GitHubUnmarkFileAsViewedPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "unmarkFileAsViewed",
+                child -> selection.apply(new GitHubUnmarkFileAsViewedPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UnmarkFileAsViewedInput!", input, GitHubUnmarkFileAsViewedInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R unmarkIssueAsDuplicate(
+            final GitHubUnmarkIssueAsDuplicateInput input,
+            final Function<GitHubUnmarkIssueAsDuplicatePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "unmarkIssueAsDuplicate",
+                child -> selection.apply(new GitHubUnmarkIssueAsDuplicatePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UnmarkIssueAsDuplicateInput!",
+                        input,
+                        GitHubUnmarkIssueAsDuplicateInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R unmarkProjectV2AsTemplate(
+            final GitHubUnmarkProjectV2AsTemplateInput input,
+            final Function<GitHubUnmarkProjectV2AsTemplatePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "unmarkProjectV2AsTemplate",
+                child -> selection.apply(new GitHubUnmarkProjectV2AsTemplatePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UnmarkProjectV2AsTemplateInput!",
+                        input,
+                        GitHubUnmarkProjectV2AsTemplateInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R unminimizeComment(
+            final GitHubUnminimizeCommentInput input,
+            final Function<GitHubUnminimizeCommentPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "unminimizeComment",
+                child -> selection.apply(new GitHubUnminimizeCommentPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UnminimizeCommentInput!", input, GitHubUnminimizeCommentInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R unpinIssue(
+            final GitHubUnpinIssueInput input, final Function<GitHubUnpinIssuePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "unpinIssue",
+                child -> selection.apply(new GitHubUnpinIssuePayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UnpinIssueInput!", input, GitHubUnpinIssueInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R unpinIssueComment(
+            final GitHubUnpinIssueCommentInput input,
+            final Function<GitHubUnpinIssueCommentPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "unpinIssueComment",
+                child -> selection.apply(new GitHubUnpinIssueCommentPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UnpinIssueCommentInput!", input, GitHubUnpinIssueCommentInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R unresolveReviewThread(
+            final GitHubUnresolveReviewThreadInput input,
+            final Function<GitHubUnresolveReviewThreadPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "unresolveReviewThread",
+                child -> selection.apply(new GitHubUnresolveReviewThreadPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UnresolveReviewThreadInput!",
+                        input,
+                        GitHubUnresolveReviewThreadInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateBranchProtectionRule(
+            final GitHubUpdateBranchProtectionRuleInput input,
+            final Function<GitHubUpdateBranchProtectionRulePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateBranchProtectionRule",
+                child -> selection.apply(new GitHubUpdateBranchProtectionRulePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateBranchProtectionRuleInput!",
+                        input,
+                        GitHubUpdateBranchProtectionRuleInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateCheckRun(
+            final GitHubUpdateCheckRunInput input, final Function<GitHubUpdateCheckRunPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateCheckRun",
+                child -> selection.apply(new GitHubUpdateCheckRunPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UpdateCheckRunInput!", input, GitHubUpdateCheckRunInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateCheckSuitePreferences(
+            final GitHubUpdateCheckSuitePreferencesInput input,
+            final Function<GitHubUpdateCheckSuitePreferencesPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateCheckSuitePreferences",
+                child -> selection.apply(new GitHubUpdateCheckSuitePreferencesPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateCheckSuitePreferencesInput!",
+                        input,
+                        GitHubUpdateCheckSuitePreferencesInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateDiscussion(
+            final GitHubUpdateDiscussionInput input,
+            final Function<GitHubUpdateDiscussionPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateDiscussion",
+                child -> selection.apply(new GitHubUpdateDiscussionPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UpdateDiscussionInput!", input, GitHubUpdateDiscussionInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateDiscussionComment(
+            final GitHubUpdateDiscussionCommentInput input,
+            final Function<GitHubUpdateDiscussionCommentPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateDiscussionComment",
+                child -> selection.apply(new GitHubUpdateDiscussionCommentPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateDiscussionCommentInput!",
+                        input,
+                        GitHubUpdateDiscussionCommentInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateEnterpriseAdministratorRole(
+            final GitHubUpdateEnterpriseAdministratorRoleInput input,
+            final Function<GitHubUpdateEnterpriseAdministratorRolePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateEnterpriseAdministratorRole",
+                child -> selection.apply(new GitHubUpdateEnterpriseAdministratorRolePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateEnterpriseAdministratorRoleInput!",
+                        input,
+                        GitHubUpdateEnterpriseAdministratorRoleInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateEnterpriseAllowPrivateRepositoryForkingSetting(
+            final GitHubUpdateEnterpriseAllowPrivateRepositoryForkingSettingInput input,
+            final Function<GitHubUpdateEnterpriseAllowPrivateRepositoryForkingSettingPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateEnterpriseAllowPrivateRepositoryForkingSetting",
+                child -> selection.apply(
+                        new GitHubUpdateEnterpriseAllowPrivateRepositoryForkingSettingPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateEnterpriseAllowPrivateRepositoryForkingSettingInput!",
+                        input,
+                        GitHubUpdateEnterpriseAllowPrivateRepositoryForkingSettingInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateEnterpriseCopilotCodeReviewPolicy(
+            final GitHubUpdateEnterpriseCopilotCodeReviewPolicyInput input,
+            final Function<GitHubUpdateEnterpriseCopilotCodeReviewPolicyPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateEnterpriseCopilotCodeReviewPolicy",
+                child -> selection.apply(new GitHubUpdateEnterpriseCopilotCodeReviewPolicyPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateEnterpriseCopilotCodeReviewPolicyInput!",
+                        input,
+                        GitHubUpdateEnterpriseCopilotCodeReviewPolicyInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateEnterpriseDefaultRepositoryPermissionSetting(
+            final GitHubUpdateEnterpriseDefaultRepositoryPermissionSettingInput input,
+            final Function<GitHubUpdateEnterpriseDefaultRepositoryPermissionSettingPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateEnterpriseDefaultRepositoryPermissionSetting",
+                child -> selection.apply(
+                        new GitHubUpdateEnterpriseDefaultRepositoryPermissionSettingPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateEnterpriseDefaultRepositoryPermissionSettingInput!",
+                        input,
+                        GitHubUpdateEnterpriseDefaultRepositoryPermissionSettingInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateEnterpriseDeployKeySetting(
+            final GitHubUpdateEnterpriseDeployKeySettingInput input,
+            final Function<GitHubUpdateEnterpriseDeployKeySettingPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateEnterpriseDeployKeySetting",
+                child -> selection.apply(new GitHubUpdateEnterpriseDeployKeySettingPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateEnterpriseDeployKeySettingInput!",
+                        input,
+                        GitHubUpdateEnterpriseDeployKeySettingInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateEnterpriseMembersCanChangeRepositoryVisibilitySetting(
+            final GitHubUpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingInput input,
+            final Function<GitHubUpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayloadSelector, R>
+                    selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateEnterpriseMembersCanChangeRepositoryVisibilitySetting",
+                child -> selection.apply(
+                        new GitHubUpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayloadSelectorImpl(
+                                child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingInput!",
+                        input,
+                        GitHubUpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateEnterpriseMembersCanCreateRepositoriesSetting(
+            final GitHubUpdateEnterpriseMembersCanCreateRepositoriesSettingInput input,
+            final Function<GitHubUpdateEnterpriseMembersCanCreateRepositoriesSettingPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateEnterpriseMembersCanCreateRepositoriesSetting",
+                child -> selection.apply(
+                        new GitHubUpdateEnterpriseMembersCanCreateRepositoriesSettingPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateEnterpriseMembersCanCreateRepositoriesSettingInput!",
+                        input,
+                        GitHubUpdateEnterpriseMembersCanCreateRepositoriesSettingInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateEnterpriseMembersCanDeleteIssuesSetting(
+            final GitHubUpdateEnterpriseMembersCanDeleteIssuesSettingInput input,
+            final Function<GitHubUpdateEnterpriseMembersCanDeleteIssuesSettingPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateEnterpriseMembersCanDeleteIssuesSetting",
+                child -> selection.apply(
+                        new GitHubUpdateEnterpriseMembersCanDeleteIssuesSettingPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateEnterpriseMembersCanDeleteIssuesSettingInput!",
+                        input,
+                        GitHubUpdateEnterpriseMembersCanDeleteIssuesSettingInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateEnterpriseMembersCanDeleteRepositoriesSetting(
+            final GitHubUpdateEnterpriseMembersCanDeleteRepositoriesSettingInput input,
+            final Function<GitHubUpdateEnterpriseMembersCanDeleteRepositoriesSettingPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateEnterpriseMembersCanDeleteRepositoriesSetting",
+                child -> selection.apply(
+                        new GitHubUpdateEnterpriseMembersCanDeleteRepositoriesSettingPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateEnterpriseMembersCanDeleteRepositoriesSettingInput!",
+                        input,
+                        GitHubUpdateEnterpriseMembersCanDeleteRepositoriesSettingInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateEnterpriseMembersCanInviteCollaboratorsSetting(
+            final GitHubUpdateEnterpriseMembersCanInviteCollaboratorsSettingInput input,
+            final Function<GitHubUpdateEnterpriseMembersCanInviteCollaboratorsSettingPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateEnterpriseMembersCanInviteCollaboratorsSetting",
+                child -> selection.apply(
+                        new GitHubUpdateEnterpriseMembersCanInviteCollaboratorsSettingPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateEnterpriseMembersCanInviteCollaboratorsSettingInput!",
+                        input,
+                        GitHubUpdateEnterpriseMembersCanInviteCollaboratorsSettingInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateEnterpriseMembersCanMakePurchasesSetting(
+            final GitHubUpdateEnterpriseMembersCanMakePurchasesSettingInput input,
+            final Function<GitHubUpdateEnterpriseMembersCanMakePurchasesSettingPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateEnterpriseMembersCanMakePurchasesSetting",
+                child -> selection.apply(
+                        new GitHubUpdateEnterpriseMembersCanMakePurchasesSettingPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateEnterpriseMembersCanMakePurchasesSettingInput!",
+                        input,
+                        GitHubUpdateEnterpriseMembersCanMakePurchasesSettingInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateEnterpriseMembersCanUpdateProtectedBranchesSetting(
+            final GitHubUpdateEnterpriseMembersCanUpdateProtectedBranchesSettingInput input,
+            final Function<GitHubUpdateEnterpriseMembersCanUpdateProtectedBranchesSettingPayloadSelector, R>
+                    selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateEnterpriseMembersCanUpdateProtectedBranchesSetting",
+                child -> selection.apply(
+                        new GitHubUpdateEnterpriseMembersCanUpdateProtectedBranchesSettingPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateEnterpriseMembersCanUpdateProtectedBranchesSettingInput!",
+                        input,
+                        GitHubUpdateEnterpriseMembersCanUpdateProtectedBranchesSettingInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateEnterpriseMembersCanViewDependencyInsightsSetting(
+            final GitHubUpdateEnterpriseMembersCanViewDependencyInsightsSettingInput input,
+            final Function<GitHubUpdateEnterpriseMembersCanViewDependencyInsightsSettingPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateEnterpriseMembersCanViewDependencyInsightsSetting",
+                child -> selection.apply(
+                        new GitHubUpdateEnterpriseMembersCanViewDependencyInsightsSettingPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateEnterpriseMembersCanViewDependencyInsightsSettingInput!",
+                        input,
+                        GitHubUpdateEnterpriseMembersCanViewDependencyInsightsSettingInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateEnterpriseOrganizationProjectsSetting(
+            final GitHubUpdateEnterpriseOrganizationProjectsSettingInput input,
+            final Function<GitHubUpdateEnterpriseOrganizationProjectsSettingPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateEnterpriseOrganizationProjectsSetting",
+                child -> selection.apply(
+                        new GitHubUpdateEnterpriseOrganizationProjectsSettingPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateEnterpriseOrganizationProjectsSettingInput!",
+                        input,
+                        GitHubUpdateEnterpriseOrganizationProjectsSettingInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateEnterpriseOwnerOrganizationRole(
+            final GitHubUpdateEnterpriseOwnerOrganizationRoleInput input,
+            final Function<GitHubUpdateEnterpriseOwnerOrganizationRolePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateEnterpriseOwnerOrganizationRole",
+                child -> selection.apply(new GitHubUpdateEnterpriseOwnerOrganizationRolePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateEnterpriseOwnerOrganizationRoleInput!",
+                        input,
+                        GitHubUpdateEnterpriseOwnerOrganizationRoleInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateEnterpriseProfile(
+            final GitHubUpdateEnterpriseProfileInput input,
+            final Function<GitHubUpdateEnterpriseProfilePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateEnterpriseProfile",
+                child -> selection.apply(new GitHubUpdateEnterpriseProfilePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateEnterpriseProfileInput!",
+                        input,
+                        GitHubUpdateEnterpriseProfileInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateEnterpriseRepositoryProjectsSetting(
+            final GitHubUpdateEnterpriseRepositoryProjectsSettingInput input,
+            final Function<GitHubUpdateEnterpriseRepositoryProjectsSettingPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateEnterpriseRepositoryProjectsSetting",
+                child -> selection.apply(new GitHubUpdateEnterpriseRepositoryProjectsSettingPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateEnterpriseRepositoryProjectsSettingInput!",
+                        input,
+                        GitHubUpdateEnterpriseRepositoryProjectsSettingInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateEnterpriseTwoFactorAuthenticationDisallowedMethodsSetting(
+            final GitHubUpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingInput input,
+            final Function<GitHubUpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingPayloadSelector, R>
+                    selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateEnterpriseTwoFactorAuthenticationDisallowedMethodsSetting",
+                child -> selection.apply(
+                        new GitHubUpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingPayloadSelectorImpl(
+                                child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingInput!",
+                        input,
+                        GitHubUpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateEnterpriseTwoFactorAuthenticationRequiredSetting(
+            final GitHubUpdateEnterpriseTwoFactorAuthenticationRequiredSettingInput input,
+            final Function<GitHubUpdateEnterpriseTwoFactorAuthenticationRequiredSettingPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateEnterpriseTwoFactorAuthenticationRequiredSetting",
+                child -> selection.apply(
+                        new GitHubUpdateEnterpriseTwoFactorAuthenticationRequiredSettingPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateEnterpriseTwoFactorAuthenticationRequiredSettingInput!",
+                        input,
+                        GitHubUpdateEnterpriseTwoFactorAuthenticationRequiredSettingInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateEnvironment(
+            final GitHubUpdateEnvironmentInput input,
+            final Function<GitHubUpdateEnvironmentPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateEnvironment",
+                child -> selection.apply(new GitHubUpdateEnvironmentPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UpdateEnvironmentInput!", input, GitHubUpdateEnvironmentInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateIpAllowListEnabledSetting(
+            final GitHubUpdateIpAllowListEnabledSettingInput input,
+            final Function<GitHubUpdateIpAllowListEnabledSettingPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateIpAllowListEnabledSetting",
+                child -> selection.apply(new GitHubUpdateIpAllowListEnabledSettingPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateIpAllowListEnabledSettingInput!",
+                        input,
+                        GitHubUpdateIpAllowListEnabledSettingInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateIpAllowListEntry(
+            final GitHubUpdateIpAllowListEntryInput input,
+            final Function<GitHubUpdateIpAllowListEntryPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateIpAllowListEntry",
+                child -> selection.apply(new GitHubUpdateIpAllowListEntryPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateIpAllowListEntryInput!",
+                        input,
+                        GitHubUpdateIpAllowListEntryInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateIpAllowListForInstalledAppsEnabledSetting(
+            final GitHubUpdateIpAllowListForInstalledAppsEnabledSettingInput input,
+            final Function<GitHubUpdateIpAllowListForInstalledAppsEnabledSettingPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateIpAllowListForInstalledAppsEnabledSetting",
+                child -> selection.apply(
+                        new GitHubUpdateIpAllowListForInstalledAppsEnabledSettingPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateIpAllowListForInstalledAppsEnabledSettingInput!",
+                        input,
+                        GitHubUpdateIpAllowListForInstalledAppsEnabledSettingInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateIpAllowListUserLevelEnforcementEnabledSetting(
+            final GitHubUpdateIpAllowListUserLevelEnforcementEnabledSettingInput input,
+            final Function<GitHubUpdateIpAllowListUserLevelEnforcementEnabledSettingPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateIpAllowListUserLevelEnforcementEnabledSetting",
+                child -> selection.apply(
+                        new GitHubUpdateIpAllowListUserLevelEnforcementEnabledSettingPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateIpAllowListUserLevelEnforcementEnabledSettingInput!",
+                        input,
+                        GitHubUpdateIpAllowListUserLevelEnforcementEnabledSettingInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateIssue(
+            final GitHubUpdateIssueInput input, final Function<GitHubUpdateIssuePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateIssue",
+                child -> selection.apply(new GitHubUpdateIssuePayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UpdateIssueInput!", input, GitHubUpdateIssueInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateIssueComment(
+            final GitHubUpdateIssueCommentInput input,
+            final Function<GitHubUpdateIssueCommentPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateIssueComment",
+                child -> selection.apply(new GitHubUpdateIssueCommentPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UpdateIssueCommentInput!", input, GitHubUpdateIssueCommentInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateIssueField(
+            final GitHubUpdateIssueFieldInput input,
+            final Function<GitHubUpdateIssueFieldPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateIssueField",
+                child -> selection.apply(new GitHubUpdateIssueFieldPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UpdateIssueFieldInput!", input, GitHubUpdateIssueFieldInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateIssueFieldValue(
+            final GitHubUpdateIssueFieldValueInput input,
+            final Function<GitHubUpdateIssueFieldValuePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateIssueFieldValue",
+                child -> selection.apply(new GitHubUpdateIssueFieldValuePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateIssueFieldValueInput!",
+                        input,
+                        GitHubUpdateIssueFieldValueInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateIssueIssueType(
+            final GitHubUpdateIssueIssueTypeInput input,
+            final Function<GitHubUpdateIssueIssueTypePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateIssueIssueType",
+                child -> selection.apply(new GitHubUpdateIssueIssueTypePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "UpdateIssueIssueTypeInput!", input, GitHubUpdateIssueIssueTypeInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateIssueType(
+            final GitHubUpdateIssueTypeInput input, final Function<GitHubUpdateIssueTypePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateIssueType",
+                child -> selection.apply(new GitHubUpdateIssueTypePayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UpdateIssueTypeInput!", input, GitHubUpdateIssueTypeInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateLabel(
+            final GitHubUpdateLabelInput input, final Function<GitHubUpdateLabelPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateLabel",
+                child -> selection.apply(new GitHubUpdateLabelPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UpdateLabelInput!", input, GitHubUpdateLabelInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateNotificationRestrictionSetting(
+            final GitHubUpdateNotificationRestrictionSettingInput input,
+            final Function<GitHubUpdateNotificationRestrictionSettingPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateNotificationRestrictionSetting",
+                child -> selection.apply(new GitHubUpdateNotificationRestrictionSettingPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateNotificationRestrictionSettingInput!",
+                        input,
+                        GitHubUpdateNotificationRestrictionSettingInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateOrganizationAllowPrivateRepositoryForkingSetting(
+            final GitHubUpdateOrganizationAllowPrivateRepositoryForkingSettingInput input,
+            final Function<GitHubUpdateOrganizationAllowPrivateRepositoryForkingSettingPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateOrganizationAllowPrivateRepositoryForkingSetting",
+                child -> selection.apply(
+                        new GitHubUpdateOrganizationAllowPrivateRepositoryForkingSettingPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateOrganizationAllowPrivateRepositoryForkingSettingInput!",
+                        input,
+                        GitHubUpdateOrganizationAllowPrivateRepositoryForkingSettingInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateOrganizationCopilotCodeReviewPolicy(
+            final GitHubUpdateOrganizationCopilotCodeReviewPolicyInput input,
+            final Function<GitHubUpdateOrganizationCopilotCodeReviewPolicyPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateOrganizationCopilotCodeReviewPolicy",
+                child -> selection.apply(new GitHubUpdateOrganizationCopilotCodeReviewPolicyPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateOrganizationCopilotCodeReviewPolicyInput!",
+                        input,
+                        GitHubUpdateOrganizationCopilotCodeReviewPolicyInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateOrganizationCopilotCodeReviewRunnerConfiguration(
+            final GitHubUpdateOrganizationCopilotCodeReviewRunnerConfigurationInput input,
+            final Function<GitHubUpdateOrganizationCopilotCodeReviewRunnerConfigurationPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateOrganizationCopilotCodeReviewRunnerConfiguration",
+                child -> selection.apply(
+                        new GitHubUpdateOrganizationCopilotCodeReviewRunnerConfigurationPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateOrganizationCopilotCodeReviewRunnerConfigurationInput!",
+                        input,
+                        GitHubUpdateOrganizationCopilotCodeReviewRunnerConfigurationInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateOrganizationCopilotCodeReviewSettings(
+            final GitHubUpdateOrganizationCopilotCodeReviewSettingsInput input,
+            final Function<GitHubUpdateOrganizationCopilotCodeReviewSettingsPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateOrganizationCopilotCodeReviewSettings",
+                child -> selection.apply(
+                        new GitHubUpdateOrganizationCopilotCodeReviewSettingsPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateOrganizationCopilotCodeReviewSettingsInput!",
+                        input,
+                        GitHubUpdateOrganizationCopilotCodeReviewSettingsInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateOrganizationWebCommitSignoffSetting(
+            final GitHubUpdateOrganizationWebCommitSignoffSettingInput input,
+            final Function<GitHubUpdateOrganizationWebCommitSignoffSettingPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateOrganizationWebCommitSignoffSetting",
+                child -> selection.apply(new GitHubUpdateOrganizationWebCommitSignoffSettingPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateOrganizationWebCommitSignoffSettingInput!",
+                        input,
+                        GitHubUpdateOrganizationWebCommitSignoffSettingInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updatePatreonSponsorability(
+            final GitHubUpdatePatreonSponsorabilityInput input,
+            final Function<GitHubUpdatePatreonSponsorabilityPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updatePatreonSponsorability",
+                child -> selection.apply(new GitHubUpdatePatreonSponsorabilityPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdatePatreonSponsorabilityInput!",
+                        input,
+                        GitHubUpdatePatreonSponsorabilityInput::toVariable));
+    }
+
+    @Deprecated
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateProject(
+            final GitHubUpdateProjectInput input, final Function<GitHubUpdateProjectPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateProject",
+                child -> selection.apply(new GitHubUpdateProjectPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UpdateProjectInput!", input, GitHubUpdateProjectInput::toVariable));
+    }
+
+    @Deprecated
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateProjectCard(
+            final GitHubUpdateProjectCardInput input,
+            final Function<GitHubUpdateProjectCardPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateProjectCard",
+                child -> selection.apply(new GitHubUpdateProjectCardPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UpdateProjectCardInput!", input, GitHubUpdateProjectCardInput::toVariable));
+    }
+
+    @Deprecated
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateProjectColumn(
+            final GitHubUpdateProjectColumnInput input,
+            final Function<GitHubUpdateProjectColumnPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateProjectColumn",
+                child -> selection.apply(new GitHubUpdateProjectColumnPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "UpdateProjectColumnInput!", input, GitHubUpdateProjectColumnInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateProjectV2(
+            final GitHubUpdateProjectV2Input input, final Function<GitHubUpdateProjectV2PayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateProjectV2",
+                child -> selection.apply(new GitHubUpdateProjectV2PayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UpdateProjectV2Input!", input, GitHubUpdateProjectV2Input::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateProjectV2Collaborators(
+            final GitHubUpdateProjectV2CollaboratorsInput input,
+            final Function<GitHubUpdateProjectV2CollaboratorsPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateProjectV2Collaborators",
+                child -> selection.apply(new GitHubUpdateProjectV2CollaboratorsPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateProjectV2CollaboratorsInput!",
+                        input,
+                        GitHubUpdateProjectV2CollaboratorsInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateProjectV2DraftIssue(
+            final GitHubUpdateProjectV2DraftIssueInput input,
+            final Function<GitHubUpdateProjectV2DraftIssuePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateProjectV2DraftIssue",
+                child -> selection.apply(new GitHubUpdateProjectV2DraftIssuePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateProjectV2DraftIssueInput!",
+                        input,
+                        GitHubUpdateProjectV2DraftIssueInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateProjectV2Field(
+            final GitHubUpdateProjectV2FieldInput input,
+            final Function<GitHubUpdateProjectV2FieldPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateProjectV2Field",
+                child -> selection.apply(new GitHubUpdateProjectV2FieldPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "UpdateProjectV2FieldInput!", input, GitHubUpdateProjectV2FieldInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateProjectV2ItemFieldValue(
+            final GitHubUpdateProjectV2ItemFieldValueInput input,
+            final Function<GitHubUpdateProjectV2ItemFieldValuePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateProjectV2ItemFieldValue",
+                child -> selection.apply(new GitHubUpdateProjectV2ItemFieldValuePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateProjectV2ItemFieldValueInput!",
+                        input,
+                        GitHubUpdateProjectV2ItemFieldValueInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateProjectV2ItemPosition(
+            final GitHubUpdateProjectV2ItemPositionInput input,
+            final Function<GitHubUpdateProjectV2ItemPositionPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateProjectV2ItemPosition",
+                child -> selection.apply(new GitHubUpdateProjectV2ItemPositionPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateProjectV2ItemPositionInput!",
+                        input,
+                        GitHubUpdateProjectV2ItemPositionInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateProjectV2StatusUpdate(
+            final GitHubUpdateProjectV2StatusUpdateInput input,
+            final Function<GitHubUpdateProjectV2StatusUpdatePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateProjectV2StatusUpdate",
+                child -> selection.apply(new GitHubUpdateProjectV2StatusUpdatePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateProjectV2StatusUpdateInput!",
+                        input,
+                        GitHubUpdateProjectV2StatusUpdateInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateProjectV2View(
+            final GitHubUpdateProjectV2ViewInput input,
+            final Function<GitHubUpdateProjectV2ViewPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateProjectV2View",
+                child -> selection.apply(new GitHubUpdateProjectV2ViewPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "UpdateProjectV2ViewInput!", input, GitHubUpdateProjectV2ViewInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updatePullRequest(
+            final GitHubUpdatePullRequestInput input,
+            final Function<GitHubUpdatePullRequestPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updatePullRequest",
+                child -> selection.apply(new GitHubUpdatePullRequestPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UpdatePullRequestInput!", input, GitHubUpdatePullRequestInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updatePullRequestBranch(
+            final GitHubUpdatePullRequestBranchInput input,
+            final Function<GitHubUpdatePullRequestBranchPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updatePullRequestBranch",
+                child -> selection.apply(new GitHubUpdatePullRequestBranchPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdatePullRequestBranchInput!",
+                        input,
+                        GitHubUpdatePullRequestBranchInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updatePullRequestReview(
+            final GitHubUpdatePullRequestReviewInput input,
+            final Function<GitHubUpdatePullRequestReviewPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updatePullRequestReview",
+                child -> selection.apply(new GitHubUpdatePullRequestReviewPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdatePullRequestReviewInput!",
+                        input,
+                        GitHubUpdatePullRequestReviewInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updatePullRequestReviewComment(
+            final GitHubUpdatePullRequestReviewCommentInput input,
+            final Function<GitHubUpdatePullRequestReviewCommentPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updatePullRequestReviewComment",
+                child -> selection.apply(new GitHubUpdatePullRequestReviewCommentPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdatePullRequestReviewCommentInput!",
+                        input,
+                        GitHubUpdatePullRequestReviewCommentInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateRef(
+            final GitHubUpdateRefInput input, final Function<GitHubUpdateRefPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateRef",
+                child -> selection.apply(new GitHubUpdateRefPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UpdateRefInput!", input, GitHubUpdateRefInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateRefs(
+            final GitHubUpdateRefsInput input, final Function<GitHubUpdateRefsPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateRefs",
+                child -> selection.apply(new GitHubUpdateRefsPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UpdateRefsInput!", input, GitHubUpdateRefsInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateRepository(
+            final GitHubUpdateRepositoryInput input,
+            final Function<GitHubUpdateRepositoryPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateRepository",
+                child -> selection.apply(new GitHubUpdateRepositoryPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UpdateRepositoryInput!", input, GitHubUpdateRepositoryInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateRepositoryCopilotCodeReviewSettings(
+            final GitHubUpdateRepositoryCopilotCodeReviewSettingsInput input,
+            final Function<GitHubUpdateRepositoryCopilotCodeReviewSettingsPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateRepositoryCopilotCodeReviewSettings",
+                child -> selection.apply(new GitHubUpdateRepositoryCopilotCodeReviewSettingsPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateRepositoryCopilotCodeReviewSettingsInput!",
+                        input,
+                        GitHubUpdateRepositoryCopilotCodeReviewSettingsInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateRepositoryCustomProperty(
+            final GitHubUpdateRepositoryCustomPropertyInput input,
+            final Function<GitHubUpdateRepositoryCustomPropertyPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateRepositoryCustomProperty",
+                child -> selection.apply(new GitHubUpdateRepositoryCustomPropertyPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateRepositoryCustomPropertyInput!",
+                        input,
+                        GitHubUpdateRepositoryCustomPropertyInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateRepositoryRuleset(
+            final GitHubUpdateRepositoryRulesetInput input,
+            final Function<GitHubUpdateRepositoryRulesetPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateRepositoryRuleset",
+                child -> selection.apply(new GitHubUpdateRepositoryRulesetPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateRepositoryRulesetInput!",
+                        input,
+                        GitHubUpdateRepositoryRulesetInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateRepositoryWebCommitSignoffSetting(
+            final GitHubUpdateRepositoryWebCommitSignoffSettingInput input,
+            final Function<GitHubUpdateRepositoryWebCommitSignoffSettingPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateRepositoryWebCommitSignoffSetting",
+                child -> selection.apply(new GitHubUpdateRepositoryWebCommitSignoffSettingPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateRepositoryWebCommitSignoffSettingInput!",
+                        input,
+                        GitHubUpdateRepositoryWebCommitSignoffSettingInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateSponsorshipPreferences(
+            final GitHubUpdateSponsorshipPreferencesInput input,
+            final Function<GitHubUpdateSponsorshipPreferencesPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateSponsorshipPreferences",
+                child -> selection.apply(new GitHubUpdateSponsorshipPreferencesPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateSponsorshipPreferencesInput!",
+                        input,
+                        GitHubUpdateSponsorshipPreferencesInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateSubscription(
+            final GitHubUpdateSubscriptionInput input,
+            final Function<GitHubUpdateSubscriptionPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateSubscription",
+                child -> selection.apply(new GitHubUpdateSubscriptionPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UpdateSubscriptionInput!", input, GitHubUpdateSubscriptionInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateTeamReviewAssignment(
+            final GitHubUpdateTeamReviewAssignmentInput input,
+            final Function<GitHubUpdateTeamReviewAssignmentPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateTeamReviewAssignment",
+                child -> selection.apply(new GitHubUpdateTeamReviewAssignmentPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateTeamReviewAssignmentInput!",
+                        input,
+                        GitHubUpdateTeamReviewAssignmentInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateTeamsRepository(
+            final GitHubUpdateTeamsRepositoryInput input,
+            final Function<GitHubUpdateTeamsRepositoryPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateTeamsRepository",
+                child -> selection.apply(new GitHubUpdateTeamsRepositoryPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateTeamsRepositoryInput!",
+                        input,
+                        GitHubUpdateTeamsRepositoryInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateTopics(
+            final GitHubUpdateTopicsInput input, final Function<GitHubUpdateTopicsPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateTopics",
+                child -> selection.apply(new GitHubUpdateTopicsPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UpdateTopicsInput!", input, GitHubUpdateTopicsInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateUserList(
+            final GitHubUpdateUserListInput input, final Function<GitHubUpdateUserListPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateUserList",
+                child -> selection.apply(new GitHubUpdateUserListPayloadSelectorImpl(child)),
+                Argument.of(PARAM_INPUT, "UpdateUserListInput!", input, GitHubUpdateUserListInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R updateUserListsForItem(
+            final GitHubUpdateUserListsForItemInput input,
+            final Function<GitHubUpdateUserListsForItemPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "updateUserListsForItem",
+                child -> selection.apply(new GitHubUpdateUserListsForItemPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "UpdateUserListsForItemInput!",
+                        input,
+                        GitHubUpdateUserListsForItemInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R verifyVerifiableDomain(
+            final GitHubVerifyVerifiableDomainInput input,
+            final Function<GitHubVerifyVerifiableDomainPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "verifyVerifiableDomain",
+                child -> selection.apply(new GitHubVerifyVerifiableDomainPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "VerifyVerifiableDomainInput!",
+                        input,
+                        GitHubVerifyVerifiableDomainInput::toVariable));
+    }
+}

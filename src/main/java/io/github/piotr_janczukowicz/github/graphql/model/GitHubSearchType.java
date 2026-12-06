@@ -1,0 +1,38 @@
+package io.github.piotr_janczukowicz.github.graphql.model;
+
+import io.github.piotr_janczukowicz.util.EnumUtils;
+
+public enum GitHubSearchType {
+    DISCUSSION("DISCUSSION"),
+    ISSUE("ISSUE"),
+    ISSUE_ADVANCED("ISSUE_ADVANCED"),
+    ISSUE_HYBRID("ISSUE_HYBRID"),
+    ISSUE_SEMANTIC("ISSUE_SEMANTIC"),
+    REPOSITORY("REPOSITORY"),
+    USER("USER");
+
+    private static final EnumUtils.ValueIndex<GitHubSearchType> VALUE_INDEX =
+            EnumUtils.index(GitHubSearchType.class, GitHubSearchType::value);
+
+    private final String value;
+
+    GitHubSearchType(final String value) {
+        this.value = value;
+    }
+
+    public String value() {
+        return value;
+    }
+
+    /**
+     * Resolves the constant that has {@code value}.
+     *
+     * @param value the value of a constant
+     * @return the matching constant
+     * @throws NullPointerException if {@code value} is {@code null}
+     * @throws IllegalArgumentException if no constant has {@code value}
+     */
+    public static GitHubSearchType of(final String value) {
+        return VALUE_INDEX.require(value, "search type");
+    }
+}
