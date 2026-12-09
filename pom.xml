@@ -18,7 +18,7 @@
   <url>https://github.com/piotr-janczukowicz/github-graphql-client</url>
 
   <properties>
-    <common-core.version>10</common-core.version>
+    <common-core.version>11</common-core.version>
     <github-client.version>7</github-client.version>
     <junit.parallel.enabled>true</junit.parallel.enabled>
     <test.module.args>--add-opens io.github.piotr_janczukowicz.graphqlclient/io.github.piotr_janczukowicz.github.graphql=org.junit.platform.commons,ALL-UNNAMED --add-opens io.github.piotr_janczukowicz.graphqlclient/io.github.piotr_janczukowicz.github.graphql.internal=org.junit.platform.commons,ALL-UNNAMED</test.module.args>
