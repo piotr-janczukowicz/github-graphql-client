@@ -154,6 +154,19 @@ unless you pass a `Paging`. Reading more pages than the client's `maxPages` fail
 `PaginationLimitExceededException`, a repeating cursor with `PaginationLoopException`, and a failed request with
 `UncheckedIOException`.
 
+`forEach` reads the same pages and passes each item to a consumer, so a failed request is a checked `IOException`:
+
+```java
+graphql.forEach((query, paging) ->
+        query.repository("n", "o", repository -> repository.issues(paging, issue -> issue.title())),
+        System.out::println);
+
+final List<String> titles = new ArrayList<>();
+graphql.forEach(Paging.first(50), (query, paging) ->
+        query.repository("n", "o", repository -> repository.issues(paging, issue -> issue.title())),
+        titles::add);
+```
+
 ## Failures and rate limits
 
 A response with errors fails with `GitHubGraphQLException`, even when GitHub also returned data. Its `errors()` are the

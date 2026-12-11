@@ -45,7 +45,9 @@ class GitHubCustomPropertyValueTest {
     void constructor_shouldRefuse_whenATextsItemIsNull() {
         final Throwable thrown = catchThrowable(() -> new GitHubCustomPropertyValue.Texts(Arrays.asList("a", null)));
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class);
+        assertThat(thrown)
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("must not contain null elements");
     }
 
     @Test
