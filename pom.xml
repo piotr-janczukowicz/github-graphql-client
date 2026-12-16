@@ -33,6 +33,12 @@
     </dependency>
     <dependency>
       <groupId>io.github.piotr-janczukowicz</groupId>
+      <artifactId>common-graphql</artifactId>
+      <version>${common-modules.version}</version>
+      <scope>compile</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.github.piotr-janczukowicz</groupId>
       <artifactId>common-util</artifactId>
       <version>${common-modules.version}</version>
       <type>test-jar</type>
