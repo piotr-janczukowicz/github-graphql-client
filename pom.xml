@@ -18,8 +18,8 @@
   <url>https://github.com/piotr-janczukowicz/github-graphql-client</url>
 
   <properties>
-    <common-core.version>11</common-core.version>
-    <github-client.version>8</github-client.version>
+    <common-modules.version>12-SNAPSHOT</common-modules.version>
+    <github-client.version>9-SNAPSHOT</github-client.version>
     <junit.parallel.enabled>true</junit.parallel.enabled>
     <test.module.args>--add-opens io.github.piotr_janczukowicz.graphqlclient/io.github.piotr_janczukowicz.github.graphql=org.junit.platform.commons,ALL-UNNAMED --add-opens io.github.piotr_janczukowicz.graphqlclient/io.github.piotr_janczukowicz.github.graphql.internal=org.junit.platform.commons,ALL-UNNAMED</test.module.args>
   </properties>
@@ -33,8 +33,29 @@
     </dependency>
     <dependency>
       <groupId>io.github.piotr-janczukowicz</groupId>
-      <artifactId>common-core</artifactId>
-      <version>${common-core.version}</version>
+      <artifactId>common-util</artifactId>
+      <version>${common-modules.version}</version>
+      <type>test-jar</type>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.github.piotr-janczukowicz</groupId>
+      <artifactId>common-json</artifactId>
+      <version>${common-modules.version}</version>
+      <type>test-jar</type>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.github.piotr-janczukowicz</groupId>
+      <artifactId>common-http</artifactId>
+      <version>${common-modules.version}</version>
+      <type>test-jar</type>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.github.piotr-janczukowicz</groupId>
+      <artifactId>common-graphql</artifactId>
+      <version>${common-modules.version}</version>
       <type>test-jar</type>
       <scope>test</scope>
     </dependency>
