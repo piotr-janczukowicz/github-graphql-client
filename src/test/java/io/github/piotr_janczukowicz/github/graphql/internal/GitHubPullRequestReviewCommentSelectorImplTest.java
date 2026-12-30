@@ -7,7 +7,6 @@ import io.github.piotr_janczukowicz.github.graphql.model.GitHubCommentAuthorAsso
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubCommentCannotUpdateReason;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubCommitSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubCopilotCodeReviewSeverity;
-import io.github.piotr_janczukowicz.github.graphql.model.GitHubCopilotCodeReviewSourceKind;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubCopilotCodeReviewSourceSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubLockReason;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrderDirection;
@@ -44,7 +43,7 @@ class GitHubPullRequestReviewCommentSelectorImplTest {
             + "\"authorAssociation\":\"COLLABORATOR\"" + "," + "\"body\":\"x\"" + "," + "\"bodyHTML\":\"x\"" + ","
             + "\"bodyText\":\"x\"" + "," + "\"commit\":{\"abbreviatedOid\": \"x\"}" + ","
             + "\"copilotCodeReviewSeverity\":\"HIGH\"" + ","
-            + "\"copilotCodeReviewSources\":[{\"kind\": \"CUSTOM_INSTRUCTIONS\"}]" + ","
+            + "\"copilotCodeReviewSources\":[{\"contributorId\": \"x\"}]" + ","
             + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"createdViaEmail\":true" + "," + "\"databaseId\":1"
             + "," + "\"diffHunk\":\"x\"" + "," + "\"draftedAt\":\"2024-05-01T10:15:30Z\"" + ","
             + "\"editor\":{\"avatarUrl\": \"x\"}" + "," + "\"fullDatabaseId\":\"1\"" + "," + "\"id\":\"x\"" + ","
@@ -75,7 +74,7 @@ class GitHubPullRequestReviewCommentSelectorImplTest {
         values.add(selector.bodyText());
         values.add(selector.commit(GitHubCommitSelector::abbreviatedOid));
         values.add(selector.copilotCodeReviewSeverity());
-        values.add(selector.copilotCodeReviewSources(GitHubCopilotCodeReviewSourceSelector::kind));
+        values.add(selector.copilotCodeReviewSources(GitHubCopilotCodeReviewSourceSelector::contributorId));
         values.add(selector.createdAt());
         values.add(selector.createdViaEmail());
         values.add(selector.databaseId());
@@ -154,7 +153,7 @@ class GitHubPullRequestReviewCommentSelectorImplTest {
                         "x",
                         "x",
                         GitHubCopilotCodeReviewSeverity.HIGH,
-                        List.of(GitHubCopilotCodeReviewSourceKind.CUSTOM_INSTRUCTIONS),
+                        List.of("x"),
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         true,
                         1,

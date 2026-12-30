@@ -666,6 +666,11 @@ public interface GitHubMutationSelector {
             GitHubSetOrganizationInteractionLimitInput input,
             Function<GitHubSetOrganizationInteractionLimitPayloadSelector, R> selection);
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R setPullRequestStatus(
+            GitHubSetPullRequestStatusInput input, Function<GitHubSetPullRequestStatusPayloadSelector, R> selection);
+
     <R extends @Nullable Object> @Nullable R setRepositoryCustomPropertyValues(
             GitHubSetRepositoryCustomPropertyValuesInput input,
             Function<GitHubSetRepositoryCustomPropertyValuesPayloadSelector, R> selection);

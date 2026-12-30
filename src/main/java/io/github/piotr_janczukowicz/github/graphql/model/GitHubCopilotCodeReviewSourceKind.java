@@ -3,6 +3,7 @@ package io.github.piotr_janczukowicz.github.graphql.model;
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
 public enum GitHubCopilotCodeReviewSourceKind {
+    CUSTOM_AGENT("CUSTOM_AGENT"),
     CUSTOM_INSTRUCTIONS("CUSTOM_INSTRUCTIONS"),
     MCP("MCP"),
     SKILL("SKILL"),

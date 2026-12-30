@@ -34,7 +34,7 @@ class GitHubGraphQLMutationIntegrationTest {
 
     private static GitHubClient client() {
         final GitHubClientConfiguration configuration = GitHubClientConfiguration.builder()
-                .baseUri(URI.create(HTTP.baseUri() + "/"))
+                .settings(s -> s.baseUri(URI.create(HTTP.baseUri() + "/")))
                 .build();
         return GitHubClients.create(AuthenticationProviders.bearer("gh-token"), "test-agent/1.0", configuration);
     }

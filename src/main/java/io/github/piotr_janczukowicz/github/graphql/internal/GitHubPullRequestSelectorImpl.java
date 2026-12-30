@@ -21,6 +21,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.GitHubMergeQueueSelecto
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubMergeStateStatus;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubMergeableState;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubMilestoneSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPlanningStatusSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectCardArchivedState;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectCardSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2ItemSelector;
@@ -405,6 +406,11 @@ final class GitHubPullRequestSelectorImpl implements GitHubPullRequestSelector {
     }
 
     @Override
+    public boolean isArchived() {
+        return cursor.requiredScalar("isArchived", LeafType.BOOLEAN);
+    }
+
+    @Override
     public boolean isCrossRepository() {
         return cursor.requiredScalar("isCrossRepository", LeafType.BOOLEAN);
     }
@@ -567,6 +573,12 @@ final class GitHubPullRequestSelectorImpl implements GitHubPullRequestSelector {
     @Override
     public String permalink() {
         return cursor.requiredScalar("permalink", LeafType.STRING);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R planningStatus(
+            final Function<GitHubPlanningStatusSelector, R> selection) {
+        return cursor.object("planningStatus", child -> selection.apply(new GitHubPlanningStatusSelectorImpl(child)));
     }
 
     @Override
@@ -1006,6 +1018,11 @@ final class GitHubPullRequestSelectorImpl implements GitHubPullRequestSelector {
     @Override
     public boolean viewerCanReopen() {
         return cursor.requiredScalar("viewerCanReopen", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public boolean viewerCanSetPlanningStatus() {
+        return cursor.requiredScalar("viewerCanSetPlanningStatus", LeafType.BOOLEAN);
     }
 
     @Override

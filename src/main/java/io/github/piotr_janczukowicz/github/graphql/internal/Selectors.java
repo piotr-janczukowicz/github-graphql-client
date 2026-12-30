@@ -6,6 +6,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddedToProjectEve
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddedToProjectV2EventSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubAddedToStackEventSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubAppSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubArchivedEventSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubAssignableSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubAssignedEventSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubAssigneeSelector;
@@ -376,6 +377,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.GitHubTeamSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubTopicSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubTransferredEventSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubTreeSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnarchivedEventSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnassignedEventSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubUniformResourceLocatableSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubUnknownSignatureSelector;
@@ -429,6 +431,9 @@ public final class Selectors {
                             GitHubAddedToStackEventSelector.class,
                             new Branch("AddedToStackEvent", GitHubAddedToStackEventSelectorImpl::new)),
                     Map.entry(GitHubAppSelector.class, new Branch("App", GitHubAppSelectorImpl::new)),
+                    Map.entry(
+                            GitHubArchivedEventSelector.class,
+                            new Branch("ArchivedEvent", GitHubArchivedEventSelectorImpl::new)),
                     Map.entry(
                             GitHubAssignedEventSelector.class,
                             new Branch("AssignedEvent", GitHubAssignedEventSelectorImpl::new)),
@@ -1475,6 +1480,9 @@ public final class Selectors {
                             new Branch("TransferredEvent", GitHubTransferredEventSelectorImpl::new)),
                     Map.entry(GitHubTreeSelector.class, new Branch("Tree", GitHubTreeSelectorImpl::new)),
                     Map.entry(
+                            GitHubUnarchivedEventSelector.class,
+                            new Branch("UnarchivedEvent", GitHubUnarchivedEventSelectorImpl::new)),
+                    Map.entry(
                             GitHubUnassignedEventSelector.class,
                             new Branch("UnassignedEvent", GitHubUnassignedEventSelectorImpl::new)),
                     Map.entry(
@@ -1761,6 +1769,7 @@ public final class Selectors {
                                     GitHubAddedToProjectV2EventSelector.class,
                                     GitHubAddedToStackEventSelector.class,
                                     GitHubAppSelector.class,
+                                    GitHubArchivedEventSelector.class,
                                     GitHubAssignedEventSelector.class,
                                     GitHubAutoMergeDisabledEventSelector.class,
                                     GitHubAutoMergeEnabledEventSelector.class,
@@ -2030,6 +2039,7 @@ public final class Selectors {
                                     GitHubTopicSelector.class,
                                     GitHubTransferredEventSelector.class,
                                     GitHubTreeSelector.class,
+                                    GitHubUnarchivedEventSelector.class,
                                     GitHubUnassignedEventSelector.class,
                                     GitHubUnlabeledEventSelector.class,
                                     GitHubUnlockedEventSelector.class,
@@ -2225,6 +2235,7 @@ public final class Selectors {
                                     GitHubAddedToProjectEventSelector.class,
                                     GitHubAddedToProjectV2EventSelector.class,
                                     GitHubAddedToStackEventSelector.class,
+                                    GitHubArchivedEventSelector.class,
                                     GitHubAssignedEventSelector.class,
                                     GitHubAutoMergeDisabledEventSelector.class,
                                     GitHubAutoMergeEnabledEventSelector.class,
@@ -2294,6 +2305,7 @@ public final class Selectors {
                                     GitHubSubIssueRemovedEventSelector.class,
                                     GitHubSubscribedEventSelector.class,
                                     GitHubTransferredEventSelector.class,
+                                    GitHubUnarchivedEventSelector.class,
                                     GitHubUnassignedEventSelector.class,
                                     GitHubUnlabeledEventSelector.class,
                                     GitHubUnlockedEventSelector.class,

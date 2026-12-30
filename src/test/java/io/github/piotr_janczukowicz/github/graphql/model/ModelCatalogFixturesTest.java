@@ -4649,6 +4649,14 @@ class ModelCatalogFixturesTest {
     }
 
     @Test
+    void builder_shouldEqualTheFixture_whenSetPullRequestStatusInputIsCopied() {
+        final GitHubSetPullRequestStatusInput fixture = ModelCatalogFixtures.setPullRequestStatusInput();
+
+        assertThat(GitHubSetPullRequestStatusInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
     void builder_shouldEqualTheFixture_whenSetRepositoryCustomPropertyValuesInputIsCopied() {
         final GitHubSetRepositoryCustomPropertyValuesInput fixture =
                 ModelCatalogFixtures.setRepositoryCustomPropertyValuesInput();

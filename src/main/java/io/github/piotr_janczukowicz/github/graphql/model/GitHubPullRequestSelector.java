@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.github.graphql.model;
 
+import io.github.piotr_janczukowicz.annotation.Experimental;
 import io.github.piotr_janczukowicz.graphql.Connection;
 import io.github.piotr_janczukowicz.graphql.Paging;
 import java.math.BigInteger;
@@ -107,6 +108,8 @@ public interface GitHubPullRequestSelector {
 
     boolean includesCreatedEdit();
 
+    boolean isArchived();
+
     boolean isCrossRepository();
 
     boolean isDraft();
@@ -162,6 +165,10 @@ public interface GitHubPullRequestSelector {
     <R extends @Nullable Object> Connection<R> participants(Paging paging, Function<GitHubUserSelector, R> selection);
 
     String permalink();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R planningStatus(Function<GitHubPlanningStatusSelector, R> selection);
 
     <R extends @Nullable Object> @Nullable R potentialMergeCommit(Function<GitHubCommitSelector, R> selection);
 
@@ -310,6 +317,8 @@ public interface GitHubPullRequestSelector {
     boolean viewerCanReact();
 
     boolean viewerCanReopen();
+
+    boolean viewerCanSetPlanningStatus();
 
     boolean viewerCanSubscribe();
 

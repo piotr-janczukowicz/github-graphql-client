@@ -18,6 +18,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.GitHubCopilotCodeReview
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubCopilotCodeReviewSeverity;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubCopilotCodeReviewSeverityFilter;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubCopilotCodeReviewSourceKind;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubCopilotCodeReviewSourceScope;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubCustomPropertyValueType;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeploymentProtectionRuleType;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubDeploymentReviewState;
@@ -255,6 +256,13 @@ class GitHubEnumDecodeTest {
                                 GitHubCopilotCodeReviewSourceKind::of, GitHubCopilotCodeReviewSourceKind.UNRECOGNIZED),
                         "\"__unknown__\"",
                         GitHubCopilotCodeReviewSourceKind.UNRECOGNIZED),
+                Arguments.of(
+                        "io.github.piotr_janczukowicz.github.graphql.model.GitHubCopilotCodeReviewSourceScope",
+                        LeafType.ofEnum(
+                                GitHubCopilotCodeReviewSourceScope::of,
+                                GitHubCopilotCodeReviewSourceScope.UNRECOGNIZED),
+                        "\"__unknown__\"",
+                        GitHubCopilotCodeReviewSourceScope.UNRECOGNIZED),
                 Arguments.of(
                         "io.github.piotr_janczukowicz.github.graphql.model.GitHubCustomPropertyValueType",
                         LeafType.ofEnum(GitHubCustomPropertyValueType::of, GitHubCustomPropertyValueType.UNRECOGNIZED),
