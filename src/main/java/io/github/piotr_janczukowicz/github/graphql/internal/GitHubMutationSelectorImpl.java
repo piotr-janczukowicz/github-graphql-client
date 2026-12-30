@@ -377,6 +377,8 @@ import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetIssueStatusInp
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetIssueStatusPayloadSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetOrganizationInteractionLimitInput;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetOrganizationInteractionLimitPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetPullRequestStatusInput;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetPullRequestStatusPayloadSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetRepositoryCustomPropertyValuesInput;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetRepositoryCustomPropertyValuesPayloadSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetRepositoryInteractionLimitInput;
@@ -2957,6 +2959,18 @@ final class GitHubMutationSelectorImpl implements GitHubMutationSelector {
                         "SetOrganizationInteractionLimitInput!",
                         input,
                         GitHubSetOrganizationInteractionLimitInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R setPullRequestStatus(
+            final GitHubSetPullRequestStatusInput input,
+            final Function<GitHubSetPullRequestStatusPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "setPullRequestStatus",
+                child -> selection.apply(new GitHubSetPullRequestStatusPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "SetPullRequestStatusInput!", input, GitHubSetPullRequestStatusInput::toVariable));
     }
 
     @Override

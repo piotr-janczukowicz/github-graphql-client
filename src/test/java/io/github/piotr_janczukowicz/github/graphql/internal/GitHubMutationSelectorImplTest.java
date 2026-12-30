@@ -421,6 +421,8 @@ import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetIssueStatusInp
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetIssueStatusPayloadSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetOrganizationInteractionLimitInputBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetOrganizationInteractionLimitPayloadSelector;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetPullRequestStatusInputBuilder;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetPullRequestStatusPayloadSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetRepositoryCustomPropertyValuesInputBuilder;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetRepositoryCustomPropertyValuesPayloadSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubSetRepositoryInteractionLimitInputBuilder;
@@ -809,6 +811,7 @@ class GitHubMutationSelectorImplTest {
             + "\"setIssueFieldValue\":{\"clientMutationId\": \"x\"}" + ","
             + "\"setIssueStatus\":{\"clientMutationId\": \"x\"}" + ","
             + "\"setOrganizationInteractionLimit\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"setPullRequestStatus\":{\"clientMutationId\": \"x\"}" + ","
             + "\"setRepositoryCustomPropertyValues\":{\"clientMutationId\": \"x\"}" + ","
             + "\"setRepositoryInteractionLimit\":{\"clientMutationId\": \"x\"}" + ","
             + "\"setUserInteractionLimit\":{\"clientMutationId\": \"x\"}" + ","
@@ -1874,6 +1877,12 @@ class GitHubMutationSelectorImplTest {
                         .organizationId("x")
                         .build(),
                 GitHubSetOrganizationInteractionLimitPayloadSelector::clientMutationId));
+        values.add(selector.setPullRequestStatus(
+                GitHubSetPullRequestStatusInputBuilder.builder()
+                        .pullRequestId("x")
+                        .statusId("x")
+                        .build(),
+                GitHubSetPullRequestStatusPayloadSelector::clientMutationId));
         values.add(selector.setRepositoryCustomPropertyValues(
                 GitHubSetRepositoryCustomPropertyValuesInputBuilder.builder()
                         .properties(List.of(GitHubCustomPropertyValueInputBuilder.builder()
@@ -2421,6 +2430,7 @@ class GitHubMutationSelectorImplTest {
                         "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x",
                         "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x",
                         "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x",
-                        "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x");
+                        "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x",
+                        "x");
     }
 }

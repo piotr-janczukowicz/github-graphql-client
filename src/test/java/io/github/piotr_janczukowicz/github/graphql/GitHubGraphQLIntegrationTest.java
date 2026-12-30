@@ -37,7 +37,6 @@ import io.github.piotr_janczukowicz.graphql.GraphQLError;
 import io.github.piotr_janczukowicz.graphql.Paging;
 import io.github.piotr_janczukowicz.graphql.testsupport.AbstractGraphQLClientTest;
 import io.github.piotr_janczukowicz.http.HttpHeaderNames;
-import io.github.piotr_janczukowicz.http.HttpHeaders;
 import io.github.piotr_janczukowicz.http.HttpStatus;
 import io.github.piotr_janczukowicz.http.client.HttpException;
 import io.github.piotr_janczukowicz.http.client.authentication.AuthenticationProviders;
@@ -77,19 +76,9 @@ class GitHubGraphQLIntegrationTest
     @Override
     protected GitHubClient client(final URI server, final WireOptions options) {
         final GitHubClientConfiguration configuration = GitHubClientConfiguration.builder()
-                .baseUri(URI.create(server + "/api/v3/"))
+                .settings(options.settings(URI.create(server + "/api/v3/")))
                 .flavor(GitHubFlavor.GHES)
                 .ghesVersion(GhesVersion.supported().getLast())
-                .pagination(options.pagination())
-                .transport(transport -> transport
-                        .connectTimeout(options.connectTimeout())
-                        .responseTimeout(options.responseTimeout())
-                        .maxResponseBytes(options.maxResponseBytes())
-                        .maxConcurrentRequests(options.maxConcurrentRequests())
-                        .maxSlotWait(options.maxSlotWait()))
-                .mutationInterval(options.mutationInterval())
-                .retry(options.retry())
-                .defaultHeaders(HttpHeaders.of(options.defaultHeaders()))
                 .build();
         return GitHubClients.create(AuthenticationProviders.bearer(options.token()), "test-agent/1.0", configuration);
     }
@@ -290,8 +279,9 @@ class GitHubGraphQLIntegrationTest
     }
 
     private static GitHubClient client(final URI baseUri) {
-        final GitHubClientConfiguration configuration =
-                GitHubClientConfiguration.builder().baseUri(baseUri).build();
+        final GitHubClientConfiguration configuration = GitHubClientConfiguration.builder()
+                .settings(s -> s.baseUri(baseUri))
+                .build();
         return GitHubClients.create(AuthenticationProviders.bearer("gh-token"), "test-agent/1.0", configuration);
     }
 

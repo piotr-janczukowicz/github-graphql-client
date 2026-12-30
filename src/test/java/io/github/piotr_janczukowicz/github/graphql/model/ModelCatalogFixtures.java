@@ -3042,6 +3042,13 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
+    static GitHubSetPullRequestStatusInput setPullRequestStatusInput() {
+        return GitHubSetPullRequestStatusInputBuilder.builder()
+                .pullRequestId("x")
+                .statusId("x")
+                .build();
+    }
+
     static GitHubSetRepositoryCustomPropertyValuesInput setRepositoryCustomPropertyValuesInput() {
         return GitHubSetRepositoryCustomPropertyValuesInputBuilder.builder()
                 .properties(List.of(GitHubCustomPropertyValueInputBuilder.builder()

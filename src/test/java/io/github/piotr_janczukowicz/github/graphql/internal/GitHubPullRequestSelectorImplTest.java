@@ -28,6 +28,7 @@ import io.github.piotr_janczukowicz.github.graphql.model.GitHubMergeStateStatus;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubMergeableState;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubMilestoneSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubOrderDirection;
+import io.github.piotr_janczukowicz.github.graphql.model.GitHubPlanningStatusSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectCardArchivedState;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectCardSelector;
 import io.github.piotr_janczukowicz.github.graphql.model.GitHubProjectV2ItemSelector;
@@ -119,8 +120,9 @@ class GitHubPullRequestSelectorImplTest {
             + "," + "\"headRefOid\":\"x\"" + "," + "\"headRepository\":{\"allowUpdateBranch\": true}" + ","
             + "\"headRepositoryOwner\":{\"avatarUrl\": \"x\"}" + ","
             + "\"hovercard\":{\"contexts\": [{\"message\": \"x\"}]}" + "," + "\"id\":\"x\"" + ","
-            + "\"includesCreatedEdit\":true" + "," + "\"isCrossRepository\":true" + "," + "\"isDraft\":true" + ","
-            + "\"isInMergeQueue\":true" + "," + "\"isMergeQueueEnabled\":true" + "," + "\"isReadByViewer\":true" + ","
+            + "\"includesCreatedEdit\":true" + "," + "\"isArchived\":true" + "," + "\"isCrossRepository\":true" + ","
+            + "\"isDraft\":true" + "," + "\"isInMergeQueue\":true" + "," + "\"isMergeQueueEnabled\":true" + ","
+            + "\"isReadByViewer\":true" + ","
             + "\"labels\":{\"nodes\": [{\"color\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"lastEditedAt\":\"2024-05-01T10:15:30Z\"" + ","
             + "\"latestOpinionatedReviews\":{\"nodes\": [{\"authorAssociation\": \"COLLABORATOR\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -133,7 +135,8 @@ class GitHubPullRequestSelectorImplTest {
             + "\"mergedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"mergedBy\":{\"avatarUrl\": \"x\"}" + ","
             + "\"milestone\":{\"closed\": true}" + "," + "\"number\":1" + ","
             + "\"participants\":{\"nodes\": [{\"anyPinnableItems\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"permalink\":\"x\"" + "," + "\"potentialMergeCommit\":{\"abbreviatedOid\": \"x\"}" + ","
+            + "," + "\"permalink\":\"x\"" + "," + "\"planningStatus\":{\"id\": \"x\"}" + ","
+            + "\"potentialMergeCommit\":{\"abbreviatedOid\": \"x\"}" + ","
             + "\"projectCards\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
             + "\"projectItems\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -167,11 +170,12 @@ class GitHubPullRequestSelectorImplTest {
             + "\"viewerCanDisableAutoMerge\":true" + "," + "\"viewerCanEditFiles\":true" + ","
             + "\"viewerCanEnableAutoMerge\":true" + "," + "\"viewerCanLabel\":true" + ","
             + "\"viewerCanMergeAsAdmin\":true" + "," + "\"viewerCanReact\":true" + "," + "\"viewerCanReopen\":true"
-            + "," + "\"viewerCanSubscribe\":true" + "," + "\"viewerCanUpdate\":true" + ","
-            + "\"viewerCanUpdateBranch\":true" + "," + "\"viewerCannotUpdateReasons\":[\"ARCHIVED\"]" + ","
-            + "\"viewerDidAuthor\":true" + "," + "\"viewerLatestReview\":{\"authorAssociation\": \"COLLABORATOR\"}"
-            + "," + "\"viewerLatestReviewRequest\":{\"asCodeOwner\": true}" + "," + "\"viewerMergeBodyText\":\"x\""
-            + "," + "\"viewerMergeHeadlineText\":\"x\"" + "," + "\"viewerSubscription\":\"IGNORED\"" + "}";
+            + "," + "\"viewerCanSetPlanningStatus\":true" + "," + "\"viewerCanSubscribe\":true" + ","
+            + "\"viewerCanUpdate\":true" + "," + "\"viewerCanUpdateBranch\":true" + ","
+            + "\"viewerCannotUpdateReasons\":[\"ARCHIVED\"]" + "," + "\"viewerDidAuthor\":true" + ","
+            + "\"viewerLatestReview\":{\"authorAssociation\": \"COLLABORATOR\"}" + ","
+            + "\"viewerLatestReviewRequest\":{\"asCodeOwner\": true}" + "," + "\"viewerMergeBodyText\":\"x\"" + ","
+            + "\"viewerMergeHeadlineText\":\"x\"" + "," + "\"viewerSubscription\":\"IGNORED\"" + "}";
 
     @SuppressWarnings("PMD.NcssCount")
     private static List<Object> readWithArguments(final GitHubPullRequestSelectorImpl selector) {
@@ -241,6 +245,7 @@ class GitHubPullRequestSelectorImplTest {
                 child -> child.contexts(GitHubHovercardContextSelector::message)));
         values.add(selector.id());
         values.add(selector.includesCreatedEdit());
+        values.add(selector.isArchived());
         values.add(selector.isCrossRepository());
         values.add(selector.isDraft());
         values.add(selector.isInMergeQueue());
@@ -277,6 +282,7 @@ class GitHubPullRequestSelectorImplTest {
         values.add(selector.number());
         values.add(selector.participants(Paging.first(1), GitHubUserSelector::anyPinnableItems));
         values.add(selector.permalink());
+        values.add(selector.planningStatus(GitHubPlanningStatusSelector::id));
         values.add(selector.potentialMergeCommit(GitHubCommitSelector::abbreviatedOid));
         values.add(selector.projectCards(
                 Paging.first(1),
@@ -381,6 +387,7 @@ class GitHubPullRequestSelectorImplTest {
         values.add(selector.viewerCanMergeAsAdmin());
         values.add(selector.viewerCanReact());
         values.add(selector.viewerCanReopen());
+        values.add(selector.viewerCanSetPlanningStatus());
         values.add(selector.viewerCanSubscribe());
         values.add(selector.viewerCanUpdate());
         values.add(selector.viewerCanUpdateBranch());
@@ -481,6 +488,7 @@ class GitHubPullRequestSelectorImplTest {
                         true,
                         true,
                         true,
+                        true,
                         new Connection<>(List.of("x"), false, null),
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         new Connection<>(List.of(GitHubCommentAuthorAssociation.COLLABORATOR), false, null),
@@ -498,6 +506,7 @@ class GitHubPullRequestSelectorImplTest {
                         true,
                         1,
                         new Connection<>(List.of(true), false, null),
+                        "x",
                         "x",
                         "x",
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
@@ -530,6 +539,7 @@ class GitHubPullRequestSelectorImplTest {
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         "x",
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        true,
                         true,
                         true,
                         true,
